@@ -1,12 +1,11 @@
 
-
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Takiya Win</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -28,6 +27,7 @@ nav{
  gap:20px;
  padding:15px;
  background:#1d2c43;
+ flex-wrap:wrap;
 }
 nav a{color:white;text-decoration:none}
 main{padding:25px 15px;max-width:650px;margin:auto}
@@ -46,6 +46,7 @@ button{
  font-size:16px;
  font-weight:bold;
  cursor:pointer;
+ margin:5px;
 }
 input{
  padding:12px;
@@ -60,8 +61,11 @@ footer{
  padding:20px;
  color:#9caec5;
 }
+.hidden{display:none}
+#authMessage,#result{color:#20d9a0}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -73,9 +77,11 @@ footer{
 <a href="#home">Home</a>
 <a href="#games">Games</a>
 <a href="#about">About</a>
+<a href="#account">Account</a>
 </nav>
 
 <main>
+
 <section class="panel" id="home">
 <h2>স্বাগতম Takiya Win-এ!</h2>
 <p>মজার গেম খেলুন, নতুন কিছু শিখুন।</p>
@@ -84,14 +90,44 @@ footer{
 </button>
 </section>
 
+<section class="panel" id="account">
+<h2>👤 আপনার অ্যাকাউন্ট</h2>
+
+<div id="authForms">
+<h3>নতুন অ্যাকাউন্ট খুলুন</h3>
+<input id="username" placeholder="আপনার নাম">
+<input id="email" type="email" placeholder="ইমেইল">
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<button id="signupBtn">Sign Up</button>
+
+<hr>
+
+<h3>আগের অ্যাকাউন্টে লগইন</h3>
+<input id="loginEmail" type="email" placeholder="ইমেইল">
+<input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
+<button id="loginBtn">Log In</button>
+</div>
+
+<div id="userArea" class="hidden">
+<p>স্বাগতম, <b id="userName"></b>!</p>
+<p id="userEmail"></p>
+<button id="logoutBtn">Log Out</button>
+</div>
+
+<p id="authMessage"></p>
+</section>
+
 <section class="panel" id="games">
 <h2>আমাদের গেম</h2>
 <h3>🧠 দ্রুত গণিত</h3>
 <p>গণিতের প্রশ্নের সঠিক উত্তর দিন।</p>
+
 <p id="question">শুরু করতে নিচের বাটনে চাপ দিন।</p>
 <input id="answer" type="number" placeholder="উত্তর লিখুন">
-<button onclick="checkAnswer()">উত্তর জমা দিন</button>
-<button onclick="newQuestion()">নতুন প্রশ্ন</button>
+
+<button id="answerBtn">উত্তর জমা দিন</button>
+<button id="newBtn">নতুন প্রশ্ন</button>
+
 <p id="result"></p>
 <p>আপনার স্কোর: <span id="score">0</span></p>
 </section>
@@ -101,48 +137,197 @@ footer{
 <p>Takiya Win একটি বিনোদনমূলক ভার্চুয়াল গেমিং প্ল্যাটফর্ম।</p>
 <p class="small">এখানে কোনো বাস্তব টাকার বাজি বা আর্থিক লেনদেন নেই।</p>
 </section>
+
 </main>
 
-<footer>
-© 2026 Takiya Win
-</footer>
+<footer>© 2026 Takiya Win</footer>
 
-<script>
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// নিজের Supabase তথ্য এখানে বসাতে হবে
+const SUPABASE_URL =
+'https://kqmntqjskwcoxkhcssat.supabase.co';
+
+const SUPABASE_KEY =
+'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
+
+const supabase = createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
 let a,b,score=0,active=false;
+let currentUser=null;
+
+function message(text){
+ $('authMessage').textContent=text;
+}
+
+async function updateAccount(user){
+ currentUser=user;
+
+ if(user){
+  $('authForms').classList.add('hidden');
+  $('userArea').classList.remove('hidden');
+  $('userEmail').textContent=user.email || '';
+
+  $('userName').textContent=
+   user.user_metadata?.username || 'বন্ধু';
+
+  // নিজের প্রোফাইল তৈরি বা আপডেট
+  const {error}=await supabase
+   .from('profiles')
+   .upsert({
+    id:user.id,
+    username:user.user_metadata?.username || 'User'
+   },{onConflict:'id'});
+
+  if(error) console.error('Profile:',error);
+ }else{
+  $('authForms').classList.remove('hidden');
+  $('userArea').classList.add('hidden');
+ }
+}
+
+$('signupBtn').addEventListener('click',async()=>{
+ const username=$('username').value.trim();
+ const email=$('email').value.trim();
+ const password=$('password').value;
+
+ if(!username || !email || !password){
+  message('সব ঘর পূরণ করুন।');
+  return;
+ }
+
+ if(password.length<8){
+  message('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।');
+  return;
+ }
+
+ message('অ্যাকাউন্ট তৈরি হচ্ছে...');
+
+ const {data,error}=await supabase.auth.signUp({
+  email,
+  password,
+  options:{
+   data:{username},
+   emailRedirectTo:location.origin
+  }
+ });
+
+ if(error){
+  message(error.message);
+  return;
+ }
+
+ if(data.session){
+  await updateAccount(data.user);
+  message('অ্যাকাউন্ট তৈরি হয়েছে!');
+ }else{
+  message('ইমেইল চেক করুন এবং ভেরিফাই করে লগইন করুন।');
+ }
+});
+
+$('loginBtn').addEventListener('click',async()=>{
+ const email=$('loginEmail').value.trim();
+ const password=$('loginPassword').value;
+
+ if(!email || !password){
+  message('ইমেইল ও পাসওয়ার্ড দিন।');
+  return;
+ }
+
+ message('লগইন হচ্ছে...');
+
+ const {data,error}=await supabase.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  message(error.message);
+  return;
+ }
+
+ await updateAccount(data.user);
+ message('সফলভাবে লগইন হয়েছে!');
+});
+
+$('logoutBtn').addEventListener('click',async()=>{
+ const {error}=await supabase.auth.signOut();
+
+ if(error){
+  message(error.message);
+  return;
+ }
+
+ message('লগআউট হয়েছে।');
+});
+
+supabase.auth.onAuthStateChange((event,session)=>{
+ updateAccount(session?.user || null);
+});
+
+const {data:{session}}=await supabase.auth.getSession();
+await updateAccount(session?.user || null);
 
 function newQuestion(){
  a=Math.floor(Math.random()*20)+1;
  b=Math.floor(Math.random()*20)+1;
- document.getElementById("question").innerText=
- a+" + "+b+" = কত?";
- document.getElementById("answer").value="";
- document.getElementById("result").innerText="";
+
+ $('question').textContent=a+' + '+b+' = কত?';
+ $('answer').value='';
+ $('result').textContent='';
  active=true;
 }
 
-function checkAnswer(){
+$('newBtn').addEventListener('click',newQuestion);
+
+$('answerBtn').addEventListener('click',async()=>{
  if(!active){
-  document.getElementById("result").innerText=
-  "আগে নতুন প্রশ্ন নিন।";
+  $('result').textContent='আগে নতুন প্রশ্ন নিন।';
   return;
  }
- let answer=document.getElementById("answer").value;
- if(answer===""){
-  document.getElementById("result").innerText=
-  "উত্তর লিখুন।";
+
+ const answer=$('answer').value;
+
+ if(answer===''){
+  $('result').textContent='উত্তর লিখুন।';
   return;
  }
+
  if(Number(answer)===a+b){
   score++;
-  document.getElementById("result").innerText=
-  "অভিনন্দন! সঠিক উত্তর।";
+  $('result').textContent='অভিনন্দন! সঠিক উত্তর।';
+
+  if(currentUser){
+   const {error}=await supabase
+    .from('game_scores')
+    .insert({
+     user_id:currentUser.id,
+     score:score
+    });
+
+   if(error){
+    $('result').textContent=
+     'স্কোর হয়েছে, কিন্তু জমা হয়নি: '+error.message;
+   }else{
+    $('result').textContent='সঠিক উত্তর! স্কোর জমা হয়েছে।';
+   }
+  }else{
+   $('result').textContent=
+    'সঠিক উত্তর! স্কোর জমা দিতে লগইন করুন।';
+  }
  }else{
-  document.getElementById("result").innerText=
-  "ভুল হয়েছে। আবার চেষ্টা করুন।";
+  $('result').textContent='ভুল হয়েছে। আবার চেষ্টা করুন।';
  }
- document.getElementById("score").innerText=score;
+
+ $('score').textContent=score;
  active=false;
-}
+});
 
 newQuestion();
 </script>
