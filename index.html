@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -56,6 +55,7 @@ input{
  border:0;
  width:100%;
  margin:8px 0;
+ font-size:16px;
 }
 .small{color:#b8c6d9}
 footer{
@@ -63,8 +63,15 @@ footer{
  padding:20px;
  color:#9caec5;
 }
-.hidden{display:none}
+.hidden{display:none!important}
 #authMessage,#result{color:#20d9a0}
+hr{margin:20px 0}
+.linkButton{
+ background:transparent;
+ color:#20d9a0;
+ text-decoration:underline;
+ padding:8px;
+}
 </style>
 </head>
 
@@ -93,51 +100,137 @@ footer{
 </section>
 
 <section class="panel" id="account">
+
 <h2>👤 আপনার অ্যাকাউন্ট</h2>
 
+<!-- SIGN UP AND LOGIN -->
+
 <div id="authForms">
+
 <h3>নতুন অ্যাকাউন্ট খুলুন</h3>
+
 <input id="username" placeholder="আপনার নাম">
+
 <input id="email" type="email" placeholder="ইমেইল">
+
 <input id="password" type="password" placeholder="পাসওয়ার্ড">
+
 <button id="signupBtn">Sign Up</button>
 
 <hr>
 
 <h3>আগের অ্যাকাউন্টে লগইন</h3>
+
 <input id="loginEmail" type="email" placeholder="ইমেইল">
+
 <input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
+
 <button id="loginBtn">Log In</button>
+
+<br>
+
+<button class="linkButton" id="forgotBtn">
+পাসওয়ার্ড ভুলে গেছেন?
+</button>
+
 </div>
 
+<!-- FORGOT PASSWORD -->
+
+<div id="forgotArea" class="hidden">
+
+<h3>পাসওয়ার্ড রিসেট করুন</h3>
+
+<p>আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।</p>
+
+<input id="forgotEmail" type="email" placeholder="আপনার ইমেইল">
+
+<button id="sendResetBtn">Send Reset Link</button>
+
+<button class="linkButton" id="backLoginBtn">
+লগইনে ফিরে যান
+</button>
+
+</div>
+
+<!-- NEW PASSWORD FORM -->
+
+<div id="recoveryArea" class="hidden">
+
+<h3>নতুন পাসওয়ার্ড সেট করুন</h3>
+
+<p>আপনার নতুন পাসওয়ার্ড লিখুন।</p>
+
+<input
+ id="newPassword"
+ type="password"
+ placeholder="নতুন পাসওয়ার্ড"
+>
+
+<input
+ id="confirmPassword"
+ type="password"
+ placeholder="আবার পাসওয়ার্ড লিখুন"
+>
+
+<button id="updatePasswordBtn">
+Update Password
+</button>
+
+</div>
+
+<!-- LOGGED IN USER -->
+
 <div id="userArea" class="hidden">
+
 <p>স্বাগতম, <b id="userName"></b>!</p>
+
 <p id="userEmail"></p>
+
 <button id="logoutBtn">Log Out</button>
+
 </div>
 
 <p id="authMessage"></p>
+
 </section>
 
+<!-- GAMES -->
+
 <section class="panel" id="games">
+
 <h2>আমাদের গেম</h2>
+
 <h3>🧠 দ্রুত গণিত</h3>
+
 <p>গণিতের প্রশ্নের সঠিক উত্তর দিন।</p>
 
 <p id="question">শুরু করতে নিচের বাটনে চাপ দিন।</p>
+
 <input id="answer" type="number" placeholder="উত্তর লিখুন">
 
 <button id="answerBtn">উত্তর জমা দিন</button>
+
 <button id="newBtn">নতুন প্রশ্ন</button>
 
 <p id="result"></p>
+
 <p>আপনার স্কোর: <span id="score">0</span></p>
+
 </section>
 
+<!-- ABOUT -->
+
 <section class="panel" id="about">
+
 <h2>আমাদের সম্পর্কে</h2>
+
 <p>Takiya Win একটি বিনোদনমূলক গেমিং প্ল্যাটফর্ম।</p>
-<p class="small">এখানে আনন্দের সঙ্গে গেম খেলুন এবং নতুন কিছু শিখুন।</p>
+
+<p class="small">
+এখানে আনন্দের সঙ্গে গেম খেলুন এবং নতুন কিছু শিখুন।
+</p>
+
 </section>
 
 </main>
@@ -145,20 +238,104 @@ footer{
 <footer>© 2026 Takiya Win</footer>
 
 <script type="module">
+
 const $ = id => document.getElementById(id);
 
 let supabase = null;
 let currentUser = null;
+
 let a, b, score = 0, active = false;
 
 function message(text) {
   $('authMessage').textContent = text;
 }
 
+// SHOW NORMAL LOGIN
+
+function showLogin() {
+  $('authForms').classList.remove('hidden');
+  $('forgotArea').classList.add('hidden');
+  $('recoveryArea').classList.add('hidden');
+  $('userArea').classList.add('hidden');
+}
+
+// SHOW FORGOT PASSWORD
+
+function showForgot() {
+  $('authForms').classList.add('hidden');
+  $('forgotArea').classList.remove('hidden');
+  $('recoveryArea').classList.add('hidden');
+  $('userArea').classList.add('hidden');
+
+  $('forgotEmail').value =
+    $('loginEmail').value.trim() ||
+    $('email').value.trim();
+
+  message('');
+}
+
+// SHOW PASSWORD RECOVERY FORM
+
+function showRecovery() {
+  $('authForms').classList.add('hidden');
+  $('forgotArea').classList.add('hidden');
+  $('userArea').classList.add('hidden');
+  $('recoveryArea').classList.remove('hidden');
+
+  message('নতুন পাসওয়ার্ড সেট করুন।');
+
+  $('recoveryArea').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+// SAVE PROFILE
+
+async function saveProfile(user) {
+  if (!user || !supabase) return;
+
+  const { error } = await supabase
+    .from('profiles')
+    .upsert({
+      id: user.id,
+      username: user.user_metadata?.username || 'User'
+    }, { onConflict: 'id' });
+
+  if (error) {
+    console.error('Profile error:', error);
+  }
+}
+
+// ACCOUNT UPDATE
+
+function updateAccount(user) {
+  currentUser = user;
+
+  if (user) {
+    $('authForms').classList.add('hidden');
+    $('forgotArea').classList.add('hidden');
+    $('recoveryArea').classList.add('hidden');
+
+    $('userArea').classList.remove('hidden');
+
+    $('userEmail').textContent = user.email || '';
+
+    $('userName').textContent =
+      user.user_metadata?.username || 'বন্ধু';
+
+  } else {
+    $('authForms').classList.remove('hidden');
+    $('userArea').classList.add('hidden');
+  }
+}
+
 // SIGN UP
+
 $('signupBtn').addEventListener('click', async () => {
+
   if (!supabase) {
-    message('Supabase সংযোগ হচ্ছে না। পেজ রিফ্রেশ করুন।');
+    message('Supabase সংযোগ হচ্ছে না।');
     return;
   }
 
@@ -171,8 +348,12 @@ $('signupBtn').addEventListener('click', async () => {
     return;
   }
 
-  if (password.length < 8) {
-    message('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।');
+  if (
+    password.length < 8 ||
+    !/[A-Za-z]/.test(password) ||
+    !/[0-9]/.test(password)
+  ) {
+    message('পাসওয়ার্ডে কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।');
     return;
   }
 
@@ -180,32 +361,45 @@ $('signupBtn').addEventListener('click', async () => {
   message('অ্যাকাউন্ট তৈরি হচ্ছে...');
 
   try {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username },
-        emailRedirectTo: location.origin
-      }
-    });
+
+    const { data, error } =
+      await supabase.auth.signUp({
+
+        email,
+        password,
+
+        options: {
+          data: { username },
+          emailRedirectTo: location.origin
+        }
+
+      });
 
     if (error) throw error;
 
     if (data.session) {
-      await updateAccount(data.user);
+      updateAccount(data.user);
+      await saveProfile(data.user);
+
       message('অ্যাকাউন্ট তৈরি হয়েছে!');
+
     } else {
       message('ইমেইল চেক করুন এবং ভেরিফাই করুন।');
     }
+
   } catch (error) {
     message('সমস্যা: ' + error.message);
+
   } finally {
     $('signupBtn').disabled = false;
   }
+
 });
 
 // LOGIN
+
 $('loginBtn').addEventListener('click', async () => {
+
   if (!supabase) {
     message('Supabase সংযোগ হয়নি।');
     return;
@@ -223,74 +417,189 @@ $('loginBtn').addEventListener('click', async () => {
   message('লগইন হচ্ছে...');
 
   try {
+
     const { data, error } =
       await supabase.auth.signInWithPassword({
-        email, password
+        email,
+        password
       });
 
     if (error) throw error;
 
-    await updateAccount(data.user);
+    updateAccount(data.user);
+
+    await saveProfile(data.user);
+
     message('সফলভাবে লগইন হয়েছে!');
+
   } catch (error) {
     message('সমস্যা: ' + error.message);
+
   } finally {
     $('loginBtn').disabled = false;
   }
+
+});
+
+// FORGOT PASSWORD BUTTON
+
+$('forgotBtn').addEventListener('click', showForgot);
+
+$('backLoginBtn').addEventListener('click', () => {
+  showLogin();
+  message('');
+});
+
+// SEND PASSWORD RECOVERY EMAIL
+
+$('sendResetBtn').addEventListener('click', async () => {
+
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
+  }
+
+  const email = $('forgotEmail').value.trim();
+
+  if (!email) {
+    message('আপনার ইমেইল লিখুন।');
+    return;
+  }
+
+  $('sendResetBtn').disabled = true;
+  message('রিসেট ইমেইল পাঠানো হচ্ছে...');
+
+  try {
+
+    const { error } =
+      await supabase.auth.resetPasswordForEmail(email, {
+
+        redirectTo: location.origin
+
+      });
+
+    if (error) throw error;
+
+    message('রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।');
+
+  } catch (error) {
+    message('সমস্যা: ' + error.message);
+
+  } finally {
+    $('sendResetBtn').disabled = false;
+  }
+
+});
+
+// UPDATE NEW PASSWORD
+
+$('updatePasswordBtn').addEventListener('click', async () => {
+
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
+  }
+
+  const password = $('newPassword').value;
+  const confirmPassword = $('confirmPassword').value;
+
+  if (!password || !confirmPassword) {
+    message('দুটি পাসওয়ার্ডের ঘর পূরণ করুন।');
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message('দুটি পাসওয়ার্ড মিলছে না।');
+    return;
+  }
+
+  if (
+    password.length < 8 ||
+    !/[A-Za-z]/.test(password) ||
+    !/[0-9]/.test(password)
+  ) {
+    message('কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।');
+    return;
+  }
+
+  $('updatePasswordBtn').disabled = true;
+  message('পাসওয়ার্ড আপডেট হচ্ছে...');
+
+  try {
+
+    const { data, error } =
+      await supabase.auth.updateUser({
+        password: password
+      });
+
+    if (error) throw error;
+
+    updateAccount(data.user);
+
+    $('newPassword').value = '';
+    $('confirmPassword').value = '';
+
+    if (data.user) {
+      await saveProfile(data.user);
+    }
+
+    message('সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।');
+
+    // Remove recovery tokens from browser address
+    history.replaceState(
+      {},
+      document.title,
+      location.pathname + location.search
+    );
+
+  } catch (error) {
+    message('পাসওয়ার্ড আপডেট হয়নি: ' + error.message);
+
+  } finally {
+    $('updatePasswordBtn').disabled = false;
+  }
+
 });
 
 // LOGOUT
+
 $('logoutBtn').addEventListener('click', async () => {
+
   try {
+
     const { error } = await supabase.auth.signOut();
+
     if (error) throw error;
 
-    await updateAccount(null);
+    updateAccount(null);
+
     message('লগআউট হয়েছে।');
+
   } catch (error) {
     message(error.message);
   }
+
 });
 
-// ACCOUNT UPDATE
-async function updateAccount(user) {
-  currentUser = user;
-
-  if (user) {
-    $('authForms').classList.add('hidden');
-    $('userArea').classList.remove('hidden');
-    $('userEmail').textContent = user.email || '';
-    $('userName').textContent =
-      user.user_metadata?.username || 'বন্ধু';
-
-    const { error } = await supabase
-      .from('profiles')
-      .upsert({
-        id: user.id,
-        username: user.user_metadata?.username || 'User'
-      }, { onConflict: 'id' });
-
-    if (error) console.error(error);
-  } else {
-    $('authForms').classList.remove('hidden');
-    $('userArea').classList.add('hidden');
-  }
-}
-
 // MATH GAME
+
 function newQuestion() {
+
   a = Math.floor(Math.random() * 20) + 1;
   b = Math.floor(Math.random() * 20) + 1;
 
   $('question').textContent = a + ' + ' + b + ' = কত?';
+
   $('answer').value = '';
   $('result').textContent = '';
+
   active = true;
 }
 
 $('newBtn').addEventListener('click', newQuestion);
 
 $('answerBtn').addEventListener('click', async () => {
+
   if (!active) {
     $('result').textContent = 'আগে নতুন প্রশ্ন নিন।';
     return;
@@ -304,11 +613,13 @@ $('answerBtn').addEventListener('click', async () => {
   }
 
   if (Number(answer) === a + b) {
+
     score++;
 
     $('result').textContent = 'অভিনন্দন! সঠিক উত্তর।';
 
     if (currentUser && supabase) {
+
       const { error } = await supabase
         .from('game_scores')
         .insert({
@@ -323,25 +634,36 @@ $('answerBtn').addEventListener('click', async () => {
         $('result').textContent =
           'সঠিক উত্তর! স্কোর জমা হয়েছে।';
       }
+
     } else {
+
       $('result').textContent =
         'সঠিক উত্তর! স্কোর জমাতে লগইন করুন।';
+
     }
+
   } else {
+
     $('result').textContent = 'ভুল হয়েছে। আবার চেষ্টা করুন।';
+
   }
 
   $('score').textContent = score;
+
   active = false;
+
 });
 
 // STARTUP
+
 newQuestion();
 
 async function startApp() {
+
   message('Supabase সংযোগ হচ্ছে...');
 
   try {
+
     const { createClient } = await import(
       'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
     );
@@ -357,27 +679,74 @@ async function startApp() {
       SUPABASE_KEY
     );
 
+    // Listen for password recovery before reading session
+
+    supabase.auth.onAuthStateChange((event, session) => {
+
+      if (event === 'PASSWORD_RECOVERY') {
+
+        showRecovery();
+
+      } else if (
+        event === 'SIGNED_IN' ||
+        event === 'INITIAL_SESSION' ||
+        event === 'USER_UPDATED'
+      ) {
+
+        updateAccount(session?.user || null);
+
+      } else if (event === 'SIGNED_OUT') {
+
+        updateAccount(null);
+
+      }
+
+    });
+
     const { data, error } =
       await supabase.auth.getSession();
 
     if (error) throw error;
 
-    await updateAccount(data.session?.user || null);
+    updateAccount(data.session?.user || null);
 
-    supabase.auth.onAuthStateChange((event, session) => {
-      updateAccount(session?.user || null);
-    });
+    if (data.session?.user) {
+      await saveProfile(data.session.user);
+    }
 
-    message('সিস্টেম প্রস্তুত।');
+    // Fallback for recovery links containing type=recovery
+
+    if (
+      new URLSearchParams(location.hash.substring(1))
+        .get('type') === 'recovery'
+    ) {
+      showRecovery();
+    }
+
+    if (
+      new URLSearchParams(location.search)
+        .get('type') === 'recovery'
+    ) {
+      showRecovery();
+    }
+
+    if (!$('recoveryArea').classList.contains('hidden')) {
+      message('নতুন পাসওয়ার্ড সেট করুন।');
+    } else {
+      message('সিস্টেম প্রস্তুত।');
+    }
 
   } catch (error) {
+
     console.error('Startup error:', error);
+
     message('সংযোগ সমস্যা: ' + error.message);
+
   }
+
 }
 
 startApp();
-
 
 </script>
 
