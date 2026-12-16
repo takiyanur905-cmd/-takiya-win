@@ -1,561 +1,416 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Takiya Win</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white}
-header{background:#17243a;padding:20px;text-align:center;border-bottom:2px solid #20d9a0}
-h1{color:#20d9a0;margin:5px}
-nav{display:flex;justify-content:center;gap:20px;padding:15px;background:#1d2c43;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-nav a:hover{color:#20d9a0}
-main{padding:25px 15px;max-width:750px;margin:auto}
-.panel{background:#1d2c43;padding:25px;border-radius:15px;margin-bottom:20px;text-align:center}
-button{background:#20d9a0;color:#101827;border:0;border-radius:8px;padding:13px 24px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px}
-button:disabled{opacity:.5;cursor:not-allowed}
-input{padding:12px;border-radius:7px;border:0;width:100%;margin:8px 0;font-size:16px}
-.small{color:#b8c6d9}
-footer{text-align:center;padding:20px;color:#9caec5}
-.hidden{display:none!important}
-#authMessage,#result{color:#20d9a0}
-hr{margin:20px 0}
-.linkButton{background:transparent;color:#20d9a0;text-decoration:underline;padding:8px}
-.googleButton{background:white;color:#222;border:1px solid #ddd;width:100%;max-width:320px}
-.gameGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
-.gameCard{background:#263b58;padding:18px 10px;border-radius:12px;text-align:center;border:1px solid #20d9a0}
-.gameCard h3{color:#20d9a0;margin:5px 0 10px}
-.gameCard p{color:#b8c6d9;font-size:13px;min-height:32px}
-.gameCard a{display:inline-block;background:#20d9a0;color:#101827;padding:9px 14px;border-radius:7px;text-decoration:none;font-weight:bold}
-.gameSection{background:#263b58;padding:18px;border-radius:12px;margin-top:18px}
-.gameSection h3{color:#20d9a0}
-.gameIcon{font-size:32px}
-#leaderboardList{padding:0;list-style:none;text-align:left}
-#leaderboardList li{background:#1d2c43;padding:12px;margin:8px 0;border-radius:8px;display:flex;justify-content:space-between;gap:10px}
-.rank{color:#20d9a0;font-weight:bold}
-@media(max-width:400px){.gameGrid{grid-template-columns:1fr}nav{gap:12px}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Takiya Win</title>
+  <style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Arial, sans-serif; background: #101827; color: #fff; }
+.site-header { background: #17243a; padding: 20px; text-align: center; border-bottom: 2px solid #20d9a0; }
+.site-header h1 { color: #20d9a0; margin: 5px; }
+.site-nav { display: flex; justify-content: center; gap: 20px; padding: 15px; background: #1d2c43; flex-wrap: wrap; }
+.site-nav a { color: #fff; text-decoration: none; }
+.site-nav a:hover, .text-link { color: #20d9a0; }
+main { padding: 25px 15px; max-width: 900px; margin: auto; }
+.panel { background: #1d2c43; padding: 25px; border-radius: 15px; margin-bottom: 20px; text-align: center; }
+button, .game-card a { background: #20d9a0; color: #101827; border: 0; border-radius: 8px; padding: 13px 20px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 5px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+input { padding: 12px; border-radius: 7px; border: 0; width: 100%; margin: 8px 0; font-size: 16px; }
+label { display: block; text-align: left; }
+hr { margin: 20px 0; border: 0; border-top: 1px solid #49617e; }
+.hidden { display: none !important; }
+.muted { color: #b8c6d9; }
+.status { color: #20d9a0; overflow-wrap: anywhere; }
+.link-button { background: transparent; color: #20d9a0; text-decoration: underline; padding: 8px; }
+.google-button { background: #fff; color: #222; border: 1px solid #ddd; width: 100%; max-width: 320px; }
+.secondary-button { background: #344b68; color: #fff; }
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.game-card, .game-section { background: #263b58; padding: 18px; border-radius: 12px; border: 1px solid #3a5575; }
+.game-card h3, .game-section h3 { color: #20d9a0; margin-top: 5px; }
+.game-card p { color: #b8c6d9; font-size: 13px; min-height: 32px; }
+.game-card a { display: inline-block; padding: 9px 14px; text-decoration: none; }
+.game-icon { font-size: 32px; }
+.game-section { margin-top: 18px; }
+.game-section ol { text-align: left; max-width: 520px; margin: 16px auto; }
+footer { text-align: center; padding: 20px; color: #9caec5; }
+@media (max-width: 480px) { .game-grid { grid-template-columns: 1fr; } .site-nav { gap: 12px; } main { padding: 16px 10px; } .panel { padding: 18px; } }
+
+select{width:100%;padding:12px;border:0;border-radius:7px;margin:8px 0;font-size:16px}
+#myPayments{text-align:left;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-
-<header>
-<h1>TAKIYA WIN</h1>
-<p>Play • Learn • Enjoy</p>
+<header class="site-header">
+  <h1>TAKIYA WIN</h1>
+  <p>Play • Learn • Enjoy</p>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#games">Games</a>
-<a href="#about">About</a>
-<a href="#account">Account</a>
+<nav class="site-nav" aria-label="প্রধান নেভিগেশন">
+  <a href="#home">Home</a><a href="#games">Games</a>
+  <a href="#leaderboard">Leaderboard</a><a href="#payments">পেমেন্ট</a><a href="#about">About</a><a href="#account">Account</a>
 </nav>
 
 <main>
+  <section class="panel hero" id="home">
+    <h2>স্বাগতম Takiya Win-এ! ❤️</h2>
+    <p>মজার ফ্রি গেম খেলুন, নতুন কিছু শিখুন।</p>
+    <button type="button" data-scroll="#games">গেম শুরু করুন</button>
+  </section>
 
-<section class="panel" id="home">
-<h2>স্বাগতম Takiya Win-এ! ❤️</h2>
-<p>মজার গেম খেলুন, নতুন কিছু শিখুন।</p>
-<button onclick="document.getElementById('games').scrollIntoView()">গেম শুরু করুন</button>
-</section>
+  <section class="panel" id="account">
+    <h2>👤 আপনার অ্যাকাউন্ট</h2>
+    <div id="authForms">
+      <h3>নতুন অ্যাকাউন্ট খুলুন</h3>
+      <input id="username" autocomplete="nickname" placeholder="আপনার নাম" maxlength="50">
+      <input id="email" type="email" autocomplete="email" placeholder="ইমেইল">
+      <input id="password" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড">
+      <button id="signupBtn" type="button">Sign Up</button>
+      <hr>
+      <h3>আগের অ্যাকাউন্টে লগইন</h3>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="ইমেইল">
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+      <button id="loginBtn" type="button">Log In</button>
+      <button class="google-button" id="googleLoginBtn" type="button">🌐 Continue with Google</button>
+      <button class="link-button" id="forgotBtn" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
+    </div>
 
-<section class="panel" id="account">
-<h2>👤 আপনার অ্যাকাউন্ট</h2>
+    <div id="forgotArea" class="hidden">
+      <h3>পাসওয়ার্ড রিসেট করুন</h3>
+      <p>আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।</p>
+      <input id="forgotEmail" type="email" autocomplete="email" placeholder="আপনার ইমেইল">
+      <button id="sendResetBtn" type="button">Send Reset Link</button>
+      <button class="link-button" id="backLoginBtn" type="button">লগইনে ফিরে যান</button>
+    </div>
 
-<div id="authForms">
-<h3>নতুন অ্যাকাউন্ট খুলুন</h3>
-<input id="username" placeholder="আপনার নাম">
-<input id="email" type="email" placeholder="ইমেইল">
-<input id="password" type="password" placeholder="পাসওয়ার্ড">
-<button id="signupBtn">Sign Up</button>
-<hr>
-<h3>আগের অ্যাকাউন্টে লগইন</h3>
-<input id="loginEmail" type="email" placeholder="ইমেইল">
-<input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
-<button id="loginBtn">Log In</button>
-<br>
-<button class="googleButton" id="googleLoginBtn">🌐 Continue with Google</button>
-<br>
-<button class="linkButton" id="forgotBtn">পাসওয়ার্ড ভুলে গেছেন?</button>
-</div>
+    <div id="recoveryArea" class="hidden">
+      <h3>নতুন পাসওয়ার্ড সেট করুন</h3>
+      <input id="newPassword" type="password" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড">
+      <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="আবার পাসওয়ার্ড লিখুন">
+      <button id="updatePasswordBtn" type="button">Update Password</button>
+    </div>
 
-<div id="forgotArea" class="hidden">
-<h3>পাসওয়ার্ড রিসেট করুন</h3>
-<p>আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।</p>
-<input id="forgotEmail" type="email" placeholder="আপনার ইমেইল">
-<button id="sendResetBtn">Send Reset Link</button>
-<button class="linkButton" id="backLoginBtn">লগইনে ফিরে যান</button>
-</div>
+    <div id="userArea" class="hidden">
+      <p>স্বাগতম, <b id="userName"></b>!</p>
+      <p id="userEmail" class="muted"></p>
+      <h3>আপনার প্রোফাইল</h3>
+      <label for="profileName">তোমার নাম পরিবর্তন করো:</label>
+      <input id="profileName" maxlength="50" placeholder="তোমার নাম লিখো">
+      <button id="saveProfileBtn" type="button">নাম সংরক্ষণ করুন</button>
+      <button id="logoutBtn" class="secondary-button" type="button">Log Out</button>
+    </div>
+    <p id="authMessage" class="status" aria-live="polite"></p>
+  </section>
 
-<div id="recoveryArea" class="hidden">
-<h3>নতুন পাসওয়ার্ড সেট করুন</h3>
-<input id="newPassword" type="password" placeholder="নতুন পাসওয়ার্ড">
-<input id="confirmPassword" type="password" placeholder="আবার পাসওয়ার্ড লিখুন">
-<button id="updatePasswordBtn">Update Password</button>
-</div>
+  <section class="panel" id="games">
+    <h2>🎮 Games Dashboard</h2>
+    <p>আপনার পছন্দের ফ্রি গেম বেছে নিন।</p>
+    <div class="game-grid">
+      <article class="game-card"><div class="game-icon">🧠</div><h3>Math Challenge</h3><p>গণিতের মজার চ্যালেঞ্জ</p><a href="#mathGame">খেলুন</a></article>
+      <article class="game-card"><div class="game-icon">🎯</div><h3>Quick Challenge</h3><p>নতুন ফ্রি গেমের বিভাগ</p><a href="#quickGame">দেখুন</a></article>
+      <article class="game-card"><div class="game-icon">🏆</div><h3>Leaderboard</h3><p>সর্বোচ্চ স্কোর দেখুন</p><a href="#leaderboard">দেখুন</a></article>
+      <article class="game-card"><div class="game-icon">🎮</div><h3>Game Integrations</h3><p>ভবিষ্যৎ অনুমোদিত গেম সংযোগ</p><a href="#integrations">দেখুন</a></article>
+    </div>
 
-<div id="userArea" class="hidden">
-<p>স্বাগতম, <b id="userName"></b>!</p>
-<p id="userEmail"></p>
-<hr>
-<h3>আপনার প্রোফাইল</h3>
-<label for="profileName">তোমার নাম পরিবর্তন করো:</label>
-<input id="profileName" type="text" placeholder="তোমার নাম লিখো" maxlength="50">
-<button id="saveProfileBtn" type="button">নাম সংরক্ষণ করুন</button>
-<br>
-<button id="logoutBtn">Log Out</button>
-</div>
-<p id="authMessage" aria-live="polite"></p>
-</section>
+    <section class="game-section" id="mathGame">
+      <h3>🧠 দ্রুত গণিত</h3>
+      <p>সঠিক উত্তর দিয়ে পয়েন্ট অর্জন করুন। এখানে কোনো টাকা বা বাজি নেই।</p>
+      <p id="question">শুরু করতে নতুন প্রশ্ন চাপ দিন।</p>
+      <input id="answer" type="number" inputmode="numeric" placeholder="উত্তর লিখুন">
+      <button id="answerBtn" type="button">উত্তর জমা দিন</button>
+      <button id="newBtn" type="button" class="secondary-button">নতুন প্রশ্ন</button>
+      <p id="gameResult" class="status" aria-live="polite"></p>
+      <p>এই সেশনের স্কোর: <strong id="score">0</strong></p>
+      <p>ডেমো কয়েন: <strong id="demoCoins">0</strong> <span class="muted">(শুধু এই ব্রাউজারে; কোনো আর্থিক মূল্য নেই)</span></p>
+    </section>
 
-<section class="panel" id="games">
-<h2>🎮 Games Dashboard</h2>
-<p>আপনার পছন্দের গেম বেছে নিন।</p>
+    <section class="game-section" id="quickGame">
+      <h3>🎯 Quick Challenge</h3><p>এই গেমটি পরবর্তী আপডেটে যোগ করা হবে।</p>
+    </section>
 
-<div class="gameGrid">
-<div class="gameCard">
-<div class="gameIcon">🧠</div>
-<h3>Math Challenge</h3>
-<p>গণিতের মজার চ্যালেঞ্জ</p>
-<a href="#mathGame">খেলুন</a>
-</div>
-<div class="gameCard">
-<div class="gameIcon">🎯</div>
-<h3>Quick Challenge</h3>
-<p>নতুন ফ্রি গেমের বিভাগ</p>
-<a href="#quickGame">দেখুন</a>
-</div>
-<div class="gameCard">
-<div class="gameIcon">🏆</div>
-<h3>Leaderboard</h3>
-<p>খেলোয়াড়দের স্কোর</p>
-<a href="#leaderboard">দেখুন</a>
-</div>
-<div class="gameCard">
-<div class="gameIcon">🎰</div>
-<h3>JILI Games</h3>
-<p>অনুমোদিত সংযোগের অপেক্ষায়</p>
-<a href="#jiliGames">দেখুন</a>
-</div>
-</div>
+    <section class="game-section" id="leaderboard">
+      <h3>🏆 Leaderboard</h3>
+      <button id="refreshLeaderboardBtn" type="button">স্কোরবোর্ড রিফ্রেশ</button>
+      <ol id="leaderboardList"><li>স্কোরবোর্ড লোড হচ্ছে...</li></ol>
+      <p class="muted">স্কোরবোর্ড চালাতে Supabase SQL সেটআপ প্রয়োজন।</p>
+    </section>
 
-<hr>
+    <section class="game-section" id="integrations">
+      <h3>🔌 ভবিষ্যৎ গেম সংযোগ</h3>
+      <p>এখানে ভবিষ্যতে অনুমোদিত ও আইনসম্মত গেম API-এর জন্য আলাদা মডিউল যুক্ত করা যাবে।</p>
+      <a class="text-link" href="https://jiligames.com/" target="_blank" rel="noopener noreferrer">JILI Official Website</a>
+      <p class="muted">এখন কোনো বাস্তব টাকার গেম বা তৃতীয় পক্ষের গেম API চালু নেই।</p>
+    </section>
+  </section>
 
-<div class="gameSection" id="mathGame">
-<h3>🧠 দ্রুত গণিত</h3>
-<p>গণিতের প্রশ্নের সঠিক উত্তর দিন।</p>
-<p id="question">শুরু করতে নতুন প্রশ্ন চাপ দিন।</p>
-<input id="answer" type="number" placeholder="উত্তর লিখুন">
-<button id="answerBtn">উত্তর জমা দিন</button>
-<button id="newBtn">নতুন প্রশ্ন</button>
-<p id="result"></p>
-<p>আপনার স্কোর: <span id="score">0</span></p>
-</div>
 
-<div class="gameSection" id="quickGame">
-<h3>🎯 Quick Challenge</h3>
-<p>নতুন ফ্রি গেম শিগগিরই আসছে।</p>
-</div>
+  <section class="panel" id="payments">
+    <h2>🍽️ খাবারের অর্ডার পেমেন্ট তথ্য</h2>
+    <p>এখানে আপনার বিকাশ/নগদ/রকেট লেনদেনের তথ্য জমা দিতে পারবেন। এটি এখনো স্বয়ংক্রিয় পেমেন্ট নয়।</p>
+    <div id="paymentForm">
+      <label for="paymentMethod">পেমেন্ট মাধ্যম</label>
+      <select id="paymentMethod"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option><option value="rocket">রকেট</option></select>
+      <label for="paymentAmount">টাকার পরিমাণ</label><input id="paymentAmount" type="number" min="1" step="0.01" placeholder="যেমন ৫০০">
+      <label for="senderNumber">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="senderNumber" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="11">
+      <label for="transactionId">Transaction ID</label><input id="transactionId" placeholder="লেনদেনের TrxID">
+      <button id="submitPaymentBtn" type="button">পেমেন্ট তথ্য জমা দিন</button>
+    </div>
+    <p id="paymentMessage" class="status" aria-live="polite"></p>
+    <h3>আপনার জমা দেওয়া পেমেন্ট</h3><ul id="myPayments"><li>লগইন করলে তথ্য দেখা যাবে।</li></ul>
+    <p class="muted">সতর্কতা: TrxID জমা দিলেই পেমেন্ট নিশ্চিত হয় না। টাকা পাঠানোর আগে বিক্রেতার সঠিক মার্চেন্ট নম্বর নিশ্চিত করুন।</p>
+  </section>
 
-<div class="gameSection" id="leaderboard">
-<h3>🏆 Leaderboard</h3>
-<p class="small">সর্বোচ্চ স্কোর করা খেলোয়াড়দের তালিকা</p>
-<button id="refreshLeaderboardBtn">স্কোর বোর্ড রিফ্রেশ করুন</button>
-<p id="leaderboardMessage" class="small">স্কোর বোর্ড লোড হচ্ছে...</p>
-<ol id="leaderboardList"></ol>
-</div>
-
-<div class="gameSection" id="jiliGames">
-<h3>🎰 JILI Games</h3>
-<p>JILI-এর আসল গেম যুক্ত করতে অনুমোদিত API ও পার্টনারশিপ প্রয়োজন।</p>
-<a href="https://jiligames.com/" target="_blank" rel="noopener noreferrer" style="color:#20d9a0">JILI Official Website</a>
-<p class="small">এখানে আপাতত কোনো বাস্তব টাকার গেম চালু নেই।</p>
-</div>
-</section>
-
-<section class="panel" id="about">
-<h2>আমাদের সম্পর্কে</h2>
-<p>Takiya Win একটি বিনোদনমূলক গেমিং প্ল্যাটফর্ম।</p>
-<p class="small">এখানে আনন্দের সঙ্গে গেম খেলুন এবং নতুন কিছু শিখুন।</p>
-</section>
-
+  <section class="panel" id="about">
+    <h2>আমাদের সম্পর্কে</h2>
+    <p>Takiya Win একটি বিনোদনমূলক ফ্রি গেমিং প্ল্যাটফর্ম।</p>
+    <p class="muted">Play • Learn • Enjoy</p>
+  </section>
 </main>
 
 <footer>© 2026 Takiya Win<br>Play • Learn • Enjoy</footer>
 
+
 <script type="module">
-const $ = id => document.getElementById(id);
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const SUPABASE_URL = "https://kqmntqjskwcoxkhcssat.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Pw9AH3_YecYS7O04JvltkA_NUnRik4w";
+const $ = (id) => document.getElementById(id);
+function setMessage(id, message){const n=$(id);if(n)n.textContent=message;}
+function setBusy(id,busy){const n=$(id);if(n)n.disabled=busy;}
+
 
 let supabase = null;
 let currentUser = null;
-let a,b,score = 0,active = false;
 
-function message(text){
- $('authMessage').textContent = text;
+function showOnly(area) {
+  ["authForms", "forgotArea", "recoveryArea", "userArea"].forEach((id) => {
+    $(id).classList.toggle("hidden", id !== area);
+  });
+}
+function showLogin() { showOnly("authForms"); }
+function showRecovery() {
+  showOnly("recoveryArea");
+  setMessage("authMessage", "নতুন পাসওয়ার্ড সেট করুন।");
+  $("recoveryArea").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function displayUser(user) {
+  currentUser = user || null;
+  if (!user) { showLogin(); return; }
+  showOnly("userArea");
+  const name = user.user_metadata?.username || user.user_metadata?.full_name ||
+    user.user_metadata?.name || user.email?.split("@")[0] || "বন্ধু";
+  $("userName").textContent = name;
+  $("userEmail").textContent = user.email || "";
+  $("profileName").value = name;
+}
+function validPassword(password) {
+  return password.length >= 8 && /[A-Za-z]/.test(password) && /[0-9]/.test(password);
 }
 
-function getUsername(user){
- return user?.user_metadata?.username ||
- user?.user_metadata?.full_name ||
- user?.user_metadata?.name ||
- user?.email?.split('@')[0] ||
- 'খেলোয়াড়';
-}
+function getCurrentUser() { return currentUser; }
+function getSupabase() { return supabase; }
 
-function showLogin(){
- $('authForms').classList.remove('hidden');
- $('forgotArea').classList.add('hidden');
- $('recoveryArea').classList.add('hidden');
- $('userArea').classList.add('hidden');
-}
+async function initAuth(client) {
+  supabase = client;
 
-function showForgot(){
- $('authForms').classList.add('hidden');
- $('forgotArea').classList.remove('hidden');
- $('recoveryArea').classList.add('hidden');
- $('userArea').classList.add('hidden');
- $('forgotEmail').value =
- $('loginEmail').value.trim() || $('email').value.trim();
- message('');
-}
-
-function showRecovery(){
- $('authForms').classList.add('hidden');
- $('forgotArea').classList.add('hidden');
- $('userArea').classList.add('hidden');
- $('recoveryArea').classList.remove('hidden');
- message('নতুন পাসওয়ার্ড সেট করুন।');
- $('recoveryArea').scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-function updateAccount(user){
- currentUser = user;
- if(user){
-  $('authForms').classList.add('hidden');
-  $('forgotArea').classList.add('hidden');
-  $('recoveryArea').classList.add('hidden');
-  $('userArea').classList.remove('hidden');
-  $('userEmail').textContent = user.email || '';
-  const username = getUsername(user);
-  $('userName').textContent = username;
-  $('profileName').value = username;
- }else{
-  showLogin();
-  $('userArea').classList.add('hidden');
- }
-}
-
-async function loadLeaderboard(){
- const list = $('leaderboardList');
- const info = $('leaderboardMessage');
- list.innerHTML = '';
- if(!supabase){
-  info.textContent = 'Supabase সংযোগ পাওয়া যায়নি।';
-  return;
- }
- info.textContent = 'স্কোর বোর্ড লোড হচ্ছে...';
- try{
-  const {data,error} = await supabase
-   .from('game_scores')
-   .select('user_id, username, score')
-   .order('created_at',{ascending:false})
-   .limit(500);
-  if(error) throw error;
-
-  if(!data || data.length === 0){
-   info.textContent = 'এখনো কোনো স্কোর জমা হয়নি। প্রথম খেলোয়াড় হন!';
-   return;
-  }
-
-  const totals = {};
-  data.forEach(row=>{
-   if(!totals[row.user_id]){
-    totals[row.user_id] = {
-     username:row.username || 'খেলোয়াড়',
-     score:0
-    };
-   }
-   totals[row.user_id].score += Number(row.score) || 0;
+  $("signupBtn").addEventListener("click", async () => {
+    const username = $("username").value.trim();
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if (!username || !email || !password) return setMessage("authMessage", "সব ঘর পূরণ করুন।");
+    if (!validPassword(password)) return setMessage("authMessage", "পাসওয়ার্ডে কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।");
+    setBusy("signupBtn", true); setMessage("authMessage", "অ্যাকাউন্ট তৈরি হচ্ছে...");
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email, password, options: { data: { username }, emailRedirectTo: location.origin }
+      });
+      if (error) throw error;
+      if (data.session) { displayUser(data.user); setMessage("authMessage", "অ্যাকাউন্ট তৈরি হয়েছে!"); }
+      else setMessage("authMessage", "ইমেইল চেক করুন এবং ভেরিফাই করুন।");
+    } catch (e) { setMessage("authMessage", "সমস্যা: " + e.message); }
+    finally { setBusy("signupBtn", false); }
   });
 
-  const players = Object.values(totals)
-   .sort((x,y)=>y.score-x.score)
-   .slice(0,20);
-
-  players.forEach((player,index)=>{
-   const li = document.createElement('li');
-   const name = document.createElement('span');
-   const points = document.createElement('strong');
-   name.innerHTML = '<span class="rank">#'+(index+1)+'</span> ';
-   name.appendChild(document.createTextNode(player.username));
-   points.textContent = player.score+' পয়েন্ট';
-   li.appendChild(name);
-   li.appendChild(points);
-   list.appendChild(li);
+  $("loginBtn").addEventListener("click", async () => {
+    const email = $("loginEmail").value.trim(), password = $("loginPassword").value;
+    if (!email || !password) return setMessage("authMessage", "ইমেইল ও পাসওয়ার্ড দিন।");
+    setBusy("loginBtn", true); setMessage("authMessage", "লগইন হচ্ছে...");
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      displayUser(data.user); setMessage("authMessage", "সফলভাবে লগইন হয়েছে!");
+    } catch (e) { setMessage("authMessage", "সমস্যা: " + e.message); }
+    finally { setBusy("loginBtn", false); }
   });
 
-  info.textContent = 'সেরা '+players.length+' জন খেলোয়াড়ের তালিকা।';
- }catch(error){
-  console.error(error);
-  info.textContent = 'স্কোর বোর্ড লোড হয়নি: '+error.message;
- }
+  $("googleLoginBtn").addEventListener("click", async () => {
+    setBusy("googleLoginBtn", true); setMessage("authMessage", "Google Login চালু হচ্ছে...");
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google", options: { redirectTo: location.origin }
+      });
+      if (error) throw error;
+    } catch (e) {
+      setMessage("authMessage", "Google Login সমস্যা: " + e.message);
+      setBusy("googleLoginBtn", false);
+    }
+  });
+
+  $("forgotBtn").addEventListener("click", () => {
+    $("forgotEmail").value = $("loginEmail").value.trim() || $("email").value.trim();
+    showOnly("forgotArea"); setMessage("authMessage", "");
+  });
+  $("backLoginBtn").addEventListener("click", () => { showLogin(); setMessage("authMessage", ""); });
+
+  $("sendResetBtn").addEventListener("click", async () => {
+    const email = $("forgotEmail").value.trim();
+    if (!email) return setMessage("authMessage", "আপনার ইমেইল লিখুন।");
+    setBusy("sendResetBtn", true); setMessage("authMessage", "রিসেট ইমেইল পাঠানো হচ্ছে...");
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin });
+      if (error) throw error;
+      setMessage("authMessage", "রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।");
+    } catch (e) { setMessage("authMessage", "সমস্যা: " + e.message); }
+    finally { setBusy("sendResetBtn", false); }
+  });
+
+  $("updatePasswordBtn").addEventListener("click", async () => {
+    const password = $("newPassword").value, confirm = $("confirmPassword").value;
+    if (!password || !confirm) return setMessage("authMessage", "দুটি পাসওয়ার্ডের ঘর পূরণ করুন।");
+    if (password !== confirm) return setMessage("authMessage", "দুটি পাসওয়ার্ড মিলছে না।");
+    if (!validPassword(password)) return setMessage("authMessage", "কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।");
+    setBusy("updatePasswordBtn", true); setMessage("authMessage", "পাসওয়ার্ড আপডেট হচ্ছে...");
+    try {
+      const { data, error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      displayUser(data.user); $("newPassword").value = ""; $("confirmPassword").value = "";
+      history.replaceState({}, document.title, location.pathname + location.search);
+      setMessage("authMessage", "সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।");
+    } catch (e) { setMessage("authMessage", "পাসওয়ার্ড আপডেট হয়নি: " + e.message); }
+    finally { setBusy("updatePasswordBtn", false); }
+  });
+
+  $("saveProfileBtn").addEventListener("click", async () => {
+    if (!currentUser) return setMessage("authMessage", "আগে লগইন করুন।");
+    const username = $("profileName").value.trim();
+    if (!username) return setMessage("authMessage", "আপনার নাম লিখুন।");
+    setBusy("saveProfileBtn", true); setMessage("authMessage", "নাম সংরক্ষণ হচ্ছে...");
+    try {
+      const { data, error } = await supabase.auth.updateUser({ data: { username } });
+      if (error) throw error;
+      displayUser(data.user); setMessage("authMessage", "অভিনন্দন! আপনার নাম সংরক্ষণ হয়েছে।");
+    } catch (e) { setMessage("authMessage", "নাম সংরক্ষণ হয়নি: " + e.message); }
+    finally { setBusy("saveProfileBtn", false); }
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      displayUser(null); setMessage("authMessage", "লগআউট হয়েছে।");
+    } catch (e) { setMessage("authMessage", e.message); }
+  });
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") showRecovery();
+    else if (["SIGNED_IN", "INITIAL_SESSION", "USER_UPDATED"].includes(event)) displayUser(session?.user || null);
+    else if (event === "SIGNED_OUT") displayUser(null);
+  });
+
+  const { data, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  displayUser(data.session?.user || null);
+
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const query = new URLSearchParams(location.search);
+  if (hash.get("type") === "recovery" || query.get("type") === "recovery") showRecovery();
 }
 
-$('refreshLeaderboardBtn').addEventListener('click',loadLeaderboard);
 
-$('saveProfileBtn').addEventListener('click',async()=>{
- if(!supabase || !currentUser){
-  message('আগে লগইন করুন।');
-  return;
- }
- const username = $('profileName').value.trim();
- if(!username){
-  message('আপনার নাম লিখুন।');
-  return;
- }
- $('saveProfileBtn').disabled = true;
- message('নাম সংরক্ষণ হচ্ছে...');
- try{
-  const {data,error} = await supabase.auth.updateUser({data:{username}});
-  if(error) throw error;
-  updateAccount(data.user);
-  message('অভিনন্দন! আপনার নাম সংরক্ষণ হয়েছে।');
- }catch(error){
-  message('নাম সংরক্ষণ হয়নি: '+error.message);
- }finally{
-  $('saveProfileBtn').disabled = false;
- }
-});
 
-$('signupBtn').addEventListener('click',async()=>{
- if(!supabase){message('Supabase সংযোগ হচ্ছে না।');return;}
- const username = $('username').value.trim();
- const email = $('email').value.trim();
- const password = $('password').value;
- if(!username || !email || !password){
-  message('সব ঘর পূরণ করুন।');return;
- }
- if(password.length<8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)){
-  message('পাসওয়ার্ডে কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।');return;
- }
- $('signupBtn').disabled = true;
- message('অ্যাকাউন্ট তৈরি হচ্ছে...');
- try{
-  const {data,error} = await supabase.auth.signUp({
-   email,password,
-   options:{data:{username},emailRedirectTo:location.origin}
-  });
-  if(error) throw error;
-  if(data.session){
-   updateAccount(data.user);
-   message('অ্যাকাউন্ট তৈরি হয়েছে!');
-  }else{
-   message('ইমেইল চেক করুন এবং ভেরিফাই করুন।');
-  }
- }catch(error){
-  message('সমস্যা: '+error.message);
- }finally{
-  $('signupBtn').disabled = false;
- }
-});
-
-$('loginBtn').addEventListener('click',async()=>{
- if(!supabase){message('Supabase সংযোগ হয়নি।');return;}
- const email = $('loginEmail').value.trim();
- const password = $('loginPassword').value;
- if(!email || !password){message('ইমেইল ও পাসওয়ার্ড দিন।');return;}
- $('loginBtn').disabled = true;
- message('লগইন হচ্ছে...');
- try{
-  const {data,error} = await supabase.auth.signInWithPassword({email,password});
-  if(error) throw error;
-  updateAccount(data.user);
-  message('সফলভাবে লগইন হয়েছে!');
-  loadLeaderboard();
- }catch(error){
-  message('সমস্যা: '+error.message);
- }finally{
-  $('loginBtn').disabled = false;
- }
-});
-
-$('googleLoginBtn').addEventListener('click',async()=>{
- if(!supabase){message('Supabase সংযোগ হয়নি।');return;}
- $('googleLoginBtn').disabled = true;
- message('Google Login চালু হচ্ছে...');
- try{
-  const {error} = await supabase.auth.signInWithOAuth({
-   provider:'google',
-   options:{redirectTo:location.origin}
-  });
-  if(error) throw error;
- }catch(error){
-  message('Google Login সমস্যা: '+error.message);
-  $('googleLoginBtn').disabled = false;
- }
-});
-
-$('forgotBtn').addEventListener('click',showForgot);
-$('backLoginBtn').addEventListener('click',()=>{
- showLogin();message('');
-});
-
-$('sendResetBtn').addEventListener('click',async()=>{
- if(!supabase){message('Supabase সংযোগ হয়নি।');return;}
- const email = $('forgotEmail').value.trim();
- if(!email){message('আপনার ইমেইল লিখুন।');return;}
- $('sendResetBtn').disabled = true;
- message('রিসেট ইমেইল পাঠানো হচ্ছে...');
- try{
-  const {error} = await supabase.auth.resetPasswordForEmail(
-   email,{redirectTo:location.origin}
-  );
-  if(error) throw error;
-  message('রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।');
- }catch(error){
-  message('সমস্যা: '+error.message);
- }finally{
-  $('sendResetBtn').disabled = false;
- }
-});
-
-$('updatePasswordBtn').addEventListener('click',async()=>{
- if(!supabase){message('Supabase সংযোগ হয়নি।');return;}
- const password = $('newPassword').value;
- const confirmPassword = $('confirmPassword').value;
- if(!password || !confirmPassword){message('দুটি পাসওয়ার্ডের ঘর পূরণ করুন।');return;}
- if(password!==confirmPassword){message('দুটি পাসওয়ার্ড মিলছে না।');return;}
- if(password.length<8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)){
-  message('কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।');return;
- }
- $('updatePasswordBtn').disabled = true;
- message('পাসওয়ার্ড আপডেট হচ্ছে...');
- try{
-  const {data,error} = await supabase.auth.updateUser({password});
-  if(error) throw error;
-  updateAccount(data.user);
-  $('newPassword').value = '';
-  $('confirmPassword').value = '';
-  message('সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।');
-  history.replaceState({},document.title,location.pathname+location.search);
- }catch(error){
-  message('পাসওয়ার্ড আপডেট হয়নি: '+error.message);
- }finally{
-  $('updatePasswordBtn').disabled = false;
- }
-});
-
-$('logoutBtn').addEventListener('click',async()=>{
- try{
-  const {error} = await supabase.auth.signOut();
-  if(error) throw error;
-  updateAccount(null);
-  message('লগআউট হয়েছে।');
- }catch(error){
-  message(error.message);
- }
-});
-
-function newQuestion(){
- a = Math.floor(Math.random()*20)+1;
- b = Math.floor(Math.random()*20)+1;
- $('question').textContent = a+' + '+b+' = কত?';
- $('answer').value = '';
- $('result').textContent = '';
- active = true;
-}
-
-$('newBtn').addEventListener('click',newQuestion);
-
-$('answerBtn').addEventListener('click',async()=>{
- if(!active){$('result').textContent='আগে নতুন প্রশ্ন নিন।';return;}
- const answer = $('answer').value;
- if(answer===''){$('result').textContent='উত্তর লিখুন।';return;}
-
- if(Number(answer)===a+b){
-  $('result').textContent='অভিনন্দন! সঠিক উত্তর।';
-  $('answerBtn').disabled = true;
-
-  if(currentUser && supabase){
-   try{
-    const {error} = await supabase.from('game_scores').insert({
-     user_id:currentUser.id,
-     username:getUsername(currentUser),
-     score:1
+function initLeaderboard(supabase) {
+  const list = $("leaderboardList");
+  async function load() {
+    list.replaceChildren();
+    if (!supabase) {
+      const li = document.createElement("li"); li.textContent = "Supabase সংযোগ নেই।"; list.append(li); return;
+    }
+    const { data, error } = await supabase
+      .from("game_scores")
+      .select("username, score, created_at")
+      .order("score", { ascending: false })
+      .limit(10);
+    if (error) {
+      const li = document.createElement("li");
+      li.textContent = "স্কোরবোর্ড এখনো প্রস্তুত নয়। Supabase SQL সেটআপ করুন।";
+      list.append(li);
+      console.warn("Leaderboard:", error.message);
+      return;
+    }
+    if (!data?.length) {
+      const li = document.createElement("li"); li.textContent = "এখনো কোনো স্কোর নেই।"; list.append(li); return;
+    }
+    data.forEach((row) => {
+      const li = document.createElement("li");
+      li.textContent = `${row.username || "খেলোয়াড়"} — ${row.score} পয়েন্ট`;
+      list.append(li);
     });
-    if(error) throw error;
-    score++;
-    $('result').textContent='সঠিক উত্তর! স্কোর জমা হয়েছে।';
-    loadLeaderboard();
-   }catch(error){
-    $('result').textContent='স্কোর জমা হয়নি: '+error.message;
-   }
-  }else{
-   score++;
-   $('result').textContent='সঠিক উত্তর! স্কোর জমাতে লগইন করুন।';
   }
- }else{
-  $('result').textContent='ভুল হয়েছে। আবার চেষ্টা করুন।';
- }
- $('score').textContent=score;
- active = false;
- $('answerBtn').disabled = false;
-});
-
-newQuestion();
-
-async function startApp(){
- message('Supabase সংযোগ হচ্ছে...');
- try{
-  const {createClient} = await import(
-   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
-  );
-  const SUPABASE_URL='https://kqmntqjskwcoxkhcssat.supabase.co';
-  const SUPABASE_KEY='sb_publishable_Pw9AH3_YecYS7O04JvltkA_NUnRik4W';
-  supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-
-  supabase.auth.onAuthStateChange((event,session)=>{
-   if(event==='PASSWORD_RECOVERY'){
-    showRecovery();
-   }else if(
-    event==='SIGNED_IN' ||
-    event==='INITIAL_SESSION' ||
-    event==='USER_UPDATED'
-   ){
-    updateAccount(session?.user || null);
-    if(session?.user) loadLeaderboard();
-   }else if(event==='SIGNED_OUT'){
-    updateAccount(null);
-   }
-  });
-
-  const {data,error}=await supabase.auth.getSession();
-  if(error) throw error;
-  updateAccount(data.session?.user || null);
-
-  const hashParams=new URLSearchParams(location.hash.substring(1));
-  const queryParams=new URLSearchParams(location.search);
-  if(hashParams.get('type')==='recovery' || queryParams.get('type')==='recovery'){
-   showRecovery();
-  }
-
-  if(!$('recoveryArea').classList.contains('hidden')){
-   message('নতুন পাসওয়ার্ড সেট করুন।');
-  }else{
-   message('সিস্টেম প্রস্তুত।');
-  }
-
-  loadLeaderboard();
- }catch(error){
-  console.error('Startup error:',error);
-  message('সংযোগ সমস্যা: '+error.message);
- }
+  $("refreshLeaderboardBtn").addEventListener("click", load);
+  load();
 }
 
-startApp();
+
+
+let first = 0, second = 0, active = false, score = 0, demoCoins = 0;
+
+function initMathGame({ onScore } = {}) {
+  function newQuestion() {
+    first = Math.floor(Math.random() * 20) + 1;
+    second = Math.floor(Math.random() * 20) + 1;
+    $("question").textContent = `${first} + ${second} = কত?`;
+    $("answer").value = "";
+    setMessage("gameResult", "");
+    active = true;
+  }
+
+  $("newBtn").addEventListener("click", newQuestion);
+  $("answerBtn").addEventListener("click", async () => {
+    if (!active) return setMessage("gameResult", "আগে নতুন প্রশ্ন নিন।");
+    const raw = $("answer").value;
+    if (raw === "") return setMessage("gameResult", "উত্তর লিখুন।");
+    if (Number(raw) === first + second) {
+      score += 1; demoCoins += 5;
+      $("score").textContent = String(score);
+      $("demoCoins").textContent = String(demoCoins);
+      setMessage("gameResult", "অভিনন্দন! সঠিক উত্তর। +৫ ডেমো কয়েন");
+      active = false;
+      if (onScore) await onScore(score);
+    } else {
+      setMessage("gameResult", "ভুল হয়েছে। আবার চেষ্টা করুন।");
+    }
+  });
+  $("answer").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") $("answerBtn").click();
+  });
+  newQuestion();
+}
+
+// Supabase client initialized below.
+try {
+ supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ await initAuth(supabase);
+ initLeaderboard(supabase);
+ initMathGame({onScore:async(sessionScore)=>{const user=getCurrentUser();if(!user)return;const username=user.user_metadata?.username||user.user_metadata?.name||user.email?.split("@")[0]||"খেলোয়াড়";const {error}=await supabase.from("game_scores").insert({user_id:user.id,username,score:sessionScore});if(error){console.warn(error);setMessage("gameResult","স্কোরবোর্ডে জমা হয়নি: "+error.message);}}});
+ document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>document.querySelector(b.dataset.scroll)?.scrollIntoView({behavior:"smooth"})));
+ async function loadMyPayments(){const user=getCurrentUser();const list=$("myPayments");list.replaceChildren();if(!user){const li=document.createElement("li");li.textContent="পেমেন্ট দেখতে লগইন করুন।";list.append(li);return;}const {data,error}=await supabase.from("payment_requests").select("payment_method,amount,sender_number,transaction_id,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20);if(error){const li=document.createElement("li");li.textContent="তথ্য লোড হয়নি: "+error.message;list.append(li);return;}if(!data?.length){const li=document.createElement("li");li.textContent="এখনো কোনো পেমেন্ট তথ্য জমা দেননি।";list.append(li);return;}data.forEach(p=>{const li=document.createElement("li");li.textContent=`${p.payment_method.toUpperCase()} — ৳${p.amount} — ${p.transaction_id} — অবস্থা: ${p.status}`;list.append(li);});}
+ $("submitPaymentBtn").addEventListener("click",async()=>{const user=getCurrentUser();if(!user){setMessage("paymentMessage","আগে অ্যাকাউন্টে লগইন করুন।");return;}const method=$("paymentMethod").value;const amount=Number($("paymentAmount").value);const phone=$("senderNumber").value.trim();const trx=$("transactionId").value.trim();if(!Number.isFinite(amount)||amount<=0||!/^01[3-9]\d{8}$/.test(phone)||!trx){setMessage("paymentMessage","সঠিক পরিমাণ, ১১ ডিজিটের নম্বর ও Transaction ID দিন।");return;}setBusy("submitPaymentBtn",true);setMessage("paymentMessage","তথ্য জমা হচ্ছে...");try{const {error}=await supabase.from("payment_requests").insert({user_id:user.id,payment_method:method,amount,sender_number:phone,transaction_id:trx});if(error)throw error;setMessage("paymentMessage","তথ্য জমা হয়েছে। যাচাই না হওয়া পর্যন্ত পেমেন্ট Pending থাকবে।");$("paymentAmount").value="";$("senderNumber").value="";$("transactionId").value="";await loadMyPayments();}catch(e){setMessage("paymentMessage","জমা হয়নি: "+e.message);}finally{setBusy("submitPaymentBtn",false);}});
+ await loadMyPayments();
+ supabase.auth.onAuthStateChange(()=>{setTimeout(loadMyPayments,0);});
+} catch(error){console.error(error);setMessage("authMessage","সংযোগ সমস্যা: "+error.message);}
 </script>
+
 </body>
 </html>
