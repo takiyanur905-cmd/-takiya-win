@@ -1,1 +1,770 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takiya Win</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#17243a;
+ padding:20px;
+ text-align:center;
+ border-bottom:2px solid #20d9a0;
+}
+h1{color:#20d9a0;margin:5px}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:20px;
+ padding:15px;
+ background:#1d2c43;
+ flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none}
+main{padding:25px 15px;max-width:650px;margin:auto}
+.panel{
+ background:#1d2c43;
+ padding:25px;
+ border-radius:15px;
+ margin-bottom:20px;
+ text-align:center;
+}
+button{
+ background:#20d9a0;
+ color:#101827;
+ border:0;
+ border-radius:8px;
+ padding:13px 24px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{
+ padding:12px;
+ border-radius:7px;
+ border:0;
+ width:100%;
+ margin:8px 0;
+ font-size:16px;
+}
+.small{color:#b8c6d9}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#9caec5;
+}
+.hidden{display:none!important}
+#authMessage,#result{color:#20d9a0}
+hr{margin:20px 0}
+.linkButton{
+ background:transparent;
+ color:#20d9a0;
+ text-decoration:underline;
+ padding:8px;
+}
+.googleButton{
+ background:white;
+ color:#222;
+ border:1px solid #ddd;
+ width:100%;
+ max-width:320px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TAKIYA WIN</h1>
+<p>Play • Learn • Enjoy</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#games">Games</a>
+<a href="#about">About</a>
+<a href="#account">Account</a>
+</nav>
+
+<main>
+
+<section class="panel" id="home">
+<h2>স্বাগতম Takiya Win-এ!</h2>
+<p>মজার গেম খেলুন, নতুন কিছু শিখুন।</p>
+<button onclick="document.getElementById('games').scrollIntoView()">
+গেম শুরু করুন
+</button>
+</section>
+
+<section class="panel" id="account">
+
+<h2>👤 আপনার অ্যাকাউন্ট</h2>
+
+<div id="authForms">
+
+<h3>নতুন অ্যাকাউন্ট খুলুন</h3>
+
+<input id="username" placeholder="আপনার নাম">
+
+<input id="email" type="email" placeholder="ইমেইল">
+
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+
+<button id="signupBtn">Sign Up</button>
+
+<hr>
+
+<h3>আগের অ্যাকাউন্টে লগইন</h3>
+
+<input id="loginEmail" type="email" placeholder="ইমেইল">
+
+<input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
+
+<button id="loginBtn">Log In</button>
+
+<br>
+
+<button class="googleButton" id="googleLoginBtn">
+🌐 Continue with Google
+</button>
+
+<br>
+
+<button class="linkButton" id="forgotBtn">
+পাসওয়ার্ড ভুলে গেছেন?
+</button>
+
+</div>
+
+<!-- FORGOT PASSWORD -->
+
+<div id="forgotArea" class="hidden">
+
+<h3>পাসওয়ার্ড রিসেট করুন</h3>
+<p>আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।</p>
+
+<input id="forgotEmail" type="email" placeholder="আপনার ইমেইল">
+
+<button id="sendResetBtn">Send Reset Link</button>
+
+<button class="linkButton" id="backLoginBtn">
+লগইনে ফিরে যান
+</button>
+
+</div>
+
+<!-- NEW PASSWORD -->
+
+<div id="recoveryArea" class="hidden">
+
+<h3>নতুন পাসওয়ার্ড সেট করুন</h3>
+
+<input id="newPassword" type="password" placeholder="নতুন পাসওয়ার্ড">
+
+<input id="confirmPassword" type="password" placeholder="আবার পাসওয়ার্ড লিখুন">
+
+<button id="updatePasswordBtn">Update Password</button>
+
+</div>
+
+<!-- LOGGED IN USER -->
+
+<div id="userArea" class="hidden">
+
+<p>স্বাগতম, <b id="userName"></b>!</p>
+<p id="userEmail"></p>
+
+<button id="logoutBtn">Log Out</button>
+
+</div>
+
+<p id="authMessage" aria-live="polite"></p>
+
+</section>
+
+<!-- GAMES -->
+
+<section class="panel" id="games">
+
+<h2>আমাদের গেম</h2>
+
+<h3>🧠 দ্রুত গণিত</h3>
+
+<p>গণিতের প্রশ্নের সঠিক উত্তর দিন।</p>
+
+<p id="question">শুরু করতে নতুন প্রশ্ন চাপ দিন।</p>
+
+<input id="answer" type="number" placeholder="উত্তর লিখুন">
+
+<button id="answerBtn">উত্তর জমা দিন</button>
+
+<button id="newBtn">নতুন প্রশ্ন</button>
+
+<p id="result"></p>
+
+<p>আপনার স্কোর: <span id="score">0</span></p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="panel" id="about">
+
+<h2>আমাদের সম্পর্কে</h2>
+
+<p>Takiya Win একটি বিনোদনমূলক গেমিং প্ল্যাটফর্ম।</p>
+
+<p class="small">
+এখানে আনন্দের সঙ্গে গেম খেলুন এবং নতুন কিছু শিখুন।
+</p>
+
+</section>
+
+</main>
+
+<footer>© 2026 Takiya Win</footer>
+
+<script type="module">
+
+const $ = id => document.getElementById(id);
+
+let supabase = null;
+let currentUser = null;
+let a, b, score = 0, active = false;
+
+function message(text) {
+  $('authMessage').textContent = text;
+}
+
+// SHOW LOGIN
+
+function showLogin() {
+  $('authForms').classList.remove('hidden');
+  $('forgotArea').classList.add('hidden');
+  $('recoveryArea').classList.add('hidden');
+  $('userArea').classList.add('hidden');
+}
+
+// SHOW FORGOT PASSWORD
+
+function showForgot() {
+  $('authForms').classList.add('hidden');
+  $('forgotArea').classList.remove('hidden');
+  $('recoveryArea').classList.add('hidden');
+  $('userArea').classList.add('hidden');
+
+  $('forgotEmail').value =
+    $('loginEmail').value.trim() ||
+    $('email').value.trim();
+
+  message('');
+}
+
+// SHOW RECOVERY
+
+function showRecovery() {
+  $('authForms').classList.add('hidden');
+  $('forgotArea').classList.add('hidden');
+  $('userArea').classList.add('hidden');
+  $('recoveryArea').classList.remove('hidden');
+
+  message('নতুন পাসওয়ার্ড সেট করুন।');
+
+  $('recoveryArea').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+}
+
+// PROFILE
+
+async function saveProfile(user) {
+  if (!user || !supabase) return;
+
+  const username =
+    user.user_metadata?.username ||
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.email?.split('@')[0] ||
+    'User';
+
+  const { error } = await supabase
+    .from('profiles')
+    .upsert({
+      id:user.id,
+      username:username
+    }, {onConflict:'id'});
+
+  if (error) {
+    console.error('Profile error:',error);
+  }
+}
+
+// UPDATE ACCOUNT
+
+function updateAccount(user) {
+  currentUser = user;
+
+  if (user) {
+    $('authForms').classList.add('hidden');
+    $('forgotArea').classList.add('hidden');
+    $('recoveryArea').classList.add('hidden');
+    $('userArea').classList.remove('hidden');
+
+    $('userEmail').textContent = user.email || '';
+
+    $('userName').textContent =
+      user.user_metadata?.username ||
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email?.split('@')[0] ||
+      'বন্ধু';
+
+  } else {
+    $('authForms').classList.remove('hidden');
+    $('userArea').classList.add('hidden');
+  }
+}
+
+// SIGN UP
+
+$('signupBtn').addEventListener('click', async () => {
+
+  if (!supabase) {
+    message('Supabase সংযোগ হচ্ছে না।');
+    return;
+  }
+
+  const username = $('username').value.trim();
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  if (!username || !email || !password) {
+    message('সব ঘর পূরণ করুন।');
+    return;
+  }
+
+  if (
+    password.length < 8 ||
+    !/[A-Za-z]/.test(password) ||
+    !/[0-9]/.test(password)
+  ) {
+    message('পাসওয়ার্ডে কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।');
+    return;
+  }
+
+  $('signupBtn').disabled = true;
+  message('অ্যাকাউন্ট তৈরি হচ্ছে...');
+
+  try {
+
+    const {data,error} = await supabase.auth.signUp({
+      email,
+      password,
+      options:{
+        data:{username},
+        emailRedirectTo:location.origin
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      updateAccount(data.user);
+      await saveProfile(data.user);
+      message('অ্যাকাউন্ট তৈরি হয়েছে!');
+
+    } else {
+      message('ইমেইল চেক করুন এবং ভেরিফাই করুন।');
+    }
+
+  } catch(error) {
+    message('সমস্যা: '+error.message);
+
+  } finally {
+    $('signupBtn').disabled = false;
+  }
+
+});
+
+// EMAIL LOGIN
+
+$('loginBtn').addEventListener('click', async () => {
+
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
+  }
+
+  const email = $('loginEmail').value.trim();
+  const password = $('loginPassword').value;
+
+  if (!email || !password) {
+    message('ইমেইল ও পাসওয়ার্ড দিন।');
+    return;
+  }
+
+  $('loginBtn').disabled = true;
+  message('লগইন হচ্ছে...');
+
+  try {
+
+    const {data,error} =
+      await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    updateAccount(data.user);
+    await saveProfile(data.user);
+
+    message('সফলভাবে লগইন হয়েছে!');
+
+  } catch(error) {
+    message('সমস্যা: '+error.message);
+
+  } finally {
+    $('loginBtn').disabled = false;
+  }
+
+});
+
+// GOOGLE LOGIN
+
+$('googleLoginBtn').addEventListener('click', async () => {
+
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
+  }
+
+  $('googleLoginBtn').disabled = true;
+  message('Google Login চালু হচ্ছে...');
+
+  try {
+
+    const {error} = await supabase.auth.signInWithOAuth({
+      provider:'google',
+      options:{
+        redirectTo:location.origin
+      }
+    });
+
+    if (error) throw error;
+
+  } catch(error) {
+    message('Google Login সমস্যা: '+error.message);
+    $('googleLoginBtn').disabled = false;
+  }
+
+});
+
+// FORGOT PASSWORD
+
+$('forgotBtn').addEventListener('click',showForgot);
+
+$('backLoginBtn').addEventListener('click',() => {
+  showLogin();
+  message('');
+});
+
+// SEND RESET EMAIL
+
+$('sendResetBtn').addEventListener('click',async () => {
+
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
+  }
+
+  const email = $('forgotEmail').value.trim();
+
+  if (!email) {
+    message('আপনার ইমেইল লিখুন।');
+    return;
+  }
+
+  $('sendResetBtn').disabled = true;
+  message('রিসেট ইমেইল পাঠানো হচ্ছে...');
+
+  try {
+
+    const {error} =
+      await supabase.auth.resetPasswordForEmail(email,{
+        redirectTo:location.origin
+      });
+
+    if (error) throw error;
+
+    message('রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।');
+
+  } catch(error) {
+    message('সমস্যা: '+error.message);
+
+  } finally {
+    $('sendResetBtn').disabled = false;
+  }
+
+});
+
+// UPDATE PASSWORD
+
+$('updatePasswordBtn').addEventListener('click',async () => {
+
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
+  }
+
+  const password = $('newPassword').value;
+  const confirmPassword = $('confirmPassword').value;
+
+  if (!password || !confirmPassword) {
+    message('দুটি পাসওয়ার্ডের ঘর পূরণ করুন।');
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message('দুটি পাসওয়ার্ড মিলছে না।');
+    return;
+  }
+
+  if (
+    password.length < 8 ||
+    !/[A-Za-z]/.test(password) ||
+    !/[0-9]/.test(password)
+  ) {
+    message('কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।');
+    return;
+  }
+
+  $('updatePasswordBtn').disabled = true;
+  message('পাসওয়ার্ড আপডেট হচ্ছে...');
+
+  try {
+
+    const {data,error} = await supabase.auth.updateUser({
+      password
+    });
+
+    if (error) throw error;
+
+    updateAccount(data.user);
+
+    $('newPassword').value = '';
+    $('confirmPassword').value = '';
+
+    if (data.user) {
+      await saveProfile(data.user);
+    }
+
+    message('সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।');
+
+    history.replaceState(
+      {},
+      document.title,
+      location.pathname + location.search
+    );
+
+  } catch(error) {
+    message('পাসওয়ার্ড আপডেট হয়নি: '+error.message);
+
+  } finally {
+    $('updatePasswordBtn').disabled = false;
+  }
+
+});
+
+// LOGOUT
+
+$('logoutBtn').addEventListener('click',async () => {
+
+  try {
+
+    const {error} = await supabase.auth.signOut();
+
+    if (error) throw error;
+
+    updateAccount(null);
+    message('লগআউট হয়েছে।');
+
+  } catch(error) {
+    message(error.message);
+  }
+
+});
+
+// MATH GAME
+
+function newQuestion() {
+  a = Math.floor(Math.random()*20)+1;
+  b = Math.floor(Math.random()*20)+1;
+
+  $('question').textContent = a+' + '+b+' = কত?';
+  $('answer').value = '';
+  $('result').textContent = '';
+
+  active = true;
+}
+
+$('newBtn').addEventListener('click',newQuestion);
+
+$('answerBtn').addEventListener('click',async () => {
+
+  if (!active) {
+    $('result').textContent = 'আগে নতুন প্রশ্ন নিন।';
+    return;
+  }
+
+  const answer = $('answer').value;
+
+  if (answer === '') {
+    $('result').textContent = 'উত্তর লিখুন।';
+    return;
+  }
+
+  if (Number(answer) === a+b) {
+
+    score++;
+
+    $('result').textContent = 'অভিনন্দন! সঠিক উত্তর।';
+
+    if (currentUser && supabase) {
+
+      const {error} = await supabase
+        .from('game_scores')
+        .insert({
+          user_id:currentUser.id,
+          score:score
+        });
+
+      if (error) {
+        $('result').textContent =
+          'স্কোর জমা হয়নি: '+error.message;
+      } else {
+        $('result').textContent =
+          'সঠিক উত্তর! স্কোর জমা হয়েছে।';
+      }
+
+    } else {
+      $('result').textContent =
+        'সঠিক উত্তর! স্কোর জমাতে লগইন করুন।';
+    }
+
+  } else {
+    $('result').textContent = 'ভুল হয়েছে। আবার চেষ্টা করুন।';
+  }
+
+  $('score').textContent = score;
+  active = false;
+
+});
+
+// STARTUP
+
+newQuestion();
+
+async function startApp() {
+
+  message('Supabase সংযোগ হচ্ছে...');
+
+  try {
+
+    const {createClient} = await import(
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+    );
+
+    const SUPABASE_URL =
+      'https://kqmntqjskwcoxkhcssat.supabase.co';
+
+    const SUPABASE_KEY =
+      'sb_publishable_Pw9AH3_YecYS7O04JvltkA_NUnRik4W';
+
+    supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    // AUTH STATE
+
+    supabase.auth.onAuthStateChange((event,session) => {
+
+      if (event === 'PASSWORD_RECOVERY') {
+        showRecovery();
+
+      } else if (
+        event === 'SIGNED_IN' ||
+        event === 'INITIAL_SESSION' ||
+        event === 'USER_UPDATED'
+      ) {
+        updateAccount(session?.user || null);
+
+      } else if (event === 'SIGNED_OUT') {
+        updateAccount(null);
+      }
+
+    });
+
+    // CHECK EXISTING SESSION
+
+    const {data,error} = await supabase.auth.getSession();
+
+    if (error) throw error;
+
+    updateAccount(data.session?.user || null);
+
+    if (data.session?.user) {
+      await saveProfile(data.session.user);
+    }
+
+    // CHECK PASSWORD RECOVERY
+
+    const hashParams = new URLSearchParams(
+      location.hash.substring(1)
+    );
+
+    const queryParams = new URLSearchParams(
+      location.search
+    );
+
+    if (
+      hashParams.get('type') === 'recovery' ||
+      queryParams.get('type') === 'recovery'
+    ) {
+      showRecovery();
+    }
+
+    if (!$('recoveryArea').classList.contains('hidden')) {
+      message('নতুন পাসওয়ার্ড সেট করুন।');
+    } else {
+      message('সিস্টেম প্রস্তুত।');
+    }
+
+  } catch(error) {
+
+    console.error('Startup error:',error);
+    message('সংযোগ সমস্যা: '+error.message);
+
+  }
+
+}
+
+startApp();
+
+</script>
+
+</body>
+</html>
