@@ -116,9 +116,7 @@ hr{margin:20px 0}
 <h3>নতুন অ্যাকাউন্ট খুলুন</h3>
 
 <input id="username" placeholder="আপনার নাম">
-
 <input id="email" type="email" placeholder="ইমেইল">
-
 <input id="password" type="password" placeholder="পাসওয়ার্ড">
 
 <button id="signupBtn">Sign Up</button>
@@ -128,7 +126,6 @@ hr{margin:20px 0}
 <h3>আগের অ্যাকাউন্টে লগইন</h3>
 
 <input id="loginEmail" type="email" placeholder="ইমেইল">
-
 <input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
 
 <button id="loginBtn">Log In</button>
@@ -171,7 +168,6 @@ hr{margin:20px 0}
 <h3>নতুন পাসওয়ার্ড সেট করুন</h3>
 
 <input id="newPassword" type="password" placeholder="নতুন পাসওয়ার্ড">
-
 <input id="confirmPassword" type="password" placeholder="আবার পাসওয়ার্ড লিখুন">
 
 <button id="updatePasswordBtn">Update Password</button>
@@ -184,6 +180,25 @@ hr{margin:20px 0}
 
 <p>স্বাগতম, <b id="userName"></b>!</p>
 <p id="userEmail"></p>
+
+<hr>
+
+<h3>আপনার প্রোফাইল</h3>
+
+<label for="profileName">তোমার নাম পরিবর্তন করো:</label>
+
+<input
+ id="profileName"
+ type="text"
+ placeholder="তোমার নাম লিখো"
+ maxlength="50"
+>
+
+<button id="saveProfileBtn" type="button">
+নাম সংরক্ষণ করুন
+</button>
+
+<br>
 
 <button id="logoutBtn">Log Out</button>
 
@@ -208,7 +223,6 @@ hr{margin:20px 0}
 <input id="answer" type="number" placeholder="উত্তর লিখুন">
 
 <button id="answerBtn">উত্তর জমা দিন</button>
-
 <button id="newBtn">নতুন প্রশ্ন</button>
 
 <p id="result"></p>
@@ -287,30 +301,6 @@ function showRecovery() {
   });
 }
 
-// PROFILE
-
-async function saveProfile(user) {
-  if (!user || !supabase) return;
-
-  const username =
-    user.user_metadata?.username ||
-    user.user_metadata?.full_name ||
-    user.user_metadata?.name ||
-    user.email?.split('@')[0] ||
-    'User';
-
-  const { error } = await supabase
-    .from('profiles')
-    .upsert({
-      id:user.id,
-      username:username
-    }, {onConflict:'id'});
-
-  if (error) {
-    console.error('Profile error:',error);
-  }
-}
-
 // UPDATE ACCOUNT
 
 function updateAccount(user) {
@@ -324,18 +314,62 @@ function updateAccount(user) {
 
     $('userEmail').textContent = user.email || '';
 
-    $('userName').textContent =
+    const username =
       user.user_metadata?.username ||
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
       user.email?.split('@')[0] ||
       'বন্ধু';
 
+    $('userName').textContent = username;
+    $('profileName').value = username;
+
   } else {
     $('authForms').classList.remove('hidden');
+    $('forgotArea').classList.add('hidden');
+    $('recoveryArea').classList.add('hidden');
     $('userArea').classList.add('hidden');
   }
 }
+
+// SAVE PROFILE NAME
+
+$('saveProfileBtn').addEventListener('click', async () => {
+
+  if (!supabase || !currentUser) {
+    message('আগে লগইন করুন।');
+    return;
+  }
+
+  const username = $('profileName').value.trim();
+
+  if (!username) {
+    message('আপনার নাম লিখুন।');
+    return;
+  }
+
+  $('saveProfileBtn').disabled = true;
+  message('নাম সংরক্ষণ হচ্ছে...');
+
+  try {
+
+    const {data,error} = await supabase.auth.updateUser({
+      data:{username:username}
+    });
+
+    if (error) throw error;
+
+    updateAccount(data.user);
+    message('অভিনন্দন! আপনার নাম সংরক্ষণ হয়েছে।');
+
+  } catch(error) {
+    message('নাম সংরক্ষণ হয়নি: '+error.message);
+
+  } finally {
+    $('saveProfileBtn').disabled = false;
+  }
+
+});
 
 // SIGN UP
 
@@ -382,7 +416,6 @@ $('signupBtn').addEventListener('click', async () => {
 
     if (data.session) {
       updateAccount(data.user);
-      await saveProfile(data.user);
       message('অ্যাকাউন্ট তৈরি হয়েছে!');
 
     } else {
@@ -429,8 +462,6 @@ $('loginBtn').addEventListener('click', async () => {
     if (error) throw error;
 
     updateAccount(data.user);
-    await saveProfile(data.user);
-
     message('সফলভাবে লগইন হয়েছে!');
 
   } catch(error) {
@@ -566,10 +597,6 @@ $('updatePasswordBtn').addEventListener('click',async () => {
 
     $('newPassword').value = '';
     $('confirmPassword').value = '';
-
-    if (data.user) {
-      await saveProfile(data.user);
-    }
 
     message('সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।');
 
@@ -725,10 +752,6 @@ async function startApp() {
     if (error) throw error;
 
     updateAccount(data.session?.user || null);
-
-    if (data.session?.user) {
-      await saveProfile(data.session.user);
-    }
 
     // CHECK PASSWORD RECOVERY
 
