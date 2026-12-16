@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -48,6 +49,7 @@ button{
  cursor:pointer;
  margin:5px;
 }
+button:disabled{opacity:.5;cursor:not-allowed}
 input{
  padding:12px;
  border-radius:7px;
@@ -146,15 +148,16 @@ footer{
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
+// SUPABASE CONFIGURATION
 const SUPABASE_URL =
-'https://kqmntqjskwcoxkhcssat.supabase.co'
+'https://kqmntqjskwcoxkhcssat.supabase.co';
 
+const SUPABASE_KEY =
+'sb_publishable_Pw9AH3_YecYS7O04JvltkA_NUnRik4W';
 
-
-sb_publishable_Pw9AH3_YecYS7O04JvltkA_NUnRik4W
 const supabase = createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
 const $ = id => document.getElementById(id);
@@ -166,12 +169,14 @@ function message(text){
  $('authMessage').textContent=text;
 }
 
+// ACCOUNT UPDATE
 async function updateAccount(user){
  currentUser=user;
 
  if(user){
   $('authForms').classList.add('hidden');
   $('userArea').classList.remove('hidden');
+
   $('userEmail').textContent=user.email || '';
 
   $('userName').textContent=
@@ -184,13 +189,17 @@ async function updateAccount(user){
     username:user.user_metadata?.username || 'User'
    },{onConflict:'id'});
 
-  if(error) console.error('Profile:',error);
+  if(error){
+   console.error('Profile error:',error);
+  }
+
  }else{
   $('authForms').classList.remove('hidden');
   $('userArea').classList.add('hidden');
  }
 }
 
+// SIGN UP
 $('signupBtn').addEventListener('click',async()=>{
  const username=$('username').value.trim();
  const email=$('email').value.trim();
@@ -207,29 +216,38 @@ $('signupBtn').addEventListener('click',async()=>{
  }
 
  message('অ্যাকাউন্ট তৈরি হচ্ছে...');
+ $('signupBtn').disabled=true;
 
- const {data,error}=await supabase.auth.signUp({
-  email,
-  password,
-  options:{
-   data:{username},
-   emailRedirectTo:location.origin
+ try{
+  const {data,error}=await supabase.auth.signUp({
+   email,
+   password,
+   options:{
+    data:{username},
+    emailRedirectTo:location.origin
+   }
+  });
+
+  if(error){
+   message(error.message);
+   return;
   }
- });
 
- if(error){
-  message(error.message);
-  return;
- }
+  if(data.session){
+   await updateAccount(data.user);
+   message('অ্যাকাউন্ট তৈরি হয়েছে!');
+  }else{
+   message('ইমেইল চেক করুন এবং ভেরিফাই করে লগইন করুন।');
+  }
 
- if(data.session){
-  await updateAccount(data.user);
-  message('অ্যাকাউন্ট তৈরি হয়েছে!');
- }else{
-  message('ইমেইল চেক করুন এবং ভেরিফাই করে লগইন করুন।');
+ }catch(error){
+  message('সমস্যা হয়েছে: '+error.message);
+ }finally{
+  $('signupBtn').disabled=false;
  }
 });
 
+// LOGIN
 $('loginBtn').addEventListener('click',async()=>{
  const email=$('loginEmail').value.trim();
  const password=$('loginPassword').value;
@@ -240,20 +258,30 @@ $('loginBtn').addEventListener('click',async()=>{
  }
 
  message('লগইন হচ্ছে...');
+ $('loginBtn').disabled=true;
 
- const {data,error}=await supabase.auth.signInWithPassword({
-  email,password
- });
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({
+   email,
+   password
+  });
 
- if(error){
-  message(error.message);
-  return;
+  if(error){
+   message(error.message);
+   return;
+  }
+
+  await updateAccount(data.user);
+  message('সফলভাবে লগইন হয়েছে!');
+
+ }catch(error){
+  message('সমস্যা হয়েছে: '+error.message);
+ }finally{
+  $('loginBtn').disabled=false;
  }
-
- await updateAccount(data.user);
- message('সফলভাবে লগইন হয়েছে!');
 });
 
+// LOGOUT
 $('logoutBtn').addEventListener('click',async()=>{
  const {error}=await supabase.auth.signOut();
 
@@ -262,16 +290,25 @@ $('logoutBtn').addEventListener('click',async()=>{
   return;
  }
 
+ await updateAccount(null);
  message('লগআউট হয়েছে।');
 });
 
+// AUTH SESSION
 supabase.auth.onAuthStateChange((event,session)=>{
  updateAccount(session?.user || null);
 });
 
-const {data:{session}}=await supabase.auth.getSession();
-await updateAccount(session?.user || null);
+const {data:{session},error:sessionError}=
+ await supabase.auth.getSession();
 
+if(sessionError){
+ message(sessionError.message);
+}else{
+ await updateAccount(session?.user || null);
+}
+
+// MATH GAME
 function newQuestion(){
  a=Math.floor(Math.random()*20)+1;
  b=Math.floor(Math.random()*20)+1;
@@ -298,10 +335,13 @@ $('answerBtn').addEventListener('click',async()=>{
  }
 
  if(Number(answer)===a+b){
+
   score++;
+
   $('result').textContent='অভিনন্দন! সঠিক উত্তর।';
 
   if(currentUser){
+
    const {error}=await supabase
     .from('game_scores')
     .insert({
@@ -313,12 +353,15 @@ $('answerBtn').addEventListener('click',async()=>{
     $('result').textContent=
      'স্কোর হয়েছে, কিন্তু জমা হয়নি: '+error.message;
    }else{
-    $('result').textContent='সঠিক উত্তর! স্কোর জমা হয়েছে।';
+    $('result').textContent=
+     'সঠিক উত্তর! স্কোর জমা হয়েছে।';
    }
+
   }else{
    $('result').textContent=
     'সঠিক উত্তর! স্কোর জমা দিতে লগইন করুন।';
   }
+
  }else{
   $('result').textContent='ভুল হয়েছে। আবার চেষ্টা করুন।';
  }
@@ -328,6 +371,7 @@ $('answerBtn').addEventListener('click',async()=>{
 });
 
 newQuestion();
+
 </script>
 
 </body>
