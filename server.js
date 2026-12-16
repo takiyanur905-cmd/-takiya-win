@@ -7,9 +7,7 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 
 const server = http.createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-
-  const allowedOrigin = process.env.FRONTEND_URL || "*";
-  res.setHeader("Access-Control-Allow-Origin", allowedOrigin);
+  res.setHeader("Access-Control-Allow-Origin", process.env.FRONTEND_URL || "*");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
 
@@ -18,7 +16,10 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  if (req.url === "/health" && req.method === "GET") {
+  const pathname = new URL(req.url, "http://localhost").pathname.replace(/\/+$/, "") || "/";
+
+  // Backend health check
+  if (pathname === "/health" && req.method === "GET") {
     res.writeHead(200);
     return res.end(JSON.stringify({
       success: true,
@@ -26,9 +27,13 @@ const server = http.createServer(async (req, res) => {
     }));
   }
 
-  if (req.url !== "/api/payment-requests" || req.method !== "POST") {
+  // Payment request API
+  if (pathname !== "/api/payment-requests" || req.method !== "POST") {
     res.writeHead(404);
-    return res.end(JSON.stringify({ error: "এই API পাওয়া যায়নি" }));
+    return res.end(JSON.stringify({
+      error: "এই API পাওয়া যায়নি",
+      requested_path: pathname
+    }));
   }
 
   try {
@@ -44,9 +49,12 @@ const server = http.createServer(async (req, res) => {
     }
 
     let body = "";
+
     for await (const chunk of req) {
       body += chunk;
-      if (body.length > 10000) throw new Error("অনুরোধ অনেক বড়");
+      if (body.length > 10000) {
+        throw new Error("অনুরোধ অনেক বড়");
+      }
     }
 
     const data = JSON.parse(body);
@@ -80,7 +88,9 @@ const server = http.createServer(async (req, res) => {
 
     if (!authResponse.ok) {
       res.writeHead(401);
-      return res.end(JSON.stringify({ error: "লগইন যাচাই করা যায়নি" }));
+      return res.end(JSON.stringify({
+        error: "লগইন যাচাই করা যায়নি"
+      }));
     }
 
     const user = await authResponse.json();
@@ -98,7 +108,7 @@ const server = http.createServer(async (req, res) => {
         body: JSON.stringify({
           user_id: user.id,
           payment_method: method,
-          amount,
+          amount: amount,
           sender_number: phone,
           transaction_id: trx
         })
@@ -111,7 +121,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     res.writeHead(201);
-    res.end(JSON.stringify({
+    return res.end(JSON.stringify({
       success: true,
       status: "pending",
       message: "পেমেন্ট তথ্য জমা হয়েছে। যাচাই বাকি।"
@@ -119,7 +129,9 @@ const server = http.createServer(async (req, res) => {
 
   } catch (error) {
     res.writeHead(400);
-    res.end(JSON.stringify({ error: error.message }));
+    return res.end(JSON.stringify({
+      error: error.message
+    }));
   }
 });
 
