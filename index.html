@@ -145,232 +145,239 @@ footer{
 <footer>© 2026 Takiya Win</footer>
 
 <script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-// SUPABASE CONFIGURATION
-const SUPABASE_URL =
-'https://kqmntqjskwcoxkhcssat.supabase.co';
-
-const SUPABASE_KEY =
-'sb_publishable_Pw9AH3_YecYS7O04JvltkA_NUnRik4W';
-
-const supabase = createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
 const $ = id => document.getElementById(id);
 
-let a,b,score=0,active=false;
-let currentUser=null;
+let supabase = null;
+let currentUser = null;
+let a, b, score = 0, active = false;
 
-function message(text){
- $('authMessage').textContent=text;
-}
-
-// ACCOUNT UPDATE
-async function updateAccount(user){
- currentUser=user;
-
- if(user){
-  $('authForms').classList.add('hidden');
-  $('userArea').classList.remove('hidden');
-
-  $('userEmail').textContent=user.email || '';
-
-  $('userName').textContent=
-   user.user_metadata?.username || 'বন্ধু';
-
-  const {error}=await supabase
-   .from('profiles')
-   .upsert({
-    id:user.id,
-    username:user.user_metadata?.username || 'User'
-   },{onConflict:'id'});
-
-  if(error){
-   console.error('Profile error:',error);
-  }
-
- }else{
-  $('authForms').classList.remove('hidden');
-  $('userArea').classList.add('hidden');
- }
+function message(text) {
+  $('authMessage').textContent = text;
 }
 
 // SIGN UP
-$('signupBtn').addEventListener('click',async()=>{
- const username=$('username').value.trim();
- const email=$('email').value.trim();
- const password=$('password').value;
-
- if(!username || !email || !password){
-  message('সব ঘর পূরণ করুন।');
-  return;
- }
-
- if(password.length<8){
-  message('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।');
-  return;
- }
-
- message('অ্যাকাউন্ট তৈরি হচ্ছে...');
- $('signupBtn').disabled=true;
-
- try{
-  const {data,error}=await supabase.auth.signUp({
-   email,
-   password,
-   options:{
-    data:{username},
-    emailRedirectTo:location.origin
-   }
-  });
-
-  if(error){
-   message(error.message);
-   return;
+$('signupBtn').addEventListener('click', async () => {
+  if (!supabase) {
+    message('Supabase সংযোগ হচ্ছে না। পেজ রিফ্রেশ করুন।');
+    return;
   }
 
-  if(data.session){
-   await updateAccount(data.user);
-   message('অ্যাকাউন্ট তৈরি হয়েছে!');
-  }else{
-   message('ইমেইল চেক করুন এবং ভেরিফাই করে লগইন করুন।');
+  const username = $('username').value.trim();
+  const email = $('email').value.trim();
+  const password = $('password').value;
+
+  if (!username || !email || !password) {
+    message('সব ঘর পূরণ করুন।');
+    return;
   }
 
- }catch(error){
-  message('সমস্যা হয়েছে: '+error.message);
- }finally{
-  $('signupBtn').disabled=false;
- }
+  if (password.length < 8) {
+    message('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।');
+    return;
+  }
+
+  $('signupBtn').disabled = true;
+  message('অ্যাকাউন্ট তৈরি হচ্ছে...');
+
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { username },
+        emailRedirectTo: location.origin
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      await updateAccount(data.user);
+      message('অ্যাকাউন্ট তৈরি হয়েছে!');
+    } else {
+      message('ইমেইল চেক করুন এবং ভেরিফাই করুন।');
+    }
+  } catch (error) {
+    message('সমস্যা: ' + error.message);
+  } finally {
+    $('signupBtn').disabled = false;
+  }
 });
 
 // LOGIN
-$('loginBtn').addEventListener('click',async()=>{
- const email=$('loginEmail').value.trim();
- const password=$('loginPassword').value;
-
- if(!email || !password){
-  message('ইমেইল ও পাসওয়ার্ড দিন।');
-  return;
- }
-
- message('লগইন হচ্ছে...');
- $('loginBtn').disabled=true;
-
- try{
-  const {data,error}=await supabase.auth.signInWithPassword({
-   email,
-   password
-  });
-
-  if(error){
-   message(error.message);
-   return;
+$('loginBtn').addEventListener('click', async () => {
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
   }
 
-  await updateAccount(data.user);
-  message('সফলভাবে লগইন হয়েছে!');
+  const email = $('loginEmail').value.trim();
+  const password = $('loginPassword').value;
 
- }catch(error){
-  message('সমস্যা হয়েছে: '+error.message);
- }finally{
-  $('loginBtn').disabled=false;
- }
+  if (!email || !password) {
+    message('ইমেইল ও পাসওয়ার্ড দিন।');
+    return;
+  }
+
+  $('loginBtn').disabled = true;
+  message('লগইন হচ্ছে...');
+
+  try {
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email, password
+      });
+
+    if (error) throw error;
+
+    await updateAccount(data.user);
+    message('সফলভাবে লগইন হয়েছে!');
+  } catch (error) {
+    message('সমস্যা: ' + error.message);
+  } finally {
+    $('loginBtn').disabled = false;
+  }
 });
 
 // LOGOUT
-$('logoutBtn').addEventListener('click',async()=>{
- const {error}=await supabase.auth.signOut();
+$('logoutBtn').addEventListener('click', async () => {
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
 
- if(error){
-  message(error.message);
-  return;
- }
-
- await updateAccount(null);
- message('লগআউট হয়েছে।');
+    await updateAccount(null);
+    message('লগআউট হয়েছে।');
+  } catch (error) {
+    message(error.message);
+  }
 });
 
-// AUTH SESSION
-supabase.auth.onAuthStateChange((event,session)=>{
- updateAccount(session?.user || null);
-});
+// ACCOUNT UPDATE
+async function updateAccount(user) {
+  currentUser = user;
 
-const {data:{session},error:sessionError}=
- await supabase.auth.getSession();
+  if (user) {
+    $('authForms').classList.add('hidden');
+    $('userArea').classList.remove('hidden');
+    $('userEmail').textContent = user.email || '';
+    $('userName').textContent =
+      user.user_metadata?.username || 'বন্ধু';
 
-if(sessionError){
- message(sessionError.message);
-}else{
- await updateAccount(session?.user || null);
+    const { error } = await supabase
+      .from('profiles')
+      .upsert({
+        id: user.id,
+        username: user.user_metadata?.username || 'User'
+      }, { onConflict: 'id' });
+
+    if (error) console.error(error);
+  } else {
+    $('authForms').classList.remove('hidden');
+    $('userArea').classList.add('hidden');
+  }
 }
 
 // MATH GAME
-function newQuestion(){
- a=Math.floor(Math.random()*20)+1;
- b=Math.floor(Math.random()*20)+1;
+function newQuestion() {
+  a = Math.floor(Math.random() * 20) + 1;
+  b = Math.floor(Math.random() * 20) + 1;
 
- $('question').textContent=a+' + '+b+' = কত?';
- $('answer').value='';
- $('result').textContent='';
- active=true;
+  $('question').textContent = a + ' + ' + b + ' = কত?';
+  $('answer').value = '';
+  $('result').textContent = '';
+  active = true;
 }
 
-$('newBtn').addEventListener('click',newQuestion);
+$('newBtn').addEventListener('click', newQuestion);
 
-$('answerBtn').addEventListener('click',async()=>{
- if(!active){
-  $('result').textContent='আগে নতুন প্রশ্ন নিন।';
-  return;
- }
-
- const answer=$('answer').value;
-
- if(answer===''){
-  $('result').textContent='উত্তর লিখুন।';
-  return;
- }
-
- if(Number(answer)===a+b){
-
-  score++;
-
-  $('result').textContent='অভিনন্দন! সঠিক উত্তর।';
-
-  if(currentUser){
-
-   const {error}=await supabase
-    .from('game_scores')
-    .insert({
-     user_id:currentUser.id,
-     score:score
-    });
-
-   if(error){
-    $('result').textContent=
-     'স্কোর হয়েছে, কিন্তু জমা হয়নি: '+error.message;
-   }else{
-    $('result').textContent=
-     'সঠিক উত্তর! স্কোর জমা হয়েছে।';
-   }
-
-  }else{
-   $('result').textContent=
-    'সঠিক উত্তর! স্কোর জমা দিতে লগইন করুন।';
+$('answerBtn').addEventListener('click', async () => {
+  if (!active) {
+    $('result').textContent = 'আগে নতুন প্রশ্ন নিন।';
+    return;
   }
 
- }else{
-  $('result').textContent='ভুল হয়েছে। আবার চেষ্টা করুন।';
- }
+  const answer = $('answer').value;
 
- $('score').textContent=score;
- active=false;
+  if (answer === '') {
+    $('result').textContent = 'উত্তর লিখুন।';
+    return;
+  }
+
+  if (Number(answer) === a + b) {
+    score++;
+
+    $('result').textContent = 'অভিনন্দন! সঠিক উত্তর।';
+
+    if (currentUser && supabase) {
+      const { error } = await supabase
+        .from('game_scores')
+        .insert({
+          user_id: currentUser.id,
+          score: score
+        });
+
+      if (error) {
+        $('result').textContent =
+          'স্কোর জমা হয়নি: ' + error.message;
+      } else {
+        $('result').textContent =
+          'সঠিক উত্তর! স্কোর জমা হয়েছে।';
+      }
+    } else {
+      $('result').textContent =
+        'সঠিক উত্তর! স্কোর জমাতে লগইন করুন।';
+    }
+  } else {
+    $('result').textContent = 'ভুল হয়েছে। আবার চেষ্টা করুন।';
+  }
+
+  $('score').textContent = score;
+  active = false;
 });
 
+// STARTUP
 newQuestion();
+
+async function startApp() {
+  message('Supabase সংযোগ হচ্ছে...');
+
+  try {
+    const { createClient } = await import(
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+    );
+
+    const SUPABASE_URL =
+      'https://kqmntqjskwcoxkhcssat.supabase.co';
+
+    const SUPABASE_KEY =
+      'sb_publishable_Pw9AH3_YecYS7O04JvltkA_NUnRik4W';
+
+    supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const { data, error } =
+      await supabase.auth.getSession();
+
+    if (error) throw error;
+
+    await updateAccount(data.session?.user || null);
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      updateAccount(session?.user || null);
+    });
+
+    message('সিস্টেম প্রস্তুত।');
+
+  } catch (error) {
+    console.error('Startup error:', error);
+    message('সংযোগ সমস্যা: ' + error.message);
+  }
+}
+
+startApp();
+
 
 </script>
 
