@@ -134,8 +134,8 @@ footer{
 
 <section class="panel" id="about">
 <h2>আমাদের সম্পর্কে</h2>
-<p>Takiya Win একটি বিনোদনমূলক ভার্চুয়াল গেমিং প্ল্যাটফর্ম।</p>
-<p class="small">এখানে কোনো বাস্তব টাকার বাজি বা আর্থিক লেনদেন নেই।</p>
+<p>Takiya Win একটি বিনোদনমূলক গেমিং প্ল্যাটফর্ম।</p>
+<p class="small">এখানে আনন্দের সঙ্গে গেম খেলুন এবং নতুন কিছু শিখুন।</p>
 </section>
 
 </main>
@@ -146,10 +146,10 @@ footer{
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-// নিজের Supabase তথ্য এখানে বসাতে হবে
 const SUPABASE_URL =
 'https://kqmntqjskwcoxkhcssat.supabase.co';
 
+// এখানে Supabase Publishable Key বসান
 const SUPABASE_KEY =
 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
 
@@ -178,7 +178,6 @@ async function updateAccount(user){
   $('userName').textContent=
    user.user_metadata?.username || 'বন্ধু';
 
-  // নিজের প্রোফাইল তৈরি বা আপডেট
   const {error}=await supabase
    .from('profiles')
    .upsert({
