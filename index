@@ -82,6 +82,33 @@ hr{margin:20px 0}
 
 .payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}.payment-method{background:#17243a;border:1px solid #344761;border-radius:12px;padding:16px}.payment-method h3{margin-top:0;color:#20d9a0}.payment-actions{display:grid;gap:8px}.payment-actions button{width:100%;margin:0}.payment-actions button:disabled{background:#607086;color:#e5edf7;opacity:.8}.payment-note{color:#b8c6d9;font-size:14px;line-height:1.5}
 .language-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:900px;margin:0 auto 8px}.language-bar label{font-size:14px;color:#b8c6d9}.language-bar select{width:auto;min-width:112px;padding:9px;border-radius:8px;border:1px solid #20d9a0;background:#101827;color:#fff;font-size:14px}
+
+/* Responsive catalogue-style layout for Takiya Win */
+main{max-width:1120px;padding:28px 18px}
+nav{position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #0003}
+nav a{padding:9px 12px;border-radius:8px;font-weight:700}
+nav a:hover,nav a:focus{background:#30445f;color:#20d9a0}
+#home{padding:42px 24px;background:radial-gradient(circle at 85% 20%,#24566a 0,transparent 35%),linear-gradient(135deg,#1d2c43,#17243a);border:1px solid #2c5361}
+#home h2{font-size:clamp(26px,4vw,40px);margin:8px 0 14px}
+#home p{max-width:650px;margin:0 auto 18px;line-height:1.7;color:#d3deea}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-align:left}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px;text-align:left}
+.catalog-card{background:#17243a;border:1px solid #344761;border-radius:12px;padding:18px;min-height:132px}
+.catalog-card h3{margin:0 0 8px;color:#20d9a0}
+.catalog-card p{margin:0;color:#b8c6d9;line-height:1.55;font-size:14px}
+.catalog-card .status{display:inline-block;margin-top:12px;color:#20d9a0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#games{scroll-margin-top:82px}
+#games .game-board{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}
+#account,#payments,#about,#categories{scroll-margin-top:82px}
+#account input{max-width:520px;display:block;margin:10px auto}
+#account hr{border:0;border-top:1px solid #344761;max-width:520px}
+#payments{text-align:left}
+#payments h2,#payments>p{text-align:center}
+#payments>label{display:block;margin-top:18px}
+#payments .payment-method{text-align:left}
+footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
+@media(max-width:600px){header{padding:14px 12px}.language-bar{justify-content:center}nav{gap:4px;padding:9px 5px}nav a{padding:8px;font-size:13px}main{padding:16px 10px}.panel{padding:18px 13px}#home{padding:30px 16px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-card{padding:13px;min-height:145px}}
+
 </style>
 </head>
 
@@ -98,6 +125,7 @@ hr{margin:20px 0}
 
 <nav>
 <a href="#home" data-en="Home" data-bn="হোম">Home</a>
+<a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a>
 <a href="#games" data-en="Games" data-bn="গেম">Games</a>
 <a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
 <a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a>
@@ -109,7 +137,17 @@ hr{margin:20px 0}
 <section class="panel" id="home">
 <h2 data-en="Welcome to Takiya Win!" data-bn="স্বাগতম Takiya Win-এ!">Welcome to Takiya Win!</h2>
 <p data-en="Play fun games and learn something new." data-bn="মজার গেম খেলুন, নতুন কিছু শিখুন।">Play fun games and learn something new.</p>
-<button onclick="document.getElementById('games').scrollIntoView()" data-en="Explore Games" data-bn="গেম শুরু করুন">Explore Games</button>
+<button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})" data-en="Explore Games" data-bn="গেম শুরু করুন">Explore Games</button>
+</section>
+
+<section class="panel" id="categories">
+<div class="section-heading"><h2 data-en="Explore Takiya Win" data-bn="Takiya Win ঘুরে দেখুন">Explore Takiya Win</h2><span class="small" data-en="A growing collection of skill-based entertainment" data-bn="দক্ষতাভিত্তিক বিনোদনের ক্রমবর্ধমান সংগ্রহ">A growing collection of skill-based entertainment</span></div>
+<div class="catalog-grid">
+ <article class="catalog-card"><h3 data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</h3><p data-en="Try the available Quick Math challenge and sharpen your thinking." data-bn="দ্রুত গণিত গেম খেলুন এবং চিন্তাশক্তি বাড়ান।">Try the available Quick Math challenge and sharpen your thinking.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span></article>
+ <article class="catalog-card"><h3 data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</h3><p data-en="Language and vocabulary games are planned for a future update." data-bn="ভাষা ও শব্দভান্ডারের গেম পরবর্তী আপডেটে আসবে।">Language and vocabulary games are planned for a future update.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
+ <article class="catalog-card"><h3 data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</h3><p data-en="Puzzle experiences are being prepared for the game library." data-bn="গেম লাইব্রেরির জন্য ধাঁধার গেম তৈরি করা হবে।">Puzzle experiences are being prepared for the game library.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
+ <article class="catalog-card"><h3 data-en="📚 Learning Games" data-bn="📚 শেখার গেম">📚 Learning Games</h3><p data-en="Simple learning activities will be added in later releases." data-bn="পরবর্তী সংস্করণে সহজ শেখার কার্যক্রম যোগ হবে।">Simple learning activities will be added in later releases.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
+</div>
 </section>
 
 <section class="panel" id="account">
@@ -227,7 +265,9 @@ hr{margin:20px 0}
 
 <section class="panel" id="games">
 
-<h2 data-en="Our Games" data-bn="আমাদের গেম">Our Games</h2>
+<h2 data-en="Games Library" data-bn="গেম লাইব্রেরি">Games Library</h2>
+<p class="small" data-en="Choose an available game. More skill-based games will be added over time." data-bn="চালু থাকা গেম বেছে নিন। সময়ের সঙ্গে আরও দক্ষতাভিত্তিক গেম যোগ হবে।">Choose an available game. More skill-based games will be added over time.</p>
+<div class="game-board">
 
 <h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3>
 
@@ -245,6 +285,7 @@ hr{margin:20px 0}
 
 <p><span data-en="Your score:" data-bn="আপনার স্কোর:">Your score:</span> <span id="score">0</span></p>
 
+</div>
 </section>
 
 <!-- ABOUT -->
