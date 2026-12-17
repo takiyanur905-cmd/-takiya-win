@@ -80,7 +80,7 @@ hr{margin:20px 0}
  max-width:320px;
 }
 
-.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}.payment-method{background:#17243a;border:1px solid #344761;border-radius:12px;padding:16px}.payment-method h3{margin-top:0;color:#20d9a0}.payment-actions{display:grid;gap:8px}.payment-actions button{width:100%;margin:0}.payment-actions button:disabled{background:#607086;color:#e5edf7;opacity:.8}.payment-note{color:#b8c6d9;font-size:14px;line-height:1.5}
+.payment-note{color:#b8c6d9;font-size:14px;line-height:1.5}
 .language-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:900px;margin:0 auto 8px}.language-bar label{font-size:14px;color:#b8c6d9}.language-bar select{width:auto;min-width:112px;padding:9px;border-radius:8px;border:1px solid #20d9a0;background:#101827;color:#fff;font-size:14px}
 
 /* Responsive catalogue-style layout for Takiya Win */
@@ -99,13 +99,9 @@ nav a:hover,nav a:focus{background:#30445f;color:#20d9a0}
 .catalog-card .status{display:inline-block;margin-top:12px;color:#20d9a0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.catalog-card button{display:block;margin:14px 0 0;padding:9px 13px;font-size:13px}
 #games{scroll-margin-top:82px}
 #games .game-board{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}
-#account,#payments,#about,#categories,#privacy,#terms{scroll-margin-top:82px}
+#account,#about,#categories,#privacy,#terms{scroll-margin-top:82px}
 #account input{max-width:520px;display:block;margin:10px auto}
 #account hr{border:0;border-top:1px solid #344761;max-width:520px}
-#payments{text-align:left}
-#payments h2,#payments>p{text-align:center}
-#payments>label{display:block;margin-top:18px}
-#payments .payment-method{text-align:left}
 footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:10px 0}.footer-links a{color:#20d9a0;text-decoration:none}.footer-links a:hover{text-decoration:underline}
 .activity-panel{max-width:620px;margin:22px auto 0;padding:16px;text-align:left;background:#17243a;border:1px solid #344761;border-radius:12px}
 .activity-panel h3{margin:0 0 8px;color:#20d9a0}
@@ -144,7 +140,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <a href="#games" data-en="Games" data-bn="গেম">Games</a>
 <a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
 <a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a>
-<a href="#payments" data-en="Payments" data-bn="পেমেন্ট">Payments</a>
 <a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a>
 <a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a>
 </nav>
@@ -251,21 +246,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <p id="authMessage" aria-live="polite"></p>
 
-</section>
-
-<!-- BUSINESS PAYMENT METHODS -->
-<section class="panel" id="payments">
-<h2 data-en="Buy Takiya Coins" data-bn="Takiya কয়েন কিনুন">Buy Takiya Coins</h2>
-<p data-en="Buy virtual coins to use games and other features inside Takiya Win." data-bn="Takiya Win-এর গেম ও অন্যান্য ফিচার ব্যবহারের জন্য ভার্চুয়াল কয়েন কিনুন।">Buy virtual coins to use games and other features inside Takiya Win.</p>
-<div class="payment-method"><h3 data-en="Your Coin Wallet" data-bn="আপনার কয়েন ওয়ালেট">Your Coin Wallet</h3><p class="payment-note" data-en="Your verified coin balance will appear here after the secure wallet is connected." data-bn="নিরাপদ ওয়ালেট সংযুক্ত হলে আপনার যাচাইকৃত কয়েন ব্যালেন্স এখানে দেখা যাবে।">Your verified coin balance will appear here after the secure wallet is connected.</p><strong id="coinBalance">—</strong> <span data-en="coins" data-bn="কয়েন">coins</span></div>
-<p class="payment-note" data-en="Coins are virtual, non-transferable and cannot be withdrawn or exchanged for cash. They are only for eligible games and features. Purchase packages and prices will be shown after they are configured." data-bn="কয়েন ভার্চুয়াল; অন্যকে পাঠানো, টাকা তোলা বা নগদে বদলানো যাবে না। এগুলো শুধু অনুমোদিত গেম ও ফিচারে ব্যবহার করা যাবে। প্যাকেজ ও দাম নির্ধারণের পর এখানে দেখানো হবে।">Coins are virtual, non-transferable and cannot be withdrawn or exchanged for cash. They are only for eligible games and features. Purchase packages and prices will be shown after they are configured.</p>
-<label for="paymentCountry" data-en="Select your country" data-bn="আপনার দেশ নির্বাচন করুন">Select your country</label>
-<select id="paymentCountry" aria-label="Select payment country" style="width:100%;padding:12px;border-radius:8px;margin:8px 0;font-size:16px">
-<option value="BD">Bangladesh</option><option value="IN">India</option><option value="PK">Pakistan</option><option value="NP">Nepal</option><option value="LK">Sri Lanka</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="AE">United Arab Emirates</option><option value="SA">Saudi Arabia</option><option value="MY">Malaysia</option><option value="SG">Singapore</option><option value="ID">Indonesia</option><option value="TH">Thailand</option><option value="PH">Philippines</option><option value="RU">Russia</option>
-</select>
-<p id="paymentCountryInfo" class="payment-note" aria-live="polite">Bangladesh · BDT — local provider integration is not connected.</p>
-<p class="payment-note" data-en="Coin purchases will be enabled only after the official merchant API is approved, securely connected, and successful payments can be verified on the server. No demo or real transaction is available yet." data-bn="অফিসিয়াল মার্চেন্ট API অনুমোদিত ও নিরাপদভাবে সংযুক্ত এবং সার্ভারে পেমেন্ট যাচাই চালু হওয়ার পরই কয়েন কেনা যাবে। এখন কোনো ডেমো বা বাস্তব লেনদেন চালু নেই।">Payment actions will be enabled only after the official business merchant API is approved and securely connected. No demo or real transaction is available yet. </p>
-<p class="payment-note" data-en="Only verified coin-purchase providers for your selected country will be listed here. Payment options stay unavailable until merchant approval and secure server verification are complete." data-bn="আপনার নির্বাচিত দেশের যাচাইকৃত কয়েন কেনার পেমেন্ট সেবাই এখানে দেখানো হবে। মার্চেন্ট অনুমোদন ও নিরাপদ সার্ভার যাচাই সম্পন্ন না হওয়া পর্যন্ত পেমেন্ট চালু থাকবে না।">Only verified coin-purchase providers for your selected country will be listed here. Payment options stay unavailable until merchant approval and secure server verification are complete.</p>
 </section>
 
 <!-- GAMES -->
@@ -383,7 +363,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 </main>
 
-<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#payments" data-en="Coin Wallet" data-bn="কয়েন ওয়ালেট">Coin Wallet</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a></div><p class="small" data-en="Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন। ভার্চুয়াল কয়েন হস্তান্তরযোগ্য নয় এবং নগদে তোলা যায় না।">Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value.</p></footer>
+<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a></div><p class="small" data-en="Skill-based entertainment only." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন।">Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value.</p></footer>
 
 <script>
 (function(){
@@ -480,52 +460,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  if(!languages.includes(saved))saved='en';
  select.value=saved;applyLanguage(saved);select.addEventListener('change',()=>{applyLanguage(select.value);document.dispatchEvent(new Event('takiya-language-changed'));});
 })();;
- const countrySelect=document.getElementById('paymentCountry');
- const countryInfo=document.getElementById('paymentCountryInfo');
- if(countrySelect&&countryInfo){
-  const countryData={
-   BD:['Bangladesh','BDT',['bKash','Nagad','Rocket']],
-   IN:['India','INR',['Razorpay']],
-   PK:['Pakistan','PKR',['JazzCash']],
-   NP:['Nepal','NPR',['Khalti']],
-   LK:['Sri Lanka','LKR',['PayHere']],
-   US:['United States','USD',[]],GB:['United Kingdom','GBP',[]],CA:['Canada','CAD',[]],AU:['Australia','AUD',[]],
-   AE:['United Arab Emirates','AED',[]],SA:['Saudi Arabia','SAR',[]],MY:['Malaysia','MYR',[]],SG:['Singapore','SGD',[]],
-   ID:['Indonesia','IDR',[]],TH:['Thailand','THB',[]],PH:['Philippines','PHP',[]],RU:['Russia','RUB',[]]
-  };
-  const methodList=document.createElement('div');
-  methodList.id='countryPaymentMethods';
-  methodList.className='payment-grid';
-  countryInfo.insertAdjacentElement('afterend',methodList);
-  function updatePaymentCountry(){
-   const item=countryData[countrySelect.value]||countryData.BD;
-   const known=item[2];
-   countryInfo.textContent=item[0]+' · '+item[1]+' — '+(known.length
-    ? (window.takiyaLang==='bn'?'সম্ভাব্য সেবার নাম দেখানো হয়েছে; আপনার ব্যবসার জন্য যোগ্যতা, অনুমোদন ও API এখনো যাচাই হয়নি।':'Potential provider names only; merchant eligibility, approval and API access are not yet verified.')
-    : (window.takiyaLang==='bn'?'এই দেশের উপযুক্ত মার্চেন্ট পেমেন্ট সেবা যাচাই চলছে।':'Suitable merchant payment providers for this country are still being verified.'));
-   methodList.replaceChildren();
-   if(known.length){
-    known.forEach(name=>{
-     const card=document.createElement('article');card.className='payment-method';
-     const heading=document.createElement('h3');heading.textContent=name;
-     const status=document.createElement('p');status.className='payment-note';
-     status.textContent=window.takiyaLang==='bn'?'এটি সম্ভাব্য সেবা; আপনার ব্যবসার জন্য অনুমোদন ও API যাচাই না হওয়া পর্যন্ত ব্যবহার করা যাবে না।':'Potential option only; not usable until approved and verified for your merchant account.';
-     const button=document.createElement('button');button.type='button';button.disabled=true;
-     button.textContent=window.takiyaLang==='bn'?'এখনো চালু হয়নি':'Not connected yet';
-     card.append(heading,status,button);methodList.append(card);
-    });
-   } else {
-    const pending=document.createElement('p');pending.className='payment-note';
-    pending.textContent=window.takiyaLang==='bn'?'যাচাই শেষ হলে এখানে অনুমোদিত পেমেন্ট সেবাগুলো দেখানো হবে।':'Approved payment providers will appear here after verification.';
-    methodList.append(pending);
-   }
-   const grid=document.querySelector('#payments > .payment-grid');
-   if(grid)grid.classList.add('hidden');
-  }
-  countrySelect.addEventListener('change',updatePaymentCountry);
-  document.addEventListener('takiya-language-changed',updatePaymentCountry);
-  updatePaymentCountry();
- }
 
 </script>
 
