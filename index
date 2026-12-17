@@ -356,7 +356,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
   if(enToBn.has(key))key=enToBn.get(key);
   if(lang==='bn')return bnToEn.has(key)?key:(bnToEn.has(value)?value:value);
   if(bnToEn.has(key))key=bnToEn.get(key);
-  return mapByLang[lang]?.[key]||value;
+  return mapByLang[lang]?.[key]||key;
  };
  function applyLanguage(lang){
   if(!languages.includes(lang))lang='en';
