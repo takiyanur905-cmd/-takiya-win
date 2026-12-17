@@ -114,6 +114,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
 .recent-scores li:last-child{border-bottom:0}
 .recent-scores time{color:#9caec5;font-size:12px}
 
+.word-game{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}.word-letters{font-size:clamp(25px,5vw,36px);font-weight:800;letter-spacing:.18em;color:#20d9a0;margin:16px 0;overflow-wrap:anywhere}.word-game .word-hint{color:#b8c6d9;line-height:1.5}.word-game input{max-width:420px;display:block;margin:12px auto}.word-game #wordFeedback{min-height:24px;color:#20d9a0;font-weight:700}.word-game .word-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#b8c6d9}
 @media(max-width:600px){header{padding:14px 12px}.language-bar{justify-content:center}nav{gap:4px;padding:9px 5px}nav a{padding:8px;font-size:13px}main{padding:16px 10px}.panel{padding:18px 13px}#home{padding:30px 16px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-card{padding:13px;min-height:145px}}
 
 </style>
@@ -151,7 +152,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
 <div class="section-heading"><h2 data-en="Explore Takiya Win" data-bn="Takiya Win ঘুরে দেখুন">Explore Takiya Win</h2><span class="small" data-en="A growing collection of skill-based entertainment" data-bn="দক্ষতাভিত্তিক বিনোদনের ক্রমবর্ধমান সংগ্রহ">A growing collection of skill-based entertainment</span></div>
 <div class="catalog-grid">
  <article class="catalog-card"><h3 data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</h3><p data-en="Try the available Quick Math challenge and sharpen your thinking." data-bn="দ্রুত গণিত গেম খেলুন এবং চিন্তাশক্তি বাড়ান।">Try the available Quick Math challenge and sharpen your thinking.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span></article>
- <article class="catalog-card"><h3 data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</h3><p data-en="Language and vocabulary games are planned for a future update." data-bn="ভাষা ও শব্দভান্ডারের গেম পরবর্তী আপডেটে আসবে।">Language and vocabulary games are planned for a future update.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
+ <article class="catalog-card"><h3 data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</h3><p data-en="Unscramble letters, use a clue and build your vocabulary." data-bn="এলোমেলো অক্ষর সাজান, ইঙ্গিত ব্যবহার করুন এবং শব্দভান্ডার বাড়ান।">Unscramble letters, use a clue and build your vocabulary.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span></article>
  <article class="catalog-card"><h3 data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</h3><p data-en="Puzzle experiences are being prepared for the game library." data-bn="গেম লাইব্রেরির জন্য ধাঁধার গেম তৈরি করা হবে।">Puzzle experiences are being prepared for the game library.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
  <article class="catalog-card"><h3 data-en="📚 Learning Games" data-bn="📚 শেখার গেম">📚 Learning Games</h3><p data-en="Simple learning activities will be added in later releases." data-bn="পরবর্তী সংস্করণে সহজ শেখার কার্যক্রম যোগ হবে।">Simple learning activities will be added in later releases.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
 </div>
@@ -283,6 +284,17 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
 <p><span data-en="Your score:" data-bn="আপনার স্কোর:">Your score:</span> <span id="score">0</span></p>
 
 </div>
+<div class="word-game" id="wordGame">
+ <h3 data-en="🔤 Word Scramble" data-bn="🔤 শব্দ সাজান">🔤 Word Scramble</h3>
+ <p class="word-hint" id="wordHint">Unscramble the letters to make a word.</p>
+ <div class="word-letters" id="scrambledWord" aria-live="polite">—</div>
+ <input id="wordAnswer" type="text" autocomplete="off" autocapitalize="none" placeholder="Type the correct word" aria-label="Your word answer">
+ <button id="checkWordBtn" type="button">Check Answer</button>
+ <button id="wordHintBtn" type="button">Show Hint</button>
+ <button id="nextWordBtn" type="button">Next Word</button>
+ <p id="wordFeedback" aria-live="polite"></p>
+ <div class="word-meta"><span><span id="wordScoreLabel">Score:</span> <strong id="wordScore">0</strong></span><span><span id="wordRoundLabel">Round:</span> <strong id="wordRound">1</strong>/10</span></div>
+</div>
 </section>
 
 <!-- ABOUT -->
@@ -375,7 +387,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
  }
  let saved='en';try{saved=localStorage.getItem('takiya-language')||'en';}catch(e){}
  if(!languages.includes(saved))saved='en';
- select.value=saved;applyLanguage(saved);select.addEventListener('change',()=>applyLanguage(select.value));
+ select.value=saved;applyLanguage(saved);select.addEventListener('change',()=>{applyLanguage(select.value);document.dispatchEvent(new Event('takiya-language-changed'));});
 })();;
  const countrySelect=document.getElementById('paymentCountry');
  const countryInfo=document.getElementById('paymentCountryInfo');
@@ -423,6 +435,66 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
   updatePaymentCountry();
  }
 
+</script>
+
+<script>
+(function(){
+ const words=[
+  {word:'planet',hint:'A large object that moves around a star.'},
+  {word:'garden',hint:'A place where flowers or vegetables grow.'},
+  {word:'bridge',hint:'A structure built over a river or road.'},
+  {word:'pencil',hint:'A tool used for writing or drawing.'},
+  {word:'window',hint:'An opening in a wall that lets in light.'},
+  {word:'orange',hint:'A citrus fruit and also a colour.'},
+  {word:'school',hint:'A place where students learn.'},
+  {word:'puzzle',hint:'A game that tests your thinking.'},
+  {word:'forest',hint:'A large area covered with trees.'},
+  {word:'rocket',hint:'A vehicle designed to travel into space.'}
+ ];
+ const $=id=>document.getElementById(id);
+ let order=[],index=0,score=0,answered=false;
+ const bn=()=>window.takiyaLang==='bn';
+ const labels={
+  en:{instruction:'Unscramble the letters to make a word.',placeholder:'Type the correct word',check:'Check Answer',hint:'Show Hint',next:'Next Word',score:'Score:',round:'Round:',correct:'Correct! Well done.',wrong:'Not quite. Try again.',answer:'The answer was: ',finished:'You completed all 10 words! Final score: '},
+  bn:{instruction:'অক্ষরগুলো সাজিয়ে সঠিক শব্দটি তৈরি করুন।',placeholder:'সঠিক শব্দ লিখুন',check:'উত্তর যাচাই',hint:'ইঙ্গিত দেখুন',next:'পরের শব্দ',score:'স্কোর:',round:'পর্ব:',correct:'সঠিক! খুব ভালো করেছেন।',wrong:'এখনো সঠিক হয়নি। আবার চেষ্টা করুন।',answer:'সঠিক উত্তর ছিল: ',finished:'১০টি শব্দ শেষ করেছেন! মোট স্কোর: '}
+ };
+ const t=key=>labels[bn()?'bn':'en'][key];
+ function shuffle(word){
+  const chars=word.split('');
+  for(let i=chars.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chars[i],chars[j]]=[chars[j],chars[i]];}
+  if(chars.join('')===word)chars.push(chars.shift());
+  return chars.join(' ').toUpperCase();
+ }
+ function updateLabels(){
+  $('wordHint').textContent=t('instruction');$('wordAnswer').placeholder=t('placeholder');
+  $('checkWordBtn').textContent=t('check');$('wordHintBtn').textContent=t('hint');$('nextWordBtn').textContent=t('next');
+  $('wordScoreLabel').textContent=t('score');$('wordRoundLabel').textContent=t('round');
+ }
+ function render(){
+  if(index>=order.length){$('scrambledWord').textContent='✓';$('wordHint').textContent=t('finished')+score+'/10';$('wordAnswer').disabled=true;$('checkWordBtn').disabled=true;$('wordHintBtn').disabled=true;$('nextWordBtn').disabled=true;$('wordFeedback').textContent='';return;}
+  $('scrambledWord').textContent=shuffle(words[order[index]].word);
+  $('wordHint').textContent=t('instruction');$('wordAnswer').value='';$('wordAnswer').disabled=false;
+  $('checkWordBtn').disabled=false;$('wordHintBtn').disabled=false;$('nextWordBtn').disabled=false;
+  $('wordFeedback').textContent='';$('wordScore').textContent=score;$('wordRound').textContent=index+1;answered=false;
+ }
+ function start(){order=words.map((_,i)=>i).sort(()=>Math.random()-.5);index=0;score=0;updateLabels();render();}
+ $('checkWordBtn').addEventListener('click',()=>{
+  if(answered||index>=order.length)return;
+  const answer=$('wordAnswer').value.trim().toLowerCase();
+  if(!answer){$('wordFeedback').textContent=bn()?'প্রথমে একটি উত্তর লিখুন।':'Please type an answer first.';return;}
+  if(answer===words[order[index]].word){score++;answered=true;$('wordFeedback').textContent=t('correct');$('wordScore').textContent=score;$('checkWordBtn').disabled=true;}
+  else $('wordFeedback').textContent=t('wrong');
+ });
+ $('wordHintBtn').addEventListener('click',()=>{if(index<order.length)$('wordHint').textContent=words[order[index]].hint;});
+ $('nextWordBtn').addEventListener('click',()=>{
+  if(index>=order.length)return;
+  if(!answered)$('wordFeedback').textContent=t('answer')+words[order[index]].word;
+  index++;render();
+ });
+ $('wordAnswer').addEventListener('keydown',event=>{if(event.key==='Enter')$('checkWordBtn').click();});
+ document.addEventListener('takiya-language-changed',updateLabels);
+ start();
+})();
 </script>
 
 <script type="module">
