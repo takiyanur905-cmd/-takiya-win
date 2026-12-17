@@ -206,7 +206,7 @@ create or replace function public.spend_coins(
 language plpgsql
 security definer
 set search_path = public
-as $
+as $$
 declare
   v_balance bigint;
   v_existing public.coin_transactions%rowtype;
@@ -223,6 +223,17 @@ begin
     raise exception 'transaction reference is required';
   end if;
 
+  -- Lock the wallet before checking the reference. Concurrent spends for the
+  -- same wallet now serialize, so a retry sees the first transaction.
+  select balance into v_balance
+  from public.coin_wallets
+  where user_id = p_user_id
+  for update;
+
+  if not found then
+    raise exception 'coin wallet not found';
+  end if;
+
   select * into v_existing
   from public.coin_transactions
   where reference = p_reference;
@@ -234,15 +245,6 @@ begin
       return v_existing.balance_after;
     end if;
     raise exception 'transaction reference already used';
-  end if;
-
-  select balance into v_balance
-  from public.coin_wallets
-  where user_id = p_user_id
-  for update;
-
-  if not found then
-    raise exception 'coin wallet not found';
   end if;
 
   if v_balance < p_coin_amount then
@@ -265,7 +267,7 @@ begin
 
   return v_balance;
 end;
-$;
+$$;
 
 revoke all on function public.spend_coins(uuid, bigint, text, jsonb) from public, anon, authenticated;
 grant execute on function public.spend_coins(uuid, bigint, text, jsonb) to service_role;
