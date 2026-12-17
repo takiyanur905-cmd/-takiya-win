@@ -479,12 +479,25 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  ];
  const $=id=>document.getElementById(id);
  let order=[],index=0,score=0,answered=false;
- const bn=()=>window.takiyaLang==='bn';
  const labels={
-  en:{instruction:'Unscramble the letters to make a word.',placeholder:'Type the correct word',check:'Check Answer',hint:'Show Hint',next:'Next Word',score:'Score:',round:'Round:',correct:'Correct! Well done.',wrong:'Not quite. Try again.',answer:'The answer was: ',finished:'You completed all 10 words! Final score: '},
-  bn:{instruction:'অক্ষরগুলো সাজিয়ে সঠিক শব্দটি তৈরি করুন।',placeholder:'সঠিক শব্দ লিখুন',check:'উত্তর যাচাই',hint:'ইঙ্গিত দেখুন',next:'পরের শব্দ',score:'স্কোর:',round:'পর্ব:',correct:'সঠিক! খুব ভালো করেছেন।',wrong:'এখনো সঠিক হয়নি। আবার চেষ্টা করুন।',answer:'সঠিক উত্তর ছিল: ',finished:'১০টি শব্দ শেষ করেছেন! মোট স্কোর: '}
+  en:{instruction:'Unscramble the letters to make a word.',placeholder:'Type the correct word',check:'Check Answer',hint:'Show Hint',next:'Next Word',score:'Score:',round:'Round:',correct:'Correct! Well done.',wrong:'Not quite. Try again.',answer:'The answer was: ',finished:'You completed all 10 words! Final score: ',empty:'Please type an answer first.'},
+  bn:{instruction:'অক্ষরগুলো সাজিয়ে সঠিক শব্দটি তৈরি করুন।',placeholder:'সঠিক শব্দ লিখুন',check:'উত্তর যাচাই',hint:'ইঙ্গিত দেখুন',next:'পরের শব্দ',score:'স্কোর:',round:'পর্ব:',correct:'সঠিক! খুব ভালো করেছেন।',wrong:'এখনো সঠিক হয়নি। আবার চেষ্টা করুন।',answer:'সঠিক উত্তর ছিল: ',finished:'১০টি শব্দ শেষ করেছেন! মোট স্কোর: ',empty:'প্রথমে একটি উত্তর লিখুন।'},
+  hi:{instruction:'अक्षरों को सही क्रम में लगाकर शब्द बनाएँ।',placeholder:'सही शब्द लिखें',check:'उत्तर जाँचें',hint:'संकेत दिखाएँ',next:'अगला शब्द',score:'स्कोर:',round:'राउंड:',correct:'सही! बहुत अच्छा।',wrong:'अभी सही नहीं है। फिर कोशिश करें।',answer:'सही उत्तर था: ',finished:'आपने सभी 10 शब्द पूरे किए! अंतिम स्कोर: ',empty:'पहले अपना उत्तर लिखें।'},
+  ur:{instruction:'حروف کو ترتیب دے کر درست لفظ بنائیں۔',placeholder:'درست لفظ لکھیں',check:'جواب چیک کریں',hint:'اشارہ دکھائیں',next:'اگلا لفظ',score:'اسکور:',round:'مرحلہ:',correct:'درست! بہت خوب۔',wrong:'ابھی درست نہیں۔ دوبارہ کوشش کریں۔',answer:'درست جواب تھا: ',finished:'آپ نے تمام 10 الفاظ مکمل کر لیے! آخری اسکور: ',empty:'پہلے اپنا جواب لکھیں۔'},
+  ne:{instruction:'अक्षरहरू मिलाएर सही शब्द बनाउनुहोस्।',placeholder:'सही शब्द लेख्नुहोस्',check:'उत्तर जाँच्नुहोस्',hint:'संकेत देखाउनुहोस्',next:'अर्को शब्द',score:'स्कोर:',round:'चरण:',correct:'सही! राम्रो गर्नुभयो।',wrong:'अझै सही भएन। फेरि प्रयास गर्नुहोस्।',answer:'सही उत्तर थियो: ',finished:'तपाईंले सबै १० शब्द पूरा गर्नुभयो! अन्तिम स्कोर: ',empty:'पहिले उत्तर लेख्नुहोस्।'},
+  si:{instruction:'අකුරු නිවැරදිව සකසා වචනයක් සාදන්න.',placeholder:'නිවැරදි වචනය ලියන්න',check:'පිළිතුර පරීක්ෂා කරන්න',hint:'ඉඟිය පෙන්වන්න',next:'ඊළඟ වචනය',score:'ලකුණු:',round:'වටය:',correct:'නිවැරදියි! හොඳයි.',wrong:'තවම නිවැරදි නැහැ. නැවත උත්සාහ කරන්න.',answer:'නිවැරදි පිළිතුර: ',finished:'ඔබ වචන 10ම සම්පූර්ණ කළා! අවසන් ලකුණු: ',empty:'පළමුව පිළිතුරක් ලියන්න.'},
+  ar:{instruction:'رتّب الحروف لتكوين كلمة صحيحة.',placeholder:'اكتب الكلمة الصحيحة',check:'تحقق من الإجابة',hint:'عرض التلميح',next:'الكلمة التالية',score:'النتيجة:',round:'الجولة:',correct:'صحيح! أحسنت.',wrong:'ليس صحيحًا بعد. حاول مرة أخرى.',answer:'كانت الإجابة: ',finished:'أكملت الكلمات العشر! النتيجة النهائية: ',empty:'اكتب إجابة أولاً.'},
+  fr:{instruction:'Remettez les lettres dans l’ordre pour former un mot.',placeholder:'Saisissez le bon mot',check:'Vérifier la réponse',hint:'Afficher l’indice',next:'Mot suivant',score:'Score :',round:'Manche :',correct:'Correct ! Bravo.',wrong:'Pas encore. Réessayez.',answer:'La réponse était : ',finished:'Vous avez terminé les 10 mots ! Score final : ',empty:'Saisissez d’abord une réponse.'},
+  es:{instruction:'Ordena las letras para formar una palabra.',placeholder:'Escribe la palabra correcta',check:'Comprobar respuesta',hint:'Mostrar pista',next:'Siguiente palabra',score:'Puntuación:',round:'Ronda:',correct:'¡Correcto! Muy bien.',wrong:'Todavía no. Inténtalo de nuevo.',answer:'La respuesta era: ',finished:'¡Completaste las 10 palabras! Puntuación final: ',empty:'Escribe una respuesta primero.'},
+  pt:{instruction:'Organize as letras para formar uma palavra.',placeholder:'Digite a palavra correta',check:'Verificar resposta',hint:'Mostrar dica',next:'Próxima palavra',score:'Pontuação:',round:'Rodada:',correct:'Correto! Muito bem.',wrong:'Ainda não. Tente novamente.',answer:'A resposta era: ',finished:'Você concluiu as 10 palavras! Pontuação final: ',empty:'Digite uma resposta primeiro.'},
+  ru:{instruction:'Расставьте буквы, чтобы составить слово.',placeholder:'Введите правильное слово',check:'Проверить ответ',hint:'Показать подсказку',next:'Следующее слово',score:'Счёт:',round:'Раунд:',correct:'Верно! Отлично.',wrong:'Пока неверно. Попробуйте ещё раз.',answer:'Правильный ответ: ',finished:'Вы прошли все 10 слов! Итоговый счёт: ',empty:'Сначала введите ответ.'},
+  ms:{instruction:'Susun huruf untuk membentuk perkataan.',placeholder:'Taip perkataan yang betul',check:'Semak Jawapan',hint:'Tunjukkan Petunjuk',next:'Perkataan Seterusnya',score:'Skor:',round:'Pusingan:',correct:'Betul! Syabas.',wrong:'Belum tepat. Cuba lagi.',answer:'Jawapannya ialah: ',finished:'Anda telah melengkapkan semua 10 perkataan! Skor akhir: ',empty:'Sila taip jawapan dahulu.'},
+  id:{instruction:'Susun huruf menjadi sebuah kata.',placeholder:'Ketik kata yang benar',check:'Periksa Jawaban',hint:'Tampilkan Petunjuk',next:'Kata Berikutnya',score:'Skor:',round:'Babak:',correct:'Benar! Bagus sekali.',wrong:'Belum tepat. Coba lagi.',answer:'Jawabannya adalah: ',finished:'Anda menyelesaikan semua 10 kata! Skor akhir: ',empty:'Masukkan jawaban terlebih dahulu.'},
+  th:{instruction:'เรียงตัวอักษรให้เป็นคำที่ถูกต้อง',placeholder:'พิมพ์คำที่ถูกต้อง',check:'ตรวจคำตอบ',hint:'แสดงคำใบ้',next:'คำถัดไป',score:'คะแนน:',round:'รอบ:',correct:'ถูกต้อง! เก่งมาก',wrong:'ยังไม่ถูกต้อง ลองอีกครั้ง',answer:'คำตอบคือ: ',finished:'คุณทำครบทั้ง 10 คำแล้ว! คะแนนสุดท้าย: ',empty:'กรุณาพิมพ์คำตอบก่อน'},
+  fil:{instruction:'Ayusin ang mga titik upang makabuo ng salita.',placeholder:'I-type ang tamang salita',check:'Suriin ang Sagot',hint:'Ipakita ang Pahiwatig',next:'Susunod na Salita',score:'Iskor:',round:'Round:',correct:'Tama! Mahusay.',wrong:'Hindi pa tama. Subukan muli.',answer:'Ang sagot ay: ',finished:'Natapos mo ang lahat ng 10 salita! Panghuling iskor: ',empty:'Mag-type muna ng sagot.'},
+  zh:{instruction:'重新排列字母，组成正确的单词。',placeholder:'输入正确的单词',check:'检查答案',hint:'显示提示',next:'下一个单词',score:'得分：',round:'回合：',correct:'正确！做得好。',wrong:'还不正确，请再试一次。',answer:'正确答案是：',finished:'你已完成全部10个单词！最终得分：',empty:'请先输入答案。'}
  };
- const t=key=>labels[bn()?'bn':'en'][key];
+ const t=key=>(labels[window.takiyaLang]||labels.en)[key]||labels.en[key];
  function shuffle(word){
   const chars=word.split('');
   for(let i=chars.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[chars[i],chars[j]]=[chars[j],chars[i]];}
@@ -507,7 +520,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  $('checkWordBtn').addEventListener('click',()=>{
   if(answered||index>=order.length)return;
   const answer=$('wordAnswer').value.trim().toLowerCase();
-  if(!answer){$('wordFeedback').textContent=bn()?'প্রথমে একটি উত্তর লিখুন।':'Please type an answer first.';return;}
+  if(!answer){$('wordFeedback').textContent=t('empty');return;}
   if(answer===words[order[index]].word){score++;answered=true;$('wordFeedback').textContent=t('correct');$('wordScore').textContent=score;$('checkWordBtn').disabled=true;}
   else $('wordFeedback').textContent=t('wrong');
  });
