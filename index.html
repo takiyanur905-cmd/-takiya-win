@@ -4,41 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Takiya Win</title>
+<meta name="theme-color" content="#080e1c">
+<title>Takiya Win | Play • Learn • Enjoy</title>
+
 <style>
+:root {
+  --bg:#080e1c;
+  --panel:#14233b;
+  --panel2:#192c48;
+  --green:#18e0a0;
+  --blue:#00b8ff;
+  --gold:#ffc857;
+  --white:#f4f7ff;
+  --muted:#9aabc4;
+  --border:rgba(255,255,255,.1);
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white}
-header{background:#17243a;padding:20px;text-align:center;border-bottom:2px solid #20d9a0}
-header h1{color:#20d9a0;margin:5px}
-nav{display:flex;justify-content:center;gap:15px;padding:15px;background:#1d2c43;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-main{max-width:950px;margin:auto;padding:18px 12px}
-.panel{background:#1d2c43;padding:22px;border-radius:15px;margin-bottom:18px;text-align:center}
-button,.btn{background:#20d9a0;color:#101827;border:0;border-radius:8px;padding:12px 17px;font-weight:bold;font-size:15px;cursor:pointer;margin:5px}
-button:disabled{opacity:.5}
-input,select{width:100%;padding:12px;margin:8px 0;border:0;border-radius:7px;font-size:16px}
-label{display:block;text-align:left}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--white);
+  background:
+  radial-gradient(ellipse at 15% 0%,#153451 0%,transparent 35%),
+  radial-gradient(ellipse at 90% 25%,#182849 0%,transparent 35%),
+  var(--bg);
+  min-height:100vh;
+}
+
+header{
+  text-align:center;
+  padding:30px 15px;
+  background:linear-gradient(135deg,#10243d,#10182b 55%,#12364a);
+  border-bottom:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+
+header:before{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:rgba(24,224,160,.15);
+  filter:blur(65px);
+  top:-120px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+header h1{
+  position:relative;
+  margin:0;
+  font-size:clamp(32px,7vw,50px);
+  font-weight:900;
+  letter-spacing:3px;
+  background:linear-gradient(90deg,#fff,#18e0a0,#00b8ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+header p{
+  position:relative;
+  color:#b7c9dc;
+  margin:10px 0 0;
+  letter-spacing:1px;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 10px;
+  background:rgba(9,17,31,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+nav::-webkit-scrollbar{display:none}
+
+nav a{
+  color:#b8c8dc;
+  text-decoration:none;
+  padding:10px 14px;
+  border:1px solid transparent;
+  border-radius:30px;
+  white-space:nowrap;
+  font-size:13px;
+  font-weight:bold;
+  transition:.25s;
+}
+
+nav a:hover{
+  color:var(--green);
+  background:rgba(24,224,160,.09);
+  border-color:rgba(24,224,160,.3);
+}
+
+main{
+  width:min(1150px,94%);
+  margin:25px auto;
+}
+
+section{
+  margin-bottom:24px;
+  scroll-margin-top:85px;
+}
+
+.panel{
+  background:linear-gradient(145deg,rgba(23,43,69,.96),rgba(14,27,46,.97));
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:24px;
+  margin-bottom:22px;
+  text-align:center;
+  box-shadow:0 12px 35px rgba(0,0,0,.22);
+}
+
+.panel h2{
+  color:#fff;
+  margin-top:0;
+  font-size:24px;
+}
+
+.panel h3{color:var(--green)}
+
+#home{
+  min-height:260px;
+  padding:42px 30px;
+  background:
+  radial-gradient(circle at 85% 20%,rgba(0,184,255,.22),transparent 30%),
+  linear-gradient(125deg,#12314b,#14213c 55%,#102e36);
+  border:1px solid rgba(24,224,160,.2);
+}
+
+#home h2{
+  font-size:clamp(28px,5vw,43px);
+  line-height:1.25;
+}
+
+#home p{
+  color:#bdcde0;
+  line-height:1.8;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.card,.stat{
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  padding:20px;
+  border-radius:17px;
+  border:1px solid var(--border);
+  transition:.25s;
+  min-width:0;
+}
+
+.card:hover,.stat:hover{
+  transform:translateY(-3px);
+  border-color:rgba(24,224,160,.35);
+  box-shadow:0 12px 25px rgba(0,0,0,.2);
+}
+
+.card{text-align:left;margin:12px 0}
+
+.card h3{
+  color:var(--green);
+  margin-top:3px;
+}
+
+.stat{text-align:center}
+
+.stat strong{
+  display:block;
+  color:var(--green);
+  font-size:27px;
+}
+
+.stat h2{
+  color:var(--green);
+  margin:8px 0;
+}
+
+.game-icon{font-size:35px}
+
+button,.btn{
+  border:0;
+  border-radius:12px;
+  padding:13px 20px;
+  color:#06251d;
+  background:linear-gradient(110deg,#18e0a0,#00c9c0);
+  font-weight:800;
+  font-size:14px;
+  cursor:pointer;
+  transition:.2s;
+  margin:5px;
+  box-shadow:0 5px 18px rgba(24,224,160,.13);
+}
+
+button:hover,.btn:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+  box-shadow:0 7px 23px rgba(24,224,160,.25);
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.secondary{
+  background:#344b68;
+  color:white;
+}
+
+.linkbtn{
+  background:transparent;
+  color:var(--green);
+  text-decoration:underline;
+  box-shadow:none;
+}
+
+.google{
+  background:white;
+  color:#222;
+  width:100%;
+  max-width:320px;
+}
+
+input,select{
+  display:block;
+  width:100%;
+  padding:13px 14px;
+  margin:10px 0 15px;
+  color:white;
+  background:#0b1729;
+  border:1px solid #30445e;
+  border-radius:11px;
+  outline:none;
+  font-size:15px;
+  transition:.2s;
+}
+
+input:focus,select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(24,224,160,.1);
+}
+
+input::placeholder{color:#7588a2}
+
+select option{
+  background:#14233b;
+  color:white;
+}
+
+label{
+  display:block;
+  text-align:left;
+  color:#c4d2e4;
+  font-size:13px;
+  font-weight:700;
+}
+
 .hidden{display:none!important}
-.muted{color:#b8c6d9}
-.status{color:#20d9a0;overflow-wrap:anywhere}
-.secondary{background:#344b68;color:white}
-.linkbtn{background:transparent;color:#20d9a0;text-decoration:underline}
-.google{background:white;color:#222;width:100%;max-width:320px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{background:#263b58;border:1px solid #3a5575;padding:17px;border-radius:12px}
-.stat h2{color:#20d9a0;margin:5px}
-.card{background:#263b58;padding:17px;border-radius:12px;margin:10px 0;text-align:left}
-.card h3{color:#20d9a0;margin-top:3px}
-hr{border:0;border-top:1px solid #49617e;margin:20px 0}
-li{margin:10px 0;overflow-wrap:anywhere}
-footer{text-align:center;padding:20px;color:#9caec5}
-.game-icon{font-size:30px}
+.muted{color:var(--muted)}
+
+.status{
+  color:var(--green);
+  overflow-wrap:anywhere;
+  line-height:1.6;
+}
+
+hr{
+  border:0;
+  border-top:1px solid #344b68;
+  margin:22px 0;
+}
+
+li{
+  margin:10px 0;
+  overflow-wrap:anywhere;
+  color:#c0cee0;
+  text-align:left;
+  line-height:1.6;
+}
+
+a{color:var(--green)}
+
 #myPayments{text-align:left}
-@media(max-width:480px){.grid{grid-template-columns:1fr}nav{gap:10px}.panel{padding:16px}}
+#scoreHistory,#coinHistory{text-align:left}
+
+#payments{
+  border-color:rgba(0,184,255,.2);
+}
+
+#wallet{
+  border-color:rgba(24,224,160,.2);
+}
+
+#leaderboard ol{
+  padding-left:25px;
+}
+
+#leaderboard li{
+  padding:10px;
+  border-bottom:1px solid var(--border);
+}
+
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:#8498b2;
+  background:#091322;
+  border-top:1px solid var(--border);
+  font-size:13px;
+  line-height:1.8;
+}
+
+@media(max-width:700px){
+  header{padding:24px 12px}
+  nav{justify-content:flex-start}
+  main{width:94%;margin:17px auto}
+  .panel{padding:18px;border-radius:17px}
+  .grid{grid-template-columns:1fr;gap:13px}
+  #home{padding:27px 20px;min-height:220px}
+  #home h2{font-size:29px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -190,7 +504,7 @@ footer{text-align:center;padding:20px;color:#9caec5}
 </section>
 
 <!-- WALLET -->
-<section class="panel" id="wallet">
+<section class="panel hidden" id="wallet">
 <h2>👛 Demo Coin Wallet</h2>
 <div class="stat">
 <p>আপনার Demo Coin</p>
@@ -288,6 +602,7 @@ if(!user){
 showArea("authForms");
 $("dashboard").classList.add("hidden");
 $("wallet").classList.add("hidden");
+$("myPayments").textContent="লগইন করুন।";
 return;
 }
 
@@ -460,6 +775,8 @@ history.replaceChildren();
 if(sError){
 history.textContent="স্কোর লোড হয়নি।";
 }else if(!scores?.length){
+$("bestScore").textContent="0";
+$("totalRecords").textContent="0";
 history.textContent="এখনো কোনো স্কোর নেই।";
 }else{
 $("bestScore").textContent=Math.max(...scores.map(x=>Number(x.score)||0));
@@ -508,7 +825,7 @@ return;
 
 data.forEach(x=>{
 const li=document.createElement("li");
-li.textContent="+"+x.amount+" কয়েন — "+x.reason+
+li.textContent=(Number(x.amount)>0?"+":"")+x.amount+" কয়েন — "+x.reason+
 " — "+new Date(x.created_at).toLocaleString("bn-BD");
 list.append(li);
 });
