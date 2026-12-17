@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 
 
-<nav>
+<nav aria-label="Main navigation">
 <a href="#home" data-en="Home" data-bn="হোম">Home</a>
 <a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a>
 <a href="#games" data-en="Games" data-bn="গেম">Games</a>
@@ -175,11 +175,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <h3 data-en="Create a new account" data-bn="নতুন অ্যাকাউন্ট খুলুন">Create a new account</h3>
 
-<input id="username" placeholder="Your name" data-en-placeholder="Your name" data-bn-placeholder="আপনার নাম">
+<input id="username" type="text" autocomplete="name" aria-label="Your name" placeholder="Your name" data-en-placeholder="Your name" data-bn-placeholder="আপনার নাম">
 
-<input id="email" type="email" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
+<input id="email" type="email" autocomplete="email" aria-label="Email address" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
 
-<input id="password" type="password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
+<input id="password" type="password" autocomplete="new-password" aria-label="Create password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
 
 <button id="signupBtn" data-en="Sign Up" data-bn="অ্যাকাউন্ট খুলুন">Sign Up</button>
 
@@ -187,9 +187,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <h3 data-en="Log in to your account" data-bn="আগের অ্যাকাউন্টে লগইন">Log in to your account</h3>
 
-<input id="loginEmail" type="email" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
+<input id="loginEmail" type="email" autocomplete="username" aria-label="Login email address" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
 
-<input id="loginPassword" type="password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
+<input id="loginPassword" type="password" autocomplete="current-password" aria-label="Login password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
 
 <button id="loginBtn" data-en="Log In" data-bn="লগইন">Log In</button>
 
@@ -210,7 +210,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <h3 data-en="Reset your password" data-bn="পাসওয়ার্ড রিসেট করুন">Reset your password</h3>
 <p data-en="Enter your email. We will send you a reset link." data-bn="আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।">Enter your email. We will send you a reset link.</p>
 
-<input id="forgotEmail" type="email" placeholder="Your email" data-en-placeholder="Your email" data-bn-placeholder="আপনার ইমেইল">
+<input id="forgotEmail" type="email" autocomplete="email" aria-label="Password reset email address" placeholder="Your email" data-en-placeholder="Your email" data-bn-placeholder="আপনার ইমেইল">
 
 <button id="sendResetBtn" data-en="Send Reset Link" data-bn="রিসেট লিংক পাঠান">Send Reset Link</button>
 
@@ -224,9 +224,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <h3 data-en="Set a new password" data-bn="নতুন পাসওয়ার্ড সেট করুন">Set a new password</h3>
 
-<input id="newPassword" type="password" placeholder="New password" data-en-placeholder="New password" data-bn-placeholder="নতুন পাসওয়ার্ড">
+<input id="newPassword" type="password" autocomplete="new-password" aria-label="New password" placeholder="New password" data-en-placeholder="New password" data-bn-placeholder="নতুন পাসওয়ার্ড">
 
-<input id="confirmPassword" type="password" placeholder="Confirm password" data-en-placeholder="Confirm password" data-bn-placeholder="আবার পাসওয়ার্ড লিখুন">
+<input id="confirmPassword" type="password" autocomplete="new-password" aria-label="Confirm new password" placeholder="Confirm password" data-en-placeholder="Confirm password" data-bn-placeholder="আবার পাসওয়ার্ড লিখুন">
 
 <button id="updatePasswordBtn" data-en="Update Password" data-bn="পাসওয়ার্ড আপডেট করুন">Update Password</button>
 
@@ -260,7 +260,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <div class="payment-method"><h3 data-en="Your Coin Wallet" data-bn="আপনার কয়েন ওয়ালেট">Your Coin Wallet</h3><p class="payment-note" data-en="Your verified coin balance will appear here after the secure wallet is connected." data-bn="নিরাপদ ওয়ালেট সংযুক্ত হলে আপনার যাচাইকৃত কয়েন ব্যালেন্স এখানে দেখা যাবে।">Your verified coin balance will appear here after the secure wallet is connected.</p><strong id="coinBalance">—</strong> <span data-en="coins" data-bn="কয়েন">coins</span></div>
 <p class="payment-note" data-en="Coins are virtual, non-transferable and cannot be withdrawn or exchanged for cash. They are only for eligible games and features. Purchase packages and prices will be shown after they are configured." data-bn="কয়েন ভার্চুয়াল; অন্যকে পাঠানো, টাকা তোলা বা নগদে বদলানো যাবে না। এগুলো শুধু অনুমোদিত গেম ও ফিচারে ব্যবহার করা যাবে। প্যাকেজ ও দাম নির্ধারণের পর এখানে দেখানো হবে।">Coins are virtual, non-transferable and cannot be withdrawn or exchanged for cash. They are only for eligible games and features. Purchase packages and prices will be shown after they are configured.</p>
 <label for="paymentCountry" data-en="Select your country" data-bn="আপনার দেশ নির্বাচন করুন">Select your country</label>
-<select id="paymentCountry" style="width:100%;padding:12px;border-radius:8px;margin:8px 0;font-size:16px">
+<select id="paymentCountry" aria-label="Select payment country" style="width:100%;padding:12px;border-radius:8px;margin:8px 0;font-size:16px">
 <option value="BD">Bangladesh</option><option value="IN">India</option><option value="PK">Pakistan</option><option value="NP">Nepal</option><option value="LK">Sri Lanka</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="AE">United Arab Emirates</option><option value="SA">Saudi Arabia</option><option value="MY">Malaysia</option><option value="SG">Singapore</option><option value="ID">Indonesia</option><option value="TH">Thailand</option><option value="PH">Philippines</option><option value="RU">Russia</option>
 </select>
 <p id="paymentCountryInfo" class="payment-note" aria-live="polite">Bangladesh · BDT — local provider integration is not connected.</p>
