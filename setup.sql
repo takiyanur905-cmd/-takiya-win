@@ -12,10 +12,11 @@ create table if not exists public.game_scores (
 alter table public.game_scores enable row level security;
 
 drop policy if exists "Anyone can read demo leaderboard" on public.game_scores;
-create policy "Anyone can read demo leaderboard"
+drop policy if exists "Users can read own demo scores" on public.game_scores;
+create policy "Users can read own demo scores"
 on public.game_scores for select
-to anon, authenticated
-using (true);
+to authenticated
+using (auth.uid() = user_id);
 
 drop policy if exists "Users can submit own demo scores" on public.game_scores;
 create policy "Users can submit own demo scores"
@@ -23,7 +24,8 @@ on public.game_scores for insert
 to authenticated
 with check (auth.uid() = user_id);
 
-grant select on public.game_scores to anon, authenticated;
+revoke select on public.game_scores from anon;
+grant select on public.game_scores to authenticated;
 grant insert on public.game_scores to authenticated;
 
  
