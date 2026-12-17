@@ -1,3 +1,4 @@
+
 const http = require("http");
 
 const PORT = process.env.PORT || 10000;
@@ -72,8 +73,14 @@ async function getDemoBalance(userId, token) {
 const server = http.createServer(async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Access-Control-Allow-Origin", FRONTEND_URL);
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type, Authorization"
+  );
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, OPTIONS"
+  );
   res.setHeader("Vary", "Origin");
 
   if (req.method === "OPTIONS") {
@@ -87,11 +94,7 @@ const server = http.createServer(async (req, res) => {
   ).pathname.replace(/\/+$/, "") || "/";
 
   try {
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-      throw new Error("Supabase Environment Variables সেট করা হয়নি");
-    }
-
-    // HEALTH CHECK
+    // HEALTH CHECK - Supabase ছাড়াও কাজ করবে
     if (pathname === "/health" && req.method === "GET") {
       return send(res, 200, {
         success: true,
@@ -99,10 +102,16 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    // Supabase configuration check
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      throw new Error(
+        "Supabase Environment Variables সেট করা হয়নি"
+      );
+    }
+
     // DEMO WALLET API
     if (pathname === "/api/demo-wallet" && req.method === "GET") {
       const { user, token } = await verifyUser(req);
-
       const balance = await getDemoBalance(user.id, token);
 
       return send(res, 200, {
