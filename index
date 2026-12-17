@@ -96,7 +96,7 @@ nav a:hover,nav a:focus{background:#30445f;color:#20d9a0}
 .catalog-card{background:#17243a;border:1px solid #344761;border-radius:12px;padding:18px;min-height:132px}
 .catalog-card h3{margin:0 0 8px;color:#20d9a0}
 .catalog-card p{margin:0;color:#b8c6d9;line-height:1.55;font-size:14px}
-.catalog-card .status{display:inline-block;margin-top:12px;color:#20d9a0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.catalog-card .status{display:inline-block;margin-top:12px;color:#20d9a0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.catalog-card button{display:block;margin:14px 0 0;padding:9px 13px;font-size:13px}
 #games{scroll-margin-top:82px}
 #games .game-board{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}
 #account,#payments,#about,#categories{scroll-margin-top:82px}
@@ -153,8 +153,8 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
 <section class="panel" id="categories">
 <div class="section-heading"><h2 data-en="Explore Takiya Win" data-bn="Takiya Win ঘুরে দেখুন">Explore Takiya Win</h2><span class="small" data-en="A growing collection of skill-based entertainment" data-bn="দক্ষতাভিত্তিক বিনোদনের ক্রমবর্ধমান সংগ্রহ">A growing collection of skill-based entertainment</span></div>
 <div class="catalog-grid">
- <article class="catalog-card"><h3 data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</h3><p data-en="Try the available Quick Math challenge and sharpen your thinking." data-bn="দ্রুত গণিত গেম খেলুন এবং চিন্তাশক্তি বাড়ান।">Try the available Quick Math challenge and sharpen your thinking.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span></article>
- <article class="catalog-card"><h3 data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</h3><p data-en="Unscramble letters, use a clue and build your vocabulary." data-bn="এলোমেলো অক্ষর সাজান, ইঙ্গিত ব্যবহার করুন এবং শব্দভান্ডার বাড়ান।">Unscramble letters, use a clue and build your vocabulary.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span></article>
+ <article class="catalog-card"><h3 data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</h3><p data-en="Try the available Quick Math challenge and sharpen your thinking." data-bn="দ্রুত গণিত গেম খেলুন এবং চিন্তাশক্তি বাড়ান।">Try the available Quick Math challenge and sharpen your thinking.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="math" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
+ <article class="catalog-card"><h3 data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</h3><p data-en="Unscramble letters, use a clue and build your vocabulary." data-bn="এলোমেলো অক্ষর সাজান, ইঙ্গিত ব্যবহার করুন এবং শব্দভান্ডার বাড়ান।">Unscramble letters, use a clue and build your vocabulary.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="word" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
  <article class="catalog-card"><h3 data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</h3><p data-en="Puzzle experiences are being prepared for the game library." data-bn="গেম লাইব্রেরির জন্য ধাঁধার গেম তৈরি করা হবে।">Puzzle experiences are being prepared for the game library.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
  <article class="catalog-card"><h3 data-en="📚 Learning Games" data-bn="📚 শেখার গেম">📚 Learning Games</h3><p data-en="Simple learning activities will be added in later releases." data-bn="পরবর্তী সংস্করণে সহজ শেখার কার্যক্রম যোগ হবে।">Simple learning activities will be added in later releases.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
 </div>
@@ -311,6 +311,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
  const entries=[...document.querySelectorAll('#games .game-entry')];
  const empty=document.getElementById('gameSearchStatus');
  if(!field||!category||!sort||!entries.length||!empty)return;
+ document.querySelectorAll('[data-browse-category]').forEach(button=>button.addEventListener('click',()=>{category.value=button.dataset.browseCategory;field.value='';filterGames();document.getElementById('games').scrollIntoView({behavior:'smooth'});}));
  function filterGames(){
   const query=field.value.trim().toLocaleLowerCase();
   const selected=category.value;
