@@ -193,3 +193,80 @@ $$;
 
 revoke all on function public.credit_coin_order(uuid, text) from public, anon, authenticated;
 grant execute on function public.credit_coin_order(uuid, text) to service_role;
+
+-- Atomically spend virtual coins on an eligible in-app feature.
+-- The trusted server supplies a unique reference to prevent duplicate charges.
+-- No user-to-user transfer or cash redemption is supported.
+create or replace function public.spend_coins(
+  p_user_id uuid,
+  p_coin_amount bigint,
+  p_reference text,
+  p_metadata jsonb default '{}'::jsonb
+) returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $
+declare
+  v_balance bigint;
+  v_existing public.coin_transactions%rowtype;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    raise exception 'not authorized';
+  end if;
+
+  if p_user_id is null or p_coin_amount is null or p_coin_amount <= 0 then
+    raise exception 'valid user and coin amount are required';
+  end if;
+
+  if p_reference is null or length(trim(p_reference)) = 0 then
+    raise exception 'transaction reference is required';
+  end if;
+
+  select * into v_existing
+  from public.coin_transactions
+  where reference = p_reference;
+
+  if found then
+    if v_existing.user_id = p_user_id
+       and v_existing.transaction_type = 'spend'
+       and v_existing.coin_amount = p_coin_amount then
+      return v_existing.balance_after;
+    end if;
+    raise exception 'transaction reference already used';
+  end if;
+
+  select balance into v_balance
+  from public.coin_wallets
+  where user_id = p_user_id
+  for update;
+
+  if not found then
+    raise exception 'coin wallet not found';
+  end if;
+
+  if v_balance < p_coin_amount then
+    raise exception 'insufficient coin balance';
+  end if;
+
+  update public.coin_wallets
+  set balance = balance - p_coin_amount,
+      updated_at = now()
+  where user_id = p_user_id
+  returning balance into v_balance;
+
+  insert into public.coin_transactions(
+    user_id, transaction_type, coin_amount, balance_after,
+    reference, metadata
+  ) values (
+    p_user_id, 'spend', p_coin_amount, v_balance,
+    p_reference, coalesce(p_metadata, '{}'::jsonb)
+  );
+
+  return v_balance;
+end;
+$;
+
+revoke all on function public.spend_coins(uuid, bigint, text, jsonb) from public, anon, authenticated;
+grant execute on function public.spend_coins(uuid, bigint, text, jsonb) to service_role;
+
