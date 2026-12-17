@@ -80,6 +80,7 @@ hr{margin:20px 0}
  max-width:320px;
 }
 
+.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}.payment-method{background:#17243a;border:1px solid #344761;border-radius:12px;padding:16px}.payment-method h3{margin-top:0;color:#20d9a0}.payment-actions{display:grid;gap:8px}.payment-actions button{width:100%;margin:0}.payment-actions button:disabled{background:#607086;color:#e5edf7;opacity:.8}.payment-note{color:#b8c6d9;font-size:14px;line-height:1.5}
 .language-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:900px;margin:0 auto 8px}.language-bar label{font-size:14px;color:#b8c6d9}.language-bar select{width:auto;min-width:112px;padding:9px;border-radius:8px;border:1px solid #20d9a0;background:#101827;color:#fff;font-size:14px}
 </style>
 </head>
@@ -100,6 +101,7 @@ hr{margin:20px 0}
 <a href="#games" data-en="Games" data-bn="গেম">Games</a>
 <a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
 <a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a>
+<a href="#payments" data-en="Payments" data-bn="পেমেন্ট">Payments</a>
 </nav>
 
 <main>
@@ -188,6 +190,30 @@ hr{margin:20px 0}
 
 <p id="authMessage" aria-live="polite"></p>
 
+</section>
+
+<!-- BUSINESS PAYMENT METHODS -->
+<section class="panel" id="payments">
+<h2 data-en="Business Payment Methods" data-bn="ব্যবসায়িক পেমেন্ট মেথড">Business Payment Methods</h2>
+<p data-en="Choose a supported provider and payment action." data-bn="একটি সমর্থিত সেবা এবং পেমেন্টের ধরন নির্বাচন করুন।">Choose a supported provider and payment action.</p>
+<p class="payment-note" data-en="Payment actions will be enabled only after the official business merchant API is approved and securely connected. No demo or real transaction is available yet. These options are for business payments, not game deposits or withdrawals." data-bn="অফিসিয়াল ব্যবসায়িক মার্চেন্ট API অনুমোদিত ও নিরাপদভাবে সংযুক্ত হওয়ার পরই পেমেন্ট চালু হবে। এখন কোনো ডেমো বা বাস্তব লেনদেন চালু নেই। এই অপশনগুলো ব্যবসায়িক পেমেন্টের জন্য, গেমে টাকা জমা বা তোলার জন্য নয়।">Payment actions will be enabled only after the official business merchant API is approved and securely connected. No demo or real transaction is available yet. These options are for business payments, not game deposits or withdrawals.</p>
+<div class="payment-grid">
+ <article class="payment-method"><h3>bKash</h3><div class="payment-actions">
+  <button type="button" disabled data-en="Send Money — unavailable" data-bn="Send Money — চালু হয়নি">Send Money — unavailable</button>
+  <button type="button" disabled data-en="Cash Out — unavailable" data-bn="Cash Out — চালু হয়নি">Cash Out — unavailable</button>
+  <button type="button" disabled data-en="Payment — unavailable" data-bn="Payment — চালু হয়নি">Payment — unavailable</button>
+ </div></article>
+ <article class="payment-method"><h3>Nagad</h3><div class="payment-actions">
+  <button type="button" disabled data-en="Send Money — unavailable" data-bn="Send Money — চালু হয়নি">Send Money — unavailable</button>
+  <button type="button" disabled data-en="Cash Out — unavailable" data-bn="Cash Out — চালু হয়নি">Cash Out — unavailable</button>
+  <button type="button" disabled data-en="Payment — unavailable" data-bn="Payment — চালু হয়নি">Payment — unavailable</button>
+ </div></article>
+ <article class="payment-method"><h3>Rocket</h3><div class="payment-actions">
+  <button type="button" disabled data-en="Send Money — unavailable" data-bn="Send Money — চালু হয়নি">Send Money — unavailable</button>
+  <button type="button" disabled data-en="Cash Out — unavailable" data-bn="Cash Out — চালু হয়নি">Cash Out — unavailable</button>
+  <button type="button" disabled data-en="Payment — unavailable" data-bn="Payment — চালু হয়নি">Payment — unavailable</button>
+ </div></article>
+</div>
 </section>
 
 <!-- GAMES -->
