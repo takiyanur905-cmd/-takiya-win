@@ -454,7 +454,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
    const base=el.dataset.enPlaceholder;
    el.placeholder=lang==='bn'?(el.dataset.bnPlaceholder||base):(mapByLang[lang]?.[base]||base);
   });
-  const label=document.getElementById('languageLabel');if(label)label.textContent=lang==='bn'?'ভাষা':(mapByLang[lang]?.['Home']?'Language':'Language');
+  const languageLabels={en:'Language',bn:'ভাষা',hi:'भाषा',ur:'زبان',ne:'भाषा',si:'භාෂාව',ar:'اللغة',fr:'Langue',es:'Idioma',pt:'Idioma',ru:'Язык',ms:'Bahasa',id:'Bahasa',th:'ภาษา',fil:'Wika',zh:'语言'};
+  const label=document.getElementById('languageLabel');if(label)label.textContent=languageLabels[lang]||'Language';
   try{localStorage.setItem('takiya-language',lang);}catch(e){}
  }
  let saved='en';try{saved=localStorage.getItem('takiya-language')||'en';}catch(e){}
