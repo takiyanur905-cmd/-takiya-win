@@ -283,19 +283,43 @@ hr{margin:20px 0}
  const countryInfo=document.getElementById('paymentCountryInfo');
  if(countrySelect&&countryInfo){
   const countryData={
-   BD:['Bangladesh','BDT'],IN:['India','INR'],PK:['Pakistan','PKR'],NP:['Nepal','NPR'],LK:['Sri Lanka','LKR'],
-   US:['United States','USD'],GB:['United Kingdom','GBP'],CA:['Canada','CAD'],AU:['Australia','AUD'],
-   AE:['United Arab Emirates','AED'],SA:['Saudi Arabia','SAR'],MY:['Malaysia','MYR'],SG:['Singapore','SGD'],
-   ID:['Indonesia','IDR'],TH:['Thailand','THB'],PH:['Philippines','PHP'],RU:['Russia','RUB']
+   BD:['Bangladesh','BDT',['bKash','Nagad','Rocket']],
+   IN:['India','INR',['Razorpay']],
+   PK:['Pakistan','PKR',['JazzCash']],
+   NP:['Nepal','NPR',['Khalti']],
+   LK:['Sri Lanka','LKR',['PayHere']],
+   US:['United States','USD',[]],GB:['United Kingdom','GBP',[]],CA:['Canada','CAD',[]],AU:['Australia','AUD',[]],
+   AE:['United Arab Emirates','AED',[]],SA:['Saudi Arabia','SAR',[]],MY:['Malaysia','MYR',[]],SG:['Singapore','SGD',[]],
+   ID:['Indonesia','IDR',[]],TH:['Thailand','THB',[]],PH:['Philippines','PHP',[]],RU:['Russia','RUB',[]]
   };
+  const methodList=document.createElement('div');
+  methodList.id='countryPaymentMethods';
+  methodList.className='payment-grid';
+  countryInfo.insertAdjacentElement('afterend',methodList);
   function updatePaymentCountry(){
    const item=countryData[countrySelect.value]||countryData.BD;
-   const isBangladesh=countrySelect.value==='BD';
-   countryInfo.textContent=item[0]+' · '+item[1]+' — '+(isBangladesh
-    ? (window.takiyaLang==='bn'?'স্থানীয় পেমেন্ট সেবার API এখনো সংযুক্ত নয়।':'Local payment provider APIs are not connected yet.')
-    : (window.takiyaLang==='bn'?'এই দেশের মার্চেন্ট পেমেন্ট সেবা ও API যাচাই/অনুমোদনাধীন।':'Merchant payment methods and API availability for this country are pending verification and approval.'));
-   const grid=document.querySelector('#payments .payment-grid');
-   if(grid)grid.classList.toggle('hidden',!isBangladesh);
+   const known=item[2];
+   countryInfo.textContent=item[0]+' · '+item[1]+' — '+(known.length
+    ? (window.takiyaLang==='bn'?'পেমেন্ট সেবা শনাক্ত হয়েছে; মার্চেন্ট API সংযোগ ও অনুমোদন বাকি।':'Provider identified; merchant API connection and approval are still required.')
+    : (window.takiyaLang==='bn'?'এই দেশের উপযুক্ত মার্চেন্ট পেমেন্ট সেবা যাচাই চলছে।':'Suitable merchant payment providers for this country are still being verified.'));
+   methodList.replaceChildren();
+   if(known.length){
+    known.forEach(name=>{
+     const card=document.createElement('article');card.className='payment-method';
+     const heading=document.createElement('h3');heading.textContent=name;
+     const status=document.createElement('p');status.className='payment-note';
+     status.textContent=window.takiyaLang==='bn'?'API সংযুক্ত না হওয়া পর্যন্ত পেমেন্ট চালু নয়।':'Payments remain unavailable until the merchant API is connected.';
+     const button=document.createElement('button');button.type='button';button.disabled=true;
+     button.textContent=window.takiyaLang==='bn'?'এখনো চালু হয়নি':'Not connected yet';
+     card.append(heading,status,button);methodList.append(card);
+    });
+   } else {
+    const pending=document.createElement('p');pending.className='payment-note';
+    pending.textContent=window.takiyaLang==='bn'?'যাচাই শেষ হলে এখানে অনুমোদিত পেমেন্ট সেবাগুলো দেখানো হবে।':'Approved payment providers will appear here after verification.';
+    methodList.append(pending);
+   }
+   const grid=document.querySelector('#payments > .payment-grid');
+   if(grid)grid.classList.add('hidden');
   }
   countrySelect.addEventListener('change',updatePaymentCountry);
   updatePaymentCountry();
