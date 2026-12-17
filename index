@@ -106,7 +106,7 @@ nav a:hover,nav a:focus{background:#30445f;color:#20d9a0}
 #payments h2,#payments>p{text-align:center}
 #payments>label{display:block;margin-top:18px}
 #payments .payment-method{text-align:left}
-footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
+footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:10px 0}.footer-links a{color:#20d9a0;text-decoration:none}.footer-links a:hover{text-decoration:underline}
 .activity-panel{max-width:620px;margin:22px auto 0;padding:16px;text-align:left;background:#17243a;border:1px solid #344761;border-radius:12px}
 .activity-panel h3{margin:0 0 8px;color:#20d9a0}
 .recent-scores{list-style:none;padding:0;margin:10px 0 0}
@@ -115,7 +115,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
 .recent-scores time{color:#9caec5;font-size:12px}
 
 .word-game{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}.word-letters{font-size:clamp(25px,5vw,36px);font-weight:800;letter-spacing:.18em;color:#20d9a0;margin:16px 0;overflow-wrap:anywhere}.word-game .word-hint{color:#b8c6d9;line-height:1.5}.word-game input{max-width:420px;display:block;margin:12px auto}.word-game #wordFeedback{min-height:24px;color:#20d9a0;font-weight:700}.word-game .word-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#b8c6d9}
-.game-search{max-width:620px;margin:18px auto 8px}.game-search input{width:100%;background:#fff;color:#17243a;border:1px solid #20d9a0}.game-search-status{max-width:620px;margin:8px auto;color:#b8c6d9;text-align:left}
+.game-search{max-width:620px;margin:18px auto 8px}.game-search input{width:100%;background:#fff;color:#17243a;border:1px solid #20d9a0}.game-search-actions{display:flex;justify-content:flex-end}.game-search-actions button{padding:9px 14px;font-size:13px;margin:4px 0}.game-search-status{max-width:620px;margin:8px auto;color:#b8c6d9;text-align:left}
 .game-catalog-controls{max-width:620px;margin:0 auto 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.game-catalog-controls select{width:100%;padding:12px;border-radius:8px;border:1px solid #20d9a0;background:#17243a;color:#fff;font-size:15px}.game-catalog-controls label{display:block;text-align:left;color:#b8c6d9;font-size:13px;margin-bottom:5px}@media(max-width:480px){.game-catalog-controls{grid-template-columns:1fr}}
 @media(max-width:600px){header{padding:14px 12px}.language-bar{justify-content:center}nav{gap:4px;padding:9px 5px}nav a{padding:8px;font-size:13px}main{padding:16px 10px}.panel{padding:18px 13px}#home{padding:30px 16px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-card{padding:13px;min-height:145px}}
 
@@ -267,7 +267,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
 
 <h2 data-en="Games Library" data-bn="গেম লাইব্রেরি">Games Library</h2>
 <p class="small" data-en="Choose an available game. More skill-based games will be added over time." data-bn="চালু থাকা গেম বেছে নিন। সময়ের সঙ্গে আরও দক্ষতাভিত্তিক গেম যোগ হবে।">Choose an available game. More skill-based games will be added over time.</p>
-<div class="game-search"><input id="gameSearch" type="search" autocomplete="off" placeholder="Search Games" data-en-placeholder="Search Games" data-bn-placeholder="গেম খুঁজুন" aria-label="Search games"></div>
+<div class="game-search"><input id="gameSearch" type="search" autocomplete="off" placeholder="Search Games" data-en-placeholder="Search Games" data-bn-placeholder="গেম খুঁজুন" aria-label="Search games"><div class="game-search-actions"><button id="resetGameFilters" type="button" class="linkButton" data-en="Show All Games" data-bn="সব গেম দেখুন">Show All Games</button></div></div>
 <div class="game-catalog-controls">
  <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option></select></div>
  <div><label for="gameSort" data-en="Sort Games" data-bn="গেম সাজান">Sort Games</label><select id="gameSort" aria-label="Sort games"><option value="default" data-en="Default" data-bn="ডিফল্ট">Default</option><option value="az" data-en="Name: A to Z" data-bn="নাম: ক থেকে য়">Name: A to Z</option></select></div>
@@ -325,6 +325,8 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
   });
   empty.classList.toggle('hidden',ordered.some(entry=>!entry.classList.contains('hidden')));
  }
+ const reset=document.getElementById('resetGameFilters');
+ if(reset)reset.addEventListener('click',()=>{field.value='';category.value='all';sort.value='default';filterGames();field.focus();});
  field.addEventListener('input',filterGames);
  category.addEventListener('change',filterGames);
  sort.addEventListener('change',filterGames);
@@ -347,7 +349,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}
 
 </main>
 
-<footer>© 2026 Takiya Win</footer>
+<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#payments" data-en="Coin Wallet" data-bn="কয়েন ওয়ালেট">Coin Wallet</a></div><p class="small" data-en="Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন। ভার্চুয়াল কয়েন হস্তান্তরযোগ্য নয় এবং নগদে তোলা যায় না।">Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value.</p></footer>
 
 <script>
 (function(){
