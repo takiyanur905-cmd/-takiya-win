@@ -99,7 +99,7 @@ nav a:hover,nav a:focus{background:#30445f;color:#20d9a0}
 .catalog-card .status{display:inline-block;margin-top:12px;color:#20d9a0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.catalog-card button{display:block;margin:14px 0 0;padding:9px 13px;font-size:13px}
 #games{scroll-margin-top:82px}
 #games .game-board{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}
-#account,#payments,#about,#categories{scroll-margin-top:82px}
+#account,#payments,#about,#categories,#privacy,#terms{scroll-margin-top:82px}
 #account input{max-width:520px;display:block;margin:10px auto}
 #account hr{border:0;border-top:1px solid #344761;max-width:520px}
 #payments{text-align:left}
@@ -141,6 +141,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
 <a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a>
 <a href="#payments" data-en="Payments" data-bn="পেমেন্ট">Payments</a>
 <a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a>
+<a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a>
 </nav>
 
 <main>
@@ -348,6 +349,20 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
 
 </section>
 
+<section class="panel" id="privacy">
+<h2 data-en="Privacy &amp; Data" data-bn="গোপনীয়তা ও তথ্য">Privacy &amp; Data</h2>
+<p data-en="This preliminary notice explains the information used by the current Takiya Win features. It is not a complete privacy policy." data-bn="এই প্রাথমিক নোটিশে Takiya Win-এর বর্তমান ফিচারে ব্যবহৃত তথ্যের কথা বলা হয়েছে। এটি পূর্ণাঙ্গ গোপনীয়তা নীতিমালা নয়।">This preliminary notice explains the information used by the current Takiya Win features. It is not a complete privacy policy.</p>
+<h3 data-en="Information used" data-bn="যে তথ্য ব্যবহার হয়">Information used</h3>
+<ul>
+<li data-en="Account details: email address and the name you provide when creating an account." data-bn="অ্যাকাউন্টের তথ্য: ইমেইল ঠিকানা এবং অ্যাকাউন্ট খোলার সময় দেওয়া নাম।">Account details: email address and the name you provide when creating an account.</li>
+<li data-en="Game activity: scores saved for supported games and the time they were recorded." data-bn="গেমের কার্যক্রম: সমর্থিত গেমে সংরক্ষিত স্কোর এবং স্কোর সংরক্ষণের সময়।">Game activity: scores saved for supported games and the time they were recorded.</li>
+<li data-en="Authentication: sign-in, account verification and password-reset requests are handled through the configured Supabase authentication service." data-bn="লগইন-সংক্রান্ত তথ্য: সাইন-ইন, অ্যাকাউন্ট যাচাই ও পাসওয়ার্ড রিসেটের অনুরোধ সংযুক্ত Supabase authentication সেবার মাধ্যমে পরিচালিত হয়।">Authentication: sign-in, account verification and password-reset requests are handled through the configured Supabase authentication service.</li>
+</ul>
+<h3 data-en="Your choices" data-bn="আপনার নিয়ন্ত্রণ">Your choices</h3>
+<p data-en="Use an email address you control, keep your password private, and do not enter sensitive personal information into game fields. Contact and account-deletion procedures must be published before public launch." data-bn="আপনার নিয়ন্ত্রণে থাকা ইমেইল ব্যবহার করুন, পাসওয়ার্ড গোপন রাখুন এবং গেমের ঘরে সংবেদনশীল ব্যক্তিগত তথ্য লিখবেন না। সবার জন্য চালুর আগে যোগাযোগ ও অ্যাকাউন্ট মুছে ফেলার নিয়ম প্রকাশ করতে হবে।">Use an email address you control, keep your password private, and do not enter sensitive personal information into game fields. Contact and account-deletion procedures must be published before public launch.</p>
+<p class="payment-note" data-en="Before public launch, the owner must complete and review the full policy, including data retention, deletion requests, service-provider details and a working support contact. Do not treat this notice as legal advice or a final policy." data-bn="সবার জন্য চালুর আগে তথ্য কতদিন রাখা হবে, মুছে ফেলার অনুরোধ, সেবা-প্রদানকারীর বিবরণ এবং কার্যকর সহায়তা যোগাযোগসহ পূর্ণ নীতিমালা সম্পন্ন ও পর্যালোচনা করতে হবে। এই নোটিশকে আইনি পরামর্শ বা চূড়ান্ত নীতিমালা মনে করবেন না।">Before public launch, the owner must complete and review the full policy, including data retention, deletion requests, service-provider details and a working support contact. Do not treat this notice as legal advice or a final policy.</p>
+</section>
+
 <section class="panel" id="terms">
 <h2 data-en="Terms &amp; Safe Play" data-bn="ব্যবহারের শর্ত ও নিরাপদ খেলা">Terms &amp; Safe Play</h2>
 <div class="terms-list">
@@ -363,7 +378,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
 
 </main>
 
-<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#payments" data-en="Coin Wallet" data-bn="কয়েন ওয়ালেট">Coin Wallet</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a></div><p class="small" data-en="Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন। ভার্চুয়াল কয়েন হস্তান্তরযোগ্য নয় এবং নগদে তোলা যায় না।">Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value.</p></footer>
+<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#payments" data-en="Coin Wallet" data-bn="কয়েন ওয়ালেট">Coin Wallet</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a></div><p class="small" data-en="Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন। ভার্চুয়াল কয়েন হস্তান্তরযোগ্য নয় এবং নগদে তোলা যায় না।">Skill-based entertainment only. Virtual coins are non-transferable and have no cash-out value.</p></footer>
 
 <script>
 (function(){
