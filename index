@@ -112,7 +112,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
 
 .word-game{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}.word-letters{font-size:clamp(25px,5vw,36px);font-weight:800;letter-spacing:.18em;color:#20d9a0;margin:16px 0;overflow-wrap:anywhere}.word-game .word-hint{color:#b8c6d9;line-height:1.5}.word-game input{max-width:420px;display:block;margin:12px auto}.word-game #wordFeedback{min-height:24px;color:#20d9a0;font-weight:700}.word-game .word-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#b8c6d9}
 .game-search{max-width:620px;margin:18px auto 8px}.game-search input{width:100%;background:#fff;color:#17243a;border:1px solid #20d9a0}.game-search-actions{display:flex;justify-content:flex-end}.game-search-actions button{padding:9px 14px;font-size:13px;margin:4px 0}.game-search-status{max-width:620px;margin:8px auto;color:#b8c6d9;text-align:left}
-.game-catalog-controls{max-width:620px;margin:0 auto 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.game-catalog-controls select{width:100%;padding:12px;border-radius:8px;border:1px solid #20d9a0;background:#17243a;color:#fff;font-size:15px}.game-catalog-controls label{display:block;text-align:left;color:#b8c6d9;font-size:13px;margin-bottom:5px}@media(max-width:480px){.game-catalog-controls{grid-template-columns:1fr}}
+.game-catalog-controls{max-width:760px;margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.game-catalog-controls select{width:100%;padding:12px;border-radius:8px;border:1px solid #20d9a0;background:#17243a;color:#fff;font-size:15px}.game-catalog-controls label{display:block;text-align:left;color:#b8c6d9;font-size:13px;margin-bottom:5px}@media(max-width:600px){.game-catalog-controls{grid-template-columns:1fr}}
 
 /* Keyboard accessibility and reduced-motion support */
 :focus-visible{outline:3px solid #ffd166;outline-offset:3px}
@@ -257,10 +257,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <div class="game-search"><input id="gameSearch" type="search" autocomplete="off" placeholder="Search Games" data-en-placeholder="Search Games" data-bn-placeholder="গেম খুঁজুন" aria-label="Search games"><div class="game-search-actions"><button id="resetGameFilters" type="button" class="linkButton" data-en="Show All Games" data-bn="সব গেম দেখুন">Show All Games</button></div></div>
 <div class="game-catalog-controls">
  <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option></select></div>
+ <div><label for="gameProvider" data-en="Provider" data-bn="প্রোভাইডার">Provider</label><select id="gameProvider" aria-label="Filter by game provider"><option value="all" data-en="All Providers" data-bn="সব প্রোভাইডার">All Providers</option><option value="takiya" data-en="Takiya Win" data-bn="Takiya Win">Takiya Win</option></select></div>
  <div><label for="gameSort" data-en="Sort Games" data-bn="গেম সাজান">Sort Games</label><select id="gameSort" aria-label="Sort games"><option value="default" data-en="Default" data-bn="ডিফল্ট">Default</option><option value="az" data-en="Name: A to Z" data-bn="নাম: ক থেকে য়">Name: A to Z</option></select></div>
 </div>
 <p id="gameSearchStatus" class="game-search-status hidden" aria-live="polite" data-en="No games match your search." data-bn="আপনার খোঁজার সঙ্গে মেলে এমন গেম নেই।">No games match your search.</p>
-<div class="game-board game-entry" data-game-search="quick math math logic" data-game-category="math" data-game-name="quick math">
+<div class="game-board game-entry" data-game-search="quick math math logic" data-game-category="math" data-game-provider="takiya" data-game-name="quick math">
 
 <h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3>
 
@@ -279,7 +280,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <p><span data-en="Your score:" data-bn="আপনার স্কোর:">Your score:</span> <span id="score">0</span></p>
 
 </div>
-<div class="word-game game-entry" id="wordGame" data-game-search="word scramble word games vocabulary" data-game-category="word" data-game-name="word scramble">
+<div class="word-game game-entry" id="wordGame" data-game-search="word scramble word games vocabulary" data-game-category="word" data-game-provider="takiya" data-game-name="word scramble">
  <h3 data-en="🔤 Word Scramble" data-bn="🔤 শব্দ সাজান">🔤 Word Scramble</h3>
  <p class="word-hint" id="wordHint">Unscramble the letters to make a word.</p>
  <div class="word-letters" id="scrambledWord" aria-live="polite">—</div>
@@ -294,28 +295,32 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 (function(){
  const field=document.getElementById('gameSearch');
  const category=document.getElementById('gameCategory');
+ const provider=document.getElementById('gameProvider');
  const sort=document.getElementById('gameSort');
  const entries=[...document.querySelectorAll('#games .game-entry')];
  const empty=document.getElementById('gameSearchStatus');
- if(!field||!category||!sort||!entries.length||!empty)return;
+ if(!field||!category||!provider||!sort||!entries.length||!empty)return;
  document.querySelectorAll('[data-browse-category]').forEach(button=>button.addEventListener('click',()=>{category.value=button.dataset.browseCategory;field.value='';filterGames();document.getElementById('games').scrollIntoView({behavior:'smooth'});}));
  function filterGames(){
   const query=field.value.trim().toLocaleLowerCase();
   const selected=category.value;
+  const selectedProvider=provider.value;
   const ordered=[...entries].sort((a,b)=>sort.value==='az'?a.dataset.gameName.localeCompare(b.dataset.gameName):entries.indexOf(a)-entries.indexOf(b));
   ordered.forEach(entry=>{
    const terms=(entry.dataset.gameSearch||entry.querySelector('h3')?.textContent||'').toLocaleLowerCase();
    const matchesText=!query||terms.includes(query);
    const matchesCategory=selected==='all'||entry.dataset.gameCategory===selected;
-   entry.classList.toggle('hidden',!(matchesText&&matchesCategory));
+   const matchesProvider=selectedProvider==='all'||entry.dataset.gameProvider===selectedProvider;
+   entry.classList.toggle('hidden',!(matchesText&&matchesCategory&&matchesProvider));
    entry.parentElement.append(entry);
   });
   empty.classList.toggle('hidden',ordered.some(entry=>!entry.classList.contains('hidden')));
  }
  const reset=document.getElementById('resetGameFilters');
- if(reset)reset.addEventListener('click',()=>{field.value='';category.value='all';sort.value='default';filterGames();field.focus();});
+ if(reset)reset.addEventListener('click',()=>{field.value='';category.value='all';provider.value='all';sort.value='default';filterGames();field.focus();});
  field.addEventListener('input',filterGames);
  category.addEventListener('change',filterGames);
+ provider.addEventListener('change',filterGames);
  sort.addEventListener('change',filterGames);
  filterGames();
 })();
@@ -427,6 +432,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   zh:['搜索游戏','显示所有游戏','游戏类别','排序游戏','默认','名称：A 到 Z','所有游戏','数学与逻辑','文字游戏']
  };
  const catalogueEnglish=['Search Games','Show All Games','Game Category','Sort Games','Default','Name: A to Z','All Games','Math & Logic','Word Games'];
+ const providerLabels={
+  hi:['प्रदाता','सभी प्रदाता'],ur:['فراہم کنندہ','تمام فراہم کنندگان'],ne:['प्रदायक','सबै प्रदायकहरू'],si:['සපයන්නා','සියලු සපයන්නන්'],ar:['المزوّد','كل المزوّدين'],fr:['Fournisseur','Tous les fournisseurs'],es:['Proveedor','Todos los proveedores'],pt:['Fornecedor','Todos os fornecedores'],ru:['Провайдер','Все провайдеры'],ms:['Penyedia','Semua Penyedia'],id:['Penyedia','Semua Penyedia'],th:['ผู้ให้บริการ','ผู้ให้บริการทั้งหมด'],fil:['Provider','Lahat ng Provider'],zh:['提供方','所有提供方']
+ };
+ Object.keys(providerLabels).forEach(lang=>{mapByLang[lang]['Provider']=providerLabels[lang][0];mapByLang[lang]['All Providers']=providerLabels[lang][1];});
  Object.keys(catalogueLabels).forEach(lang=>catalogueEnglish.forEach((phrase,i)=>{mapByLang[lang][phrase]=catalogueLabels[lang][i];}));
  const pairs=[["সর্বশেষ স্কোর লোড হচ্ছে...","Loading recent scores..."],["এখনো কোনো সংরক্ষিত গেম স্কোর নেই।","No saved game scores yet."],["আপনার সর্বশেষ ৫টি সংরক্ষিত স্কোর:","Your 5 most recent saved scores:"],["স্কোর: ","Score: "],["গেমের কার্যক্রম এখন লোড করা যাচ্ছে না।","Game activity could not be loaded right now."],["নতুন পাসওয়ার্ড সেট করুন।","Set your new password."],["সব ঘর পূরণ করুন।","Please complete all fields."],["অ্যাকাউন্ট তৈরি হচ্ছে...","Creating your account..."],["অ্যাকাউন্ট তৈরি হয়েছে!","Your account has been created!"],["ইমেইল চেক করুন এবং ভেরিফাই করুন।","Check your email and verify your account."],["ইমেইল ও পাসওয়ার্ড দিন।","Enter your email and password."],["লগইন হচ্ছে...","Logging in..."],["সফলভাবে লগইন হয়েছে!","You are now logged in!"],["রিসেট ইমেইল পাঠানো হচ্ছে...","Sending password reset email..."],["রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।","Reset link sent. Please check your email."],["দুটি পাসওয়ার্ড মিলছে না।","The passwords do not match."],["পাসওয়ার্ড আপডেট হচ্ছে...","Updating password..."],["সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।","Success! Your new password has been saved."],["লগআউট হয়েছে।","You have logged out."],["আগে নতুন প্রশ্ন নিন।","Get a new question first."],["উত্তর লিখুন।","Enter an answer."],["অভিনন্দন! সঠিক উত্তর।","Congratulations! Correct answer."],["সঠিক উত্তর! স্কোর জমা হয়েছে।","Correct! Your score has been saved."],["সঠিক উত্তর! স্কোর জমাতে লগইন করুন।","Correct! Log in to save your score."],["ভুল হয়েছে। আবার চেষ্টা করুন।","That is incorrect. Try again."],["স্কোর জমা হয়নি: ","Could not save score: "],["সমস্যা: ","Error: "],["সংযোগ সমস্যা: ","Connection error: "],["Supabase সংযোগ হচ্ছে...","Connecting to Supabase..."],["সিস্টেম প্রস্তুত।","System is ready."],["Supabase সংযোগ হচ্ছে না।","Could not connect to Supabase."],["Supabase সংযোগ হয়নি।","Supabase is not connected."],["Google Login চালু হচ্ছে...","Starting Google login..."],["Google Login সমস্যা: ","Google login error: "],["পাসওয়ার্ড আপডেট হয়নি: ","Password update failed: "],["কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।","Use at least 8 characters, including letters and numbers."]];
  const bnToEn=new Map(pairs),enToBn=new Map(pairs.map(([bn,en])=>[en,bn]));
