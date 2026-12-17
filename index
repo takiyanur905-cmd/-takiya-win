@@ -93,25 +93,7 @@ hr{margin:20px 0}
 </header>
 
 
-<script>
-(function(){
- const select=document.getElementById('languageSelect'); if(!select)return;
- const pairs=[["পাসওয়ার্ড রিসেট করুন","Reset your password"],["আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।","Enter your email. We will send you a reset link."],["নতুন পাসওয়ার্ড সেট করুন","Set a new password"],["নতুন পাসওয়ার্ড","New password"],["আবার পাসওয়ার্ড লিখুন","Confirm password"],["লগইনে ফিরে যান","Back to Login"],["স্বাগতম, ","Welcome, "],["সব ঘর পূরণ করুন।","Please complete all fields."],["অ্যাকাউন্ট তৈরি হচ্ছে...","Creating your account..."],["অ্যাকাউন্ট তৈরি হয়েছে!","Your account has been created!"],["ইমেইল চেক করুন এবং ভেরিফাই করুন।","Check your email and verify your account."],["ইমেইল ও পাসওয়ার্ড দিন।","Enter your email and password."],["লগইন হচ্ছে...","Logging in..."],["সফলভাবে লগইন হয়েছে!","You are now logged in!"],["রিসেট ইমেইল পাঠানো হচ্ছে...","Sending password reset email..."],["রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।","Reset link sent. Please check your email."],["দুটি পাসওয়ার্ড মিলছে না।","The passwords do not match."],["পাসওয়ার্ড আপডেট হচ্ছে...","Updating password..."],["সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।","Success! Your new password has been saved."],["লগআউট হয়েছে।","You have logged out."],["আগে নতুন প্রশ্ন নিন।","Get a new question first."],["উত্তর লিখুন।","Enter an answer."],["অভিনন্দন! সঠিক উত্তর।","Congratulations! Correct answer."],["সঠিক উত্তর! স্কোর জমা হয়েছে।","Correct! Your score has been saved."],["সঠিক উত্তর! স্কোর জমাতে লগইন করুন।","Correct! Log in to save your score."],["ভুল হয়েছে। আবার চেষ্টা করুন।","That is incorrect. Try again."],["স্কোর জমা হয়নি: ","Could not save score: "],["সমস্যা: ","Error: "],["সংযোগ সমস্যা: ","Connection error: "],["Supabase সংযোগ হচ্ছে...","Connecting to Supabase..."],["সিস্টেম প্রস্তুত।","System is ready."],["Supabase সংযোগ হচ্ছে না।","Could not connect to Supabase."],["Supabase সংযোগ হয়নি।","Supabase is not connected."],["Google Login চালু হচ্ছে...","Starting Google login..."],["Google Login সমস্যা: ","Google login error: "],["পাসওয়ার্ড আপডেট হয়নি: ","Password update failed: "],["পাসওয়ার্ডে কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।","Password must be at least 8 characters and include letters and numbers."],["কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।","Use at least 8 characters, including letters and numbers."]];
- const bnToEn=new Map(pairs), enToBn=new Map(pairs.map(([bn,en])=>[en,bn]));
- window.takiyaLang='en';
- window.localizeTakiya=function(value){ if(typeof value!=='string')return value; const map=window.takiyaLang==='bn'?enToBn:bnToEn; if(map.has(value))return map.get(value); for(const [from,to] of map){if(value.startsWith(from))return to+value.slice(from.length);} return value; };
- function applyLanguage(lang){ window.takiyaLang=lang; document.documentElement.lang=lang;
- document.querySelectorAll('[data-en][data-bn]').forEach(el=>{el.textContent=el.dataset[lang];});
- document.querySelectorAll('[data-en-placeholder][data-bn-placeholder]').forEach(el=>{el.placeholder=el.dataset[lang+'Placeholder'];});
- const label=document.getElementById('languageLabel');if(label)label.textContent=lang==='en'?'Language':'ভাষা';
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){const s=node.nodeValue.trim();if(s){const t=window.localizeTakiya(s);if(t!==s)node.nodeValue=node.nodeValue.replace(s,t);}}
- const fields={forgotEmail:['Your email','আপনার ইমেইল'],newPassword:['New password','নতুন পাসওয়ার্ড'],confirmPassword:['Confirm password','আবার পাসওয়ার্ড লিখুন']};
- Object.entries(fields).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.placeholder=v[lang==='en'?0:1];});
- try{localStorage.setItem('takiya-language',lang);}catch(e){} }
- let saved='en';try{saved=localStorage.getItem('takiya-language')||'en';}catch(e){} if(saved!=='bn')saved='en';
- select.value=saved;applyLanguage(saved);select.addEventListener('change',()=>applyLanguage(select.value==='bn'?'bn':'en'));
-})();
-</script>
+
 
 <nav>
 <a href="#home" data-en="Home" data-bn="হোম">Home</a>
@@ -253,6 +235,26 @@ Play games, have fun, and learn something new.
 </main>
 
 <footer>© 2026 Takiya Win</footer>
+
+<script>
+(function(){
+ const select=document.getElementById('languageSelect'); if(!select)return;
+ const pairs=[["পাসওয়ার্ড রিসেট করুন","Reset your password"],["আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।","Enter your email. We will send you a reset link."],["নতুন পাসওয়ার্ড সেট করুন","Set a new password"],["নতুন পাসওয়ার্ড","New password"],["আবার পাসওয়ার্ড লিখুন","Confirm password"],["লগইনে ফিরে যান","Back to Login"],["স্বাগতম, ","Welcome, "],["সব ঘর পূরণ করুন।","Please complete all fields."],["অ্যাকাউন্ট তৈরি হচ্ছে...","Creating your account..."],["অ্যাকাউন্ট তৈরি হয়েছে!","Your account has been created!"],["ইমেইল চেক করুন এবং ভেরিফাই করুন।","Check your email and verify your account."],["ইমেইল ও পাসওয়ার্ড দিন।","Enter your email and password."],["লগইন হচ্ছে...","Logging in..."],["সফলভাবে লগইন হয়েছে!","You are now logged in!"],["রিসেট ইমেইল পাঠানো হচ্ছে...","Sending password reset email..."],["রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।","Reset link sent. Please check your email."],["দুটি পাসওয়ার্ড মিলছে না।","The passwords do not match."],["পাসওয়ার্ড আপডেট হচ্ছে...","Updating password..."],["সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।","Success! Your new password has been saved."],["লগআউট হয়েছে।","You have logged out."],["আগে নতুন প্রশ্ন নিন।","Get a new question first."],["উত্তর লিখুন।","Enter an answer."],["অভিনন্দন! সঠিক উত্তর।","Congratulations! Correct answer."],["সঠিক উত্তর! স্কোর জমা হয়েছে।","Correct! Your score has been saved."],["সঠিক উত্তর! স্কোর জমাতে লগইন করুন।","Correct! Log in to save your score."],["ভুল হয়েছে। আবার চেষ্টা করুন।","That is incorrect. Try again."],["স্কোর জমা হয়নি: ","Could not save score: "],["সমস্যা: ","Error: "],["সংযোগ সমস্যা: ","Connection error: "],["Supabase সংযোগ হচ্ছে...","Connecting to Supabase..."],["সিস্টেম প্রস্তুত।","System is ready."],["Supabase সংযোগ হচ্ছে না।","Could not connect to Supabase."],["Supabase সংযোগ হয়নি।","Supabase is not connected."],["Google Login চালু হচ্ছে...","Starting Google login..."],["Google Login সমস্যা: ","Google login error: "],["পাসওয়ার্ড আপডেট হয়নি: ","Password update failed: "],["পাসওয়ার্ডে কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।","Password must be at least 8 characters and include letters and numbers."],["কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।","Use at least 8 characters, including letters and numbers."]];
+ const bnToEn=new Map(pairs), enToBn=new Map(pairs.map(([bn,en])=>[en,bn]));
+ window.takiyaLang='en';
+ window.localizeTakiya=function(value){ if(typeof value!=='string')return value; const map=window.takiyaLang==='bn'?enToBn:bnToEn; if(map.has(value))return map.get(value); for(const [from,to] of map){if(value.startsWith(from))return to+value.slice(from.length);} return value; };
+ function applyLanguage(lang){ window.takiyaLang=lang; document.documentElement.lang=lang;
+ document.querySelectorAll('[data-en][data-bn]').forEach(el=>{el.textContent=el.dataset[lang];});
+ document.querySelectorAll('[data-en-placeholder][data-bn-placeholder]').forEach(el=>{el.placeholder=el.dataset[lang+'Placeholder'];});
+ const label=document.getElementById('languageLabel');if(label)label.textContent=lang==='en'?'Language':'ভাষা';
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){const s=node.nodeValue.trim();if(s){const t=window.localizeTakiya(s);if(t!==s)node.nodeValue=node.nodeValue.replace(s,t);}}
+ const fields={forgotEmail:['Your email','আপনার ইমেইল'],newPassword:['New password','নতুন পাসওয়ার্ড'],confirmPassword:['Confirm password','আবার পাসওয়ার্ড লিখুন']};
+ Object.entries(fields).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.placeholder=v[lang==='en'?0:1];});
+ try{localStorage.setItem('takiya-language',lang);}catch(e){} }
+ let saved='en';try{saved=localStorage.getItem('takiya-language')||'en';}catch(e){} if(saved!=='bn')saved='en';
+ select.value=saved;applyLanguage(saved);select.addEventListener('change',()=>applyLanguage(select.value==='bn'?'bn':'en'));
+})();
+</script>
 
 <script type="module">
 
