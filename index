@@ -430,6 +430,24 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  };
  const mapByLang={};
  Object.keys(tr).forEach(lang=>{mapByLang[lang]={};english.forEach((phrase,i)=>{if(tr[lang][i])mapByLang[lang][phrase]=tr[lang][i];});});
+ const catalogueLabels={
+  hi:['गेम खोजें','सभी गेम दिखाएँ','गेम श्रेणी','गेम क्रमबद्ध करें','डिफ़ॉल्ट','नाम: A से Z','सभी गेम','गणित और तर्क','शब्दों के खेल'],
+  ur:['گیمز تلاش کریں','تمام گیمز دکھائیں','گیم کی قسم','گیمز ترتیب دیں','طے شدہ','نام: الف سے ے','تمام گیمز','ریاضی اور منطق','الفاظ کے کھیل'],
+  ne:['खेल खोज्नुहोस्','सबै खेल देखाउनुहोस्','खेलको श्रेणी','खेल क्रमबद्ध गर्नुहोस्','पूर्वनिर्धारित','नाम: A देखि Z','सबै खेल','गणित र तर्क','शब्द खेल'],
+  si:['ක්‍රීඩා සොයන්න','සියලු ක්‍රීඩා පෙන්වන්න','ක්‍රීඩා වර්ගය','ක්‍රීඩා අනුපිළිවෙළ','පෙරනිමි','නම: A සිට Z','සියලු ක්‍රීඩා','ගණිතය සහ තර්කය','වචන ක්‍රීඩා'],
+  ar:['ابحث عن الألعاب','عرض كل الألعاب','فئة اللعبة','ترتيب الألعاب','افتراضي','الاسم: A إلى Z','كل الألعاب','الرياضيات والمنطق','ألعاب الكلمات'],
+  fr:['Rechercher des jeux','Afficher tous les jeux','Catégorie de jeu','Trier les jeux','Par défaut','Nom : A à Z','Tous les jeux','Maths et logique','Jeux de mots'],
+  es:['Buscar juegos','Mostrar todos los juegos','Categoría de juego','Ordenar juegos','Predeterminado','Nombre: A a Z','Todos los juegos','Matemáticas y lógica','Juegos de palabras'],
+  pt:['Pesquisar jogos','Mostrar todos os jogos','Categoria do jogo','Ordenar jogos','Padrão','Nome: A a Z','Todos os jogos','Matemática e lógica','Jogos de palavras'],
+  ru:['Поиск игр','Показать все игры','Категория игры','Сортировка игр','По умолчанию','Название: А–Я','Все игры','Математика и логика','Игры со словами'],
+  ms:['Cari Permainan','Tunjukkan Semua Permainan','Kategori Permainan','Susun Permainan','Lalai','Nama: A hingga Z','Semua Permainan','Matematik & Logik','Permainan Kata'],
+  id:['Cari Game','Tampilkan Semua Game','Kategori Game','Urutkan Game','Default','Nama: A sampai Z','Semua Game','Matematika & Logika','Game Kata'],
+  th:['ค้นหาเกม','แสดงเกมทั้งหมด','หมวดหมู่เกม','เรียงลำดับเกม','ค่าเริ่มต้น','ชื่อ: A ถึง Z','เกมทั้งหมด','คณิตศาสตร์และตรรกะ','เกมคำศัพท์'],
+  fil:['Maghanap ng Laro','Ipakita ang Lahat ng Laro','Kategorya ng Laro','Ayusin ang mga Laro','Default','Pangalan: A hanggang Z','Lahat ng Laro','Math at Lohika','Mga Larong Salita'],
+  zh:['搜索游戏','显示所有游戏','游戏类别','排序游戏','默认','名称：A 到 Z','所有游戏','数学与逻辑','文字游戏']
+ };
+ const catalogueEnglish=['Search Games','Show All Games','Game Category','Sort Games','Default','Name: A to Z','All Games','Math & Logic','Word Games'];
+ Object.keys(catalogueLabels).forEach(lang=>catalogueEnglish.forEach((phrase,i)=>{mapByLang[lang][phrase]=catalogueLabels[lang][i];}));
  const pairs=[["সর্বশেষ স্কোর লোড হচ্ছে...","Loading recent scores..."],["এখনো কোনো সংরক্ষিত গেম স্কোর নেই।","No saved game scores yet."],["আপনার সর্বশেষ ৫টি সংরক্ষিত স্কোর:","Your 5 most recent saved scores:"],["স্কোর: ","Score: "],["গেমের কার্যক্রম এখন লোড করা যাচ্ছে না।","Game activity could not be loaded right now."],["নতুন পাসওয়ার্ড সেট করুন।","Set your new password."],["সব ঘর পূরণ করুন।","Please complete all fields."],["অ্যাকাউন্ট তৈরি হচ্ছে...","Creating your account..."],["অ্যাকাউন্ট তৈরি হয়েছে!","Your account has been created!"],["ইমেইল চেক করুন এবং ভেরিফাই করুন।","Check your email and verify your account."],["ইমেইল ও পাসওয়ার্ড দিন।","Enter your email and password."],["লগইন হচ্ছে...","Logging in..."],["সফলভাবে লগইন হয়েছে!","You are now logged in!"],["রিসেট ইমেইল পাঠানো হচ্ছে...","Sending password reset email..."],["রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।","Reset link sent. Please check your email."],["দুটি পাসওয়ার্ড মিলছে না।","The passwords do not match."],["পাসওয়ার্ড আপডেট হচ্ছে...","Updating password..."],["সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।","Success! Your new password has been saved."],["লগআউট হয়েছে।","You have logged out."],["আগে নতুন প্রশ্ন নিন।","Get a new question first."],["উত্তর লিখুন।","Enter an answer."],["অভিনন্দন! সঠিক উত্তর।","Congratulations! Correct answer."],["সঠিক উত্তর! স্কোর জমা হয়েছে।","Correct! Your score has been saved."],["সঠিক উত্তর! স্কোর জমাতে লগইন করুন।","Correct! Log in to save your score."],["ভুল হয়েছে। আবার চেষ্টা করুন।","That is incorrect. Try again."],["স্কোর জমা হয়নি: ","Could not save score: "],["সমস্যা: ","Error: "],["সংযোগ সমস্যা: ","Connection error: "],["Supabase সংযোগ হচ্ছে...","Connecting to Supabase..."],["সিস্টেম প্রস্তুত।","System is ready."],["Supabase সংযোগ হচ্ছে না।","Could not connect to Supabase."],["Supabase সংযোগ হয়নি।","Supabase is not connected."],["Google Login চালু হচ্ছে...","Starting Google login..."],["Google Login সমস্যা: ","Google login error: "],["পাসওয়ার্ড আপডেট হয়নি: ","Password update failed: "],["কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।","Use at least 8 characters, including letters and numbers."]];
  const bnToEn=new Map(pairs),enToBn=new Map(pairs.map(([bn,en])=>[en,bn]));
  window.takiyaLang='en';
