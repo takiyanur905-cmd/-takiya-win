@@ -448,7 +448,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
    const item=countryData[countrySelect.value]||countryData.BD;
    const known=item[2];
    countryInfo.textContent=item[0]+' · '+item[1]+' — '+(known.length
-    ? (window.takiyaLang==='bn'?'পেমেন্ট সেবা শনাক্ত হয়েছে; মার্চেন্ট API সংযোগ ও অনুমোদন বাকি।':'Provider identified; merchant API connection and approval are still required.')
+    ? (window.takiyaLang==='bn'?'সম্ভাব্য সেবার নাম দেখানো হয়েছে; আপনার ব্যবসার জন্য যোগ্যতা, অনুমোদন ও API এখনো যাচাই হয়নি।':'Potential provider names only; merchant eligibility, approval and API access are not yet verified.')
     : (window.takiyaLang==='bn'?'এই দেশের উপযুক্ত মার্চেন্ট পেমেন্ট সেবা যাচাই চলছে।':'Suitable merchant payment providers for this country are still being verified.'));
    methodList.replaceChildren();
    if(known.length){
@@ -456,7 +456,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
      const card=document.createElement('article');card.className='payment-method';
      const heading=document.createElement('h3');heading.textContent=name;
      const status=document.createElement('p');status.className='payment-note';
-     status.textContent=window.takiyaLang==='bn'?'API সংযুক্ত না হওয়া পর্যন্ত পেমেন্ট চালু নয়।':'Payments remain unavailable until the merchant API is connected.';
+     status.textContent=window.takiyaLang==='bn'?'এটি সম্ভাব্য সেবা; আপনার ব্যবসার জন্য অনুমোদন ও API যাচাই না হওয়া পর্যন্ত ব্যবহার করা যাবে না।':'Potential option only; not usable until approved and verified for your merchant account.';
      const button=document.createElement('button');button.type='button';button.disabled=true;
      button.textContent=window.takiyaLang==='bn'?'এখনো চালু হয়নি':'Not connected yet';
      card.append(heading,status,button);methodList.append(card);
@@ -470,6 +470,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
    if(grid)grid.classList.add('hidden');
   }
   countrySelect.addEventListener('change',updatePaymentCountry);
+  document.addEventListener('takiya-language-changed',updatePaymentCountry);
   updatePaymentCountry();
  }
 
