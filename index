@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,58 +79,78 @@ hr{margin:20px 0}
  width:100%;
  max-width:320px;
 }
+
+.language-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:900px;margin:0 auto 8px}.language-bar label{font-size:14px;color:#b8c6d9}.language-bar select{width:auto;min-width:112px;padding:9px;border-radius:8px;border:1px solid #20d9a0;background:#101827;color:#fff;font-size:14px}
 </style>
 </head>
 
 <body>
 
 <header>
+<div class="language-bar"><label for="languageSelect" id="languageLabel">Language</label><select id="languageSelect" aria-label="Select language"><option value="en">English</option><option value="bn">বাংলা</option></select></div>
 <h1>TAKIYA WIN</h1>
 <p>Play • Learn • Enjoy</p>
 </header>
 
+
+<script>
+(function(){
+ const select=document.getElementById('languageSelect');
+ if(!select)return;
+ function applyLanguage(lang){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-en][data-bn]').forEach(el=>{el.textContent=el.dataset[lang];});
+  document.querySelectorAll('[data-en-placeholder][data-bn-placeholder]').forEach(el=>{el.placeholder=el.dataset[lang+'Placeholder'];});
+  const label=document.getElementById('languageLabel'); if(label)label.textContent=lang==='en'?'Language':'ভাষা';
+  try{localStorage.setItem('takiya-language',lang);}catch(e){}
+ }
+ let saved='en';try{saved=localStorage.getItem('takiya-language')||'en';}catch(e){}
+ if(saved!=='bn')saved='en';
+ select.value=saved;applyLanguage(saved);
+ select.addEventListener('change',()=>applyLanguage(select.value==='bn'?'bn':'en'));
+})();
+</script>
+
 <nav>
-<a href="#home">Home</a>
-<a href="#games">Games</a>
-<a href="#about">About</a>
-<a href="#account">Account</a>
+<a href="#home" data-en="Home" data-bn="হোম">Home</a>
+<a href="#games" data-en="Games" data-bn="গেম">Games</a>
+<a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
+<a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a>
 </nav>
 
 <main>
 
 <section class="panel" id="home">
-<h2>স্বাগতম Takiya Win-এ!</h2>
-<p>মজার গেম খেলুন, নতুন কিছু শিখুন।</p>
-<button onclick="document.getElementById('games').scrollIntoView()">
-গেম শুরু করুন
-</button>
+<h2 data-en="Welcome to Takiya Win!" data-bn="স্বাগতম Takiya Win-এ!">Welcome to Takiya Win!</h2>
+<p data-en="Play fun games and learn something new." data-bn="মজার গেম খেলুন, নতুন কিছু শিখুন।">Play fun games and learn something new.</p>
+<button onclick="document.getElementById('games').scrollIntoView()" data-en="Explore Games" data-bn="গেম শুরু করুন">Explore Games</button>
 </section>
 
 <section class="panel" id="account">
 
-<h2>👤 আপনার অ্যাকাউন্ট</h2>
+<h2 data-en="👤 Your Account" data-bn="👤 আপনার অ্যাকাউন্ট">👤 Your Account</h2>
 
 <div id="authForms">
 
-<h3>নতুন অ্যাকাউন্ট খুলুন</h3>
+<h3 data-en="Create a new account" data-bn="নতুন অ্যাকাউন্ট খুলুন">Create a new account</h3>
 
-<input id="username" placeholder="আপনার নাম">
+<input id="username" placeholder="Your name" data-en-placeholder="Your name" data-bn-placeholder="আপনার নাম">
 
-<input id="email" type="email" placeholder="ইমেইল">
+<input id="email" type="email" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
 
-<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<input id="password" type="password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
 
-<button id="signupBtn">Sign Up</button>
+<button id="signupBtn" data-en="Sign Up" data-bn="অ্যাকাউন্ট খুলুন">Sign Up</button>
 
 <hr>
 
-<h3>আগের অ্যাকাউন্টে লগইন</h3>
+<h3 data-en="Log in to your account" data-bn="আগের অ্যাকাউন্টে লগইন">Log in to your account</h3>
 
-<input id="loginEmail" type="email" placeholder="ইমেইল">
+<input id="loginEmail" type="email" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
 
-<input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
+<input id="loginPassword" type="password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
 
-<button id="loginBtn">Log In</button>
+<button id="loginBtn" data-en="Log In" data-bn="লগইন">Log In</button>
 
 <br>
 
@@ -140,9 +160,7 @@ hr{margin:20px 0}
 
 <br>
 
-<button class="linkButton" id="forgotBtn">
-পাসওয়ার্ড ভুলে গেছেন?
-</button>
+<button class="linkButton" id="forgotBtn" data-en="Forgot password?" data-bn="পাসওয়ার্ড ভুলে গেছেন?">Forgot password?</button>
 
 </div>
 
@@ -196,23 +214,23 @@ hr{margin:20px 0}
 
 <section class="panel" id="games">
 
-<h2>আমাদের গেম</h2>
+<h2 data-en="Our Games" data-bn="আমাদের গেম">Our Games</h2>
 
-<h3>🧠 দ্রুত গণিত</h3>
+<h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3>
 
-<p>গণিতের প্রশ্নের সঠিক উত্তর দিন।</p>
+<p data-en="Answer the math questions correctly." data-bn="গণিতের প্রশ্নের সঠিক উত্তর দিন।">Answer the math questions correctly.</p>
 
-<p id="question">শুরু করতে নতুন প্রশ্ন চাপ দিন।</p>
+<p id="question" data-en="Press New Question to begin." data-bn="শুরু করতে নতুন প্রশ্ন চাপ দিন।">Press New Question to begin.</p>
 
-<input id="answer" type="number" placeholder="উত্তর লিখুন">
+<input id="answer" type="number" placeholder="Enter your answer" data-en-placeholder="Enter your answer" data-bn-placeholder="উত্তর লিখুন">
 
-<button id="answerBtn">উত্তর জমা দিন</button>
+<button id="answerBtn" data-en="Submit Answer" data-bn="উত্তর জমা দিন">Submit Answer</button>
 
-<button id="newBtn">নতুন প্রশ্ন</button>
+<button id="newBtn" data-en="New Question" data-bn="নতুন প্রশ্ন">New Question</button>
 
 <p id="result"></p>
 
-<p>আপনার স্কোর: <span id="score">0</span></p>
+<p>Your score: <span id="score">0</span></p>
 
 </section>
 
@@ -220,12 +238,12 @@ hr{margin:20px 0}
 
 <section class="panel" id="about">
 
-<h2>আমাদের সম্পর্কে</h2>
+<h2 data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</h2>
 
-<p>Takiya Win একটি বিনোদনমূলক গেমিং প্ল্যাটফর্ম।</p>
+<p data-en="Takiya Win is an entertainment gaming platform." data-bn="Takiya Win একটি বিনোদনমূলক গেমিং প্ল্যাটফর্ম।">Takiya Win is an entertainment gaming platform.</p>
 
 <p class="small">
-এখানে আনন্দের সঙ্গে গেম খেলুন এবং নতুন কিছু শিখুন।
+Play games, have fun, and learn something new.
 </p>
 
 </section>
