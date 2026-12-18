@@ -113,7 +113,7 @@ test("authenticated record is created in created state, never marked paid", asyn
   assert.equal(payload.transaction.status, "created");
   assert.equal(payload.reused, false);
   assert.equal(calls.length, 4);
-  assert.equal(calls[2].url.includes("/rpc/consume_business_payment_rate_limit"), true);
+  assert.equal(calls[1].url.includes("/rpc/consume_business_payment_rate_limit"), true);
   assert.equal(calls[3].options.method, "POST");
   assert.equal(calls[3].options.headers.Authorization, `Bearer ${enabledEnv.SUPABASE_SERVICE_ROLE_KEY}`);
   const inserted = JSON.parse(calls[3].options.body);
