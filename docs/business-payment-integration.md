@@ -115,11 +115,11 @@ Do not implement a generic gateway based on third-party aggregator documentation
 
 ## ZiniPay hosted checkout integration (credential-gated)
 
-The repository now includes a server-only ZiniPay invoice flow based on the provider's official API documentation. It is deliberately disabled unless the following Render environment variables are configured:
+The repository now includes a server-only ZiniPay invoice flow based on the provider's official API documentation. The public invoice reference labels its API as Sandbox API v1.0, so the live merchant base URL must be confirmed with ZiniPay before production use. The flow is deliberately disabled unless the following Render environment variables are configured:
 
 - `BUSINESS_PAYMENT_ZINIPAY_ENABLED=true`
 - `ZINIPAY_API_KEY` (merchant-issued key; never a browser variable)
-- `ZINIPAY_API_BASE_URL=https://api.zinipay.com` (optional; HTTPS only)
+- `ZINIPAY_API_BASE_URL` (required HTTPS base URL confirmed for the merchant production account; do not assume the documented sandbox endpoint is the live endpoint)
 - `TAKIYA_PUBLIC_URL` (the verified HTTPS website origin registered to the ZiniPay brand)
 - Existing `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`
 
@@ -130,7 +130,7 @@ Routes:
 
 The schema migration expands the provider allowlist to include `zinipay`; it must be applied together with the existing business-payment foundation, update guards, service-role grants, and rate-limit migrations before enabling these routes. The live database currently does not report the business-payment foundation migrations as applied, so this code must remain disabled until the reviewed migration sequence is applied.
 
-No sandbox key or test payment is used. The official webhook documentation currently describes a callback payload but does not specify a verifiable signature contract in the public reference. Therefore this integration does not trust webhook callbacks or browser redirects as proof of payment; the backend calls the invoice verification endpoint before recording success.
+No sandbox key or test payment is used. The invoice callback section documents an invoice/status payload but does not define its signature scheme. ZiniPay also documents a separate SMS-payment webhook using `x-zinipay-signature` with HMAC-SHA256; that separate event contract is not assumed to be interchangeable with hosted-invoice callbacks. This integration therefore does not trust callback payloads or browser redirects as proof of payment; the backend calls the invoice verification endpoint before recording success.
 
 This integration does not credit Cash Demo, Reward Points, or any wallet balance. A verified payment is only recorded as a payment transaction; wallet crediting requires a separately reviewed real-money ledger and reconciliation design.
 
