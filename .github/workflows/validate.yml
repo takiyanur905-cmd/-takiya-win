@@ -29,6 +29,12 @@ jobs:
           node --check tests/business-payment-api.test.js
           node --test tests/business-payment-api.test.js
 
+      - name: Test fail-closed payment webhook receipts
+        run: |
+          node --check business-payment-webhooks.js
+          node --check tests/business-payment-webhooks.test.js
+          node --test tests/business-payment-webhooks.test.js
+
       - name: Validate Supabase SQL and frontend RPC contracts
         run: |
           node <<'NODE'
