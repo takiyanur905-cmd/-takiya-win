@@ -17,6 +17,7 @@ function element(dataset = {}) {
     attributes,
     dispatched: [],
     focused: false,
+    focusCount: 0,
     classList: {
       remove(name) { classes.delete(name); },
       contains(name) { return classes.has(name); }
@@ -24,7 +25,7 @@ function element(dataset = {}) {
     addEventListener(name, callback) { listeners[name] = callback; },
     dispatchEvent(event) { this.dispatched.push(event.type); },
     setAttribute(name, value) { attributes[name] = String(value); },
-    focus(options) { this.focused = true; this.focusOptions = options; },
+    focus(options) { this.focused = true; this.focusCount += 1; this.focusOptions = options; },
     click() { listeners.click?.(); }
   };
 }
@@ -104,4 +105,17 @@ test("a missing game target does not change filters or leave a pending focus", (
   assert.equal(app.search.value, "keep-search");
   assert.equal(app.sort.value, "keep-sort");
   assert.equal(app.game.focused, false);
+});
+
+
+test("pending game focus ignores malformed page events and runs only once", () => {
+  const app = boot();
+  app.button.click();
+
+  assert.doesNotThrow(() => app.documentListeners["takiya-page-shown"]({}));
+  assert.equal(app.game.focusCount, 0, "a malformed event must not consume pending focus");
+
+  app.documentListeners["takiya-page-shown"]({ detail: { page: "games" } });
+  app.documentListeners["takiya-page-shown"]({ detail: { page: "games" } });
+  assert.equal(app.game.focusCount, 1, "pending focus should be consumed after the games page is shown");
 });
