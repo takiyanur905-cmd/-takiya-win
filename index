@@ -254,11 +254,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <h2 data-en="Games Library" data-bn="গেম লাইব্রেরি">Games Library</h2>
 <p class="small" data-en="Choose an available game. More skill-based games will be added over time." data-bn="চালু থাকা গেম বেছে নিন। সময়ের সঙ্গে আরও দক্ষতাভিত্তিক গেম যোগ হবে।">Choose an available game. More skill-based games will be added over time.</p>
-<div class="game-search"><input id="gameSearch" type="search" autocomplete="off" placeholder="Search Games" data-en-placeholder="Search Games" data-bn-placeholder="গেম খুঁজুন" aria-label="Search games"><div class="game-search-actions"><button id="resetGameFilters" type="button" class="linkButton" data-en="Show All Games" data-bn="সব গেম দেখুন">Show All Games</button></div></div>
+<div class="game-search"><input id="gameSearch" type="search" autocomplete="off" placeholder="Search Games" data-en-placeholder="Search Games" data-bn-placeholder="গেম খুঁজুন" aria-label="Search games" data-en-aria-label="Search games" data-bn-aria-label="গেম খুঁজুন"><div class="game-search-actions"><button id="resetGameFilters" type="button" class="linkButton" data-en="Show All Games" data-bn="সব গেম দেখুন">Show All Games</button></div></div>
 <div class="game-catalog-controls">
- <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option></select></div>
- <div><label for="gameProvider" data-en="Provider" data-bn="প্রোভাইডার">Provider</label><select id="gameProvider" aria-label="Filter by game provider"><option value="all" data-en="All Providers" data-bn="সব প্রোভাইডার">All Providers</option><option value="takiya" data-en="Takiya Win" data-bn="Takiya Win">Takiya Win</option></select></div>
- <div><label for="gameSort" data-en="Sort Games" data-bn="গেম সাজান">Sort Games</label><select id="gameSort" aria-label="Sort games"><option value="default" data-en="Default" data-bn="ডিফল্ট">Default</option><option value="az" data-en="Name: A to Z" data-bn="নাম: ক থেকে য়">Name: A to Z</option></select></div>
+ <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category" data-en-aria-label="Filter by game category" data-bn-aria-label="গেমের ক্যাটাগরি অনুযায়ী বাছাই করুন"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option></select></div>
+ <div><label for="gameProvider" data-en="Provider" data-bn="প্রোভাইডার">Provider</label><select id="gameProvider" aria-label="Filter by game provider" data-en-aria-label="Filter by game provider" data-bn-aria-label="গেম প্রোভাইডার অনুযায়ী বাছাই করুন"><option value="all" data-en="All Providers" data-bn="সব প্রোভাইডার">All Providers</option><option value="takiya" data-en="Takiya Win" data-bn="Takiya Win">Takiya Win</option></select></div>
+ <div><label for="gameSort" data-en="Sort Games" data-bn="গেম সাজান">Sort Games</label><select id="gameSort" aria-label="Sort games" data-en-aria-label="Sort games" data-bn-aria-label="গেম সাজান"><option value="default" data-en="Default" data-bn="ডিফল্ট">Default</option><option value="az" data-en="Name: A to Z" data-bn="নাম: ক থেকে য়">Name: A to Z</option></select></div>
 </div>
 <p id="gameSearchStatus" class="game-search-status hidden" aria-live="polite" data-en="No games match your search." data-bn="আপনার খোঁজার সঙ্গে মেলে এমন গেম নেই।">No games match your search.</p>
 <div class="game-board game-entry" data-game-search="quick math math logic" data-game-category="math" data-game-provider="takiya" data-game-name="quick math">
@@ -458,6 +458,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   document.querySelectorAll('[data-en-placeholder]').forEach(el=>{
    const base=el.dataset.enPlaceholder;
    el.placeholder=lang==='bn'?(el.dataset.bnPlaceholder||base):(mapByLang[lang]?.[base]||base);
+  });
+  document.querySelectorAll('[data-en-aria-label]').forEach(el=>{
+   const base=el.dataset.enAriaLabel;
+   el.setAttribute('aria-label',lang==='bn'?(el.dataset.bnAriaLabel||base):(mapByLang[lang]?.[base]||base));
   });
   const languageLabels={en:'Language',bn:'ভাষা',hi:'भाषा',ur:'زبان',ne:'भाषा',si:'භාෂාව',ar:'اللغة',fr:'Langue',es:'Idioma',pt:'Idioma',ru:'Язык',ms:'Bahasa',id:'Bahasa',th:'ภาษา',fil:'Wika',zh:'语言'};
   const label=document.getElementById('languageLabel');if(label)label.textContent=languageLabels[lang]||'Language';
