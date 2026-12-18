@@ -120,6 +120,30 @@ jobs:
               await check('/health', 'application/json');
 
               const htmlResponse = await fetch(base);
+              const securityHeaders = {
+                'x-content-type-options': 'nosniff',
+                'x-frame-options': 'DENY',
+                'referrer-policy': 'strict-origin-when-cross-origin',
+                'permissions-policy': 'camera=(), microphone=(), geolocation=()'
+              };
+              for (const [name, expected] of Object.entries(securityHeaders)) {
+                if (htmlResponse.headers.get(name) !== expected) {
+                  throw new Error(`Homepage security header ${name} is missing or incorrect.`);
+                }
+              }
+
+              const headResponse = await fetch(base, { method: 'HEAD' });
+              if (headResponse.status !== 200 || (await headResponse.arrayBuffer()).byteLength !== 0) {
+                throw new Error('HEAD / must return HTTP 200 with an empty response body.');
+              }
+
+              const configResponse = await fetch(`${base}/config-check`);
+              const config = await configResponse.json();
+              if (configResponse.status !== 200 || configResponse.headers.get('cache-control') !== 'no-store' ||
+                  typeof config.hasSupabaseUrl !== 'boolean' || Object.keys(config).length !== 1) {
+                throw new Error('/config-check must expose only a no-store Supabase configuration boolean.');
+              }
+
               const html = await htmlResponse.text();
               const assets = [...html.matchAll(/(?:src|href)=["'](\/[^"'?#]+)["']/g)]
                 .map(match => match[1])
@@ -137,7 +161,7 @@ jobs:
                 throw new Error('Unsupported methods must return HTTP 405 with Allow: GET, HEAD.');
               }
 
-              console.log(`HTTP smoke test passed: homepage, health endpoint, ${new Set(assets).size} assets, 404, and 405.`);
+              console.log(`HTTP smoke test passed: homepage, security headers, HEAD, config-check, health, ${new Set(assets).size} assets, 404, and 405.`);
             } finally {
               child.kill('SIGTERM');
             }
