@@ -285,5 +285,16 @@ jobs:
             throw new Error('Provider search result count must be announced to assistive technology.');
           }
 
-          console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, ${anchors.length} internal links, ${launchTargets.length} game launch targets, and provider search wiring.`);
+          const carouselScript = fs.readFileSync('js/home-banner-carousel.js', 'utf8');
+          const slideCount = [...html.matchAll(/data-home-slide/g)].length;
+          const dotCount = [...html.matchAll(/data-home-dot/g)].length;
+          if (!slideCount || slideCount !== dotCount ||
+              !carouselScript.includes("setAttribute('role','group')") ||
+              !carouselScript.includes("setAttribute('aria-roledescription','slide')") ||
+              !carouselScript.includes("setAttribute('aria-label',`\u005c\${index+1} of \u005c\${slides.length}`)") ||
+              !carouselScript.includes("removeAttribute('aria-current')")) {
+            throw new Error('Featured carousel slides and controls must stay in sync and expose accessible slide labels.');
+          }
+
+          console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, ${anchors.length} internal links, ${launchTargets.length} game launch targets, provider search, and featured carousel accessibility.`);
           NODE
