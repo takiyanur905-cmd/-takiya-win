@@ -170,7 +170,7 @@
 
 <section class="panel" id="dailyRewards">
    <h2 data-en="📅 Daily Rewards" data-bn="📅 দৈনিক পুরস্কার">📅 Daily Rewards</h2>
-   <p data-en="Collect the daily demo credit by checking in. These credits are for display only and have no cash value or withdrawal option." data-bn="প্রতিদিন উপস্থিতি দিয়ে ডেমো ক্রেডিট সংগ্রহ করুন। এই ক্রেডিট শুধু প্রদর্শনের জন্য; এর কোনো নগদ মূল্য বা উত্তোলনের ব্যবস্থা নেই।">Collect the daily demo credit by checking in. These credits are for display only and have no cash value or withdrawal option.</p>
+   <p data-en="Daily check-in progress is saved on this device for demonstration only. It does not add points or funds to your wallet." data-bn="দৈনিক চেক-ইনের অগ্রগতি শুধু প্রদর্শনের জন্য এই ডিভাইসে সংরক্ষিত হয়। এতে আপনার ওয়ালেটে পয়েন্ট বা অর্থ যোগ হয় না।">Daily check-in progress is saved on this device for demonstration only. It does not add points or funds to your wallet.</p>
    <div class="daily-rewards-grid" id="dailyRewardsGrid" aria-live="polite"></div>
    <p id="checkinStatus" class="small" aria-live="polite"></p>
  </section>
