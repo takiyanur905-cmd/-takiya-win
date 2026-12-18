@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   let events = [];
   let active = 'all';
+  let emptyMessageKey = 'all';
   let loading = false;
   const language = () => document.documentElement.lang === 'bn' ? 'bn' : 'en';
   const statusLabels = {
@@ -46,9 +47,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function setEmpty(messageKey) {
+    emptyMessageKey = Object.prototype.hasOwnProperty.call(messages.en, messageKey) ? messageKey : 'all';
     const words = messages[language()];
     title.textContent = words.none;
-    copy.textContent = words[messageKey] || words.all;
+    copy.textContent = words[emptyMessageKey] || words.all;
     empty.hidden = false;
     list.replaceChildren();
   }
@@ -139,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
       messages.en[key] === currentStatus || messages.bn[key] === currentStatus
     );
     if (messageKey) status.textContent = messages[language()][messageKey];
-    setEmpty(active === 'all' ? 'all' : active);
+    setEmpty(emptyMessageKey);
   });
   load();
 });
