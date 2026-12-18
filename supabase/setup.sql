@@ -30,6 +30,7 @@ begin
         'number_pattern',
         'general_knowledge_quiz',
         'science_explorer',
+        'quick_challenge',
         'legacy'
       ));
   end if;
