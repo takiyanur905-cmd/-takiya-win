@@ -81,15 +81,15 @@ test("business payment methods stay unavailable until real merchant integration 
 
 test("all visible form controls have programmatic labels", () => {
   const labels = new Set(
-    [...html.matchAll(/<label\\b[^>]*\\bfor=["']([^"']+)["'][^>]*>/gi)]
+    [...html.matchAll(/<label\b[^>]*\bfor=["']([^"']+)["'][^>]*>/gi)]
       .map(match => match[1])
   );
-  const controls = [...html.matchAll(/<(input|select|textarea)\\b([^>]*)>/gi)];
+  const controls = [...html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
   const unlabeled = controls.filter(match => {
     const attributes = match[2];
-    if (/\\btype=["']hidden/i.test(attributes)) return false;
-    const id = (attributes.match(/\\bid=["']([^"']+)["']/i) || [])[1];
-    const hasAccessibleName = /\\baria-label=["'][^"']+["']|\\baria-labelledby=["'][^"']+["']/i.test(attributes);
+    if (/\btype=["']hidden/i.test(attributes)) return false;
+    const id = (attributes.match(/\bid=["']([^"']+)["']/i) || [])[1];
+    const hasAccessibleName = /\baria-label=["'][^"']+["']|\baria-labelledby=["'][^"']+["']/i.test(attributes);
     return !hasAccessibleName && (!id || !labels.has(id));
   }).map(match => match[0].slice(0, 180));
 
