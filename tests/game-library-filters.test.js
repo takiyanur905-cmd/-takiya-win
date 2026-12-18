@@ -58,7 +58,8 @@ test('category shortcuts clear an unrelated provider filter before showing categ
  assert.equal(s.field.value,'');
  assert.equal(s.total.dataset.visibleCount,'1');
 });
-\ntest('language changes refresh the empty-state message',()=>{
+
+test('language changes refresh the empty-state message',()=>{
  const s=setup();s.category.value='live-casino';s.category.listeners.change();
  s.docListeners['takiya-language-changed'](); 
 });
