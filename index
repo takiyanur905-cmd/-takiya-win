@@ -537,7 +537,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   $('wordScoreLabel').textContent=t('score');$('wordRoundLabel').textContent=t('round');
  }
  function render(){
-  if(index>=order.length){$('scrambledWord').textContent='✓';$('wordHint').textContent=t('finished')+score+'/10';if(!finishedSaved){finishedSaved=true;if(typeof window.saveTakiyaGameScore==='function'){$('wordFeedback').textContent=t('saving');window.saveTakiyaGameScore(score).then(saved=>{$('wordFeedback').textContent=saved?t('saved'):t('saveUnavailable');});}else{$('wordFeedback').textContent=t('saveUnavailable');}} $('wordAnswer').disabled=true;$('checkWordBtn').disabled=true;$('wordHintBtn').disabled=true;$('nextWordBtn').disabled=true;$('wordFeedback').textContent='';return;}
+  if(index>=order.length){$('scrambledWord').textContent='✓';$('wordHint').textContent=t('finished')+score+'/10';if(!finishedSaved){finishedSaved=true;if(typeof window.saveTakiyaGameScore==='function'){$('wordFeedback').textContent=t('saving');window.saveTakiyaGameScore(score).then(saved=>{$('wordFeedback').textContent=saved?t('saved'):t('saveUnavailable');});}else{$('wordFeedback').textContent=t('saveUnavailable');}} $('wordAnswer').disabled=true;$('checkWordBtn').disabled=true;$('wordHintBtn').disabled=true;$('nextWordBtn').disabled=true;return;}
   $('scrambledWord').textContent=shuffle(words[order[index]].word);
   $('wordHint').textContent=t('instruction');$('wordAnswer').value='';$('wordAnswer').disabled=false;
   $('checkWordBtn').disabled=false;$('wordHintBtn').disabled=false;$('nextWordBtn').disabled=false;
