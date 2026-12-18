@@ -1,0 +1,126 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+function node(id, href = "") {
+  const attributes = {};
+  const classes = new Set();
+  return {
+    id, href, dataset: {}, attributes, classes,
+    classList: {
+      toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); },
+      contains(name) { return classes.has(name); }
+    },
+    setAttribute(name, value) { attributes[name] = String(value); },
+    removeAttribute(name) { delete attributes[name]; }
+  };
+}
+
+function boot(url = "https://takiya.test/") {
+  const pages = ["home", "games", "vip", "referenceProviderCatalog"].map(id => node(id));
+  const links = [
+    node("homeLink", "https://takiya.test/"),
+    node("gamesLink", "https://takiya.test/#games"),
+    node("vipLink", "https://takiya.test/vip/weekly-rewards"),
+    node("externalLink", "https://example.com/")
+  ];
+  const main = { querySelectorAll: selector => selector === ":scope > .panel[id]" ? pages : [] };
+  const listeners = {};
+  const dispatched = [];
+  const historyCalls = [];
+  const document = {
+    querySelector: selector => selector === "main" ? main : null,
+    querySelectorAll: selector => selector === "#siteSidebar a[href]" ? links : [],
+    addEventListener(name, fn) { listeners[name] = fn; },
+    dispatchEvent(event) { dispatched.push(event); }
+  };
+  const location = new URL(url);
+  const windowListeners = {};
+  const window = {
+    location,
+    history: { pushState(state, title, next) { historyCalls.push({ state, next }); } },
+    addEventListener(name, fn) { windowListeners[name] = fn; },
+    scrollTo(options) { this.lastScroll = options; }
+  };
+  class CustomEvent {
+    constructor(type, options = {}) { this.type = type; this.detail = options.detail; }
+  }
+  vm.runInNewContext(fs.readFileSync("js/page-navigation.js", "utf8"), {
+    document, window, URL, URLSearchParams, CustomEvent
+  });
+  return { pages, links, listeners, dispatched, historyCalls, windowListeners, window, document };
+}
+
+function clickTarget({ link = null, page = null, category = null, provider = null, game = null } = {}) {
+  return {
+    closest(selector) {
+      if (selector === "a[href]") return link;
+      if (selector === "[data-open-page]") return page;
+      if (selector === "[data-browse-category]") return category;
+      if (selector === "[data-browse-provider-category]") return provider;
+      if (selector === "[data-open-game]") return game;
+      return null;
+    }
+  };
+}
+
+test("initial route selects only the requested panel and emits the matching page event", () => {
+  const app = boot("https://takiya.test/?vip=monthly");
+  assert.equal(app.pages.find(page => page.id === "vip").attributes["aria-hidden"], "false");
+  assert.equal(app.pages.filter(page => page.attributes["aria-hidden"] === "false").length, 1);
+  assert.ok(app.dispatched.some(event => event.type === "takiya-vip-page-change" && event.detail.page === "monthly"));
+  assert.ok(app.dispatched.some(event => event.type === "takiya-page-shown" && event.detail.page === "vip"));
+});
+
+test("same-origin hash links and page buttons navigate while external links remain untouched", () => {
+  const app = boot();
+  let prevented = 0;
+  app.listeners.click({ target: clickTarget({ link: app.links[1] }), preventDefault() { prevented++; } });
+  assert.equal(prevented, 1);
+  assert.equal(app.pages.find(page => page.id === "games").attributes["aria-hidden"], "false");
+  assert.equal(app.historyCalls.at(-1).next, "/#games");
+  assert.equal(app.links[1].attributes["aria-current"], "page");
+
+  const pageButton = node("openVip");
+  pageButton.dataset.openPage = "vip";
+  app.listeners.click({ target: clickTarget({ page: pageButton }), preventDefault() { prevented++; } });
+  assert.equal(app.pages.find(page => page.id === "vip").attributes["aria-hidden"], "false");
+  assert.equal(app.historyCalls.at(-1).next, "/?vip=specialist");
+
+  app.listeners.click({ target: clickTarget({ link: app.links[3] }), preventDefault() { prevented++; } });
+  assert.equal(prevented, 2, "external navigation must not be intercepted");
+});
+
+test("category and provider browse controls open their corresponding catalog pages", () => {
+  const app = boot();
+  const category = node("category"); category.dataset.browseCategory = "math";
+  app.listeners.click({ target: clickTarget({ category }), preventDefault() {} });
+  assert.equal(app.pages.find(page => page.id === "games").attributes["aria-hidden"], "false");
+
+  const provider = node("provider"); provider.dataset.browseProviderCategory = "Slot";
+  app.listeners.click({ target: clickTarget({ provider }), preventDefault() {} });
+  assert.equal(app.pages.find(page => page.id === "referenceProviderCatalog").attributes["aria-hidden"], "false");
+});
+
+test("back and forward navigation restore the route without pushing duplicate history", () => {
+  const app = boot("https://takiya.test/#games");
+  const before = app.historyCalls.length;
+  app.window.location.hash = "#vip";
+  app.window.location.search = "?vip=weekly";
+  app.windowListeners.popstate();
+  assert.equal(app.pages.find(page => page.id === "vip").attributes["aria-hidden"], "false");
+  assert.equal(app.historyCalls.length, before);
+  assert.ok(app.dispatched.some(event => event.type === "takiya-vip-page-change" && event.detail.page === "weekly"));
+});
+
+test("malformed hashes and unknown page targets safely fall back to home", () => {
+  const app = boot("https://takiya.test/#%E0%A4%A");
+  assert.equal(app.pages.find(page => page.id === "home").attributes["aria-hidden"], "false");
+  const badPage = node("bad"); badPage.dataset.openPage = "not-a-page";
+  app.listeners.click({ target: clickTarget({ page: badPage }), preventDefault() {} });
+  assert.equal(app.historyCalls.length, 0);
+  assert.equal(app.pages.find(page => page.id === "home").attributes["aria-hidden"], "false");
+});
