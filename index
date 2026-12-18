@@ -1062,6 +1062,8 @@ function newQuestion() {
 
 $('newBtn').addEventListener('click',newQuestion);
 
+$('answer').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();$('answerBtn').click();}});
+
 $('answerBtn').addEventListener('click',async () => {
 
   if (!active) {
