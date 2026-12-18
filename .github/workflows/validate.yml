@@ -364,7 +364,17 @@ jobs:
           documentListeners.keydown({ key: 'ArrowLeft' });
           assert.equal(slides[1].hidden, false, 'left arrow on previous should move back');
           assert.equal(dots[1].attributes.get('aria-current'), 'true');
-          console.log('Featured carousel behavior passed: initial state, next, dots, keyboard navigation, and accessible current-slide state.');
+          fakeDocument.activeElement = following;
+          documentListeners.keydown({ key: 'ArrowRight' });
+          assert.equal(slides[2].hidden, false, 'right arrow on next should move forward');
+          assert.equal(dots[2].attributes.get('aria-current'), 'true');
+          following.click();
+          assert.equal(slides[0].hidden, false, 'next from the last slide should wrap to the first');
+          assert.equal(dots[0].attributes.get('aria-current'), 'true');
+          previous.click();
+          assert.equal(slides[2].hidden, false, 'previous from the first slide should wrap to the last');
+          assert.equal(dots[2].attributes.get('aria-current'), 'true');
+          console.log('Featured carousel behavior passed: initial state, next, dots, keyboard navigation, wraparound, and accessible current-slide state.');
 
           console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, ${anchors.length} internal links, ${launchTargets.length} game launch targets, provider search, and featured carousel accessibility.`);
           NODE
