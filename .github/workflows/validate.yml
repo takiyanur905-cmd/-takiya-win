@@ -451,16 +451,16 @@ jobs:
             if (!pattern.test(guard)) throw new Error('Business payment update-guard check failed: missing ' + label + '.');
           }
           const rateChecks = [
-            [/create table if not exists public\\.business_payment_rate_limits/i, 'durable per-user rate-limit table'],
-            [/on conflict \\(user_id\\) do update/i, 'atomic rate-limit upsert'],
+            [/create table if not exists public\.business_payment_rate_limits/i, 'durable per-user rate-limit table'],
+            [/on conflict \(user_id\) do update/i, 'atomic rate-limit upsert'],
             [/return v_count <= p_limit/i, 'rate-limit decision'],
-            [/revoke all on function public\\.consume_business_payment_rate_limit\\(uuid, integer, integer\\)\s+from public, anon, authenticated/i, 'browser RPC execution revoked'],
-            [/grant execute on function public\\.consume_business_payment_rate_limit\\(uuid, integer, integer\\)\s+to service_role/i, 'trusted backend RPC execution grant']
+            [/revoke all on function public\.consume_business_payment_rate_limit\(uuid, integer, integer\)\s+from public, anon, authenticated/i, 'browser RPC execution revoked'],
+            [/grant execute on function public\.consume_business_payment_rate_limit\(uuid, integer, integer\)\s+to service_role/i, 'trusted backend RPC execution grant']
           ];
           for (const [pattern, label] of rateChecks) {
             if (!pattern.test(rateLimit)) throw new Error('Business payment rate-limit migration check failed: missing ' + label + '.');
           }
-          const dollarQuotes = (sql.match(/\\$\\$/g) || []).length + (guard.match(/\\$\\$/g) || []).length + (rateLimit.match(/\\$\\$/g) || []).length;
+          const dollarQuotes = (sql.match(/\$\$/g) || []).length + (guard.match(/\$\$/g) || []).length + (rateLimit.match(/\$\$/g) || []).length;
           if (dollarQuotes % 2 !== 0) throw new Error('Unbalanced PostgreSQL function/block delimiters in business payment migrations.');
 
           console.log('Business payment migration passed ' + required.length + ' structural/security checks.');
