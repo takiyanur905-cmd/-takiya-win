@@ -52,7 +52,7 @@ test("every local JS and CSS asset referenced by the homepage is served by the a
 
 
 test("business payment methods stay unavailable until real merchant integration is configured", () => {
-  const sectionStart = html.indexOf('<div id="businessPaymentMethods">');
+  const sectionStart = html.indexOf('id="businessPaymentMethods"');
   const sectionEnd = html.indexOf('<!-- GAMES -->', sectionStart);
   assert.notEqual(sectionStart, -1, "expected the business payment methods section");
   assert.notEqual(sectionEnd, -1, "expected the games section after payment methods");
