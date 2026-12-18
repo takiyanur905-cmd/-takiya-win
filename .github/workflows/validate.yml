@@ -502,6 +502,20 @@ jobs:
           const sql = fs.readFileSync('supabase/migrations/20261218_business_payment_foundation.sql', 'utf8');
           const guard = fs.readFileSync('supabase/migrations/20261220_business_payment_verified_at_guard.sql', 'utf8');
           const rateLimit = fs.readFileSync('supabase/migrations/20261222_business_payment_rate_limits.sql', 'utf8');
+          const coreSchema = fs.readFileSync('supabase/migrations/20261218000000_core_profiles_scores.sql', 'utf8');
+
+          const coreChecks = [
+            [/create table if not exists public\\.profiles/i, 'base profiles table'],
+            [/create table if not exists public\\.game_scores/i, 'base game scores table'],
+            [/alter table public\\.profiles enable row level security/i, 'profile row level security'],
+            [/alter table public\\.game_scores enable row level security/i, 'game score row level security'],
+            [/using \\(auth\\.uid\\(\\) = id\\)/i, 'owner-scoped profile reads'],
+            [/with check \\(auth\\.uid\\(\\) = user_id\\)/i, 'owner-scoped score writes']
+          ];
+          for (const [pattern, label] of coreChecks) {
+            if (!pattern.test(coreSchema)) throw new Error('Core schema migration check failed: missing ' + label + '.');
+          }
+
 
           const required = [
             [/create table if not exists public\.business_payment_transactions/i, 'transaction table'],
@@ -553,6 +567,7 @@ jobs:
           const dollarQuotes = (sql.match(/\$\$/g) || []).length + (guard.match(/\$\$/g) || []).length + (rateLimit.match(/\$\$/g) || []).length;
           if (dollarQuotes % 2 !== 0) throw new Error('Unbalanced PostgreSQL function/block delimiters in business payment migrations.');
 
+          console.log('Core profile/game-score migration passed ' + coreChecks.length + ' baseline checks.');
           console.log('Business payment migration passed ' + required.length + ' structural/security checks.');
           NODE
 
