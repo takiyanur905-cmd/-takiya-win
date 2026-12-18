@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const response = await fetch('/api/tournaments', { headers: { Accept: 'application/json' }, cache: 'no-store' });
       const payload = await response.json();
-      if (payload.status === 'connected' && Array.isArray(payload.events)) {
+      if (response.ok && payload.status === 'connected' && Array.isArray(payload.events)) {
         events = payload.events;
         render();
       } else {
