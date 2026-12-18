@@ -619,6 +619,7 @@ if (saveProfileButton) saveProfileButton.addEventListener('click', async () => {
     if (currentUser?.id !== ownerId) return;
     updateAccount(data.user);
     const profileSaved = await saveProfile(data.user);
+    if (currentUser?.id !== ownerId) return;
     if (status) status.textContent = profileSaved
       ? (bn ? 'প্রোফাইল সংরক্ষণ হয়েছে।' : 'Profile saved.')
       : (bn ? 'অ্যাকাউন্টের তথ্য আপডেট হয়েছে, তবে প্রোফাইল তালিকায় সংরক্ষণ হয়নি।' : 'Account details updated, but the profile record could not be saved.');
