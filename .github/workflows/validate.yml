@@ -301,6 +301,21 @@ jobs:
             }
           }
 
+          const pageSections = [...html.matchAll(/<section\\b[^>]*class=["'][^"']*\\bpanel\\b[^"']*["'][^>]*\\bid=["']([^"']+)["']/g)]
+            .map(match => match[1]);
+          const pageNavigation = fs.readFileSync('js/page-navigation.js', 'utf8');
+          const unreachablePages = pageSections.filter(id => {
+            if (id === 'home') return false;
+            if (html.includes('href="#' + id + '"') || html.includes('data-open-page="' + id + '"')) return false;
+            if (id === 'referenceProviderCatalog' &&
+                html.includes('data-browse-provider-category') &&
+                pageNavigation.includes("[data-browse-provider-category]")) return false;
+            return true;
+          });
+          if (unreachablePages.length) {
+            throw new Error('Page sections have no supported navigation entry: ' + unreachablePages.join(', '));
+          }
+
           const idSet = new Set(ids);
           const anchors = [...html.matchAll(/href=["']#([^"'\s]+)["']/g)].map(match => match[1]);
           const broken = [...new Set(anchors.filter(anchor => !idSet.has(anchor)))];
