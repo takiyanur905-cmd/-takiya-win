@@ -965,6 +965,7 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
     $('walletRecipientQuery').value = '';
     amountField.value = '';
     await loadTakiyaWallet(currentUser);
+    if (transferRequestId !== walletTransferRequestId || currentUser?.id !== transferUserId) return;
     if (status) status.textContent = walletLanguage(
       'Demo credits sent successfully to ' + (result?.recipient_name || 'the recipient') + '.',
       (result?.recipient_name || 'প্রাপক') + '-কে ডেমো ক্রেডিট পাঠানো হয়েছে।'
