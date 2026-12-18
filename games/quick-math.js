@@ -1,7 +1,11 @@
 // MATH GAME
 
 const $math = id => document.getElementById(id);
-let a, b, score = 0, active = false, questionVersion = 0;
+let a, b, score = 0, active = false, questionVersion = 0, resultMessage = '';
+const showResult = message => {
+  resultMessage = message;
+  $math('result').textContent = window.localizeTakiya(message);
+};
 
 function newQuestion() {
   questionVersion++;
@@ -10,7 +14,7 @@ function newQuestion() {
 
   $math('question').textContent = a+' + '+b+' = ?';
   $math('answer').value = '';
-  $math('result').textContent = '';
+  showResult('');
 
   active = true;
 }
@@ -21,13 +25,13 @@ $math('answer').addEventListener('keydown',event=>{if(event.key==='Enter'&&!even
 
 $math('answerBtn').addEventListener('click',async () => {
   if (!active) {
-    $math('result').textContent = window.localizeTakiya('আগে নতুন প্রশ্ন নিন।');
+    showResult('আগে নতুন প্রশ্ন নিন।');
     return;
   }
 
   const answer = $math('answer').value;
   if (answer === '') {
-    $math('result').textContent = window.localizeTakiya('উত্তর লিখুন।');
+    showResult('উত্তর লিখুন।');
     return;
   }
 
@@ -37,7 +41,7 @@ $math('answerBtn').addEventListener('click',async () => {
 
   if (Number(answer) === a+b) {
     score++;
-    $math('result').textContent = window.localizeTakiya('অভিনন্দন! সঠিক উত্তর।');
+    showResult('অভিনন্দন! সঠিক উত্তর।');
 
     if (typeof window.isTakiyaUserLoggedIn === 'function' && window.isTakiyaUserLoggedIn() && typeof window.saveTakiyaGameScore === 'function') {
       let saved = false;
@@ -48,19 +52,23 @@ $math('answerBtn').addEventListener('click',async () => {
       }
       // Do not let an older save response overwrite a newer question's state.
       if (questionVersion === submittedVersion) {
-        $math('result').textContent = saved
-          ? window.localizeTakiya('সঠিক উত্তর! স্কোর জমা হয়েছে।')
-          : window.localizeTakiya('স্কোর জমা হয়নি: আবার চেষ্টা করুন।');
+        showResult(saved
+          ? 'সঠিক উত্তর! স্কোর জমা হয়েছে।'
+          : 'স্কোর জমা হয়নি: আবার চেষ্টা করুন।');
       }
     } else if (questionVersion === submittedVersion) {
-      $math('result').textContent = window.localizeTakiya('সঠিক উত্তর! স্কোর জমাতে লগইন করুন।');
+      showResult('সঠিক উত্তর! স্কোর জমাতে লগইন করুন।');
     }
   } else if (questionVersion === submittedVersion) {
-    $math('result').textContent = window.localizeTakiya('ভুল হয়েছে। আবার চেষ্টা করুন।');
+    showResult('ভুল হয়েছে। আবার চেষ্টা করুন।');
   }
 
   $math('score').textContent = score;
   if (questionVersion === submittedVersion) active = false;
+});
+
+document.addEventListener('takiya-language-changed', () => {
+  if (resultMessage) $math('result').textContent = window.localizeTakiya(resultMessage);
 });
 
 // Initialise the first question after the game script has loaded.
