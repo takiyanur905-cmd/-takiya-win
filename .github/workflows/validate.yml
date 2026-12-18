@@ -1,0 +1,57 @@
+name: Validate Takiya Win
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check server JavaScript syntax
+        run: node --check server.js
+
+      - name: Validate website scripts and page links
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index', 'utf8');
+
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (scripts.length === 0) {
+            throw new Error('No inline scripts were found in index.');
+          }
+
+          scripts.forEach((match, index) => {
+            try {
+              new Function(match[1]);
+            } catch (error) {
+              throw new Error(`Inline script ${index + 1} has invalid syntax: ${error.message}`);
+            }
+          });
+
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) {
+            throw new Error(`Duplicate HTML IDs: ${[...new Set(duplicates)].join(', ')}`);
+          }
+
+          const idSet = new Set(ids);
+          const anchors = [...html.matchAll(/href=["']#([^"'\\s]+)["']/g)].map(match => match[1]);
+          const broken = [...new Set(anchors.filter(anchor => !idSet.has(anchor)))];
+          if (broken.length) {
+            throw new Error(`Broken internal links: ${broken.join(', ')}`);
+          }
+
+          console.log(`Validated ${scripts.length} inline scripts, ${ids.length} unique IDs, and ${anchors.length} internal links.`);
+          NODE
