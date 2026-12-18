@@ -6,7 +6,7 @@
 create table if not exists public.business_payment_transactions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete restrict,
-  provider text not null check (provider in ('bkash', 'nagad', 'rocket', 'zinipay')),
+  provider text not null check (provider in ('bkash', 'nagad', 'rocket')),
   action text not null check (action in ('send_money', 'cash_out', 'payment')),
   status text not null default 'created'
     check (status in ('created', 'pending', 'succeeded', 'failed', 'cancelled', 'refunded')),
@@ -53,7 +53,7 @@ grant select on public.business_payment_transactions to authenticated;
 -- more than once. Store only sanitized metadata, never credentials or secrets.
 create table if not exists public.business_payment_provider_events (
   id bigint generated always as identity primary key,
-  provider text not null check (provider in ('bkash', 'nagad', 'rocket', 'zinipay')),
+  provider text not null check (provider in ('bkash', 'nagad', 'rocket')),
   provider_event_id text not null,
   transaction_id uuid references public.business_payment_transactions(id) on delete restrict,
   event_type text not null,
