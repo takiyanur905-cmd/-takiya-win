@@ -69,6 +69,7 @@ jobs:
             'number_pattern',
             'general_knowledge_quiz',
             'science_explorer',
+            'quick_challenge',
             'legacy'
           ];
           const constraintStart = sql.indexOf('add constraint game_scores_game_type_check');
