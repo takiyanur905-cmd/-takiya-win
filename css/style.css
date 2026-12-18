@@ -233,6 +233,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .vip-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:12px}
 .vip-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#f8e9ca;padding:10px 4px;font-size:clamp(12px,3.2vw,17px);line-height:1.35;cursor:pointer}
 .vip-tab.is-active{color:#ffe39a;border-bottom-color:#e9c66c}
+.vip-page-nav .vip-tab{display:block;text-align:center;text-decoration:none}
+.vip-page-breadcrumb{margin:0 0 12px;color:#ffe39a;font-weight:600}
 .vip-tab-panel{color:#f7ead4}
 .vip-table-wrap{width:100%;overflow-x:auto}
 .vip-level-table{width:100%;border-collapse:collapse;min-width:410px;text-align:center;font-size:clamp(13px,3.5vw,18px)}
