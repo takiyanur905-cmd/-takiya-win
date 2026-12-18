@@ -716,7 +716,7 @@ async function saveProfile(user) {
     .upsert({
       id:user.id,
       username:username
-    answerLabel:"你的单词答案",}, {onConflict:'id'});
+}, {onConflict:'id'});
 
   if (error) {
     console.error('Profile error:',error);
