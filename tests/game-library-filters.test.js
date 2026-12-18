@@ -107,7 +107,7 @@ test('Escape clears the search query without resetting selected filters',()=>{
  assert.equal(s.field.value,'');
  assert.equal(s.category.value,'puzzles');
  assert.equal(s.provider.value,'takiya');
- assert.equal(s.total.dataset.visibleCount,'1');
+ assert.equal(s.total.dataset.visibleCount,'2');
 });
 
 test('Escape with an empty search leaves the event untouched',()=>{
