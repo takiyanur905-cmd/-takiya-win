@@ -193,6 +193,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
     <a class="sidebar-link" href="#promotion" data-en="🎉 Promotion" data-bn="🎉 প্রচার">🎉 Promotion</a>
     <a class="sidebar-link" href="#referral" data-en="🤝 Referral" data-bn="🤝 বন্ধু আমন্ত্রণ">🤝 Referral</a>
     <a class="sidebar-link" href="#dailyRewards" data-en="📅 Daily Rewards" data-bn="📅 দৈনিক অগ্রগতি">📅 Daily Rewards</a>
+    <a class="sidebar-link" href="#tournament" data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-heading" data-en="Game Categories" data-bn="গেম ক্যাটাগরি">Game Categories</span>
@@ -251,6 +252,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   <p><strong data-en="Current learning streak:" data-bn="বর্তমান ধারাবাহিকতা:">Current learning streak:</strong> <span id="learningStreak" aria-live="polite">0</span> <span data-en="days" data-bn="দিন">days</span></p>
   <p id="checkinStatus" class="small" aria-live="polite"></p>
   <button type="button" id="dailyCheckinBtn" data-en="Check In Today" data-bn="আজকের উপস্থিতি দিন">Check In Today</button>
+</section>
+
+
+<section class="panel" id="tournament">
+  <h2 data-en="🏆 Skill Tournaments" data-bn="🏆 দক্ষতাভিত্তিক টুর্নামেন্ট">🏆 Skill Tournaments</h2>
+  <p data-en="This area is for updates about skill-based game competitions. No tournament is currently listed." data-bn="এখানে দক্ষতাভিত্তিক গেম প্রতিযোগিতার আপডেট দেওয়া হবে। বর্তমানে কোনো টুর্নামেন্ট তালিকাভুক্ত নেই।">This area is for updates about skill-based game competitions. No tournament is currently listed.</p>
+  <p class="payment-note" data-en="Only free-to-enter, skill-based activities may be announced here. No betting, paid entry, cash prizes or wagering." data-bn="এখানে শুধু বিনামূল্যে অংশ নেওয়া যায় এমন দক্ষতাভিত্তিক কার্যক্রমের ঘোষণা দেওয়া হতে পারে। কোনো বাজি, প্রবেশ ফি, নগদ পুরস্কার বা অর্থের ঝুঁকি নেই।">Only free-to-enter, skill-based activities may be announced here. No betting, paid entry, cash prizes or wagering.</p>
 </section>
 
 <section class="panel" id="account">
