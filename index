@@ -572,8 +572,19 @@ let currentUser = null;
 let a, b, score = 0, active = false;
 
 function message(text) {
-  $('authMessage').textContent = window.localizeTakiya ? window.localizeTakiya(text) : text;
+  const target = $('authMessage');
+  target.dataset.messageSource = text;
+  target.textContent = window.localizeTakiya ? window.localizeTakiya(text) : text;
 }
+
+document.addEventListener('takiya-language-changed', () => {
+  const target = $('authMessage');
+  if (target?.dataset.messageSource !== undefined) {
+    target.textContent = window.localizeTakiya
+      ? window.localizeTakiya(target.dataset.messageSource)
+      : target.dataset.messageSource;
+  }
+});
 
 // SHOW LOGIN
 
