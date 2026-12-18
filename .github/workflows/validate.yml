@@ -29,6 +29,12 @@ jobs:
           node --check tests/quick-challenge.test.js
           node --test tests/quick-challenge.test.js
 
+      - name: Test verified live sports feed API
+        run: |
+          node --check live-sports-api.js
+          node --check tests/live-sports-api.test.js
+          node --test tests/live-sports-api.test.js
+
       - name: Test authenticated business payment record API
         run: |
           node --check business-payment-api.js
