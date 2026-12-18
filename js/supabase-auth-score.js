@@ -790,11 +790,12 @@ if (recipientSearchButton) recipientSearchButton.addEventListener('click', async
     if (status) status.textContent = walletLanguage('Enter an email or mobile number.', 'ইমেইল বা মোবাইল নম্বর লিখুন।');
     return;
   }
+  const searchUserId = currentUser.id;
   recipientSearchButton.disabled = true;
   if (status) status.textContent = walletLanguage('Searching...', 'খোঁজা হচ্ছে...');
   try {
     const {data, error} = await supabase.rpc('find_takiya_wallet_recipient', {p_query:query});
-    if (requestId !== recipientSearchRequestId || $('walletRecipientQuery')?.value.trim() !== query) return;
+    if (requestId !== recipientSearchRequestId || currentUser?.id !== searchUserId || $('walletRecipientQuery')?.value.trim() !== query) return;
     if (error) throw error;
     const recipient = Array.isArray(data) ? data[0] : data;
     if (!recipient) {
@@ -806,10 +807,12 @@ if (recipientSearchButton) recipientSearchButton.addEventListener('click', async
     selected?.classList.remove('hidden');
     if (status) status.textContent = walletLanguage('Check the recipient before transferring.', 'ট্রান্সফারের আগে প্রাপক যাচাই করুন।');
   } catch (error) {
-    if (status) status.textContent = error.message || walletLanguage('Recipient search failed.', 'প্রাপক খোঁজা যায়নি।');
-    console.error('Wallet recipient search error:', error);
+    if (requestId === recipientSearchRequestId && currentUser?.id === searchUserId && $('walletRecipientQuery')?.value.trim() === query) {
+      if (status) status.textContent = error.message || walletLanguage('Recipient search failed.', 'প্রাপক খোঁজা যায়নি।');
+      console.error('Wallet recipient search error:', error);
+    }
   } finally {
-    recipientSearchButton.disabled = false;
+    if (requestId === recipientSearchRequestId) recipientSearchButton.disabled = false;
   }
 });
 
