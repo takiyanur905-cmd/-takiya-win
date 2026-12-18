@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const PORT = Number(process.env.PORT) || 3000;
-const HTML_FILE = path.join(__dirname, "index");
+const HTML_FILE = path.join(__dirname, "index.html");
 
 const server = http.createServer((req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -41,6 +41,27 @@ const server = http.createServer((req, res) => {
     return res.end(req.method === "HEAD" ? undefined : JSON.stringify({
       hasSupabaseUrl: Boolean(process.env.SUPABASE_URL)
     }));
+  }
+
+  // Serve only the known static assets used by the modular homepage.
+  if (pathname === "/css/style.css" || /^\/js\/script-\\d{2}\\.js$/.test(pathname)) {
+    const assetPath = path.join(__dirname, pathname.slice(1));
+    const contentType = pathname.endsWith(".css")
+      ? "text/css; charset=utf-8"
+      : "text/javascript; charset=utf-8";
+    fs.readFile(assetPath, (error, asset) => {
+      if (error) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        return res.end(req.method === "HEAD" ? undefined : "Not Found");
+      }
+      res.writeHead(200, {
+        "Content-Type": contentType,
+        "Cache-Control": "no-cache"
+      });
+      if (req.method === "HEAD") return res.end();
+      res.end(asset);
+    });
+    return;
   }
 
   if (pathname !== "/" && pathname !== "/index" && pathname !== "/index.html") {
