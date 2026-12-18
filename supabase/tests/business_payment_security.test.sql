@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(44);
+select plan(53);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -135,6 +135,38 @@ select ok(has_table_privilege('service_role',
 select ok(has_table_privilege('service_role',
   'public.business_payment_provider_events', 'INSERT'),
   'trusted server role can store provider event receipts');
+
+-- Referral attribution is created only by the auth signup trigger.
+select has_table('public', 'takiya_referrals',
+  'referral attribution table exists');
+select ok(
+  (select relrowsecurity from pg_class
+   where oid = 'public.takiya_referrals'::regclass),
+  'referral attribution has row level security enabled'
+);
+select has_trigger('auth', 'users', 'on_takiya_auth_user_created_referral',
+  'new auth users receive one-time referral attribution');
+select ok(not has_table_privilege('authenticated',
+  'public.takiya_referrals', 'INSERT'),
+  'authenticated users cannot forge referral rows');
+select ok(not has_table_privilege('authenticated',
+  'public.takiya_referrals', 'UPDATE'),
+  'authenticated users cannot rewrite referral attribution');
+select ok(not has_table_privilege('anon',
+  'public.takiya_referrals', 'SELECT'),
+  'anonymous users cannot read referral attribution');
+select ok(has_function_privilege('authenticated',
+  'public.get_takiya_referrals()', 'EXECUTE'),
+  'authenticated users can read their own referral summary through RPC');
+select ok(not has_function_privilege('anon',
+  'public.get_takiya_referrals()', 'EXECUTE'),
+  'anonymous users cannot call the referral summary RPC');
+select ok(
+  pg_get_functiondef('public.get_takiya_referrals()'::regprocedure) ilike '%r.referrer_id = auth.uid()%'
+  and pg_get_functiondef('public.get_takiya_referrals()'::regprocedure) ilike '%email_confirmed_at%'
+  and pg_get_functiondef('public.get_takiya_referrals()'::regprocedure) ilike '%phone_confirmed_at%',
+  'referral summary is owner-scoped and lists only verified signups'
+);
 
 -- Isolated fixtures exercise the database triggers, not only their existence.
 create temporary table payment_test_users (
