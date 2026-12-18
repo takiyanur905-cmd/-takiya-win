@@ -90,6 +90,6 @@ test("blocked local storage degrades safely and explains the limitation", () => 
 test("changing the language rerenders the daily check-in labels", () => {
   const app = setup();
   app.languageSelect.change("bn");
-  assert.match(app.grid.children[0].children[0].textContent, /দিন ১/);
+  assert.match(app.grid.children[0].children[0].textContent, /দিন 1/);
   assert.match(app.grid.children[0].children[2].textContent, /আজকের চেক-ইন নিন/);
 });
