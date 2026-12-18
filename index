@@ -747,6 +747,8 @@ function updateAccount(user) {
 
   } else {
     $('authForms').classList.remove('hidden');
+    $('forgotArea').classList.add('hidden');
+    $('recoveryArea').classList.add('hidden');
     $('userArea').classList.add('hidden');
   }
 }
