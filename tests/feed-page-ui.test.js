@@ -86,3 +86,34 @@ test("empty tournament states preserve their actual reason when language changes
   assert.match(tournaments, /setEmpty\(emptyMessageKey\)/);
   assert.doesNotMatch(tournaments, /else if \(status\.textContent\) load\(\)/);
 });
+
+
+test("tournament refresh is single-flight and always restores the refresh control", () => {
+  assert.match(tournaments, /if \(loading\) return/);
+  assert.match(tournaments, /loading = true/);
+  assert.match(tournaments, /refresh\.disabled = true/);
+  assert.match(tournaments, /finally \{\s*loading = false;\s*refresh\.disabled = false;/);
+});
+
+test("tournament feed rejects unverified payloads and does not invent sample events", () => {
+  assert.match(tournaments, /response\.ok && payload\.status === 'connected' && Array\.isArray\(payload\.events\)/);
+  assert.match(tournaments, /events = \[\];/);
+  assert.match(tournaments, /payload\.status === 'unconfigured' \? 'unconfigured' : 'unavailable'/);
+  assert.doesNotMatch(tournaments, /const\s+(?:sample|mock|demo)Events\s*=/i);
+});
+
+test("tournament results are shown only for completed events and all provider text uses textContent", () => {
+  assert.match(tournaments, /if \(event\.result && event\.status === 'completed'\)/);
+  assert.match(tournaments, /heading\.textContent = event\.title/);
+  assert.match(tournaments, /game\.textContent = event\.game/);
+  assert.match(tournaments, /description\.textContent = event\.description/);
+  assert.match(tournaments, /result\.textContent = event\.result/);
+  assert.doesNotMatch(tournaments, /innerHTML/);
+});
+
+test("tournament page reloads when opened and localizes empty and connection states", () => {
+  assert.match(tournaments, /event\.detail && event\.detail\.page === 'tournament'\) load\(\)/);
+  assert.match(tournaments, /messages\[language\(\)\]\[messageKey\]/);
+  assert.match(tournaments, /setEmpty\(emptyMessageKey\)/);
+  assert.match(tournaments, /cache: 'no-store'/);
+});
