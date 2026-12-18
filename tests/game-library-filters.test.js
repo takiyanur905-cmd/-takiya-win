@@ -22,11 +22,12 @@ function setup(){
  });
  const field=makeElement(),category=makeElement(),provider=makeElement(),sort=makeElement(),empty=makeElement(),count=makeElement(),total=makeElement(),reset=makeElement();
  category.value='all';provider.value='all';sort.value='default';
+ const browseShortcut=makeElement({dataset:{browseCategory:'slot'}});
  const ids={gameSearch:field,gameCategory:category,gameProvider:provider,gameSort:sort,gameSearchStatus:empty,gameResultCount:total,providerGameCount:count,resetGameFilters:reset};
  const docListeners={};
- const document={getElementById:id=>ids[id]||null,querySelectorAll:selector=>selector==='#games .game-entry'?entries:[],addEventListener:(name,fn)=>{docListeners[name]=fn;}};
+ const document={getElementById:id=>ids[id]||null,querySelectorAll:selector=>selector==='#games .game-entry'?entries:selector==='[data-browse-category]'?[browseShortcut]:[],addEventListener:(name,fn)=>{docListeners[name]=fn;}};
  vm.runInNewContext(script,{document,window:{takiyaLang:'en'},Intl});
- return {entries,parent,field,category,provider,sort,empty,total,count,reset,docListeners};
+ return {entries,parent,field,category,provider,sort,empty,total,count,reset,docListeners,browseShortcut};
 }
 test('filters by search, category and provider and updates the visible count',()=>{
  const s=setup();s.field.value='beta';s.field.listeners.input();
@@ -47,7 +48,17 @@ test('reset restores all filters and returns focus to search',()=>{
  assert.equal(s.field.value,'');assert.equal(s.category.value,'all');assert.equal(s.provider.value,'all');assert.equal(s.sort.value,'default');
  assert.equal(s.field.focused,true);assert.equal(s.total.dataset.visibleCount,'3');
 });
-test('language changes refresh the empty-state message',()=>{
+
+test('category shortcuts clear an unrelated provider filter before showing category games',()=>{
+ const s=setup();
+ s.provider.value='unknown-provider';
+ s.browseShortcut.listeners.click();
+ assert.equal(s.category.value,'slot');
+ assert.equal(s.provider.value,'all');
+ assert.equal(s.field.value,'');
+ assert.equal(s.total.dataset.visibleCount,'1');
+});
+\ntest('language changes refresh the empty-state message',()=>{
  const s=setup();s.category.value='live-casino';s.category.listeners.change();
  s.docListeners['takiya-language-changed'](); 
 });
