@@ -305,6 +305,10 @@ document.addEventListener('takiya-language-changed', () => {
 function updateAccount(user) {
   const previousUserId = currentUser?.id || null;
   currentUser = user;
+  const walletContent = $('walletPageContent');
+  const walletPrompt = $('walletSignInPrompt');
+  if (walletContent) walletContent.classList.toggle('hidden', !user);
+  if (walletPrompt) walletPrompt.classList.toggle('hidden', Boolean(user));
   if (previousUserId !== (user?.id || null)) {
     // Invalidate pending wallet reads so balances from the previous account cannot linger.
     walletRequestId += 1;
