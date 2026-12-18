@@ -6,6 +6,11 @@ const PORT = Number(process.env.PORT) || 3000;
 const HTML_FILE = path.join(__dirname, "index");
 
 const server = http.createServer((req, res) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+
   const pathname = new URL(req.url, `http://${req.headers.host || "localhost"}`).pathname;
 
   if (req.method !== "GET" && req.method !== "HEAD") {
