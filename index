@@ -328,7 +328,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <div class="activity-panel">
 <h3 data-en="My Game Activity" data-bn="আমার গেমের কার্যক্রম">My Game Activity</h3>
 <p id="activitySummary" class="payment-note" aria-live="polite" data-en="Your latest saved game scores will appear here." data-bn="আপনার সর্বশেষ সংরক্ষিত গেম স্কোর এখানে দেখা যাবে।">Your latest saved game scores will appear here.</p>
-<p id="activityStats" class="payment-note" aria-live="polite"></p>
 <ul id="recentScores" class="recent-scores" aria-live="polite"></ul>
 </div>
 
@@ -980,20 +979,18 @@ let activityRequestId = 0;
 async function loadRecentActivity(user) {
   const requestId = ++activityRequestId;
   const summary = $('activitySummary');
-  const stats = $('activityStats');
   const list = $('recentScores');
   if (!summary || !list) return;
   list.replaceChildren();
-  if (stats) stats.textContent = '';
   if (!user || !supabase) {
     summary.textContent = '';
     return;
   }
   summary.textContent = window.localizeTakiya('সর্বশেষ স্কোর লোড হচ্ছে...');
   try {
-    const {data,error,count} = await supabase
+    const {data,error} = await supabase
       .from('game_scores')
-      .select('score,created_at',{count:'exact'})
+      .select('score,created_at')
       .eq('user_id',user.id)
       .order('created_at',{ascending:false})
       .limit(20);
@@ -1001,14 +998,7 @@ async function loadRecentActivity(user) {
     if (error) throw error;
     if (!data || data.length === 0) {
       summary.textContent = window.localizeTakiya('এখনো কোনো সংরক্ষিত গেম স্কোর নেই।');
-      if (stats) stats.textContent = window.localizeTakiya('মোট সংরক্ষিত গেম: ') + (count ?? 0);
       return;
-    }
-    const bestRecentScore = Math.max(...data.map(item => Number(item.score) || 0));
-    if (stats) {
-      stats.textContent =
-        window.localizeTakiya('মোট সংরক্ষিত গেম: ') + (count ?? data.length) +
-        ' · ' + window.localizeTakiya('সর্বশেষ ২০টির মধ্যে সেরা স্কোর: ') + bestRecentScore;
     }
     summary.textContent = window.localizeTakiya('আপনার সর্বশেষ ২০টি সংরক্ষিত স্কোর:');
     data.forEach(item => {
