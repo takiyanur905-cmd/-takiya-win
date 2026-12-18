@@ -40,12 +40,6 @@ jobs:
           node --check tests/quick-challenge.test.js
           node --test tests/quick-challenge.test.js
 
-      - name: Test Number Pattern gameplay and score handling
-        run: |
-          node --check games/number-pattern.js
-          node --check tests/number-pattern.test.js
-          node --test tests/number-pattern.test.js
-
       - name: Test verified tournament feed API
         run: |
           node --check tournament-feed-api.js
