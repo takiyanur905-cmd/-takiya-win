@@ -246,7 +246,17 @@ document.addEventListener('takiya-language-changed', () => {
 // UPDATE ACCOUNT
 
 function updateAccount(user) {
+  const previousUserId = currentUser?.id || null;
   currentUser = user;
+  if (previousUserId !== (user?.id || null)) {
+    recipientSearchRequestId += 1;
+    selectedWalletRecipient = null;
+    if ($('walletRecipientQuery')) $('walletRecipientQuery').value = '';
+    if ($('walletTransferAmount')) $('walletTransferAmount').value = '';
+    $('walletRecipientSelected')?.classList.add('hidden');
+    const recipientStatus = $('walletRecipientStatus');
+    if (recipientStatus) recipientStatus.textContent = '';
+  }
   if (!user) loadRecentActivity(null);
 
   if (user) {
