@@ -443,6 +443,23 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  };
  Object.keys(providerLabels).forEach(lang=>{mapByLang[lang]['Provider']=providerLabels[lang][0];mapByLang[lang]['All Providers']=providerLabels[lang][1];});
  Object.keys(catalogueLabels).forEach(lang=>catalogueEnglish.forEach((phrase,i)=>{mapByLang[lang][phrase]=catalogueLabels[lang][i];}));
+ const catalogueExtra={
+  hi:{'Browse games':'गेम देखें','No games match your search.':'आपकी खोज से कोई गेम मेल नहीं खाता।','🔤 Word Scramble':'🔤 शब्दों को व्यवस्थित करें'},
+  ur:{'Browse games':'گیمز دیکھیں','No games match your search.':'آپ کی تلاش سے کوئی گیم نہیں ملا۔','🔤 Word Scramble':'🔤 حروف سے لفظ بنائیں'},
+  ne:{'Browse games':'खेलहरू हेर्नुहोस्','No games match your search.':'तपाईंको खोजीसँग कुनै खेल मिलेन।','🔤 Word Scramble':'🔤 शब्द मिलाउनुहोस्'},
+  si:{'Browse games':'ක්‍රීඩා බලන්න','No games match your search.':'ඔබේ සෙවුමට ගැළපෙන ක්‍රීඩා නැත.','🔤 Word Scramble':'🔤 වචන සකසන්න'},
+  ar:{'Browse games':'تصفح الألعاب','No games match your search.':'لا توجد ألعاب تطابق بحثك.','🔤 Word Scramble':'🔤 رتب الحروف'},
+  fr:{'Browse games':'Parcourir les jeux','No games match your search.':'Aucun jeu ne correspond à votre recherche.','🔤 Word Scramble':'🔤 Mots mélangés'},
+  es:{'Browse games':'Explorar juegos','No games match your search.':'Ningún juego coincide con tu búsqueda.','🔤 Word Scramble':'🔤 Palabras desordenadas'},
+  pt:{'Browse games':'Explorar jogos','No games match your search.':'Nenhum jogo corresponde à sua pesquisa.','🔤 Word Scramble':'🔤 Palavras embaralhadas'},
+  ru:{'Browse games':'Смотреть игры','No games match your search.':'По вашему запросу игры не найдены.','🔤 Word Scramble':'🔤 Составь слово'},
+  ms:{'Browse games':'Lihat Permainan','No games match your search.':'Tiada permainan sepadan dengan carian anda.','🔤 Word Scramble':'🔤 Susun Perkataan'},
+  id:{'Browse games':'Jelajahi Game','No games match your search.':'Tidak ada game yang cocok dengan pencarian Anda.','🔤 Word Scramble':'🔤 Susun Kata'},
+  th:{'Browse games':'ดูเกม','No games match your search.':'ไม่พบเกมที่ตรงกับการค้นหา','🔤 Word Scramble':'🔤 เรียงคำ'},
+  fil:{'Browse games':'Tingnan ang mga Laro','No games match your search.':'Walang larong tumutugma sa iyong paghahanap.','🔤 Word Scramble':'🔤 Ayusin ang mga Salita'},
+  zh:{'Browse games':'浏览游戏','No games match your search.':'没有符合搜索条件的游戏。','🔤 Word Scramble':'🔤 单词拼排'}
+ };
+ Object.keys(catalogueExtra).forEach(lang=>Object.assign(mapByLang[lang],catalogueExtra[lang]));
  const quickMathMessages={
   hi:{
    'Get a new question first.':'पहले नया सवाल लें।','Enter an answer.':'उत्तर दर्ज करें।','Congratulations! Correct answer.':'बधाई हो! सही उत्तर।','Correct! Your score has been saved.':'सही! आपका स्कोर सहेज लिया गया है।','Correct! Log in to save your score.':'सही! स्कोर सहेजने के लिए लॉग इन करें।','That is incorrect. Try again.':'यह गलत है। फिर कोशिश करें।'
