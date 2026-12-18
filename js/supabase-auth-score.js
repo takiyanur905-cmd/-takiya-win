@@ -144,7 +144,7 @@ async function saveProfile(user) {
     .upsert({
       id:user.id,
       username:username,
-      phone:user.user_metadata?.phone || null
+      ...(user.user_metadata?.phone ? {phone:user.user_metadata.phone} : {})
 }, {onConflict:'id'});
 
   if (error) {
@@ -179,7 +179,7 @@ async function loadTakiyaWallet(user) {
     reward.textContent = String(balance.reward_points ?? 0);
     cash.textContent = Number(balance.cash_demo ?? 0).toFixed(2);
     const result = await supabase.from('wallet_transactions')
-      .select('transaction_type,asset,amount,description,created_at')
+      .select('sender_id,recipient_id,transaction_type,asset,amount,description,created_at')
       .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
       .order('created_at', {ascending:false}).limit(30);
     if (result.error) throw result.error;
@@ -193,7 +193,9 @@ async function loadTakiyaWallet(user) {
       const li = document.createElement('li');
       const detail = document.createElement('span');
       const time = document.createElement('time');
-      detail.textContent = item.description || `${item.transaction_type}: ${item.amount} ${item.asset}`;
+      detail.textContent = item.transaction_type === 'cash_transfer' && item.recipient_id === user.id
+        ? walletLanguage(`Received ${item.amount} Cash Demo`, `${item.amount} Cash Demo পেয়েছেন`)
+        : (item.description || `${item.transaction_type}: ${item.amount} ${item.asset}`);
       const date = new Date(item.created_at);
       time.dateTime = item.created_at;
       time.textContent = Number.isNaN(date.getTime()) ? '' : date.toLocaleString(window.takiyaLang || 'en');
