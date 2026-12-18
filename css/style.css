@@ -316,3 +316,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .download-steps a{color:#7fe2c5;overflow-wrap:anywhere}
 .download-safety{margin:16px 0 0;padding:14px 16px;border-left:3px solid #e5b75c;border-radius:8px;background:#292719;color:#e9d9ae;font-size:.88rem;line-height:1.65}
 @media(max-width:620px){.download-steps{grid-template-columns:1fr}.download-steps article{padding:14px}}
+
+
+/* Each top-level reference section is a separate navigable page. */
+.page-inactive{display:none!important}
+#siteSidebar a[aria-current="page"]{background:#263b54;color:#20d9a0}
