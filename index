@@ -196,6 +196,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
     <a class="sidebar-link" href="#promotion" data-en="🎉 Promotion" data-bn="🎉 প্রচার">🎉 Promotion</a>
     <a class="sidebar-link" href="#referral" data-en="🤝 Referral" data-bn="🤝 বন্ধু আমন্ত্রণ">🤝 Referral</a>
     <a class="sidebar-link" href="#dailyRewards" data-en="📅 Daily Rewards" data-bn="📅 দৈনিক অগ্রগতি">📅 Daily Rewards</a>
+    <a class="sidebar-link" href="#vip" data-en="⭐ VIP" data-bn="⭐ ভিআইপি">⭐ VIP</a>
     <a class="sidebar-link" href="#tournament" data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</a>
   </div>
   <div class="sidebar-group">
@@ -296,6 +297,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   <button type="button" id="dailyCheckinBtn" data-en="Check In Today" data-bn="আজকের উপস্থিতি দিন">Check In Today</button>
 </section>
 
+
+<section class="panel" id="vip">
+  <h2 data-en="⭐ VIP" data-bn="⭐ ভিআইপি">⭐ VIP</h2>
+  <p data-en="The reference website lists a VIP area. Its exact features and content have not yet been confirmed, so this section is kept available without adding unverified benefits or offers." data-bn="রেফারেন্স ওয়েবসাইটে একটি VIP অংশ রয়েছে। এর নির্দিষ্ট সুবিধা ও বিষয়বস্তু এখনো নিশ্চিত করা যায়নি, তাই যাচাই না করা কোনো সুবিধা বা অফার যোগ না করে অংশটি রাখা হয়েছে।">The reference website lists a VIP area. Its exact features and content have not yet been confirmed, so this section is kept available without adding unverified benefits or offers.</p>
+</section>
 
 <section class="panel" id="tournament">
   <h2 data-en="🏆 Skill Tournaments" data-bn="🏆 দক্ষতাভিত্তিক টুর্নামেন্ট">🏆 Skill Tournaments</h2>
