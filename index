@@ -207,6 +207,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   </div>
   <div class="sidebar-group">
     <span class="sidebar-heading" data-en="More Information" data-bn="আরও তথ্য">More Information</span>
+    <a class="sidebar-link" href="#download" data-en="⬇ Download" data-bn="⬇ ডাউনলোড">⬇ Download</a>
     <a class="sidebar-link" href="#about" data-en="ⓘ About Takiya Win" data-bn="ⓘ Takiya Win সম্পর্কে">ⓘ About Takiya Win</a>
     <a class="sidebar-link" href="#contact" data-en="✉ Contact Us" data-bn="✉ যোগাযোগ">✉ Contact Us</a>
     <a class="sidebar-link" href="#terms" data-en="Terms & Conditions" data-bn="শর্তাবলি">Terms & Conditions</a>
@@ -583,6 +584,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 </section>
 
+<section class="panel" id="download">
+  <h2 data-en="⬇ Download Takiya Win" data-bn="⬇ Takiya Win ডাউনলোড">⬇ Download Takiya Win</h2>
+  <p data-en="Takiya Win is currently available through this website. An official Android or iOS app package has not been published yet." data-bn="Takiya Win বর্তমানে এই ওয়েবসাইটের মাধ্যমেই ব্যবহার করা যাচ্ছে। এখনো কোনো অফিসিয়াল Android বা iOS অ্যাপ প্রকাশ করা হয়নি।">Takiya Win is currently available through this website. An official Android or iOS app package has not been published yet.</p>
+  <p class="small" data-en="For your security, do not install files claiming to be the Takiya Win app from unofficial websites or messages. Use this website until an official download is announced here." data-bn="আপনার নিরাপত্তার জন্য অননুমোদিত ওয়েবসাইট বা মেসেজ থেকে Takiya Win অ্যাপ দাবি করা কোনো ফাইল ইনস্টল করবেন না। এখানে অফিসিয়াল ডাউনলোড ঘোষণা না দেওয়া পর্যন্ত এই ওয়েবসাইট ব্যবহার করুন।">For your security, do not install files claiming to be the Takiya Win app from unofficial websites or messages. Use this website until an official download is announced here.</p>
+</section>
+
 <section class="panel" id="contact">
  <h2 data-en="Contact &amp; Support" data-bn="যোগাযোগ ও সহায়তা">Contact &amp; Support</h2>
  <p data-en="Need help with your account or a game? Check the guidance below before contacting support." data-bn="অ্যাকাউন্ট বা গেম নিয়ে সাহায্য দরকার? সহায়তার জন্য যোগাযোগের আগে নিচের নির্দেশনা দেখুন।">Need help with your account or a game? Check the guidance below before contacting support.</p>
@@ -624,7 +631,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 </main>
 
-<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a></div><p class="small" data-en="Skill-based entertainment only." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন।">Skill-based entertainment only.</p></footer>
+<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#download" data-en="Download" data-bn="ডাউনলোড">Download</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a></div><p class="small" data-en="Skill-based entertainment only." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন।">Skill-based entertainment only.</p></footer>
 
 <script>
 (function(){
