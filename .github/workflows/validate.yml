@@ -76,6 +76,12 @@ jobs:
           node --check tests/reference-provider-catalog.test.js
           node --test tests/reference-provider-catalog.test.js
 
+      - name: Test account flows and demo wallet safety
+        run: |
+          node --check js/supabase-auth-score.js
+          node --check tests/auth-wallet.test.js
+          node --test tests/auth-wallet.test.js
+
       - name: Test multilingual labels, persistence, and RTL support
         run: |
           node --check js/multilingual-interface.js
