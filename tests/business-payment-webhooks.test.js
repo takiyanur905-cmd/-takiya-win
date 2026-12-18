@@ -96,3 +96,43 @@ test("oversized provider webhook is rejected before verification", async () => {
   assert.equal(res.statusCode, 413);
   assert.equal(verified, false);
 });
+
+
+test("webhook rejects unsupported methods before reading or verifying a callback", async () => {
+  let verified = false;
+  const handler = createBusinessPaymentWebhookHandler({
+    env,
+    adapters: { bkash: { verifyAndNormalize: async () => { verified = true; return { verified: true, eventId: "e", eventType: "x" }; } } }
+  });
+  const req = request({ method: "GET" });
+  const res = response();
+  await handler(req, res, "bkash");
+  assert.equal(res.statusCode, 405);
+  assert.equal(res.headers.allow, "POST");
+  assert.equal(verified, false);
+});
+
+test("verified adapter output with missing event identifiers is rejected", async () => {
+  let stored = false;
+  const handler = createBusinessPaymentWebhookHandler({
+    env,
+    adapters: { bkash: { verifyAndNormalize: async () => ({ verified: true, eventId: "  ", eventType: "payment.updated" }) } },
+    fetchImpl: async () => { stored = true; throw new Error("must not store"); }
+  });
+  const res = response();
+  await handler(request(), res, "bkash");
+  assert.equal(res.statusCode, 400);
+  assert.equal(stored, false);
+});
+
+test("database receipt failure returns a retryable server error", async () => {
+  const handler = createBusinessPaymentWebhookHandler({
+    env,
+    adapters: { nagad: { verifyAndNormalize: async () => ({ verified: true, eventId: "evt-db-fail", eventType: "payment.updated" }) } },
+    fetchImpl: async () => ({ ok: false, status: 500, json: async () => ({}) })
+  });
+  const res = response();
+  await handler(request(), res, "nagad");
+  assert.equal(res.statusCode, 503);
+  assert.deepEqual(JSON.parse(res.body), { error: "Could not store verified provider event receipt" });
+});
