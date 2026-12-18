@@ -310,6 +310,14 @@ function updateAccount(user) {
   if (walletContent) walletContent.classList.toggle('hidden', !user);
   if (walletPrompt) walletPrompt.classList.toggle('hidden', Boolean(user));
   if (previousUserId !== (user?.id || null)) {
+    // Invalidate pending account reads and clear the previous user's activity immediately.
+    activityRequestId += 1;
+    const activitySummary = $('activitySummary');
+    const recentScores = $('recentScores');
+    if (activitySummary) activitySummary.textContent = '';
+    if (recentScores) recentScores.replaceChildren();
+    if (user) loadRecentActivity(user);
+
     // Invalidate pending wallet reads so balances from the previous account cannot linger.
     walletRequestId += 1;
     $('rewardPointsBalance').textContent = '0';
