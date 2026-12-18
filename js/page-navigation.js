@@ -23,9 +23,17 @@
     })[path] || null;
   }
 
+  function decodeHash(hash) {
+    try {
+      return decodeURIComponent(hash.replace(/^#/, ''));
+    } catch (error) {
+      return '';
+    }
+  }
+
   function pageFromLocation() {
     if (vipPageFromLocation() !== null && pageIds.has('vip')) return 'vip';
-    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    const hash = decodeHash(window.location.hash);
     return pageIds.has(hash) ? hash : 'home';
   }
 
@@ -66,7 +74,7 @@
       const vipPath = url.pathname.endsWith('/') ? url.pathname.slice(0, -1) || '/' : url.pathname;
       const vipPathPage = ({ '/vip': 'specialist', '/vip/specialist': 'specialist', '/vip/weekly-rewards': 'weekly', '/vip/monthly-rewards': 'monthly' })[vipPath];
       const vipLink = url.origin === window.location.origin && (url.searchParams.has('vip') || Boolean(vipPathPage));
-      const hash = url.hash ? decodeURIComponent(url.hash.slice(1)) : '';
+      const hash = decodeHash(url.hash);
       if (vipLink && pageIds.has('vip')) {
         event.preventDefault();
         showPage('vip', true, url.searchParams.get('vip') || vipPathPage || 'specialist');
