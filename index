@@ -443,6 +443,51 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  };
  Object.keys(providerLabels).forEach(lang=>{mapByLang[lang]['Provider']=providerLabels[lang][0];mapByLang[lang]['All Providers']=providerLabels[lang][1];});
  Object.keys(catalogueLabels).forEach(lang=>catalogueEnglish.forEach((phrase,i)=>{mapByLang[lang][phrase]=catalogueLabels[lang][i];}));
+ const quickMathMessages={
+  hi:{
+   'Get a new question first.':'पहले नया सवाल लें।','Enter an answer.':'उत्तर दर्ज करें।','Congratulations! Correct answer.':'बधाई हो! सही उत्तर।','Correct! Your score has been saved.':'सही! आपका स्कोर सहेज लिया गया है।','Correct! Log in to save your score.':'सही! स्कोर सहेजने के लिए लॉग इन करें।','That is incorrect. Try again.':'यह गलत है। फिर कोशिश करें।'
+  },
+  ur:{
+   'Get a new question first.':'پہلے نیا سوال حاصل کریں۔','Enter an answer.':'جواب درج کریں۔','Congratulations! Correct answer.':'مبارک ہو! درست جواب۔','Correct! Your score has been saved.':'درست! آپ کا اسکور محفوظ ہو گیا ہے۔','Correct! Log in to save your score.':'درست! اسکور محفوظ کرنے کے لیے لاگ ان کریں۔','That is incorrect. Try again.':'یہ درست نہیں۔ دوبارہ کوشش کریں۔'
+  },
+  ne:{
+   'Get a new question first.':'पहिले नयाँ प्रश्न लिनुहोस्।','Enter an answer.':'उत्तर लेख्नुहोस्।','Congratulations! Correct answer.':'बधाई छ! सही उत्तर।','Correct! Your score has been saved.':'सही! तपाईंको स्कोर सुरक्षित भयो।','Correct! Log in to save your score.':'सही! स्कोर सुरक्षित गर्न लगइन गर्नुहोस्।','That is incorrect. Try again.':'त्यो गलत छ। फेरि प्रयास गर्नुहोस्।'
+  },
+  si:{
+   'Get a new question first.':'පළමුව නව ප්‍රශ්නයක් ලබා ගන්න.','Enter an answer.':'පිළිතුරක් ඇතුළත් කරන්න.','Congratulations! Correct answer.':'සුබ පැතුම්! නිවැරදි පිළිතුර.','Correct! Your score has been saved.':'නිවැරදියි! ඔබේ ලකුණු සුරැකී ඇත.','Correct! Log in to save your score.':'නිවැරදියි! ලකුණු සුරැකීමට පිවිසෙන්න.','That is incorrect. Try again.':'එය වැරදියි. නැවත උත්සාහ කරන්න.'
+  },
+  ar:{
+   'Get a new question first.':'احصل على سؤال جديد أولاً.','Enter an answer.':'أدخل إجابة.','Congratulations! Correct answer.':'تهانينا! إجابة صحيحة.','Correct! Your score has been saved.':'صحيح! تم حفظ نتيجتك.','Correct! Log in to save your score.':'صحيح! سجّل الدخول لحفظ نتيجتك.','That is incorrect. Try again.':'هذه إجابة غير صحيحة. حاول مرة أخرى.'
+  },
+  fr:{
+   'Get a new question first.':'Obtenez d’abord une nouvelle question.','Enter an answer.':'Saisissez une réponse.','Congratulations! Correct answer.':'Félicitations ! Bonne réponse.','Correct! Your score has been saved.':'Correct ! Votre score a été enregistré.','Correct! Log in to save your score.':'Correct ! Connectez-vous pour enregistrer votre score.','That is incorrect. Try again.':'Ce n’est pas correct. Réessayez.'
+  },
+  es:{
+   'Get a new question first.':'Primero obtén una pregunta nueva.','Enter an answer.':'Introduce una respuesta.','Congratulations! Correct answer.':'¡Felicidades! Respuesta correcta.','Correct! Your score has been saved.':'¡Correcto! Tu puntuación se ha guardado.','Correct! Log in to save your score.':'¡Correcto! Inicia sesión para guardar tu puntuación.','That is incorrect. Try again.':'No es correcto. Inténtalo de nuevo.'
+  },
+  pt:{
+   'Get a new question first.':'Obtenha uma nova pergunta primeiro.','Enter an answer.':'Digite uma resposta.','Congratulations! Correct answer.':'Parabéns! Resposta correta.','Correct! Your score has been saved.':'Correto! Sua pontuação foi salva.','Correct! Log in to save your score.':'Correto! Entre para salvar sua pontuação.','That is incorrect. Try again.':'Está incorreto. Tente novamente.'
+  },
+  ru:{
+   'Get a new question first.':'Сначала получите новый вопрос.','Enter an answer.':'Введите ответ.','Congratulations! Correct answer.':'Поздравляем! Правильный ответ.','Correct! Your score has been saved.':'Верно! Ваш результат сохранён.','Correct! Log in to save your score.':'Верно! Войдите, чтобы сохранить результат.','That is incorrect. Try again.':'Неверно. Попробуйте ещё раз.'
+  },
+  ms:{
+   'Get a new question first.':'Dapatkan soalan baharu dahulu.','Enter an answer.':'Masukkan jawapan.','Congratulations! Correct answer.':'Tahniah! Jawapan betul.','Correct! Your score has been saved.':'Betul! Skor anda telah disimpan.','Correct! Log in to save your score.':'Betul! Log masuk untuk menyimpan skor anda.','That is incorrect. Try again.':'Jawapan itu salah. Cuba lagi.'
+  },
+  id:{
+   'Get a new question first.':'Dapatkan soal baru terlebih dahulu.','Enter an answer.':'Masukkan jawaban.','Congratulations! Correct answer.':'Selamat! Jawaban benar.','Correct! Your score has been saved.':'Benar! Skor Anda telah disimpan.','Correct! Log in to save your score.':'Benar! Masuk untuk menyimpan skor Anda.','That is incorrect. Try again.':'Jawaban itu salah. Coba lagi.'
+  },
+  th:{
+   'Get a new question first.':'กรุณารับคำถามใหม่ก่อน','Enter an answer.':'กรอกคำตอบ','Congratulations! Correct answer.':'ยินดีด้วย! คำตอบถูกต้อง','Correct! Your score has been saved.':'ถูกต้อง! บันทึกคะแนนของคุณแล้ว','Correct! Log in to save your score.':'ถูกต้อง! เข้าสู่ระบบเพื่อบันทึกคะแนน','That is incorrect. Try again.':'คำตอบไม่ถูกต้อง ลองอีกครั้ง'
+  },
+  fil:{
+   'Get a new question first.':'Kumuha muna ng bagong tanong.','Enter an answer.':'Maglagay ng sagot.','Congratulations! Correct answer.':'Binabati kita! Tamang sagot.','Correct! Your score has been saved.':'Tama! Na-save na ang iyong iskor.','Correct! Log in to save your score.':'Tama! Mag-log in upang mai-save ang iyong iskor.','That is incorrect. Try again.':'Mali ang sagot. Subukan muli.'
+  },
+  zh:{
+   'Get a new question first.':'请先获取新题目。','Enter an answer.':'请输入答案。','Congratulations! Correct answer.':'恭喜！回答正确。','Correct! Your score has been saved.':'正确！你的得分已保存。','Correct! Log in to save your score.':'正确！请登录以保存得分。','That is incorrect. Try again.':'答案不正确，请再试一次。'
+  }
+ };
+ Object.keys(quickMathMessages).forEach(lang=>Object.assign(mapByLang[lang],quickMathMessages[lang]));
  const pairs=[["সর্বশেষ স্কোর লোড হচ্ছে...","Loading recent scores..."],["এখনো কোনো সংরক্ষিত গেম স্কোর নেই।","No saved game scores yet."],["আপনার সর্বশেষ ২০টি সংরক্ষিত স্কোর:","Your 20 most recent saved scores:"],["স্কোর: ","Score: "],["গেমের কার্যক্রম এখন লোড করা যাচ্ছে না।","Game activity could not be loaded right now."],["নতুন পাসওয়ার্ড সেট করুন।","Set your new password."],["সব ঘর পূরণ করুন।","Please complete all fields."],["অ্যাকাউন্ট তৈরি হচ্ছে...","Creating your account..."],["অ্যাকাউন্ট তৈরি হয়েছে!","Your account has been created!"],["ইমেইল চেক করুন এবং ভেরিফাই করুন।","Check your email and verify your account."],["ইমেইল ও পাসওয়ার্ড দিন।","Enter your email and password."],["লগইন হচ্ছে...","Logging in..."],["সফলভাবে লগইন হয়েছে!","You are now logged in!"],["রিসেট ইমেইল পাঠানো হচ্ছে...","Sending password reset email..."],["রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।","Reset link sent. Please check your email."],["দুটি পাসওয়ার্ড মিলছে না।","The passwords do not match."],["পাসওয়ার্ড আপডেট হচ্ছে...","Updating password..."],["সফল! আপনার নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে।","Success! Your new password has been saved."],["লগআউট হয়েছে।","You have logged out."],["আগে নতুন প্রশ্ন নিন।","Get a new question first."],["উত্তর লিখুন।","Enter an answer."],["অভিনন্দন! সঠিক উত্তর।","Congratulations! Correct answer."],["সঠিক উত্তর! স্কোর জমা হয়েছে।","Correct! Your score has been saved."],["সঠিক উত্তর! স্কোর জমাতে লগইন করুন।","Correct! Log in to save your score."],["ভুল হয়েছে। আবার চেষ্টা করুন।","That is incorrect. Try again."],["স্কোর জমা হয়নি: ","Could not save score: "],["সমস্যা: ","Error: "],["সংযোগ সমস্যা: ","Connection error: "],["Supabase সংযোগ হচ্ছে...","Connecting to Supabase..."],["সিস্টেম প্রস্তুত।","System is ready."],["Supabase সংযোগ হচ্ছে না।","Could not connect to Supabase."],["Supabase সংযোগ হয়নি।","Supabase is not connected."],["Google Login চালু হচ্ছে...","Starting Google login..."],["Google Login সমস্যা: ","Google login error: "],["পাসওয়ার্ড আপডেট হয়নি: ","Password update failed: "],["কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা দিন।","Use at least 8 characters, including letters and numbers."]];
  const bnToEn=new Map(pairs),enToBn=new Map(pairs.map(([bn,en])=>[en,bn]));
  window.takiyaLang='en';
