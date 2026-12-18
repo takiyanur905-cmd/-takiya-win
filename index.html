@@ -32,6 +32,7 @@
     <a class="sidebar-link" href="#categories" data-en="▦ Explore" data-bn="▦ এক্সপ্লোর">▦ Explore</a>
     <a class="sidebar-link" href="#games" data-en="🎮 Games Library" data-bn="🎮 গেম লাইব্রেরি">🎮 Games Library</a>
     <a class="sidebar-link" href="#account" data-en="♙ Login / Sign Up" data-bn="♙ লগইন / সাইন আপ">♙ Login / Sign Up</a>
+    <a class="sidebar-link" href="#wallet" data-en="💳 Wallet & Payments" data-bn="💳 ওয়ালেট ও পেমেন্ট">💳 Wallet &amp; Payments</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-heading" data-en="Discover" data-bn="আবিষ্কার">Discover</span>
@@ -433,6 +434,24 @@
   <p id="profileMessage" aria-live="polite"></p>
 </div>
 
+<div class="activity-panel">
+<h3 data-en="My Game Activity" data-bn="আমার গেমের কার্যক্রম">My Game Activity</h3>
+<p id="activitySummary" class="payment-note" aria-live="polite" data-en="Your latest saved game scores will appear here." data-bn="আপনার সর্বশেষ সংরক্ষিত গেম স্কোর এখানে দেখা যাবে।">Your latest saved game scores will appear here.</p>
+<ul id="recentScores" class="recent-scores" aria-live="polite"></ul>
+</div>
+
+<button id="logoutBtn" data-en="Log Out" data-bn="লগআউট">Log Out</button>
+
+</div>
+
+<p id="authMessage" aria-live="polite"></p>
+
+</section>
+
+<section class="panel" id="wallet">
+  <h2 data-en="Wallet & Payments" data-bn="ওয়ালেট ও পেমেন্ট">Wallet &amp; Payments</h2>
+  <p id="walletSignInPrompt" class="payment-note" data-en="Log in to view your personal wallet and payment methods." data-bn="আপনার ব্যক্তিগত ওয়ালেট ও পেমেন্ট মেথড দেখতে লগইন করুন।">Log in to view your personal wallet and payment methods.</p>
+  <div id="walletPageContent" class="hidden">
 <div class="activity-panel" id="walletPanel">
 <h3 data-en="My Wallet" data-bn="আমার ওয়ালেট">My Wallet</h3>
 <p class="payment-note" data-en="Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments." data-bn="শুধু ডেমো ব্যালেন্স। Cash Demo-এর কোনো বাস্তব আর্থিক মূল্য নেই; এটি উত্তোলন বা পেমেন্টে ব্যবহার করা যায় না।">Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments.</p>
@@ -493,20 +512,7 @@
     <button type="button" disabled data-en="Payment" data-bn="পেমেন্ট">Payment</button>
   </div>
 </div>
-
-
-<div class="activity-panel">
-<h3 data-en="My Game Activity" data-bn="আমার গেমের কার্যক্রম">My Game Activity</h3>
-<p id="activitySummary" class="payment-note" aria-live="polite" data-en="Your latest saved game scores will appear here." data-bn="আপনার সর্বশেষ সংরক্ষিত গেম স্কোর এখানে দেখা যাবে।">Your latest saved game scores will appear here.</p>
-<ul id="recentScores" class="recent-scores" aria-live="polite"></ul>
-</div>
-
-<button id="logoutBtn" data-en="Log Out" data-bn="লগআউট">Log Out</button>
-
-</div>
-
-<p id="authMessage" aria-live="polite"></p>
-
+  </div>
 </section>
 
 <!-- GAMES -->
