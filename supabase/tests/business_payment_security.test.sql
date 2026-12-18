@@ -174,8 +174,11 @@ select ok(to_regclass('public.wallet_transactions_sender_created_idx') is not nu
   'wallet history sender index exists');
 select ok(to_regclass('public.wallet_transactions_recipient_created_idx') is not null,
   'wallet history recipient index exists');
-select ok(to_regclass('public.payment_requests_user_created_idx') is not null,
-  'payment request owner index exists');
+select ok(
+  to_regclass('public.payment_requests') is null
+    or to_regclass('public.payment_requests_user_created_idx') is not null,
+  'payment request owner index exists whenever the optional table is present'
+);
 select ok(not exists (select 1 from pg_policies
   where schemaname = 'public' and tablename = 'game_scores'
     and policyname = 'Users insert own scores'),
