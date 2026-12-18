@@ -9,6 +9,13 @@ create table if not exists public.game_scores (
   created_at timestamptz not null default now()
 );
 
+-- Additive migration: existing score rows remain intact and are labelled legacy.
+alter table public.game_scores
+  add column if not exists game_type text not null default 'legacy';
+
+create index if not exists game_scores_user_created_idx
+  on public.game_scores (user_id, created_at desc);
+
 alter table public.game_scores enable row level security;
 
 drop policy if exists "Anyone can read demo leaderboard" on public.game_scores;
