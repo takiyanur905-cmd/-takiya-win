@@ -86,6 +86,18 @@ hr{margin:20px 0}
 .language-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;max-width:900px;margin:0 auto 8px}.language-bar label{font-size:14px;color:#b8c6d9}.language-bar select{width:auto;min-width:112px;padding:9px;border-radius:8px;border:1px solid #20d9a0;background:#101827;color:#fff;font-size:14px}
 
 /* Responsive catalogue-style layout for Takiya Win */
+:root{--sidebar-width:248px}
+header,main,footer{margin-left:var(--sidebar-width)}
+.site-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);height:100vh;overflow-y:auto;z-index:40;background:#142238;border-right:1px solid #30445f;padding:18px 14px}
+.sidebar-brand{font-weight:800;letter-spacing:.08em;color:#20d9a0;font-size:20px;padding:8px 10px 18px;border-bottom:1px solid #30445f}
+.sidebar-group{padding:15px 0 8px}
+.sidebar-heading{display:block;color:#8298b4;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:0 10px 7px}
+.sidebar-link,.sidebar-category{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:#e4edf8;text-decoration:none;text-align:left;font-size:14px;font-weight:700;margin:2px 0}
+.sidebar-link:hover,.sidebar-category:hover{background:#263b54;color:#20d9a0}
+.sidebar-category{cursor:pointer}
+.menu-toggle{display:none;background:#20d9a0;color:#101827;padding:9px 13px;margin:8px auto;border-radius:8px}
+.sidebar-backdrop{display:none}
+
 main{max-width:1120px;padding:28px 18px}
 nav{position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #0003}
 nav a{padding:9px 12px;border-radius:8px;font-weight:700}
@@ -116,6 +128,14 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
 .game-search{max-width:620px;margin:18px auto 8px}.game-search input{width:100%;background:#fff;color:#17243a;border:1px solid #20d9a0}.game-search-actions{display:flex;justify-content:flex-end}.game-search-actions button{padding:9px 14px;font-size:13px;margin:4px 0}.game-search-status{max-width:620px;margin:8px auto;color:#b8c6d9;text-align:left}
 .game-catalog-controls{max-width:760px;margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.game-catalog-controls select{width:100%;padding:12px;border-radius:8px;border:1px solid #20d9a0;background:#17243a;color:#fff;font-size:15px}.game-catalog-controls label{display:block;text-align:left;color:#b8c6d9;font-size:13px;margin-bottom:5px}@media(max-width:600px){.game-catalog-controls{grid-template-columns:1fr}}
 
+@media(max-width:760px){
+ :root{--sidebar-width:0px}
+ header,main,footer{margin-left:0}
+ .menu-toggle{display:block}
+ .site-sidebar{width:min(82vw,290px);transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 30px #0005}
+ .site-sidebar.is-open{transform:translateX(0)}
+ .sidebar-backdrop.is-visible{display:block;position:fixed;inset:0;background:#0009;z-index:35}
+}
 /* Keyboard accessibility and reduced-motion support */
 :focus-visible{outline:3px solid #ffd166;outline-offset:3px}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{box-shadow:0 0 0 2px #101827}
@@ -136,15 +156,31 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 
 
-<nav aria-label="Main navigation">
-<a href="#home" data-en="Home" data-bn="হোম">Home</a>
-<a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a>
-<a href="#games" data-en="Games" data-bn="গেম">Games</a>
-<a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
-<a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a>
-<a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a>
-<a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a>
-</nav>
+<button class="menu-toggle" id="menuToggle" type="button" aria-controls="siteSidebar" aria-expanded="false" data-en="☰ Menu" data-bn="☰ মেনু">☰ Menu</button>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<aside class="site-sidebar" id="siteSidebar" aria-label="Main navigation">
+  <div class="sidebar-brand">TAKIYA WIN</div>
+  <div class="sidebar-group">
+    <span class="sidebar-heading" data-en="Main Menu" data-bn="প্রধান মেনু">Main Menu</span>
+    <a class="sidebar-link" href="#home" data-en="⌂ Home" data-bn="⌂ হোম">⌂ Home</a>
+    <a class="sidebar-link" href="#categories" data-en="▦ Explore" data-bn="▦ এক্সপ্লোর">▦ Explore</a>
+    <a class="sidebar-link" href="#games" data-en="🎮 Games Library" data-bn="🎮 গেম লাইব্রেরি">🎮 Games Library</a>
+    <a class="sidebar-link" href="#account" data-en="♙ Login / Sign Up" data-bn="♙ লগইন / সাইন আপ">♙ Login / Sign Up</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-heading" data-en="Game Categories" data-bn="গেম ক্যাটাগরি">Game Categories</span>
+    <button class="sidebar-category" type="button" data-browse-category="math" data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</button>
+    <button class="sidebar-category" type="button" data-browse-category="word" data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</button>
+    <button class="sidebar-category" type="button" data-browse-category="all" data-en="🧩 Puzzles & More" data-bn="🧩 ধাঁধা ও অন্যান্য">🧩 Puzzles & More</button>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-heading" data-en="More Information" data-bn="আরও তথ্য">More Information</span>
+    <a class="sidebar-link" href="#about" data-en="ⓘ About Takiya Win" data-bn="ⓘ Takiya Win সম্পর্কে">ⓘ About Takiya Win</a>
+    <a class="sidebar-link" href="#about" data-en="✉ Contact Us" data-bn="✉ যোগাযোগ">✉ Contact Us</a>
+    <a class="sidebar-link" href="#terms" data-en="Terms & Conditions" data-bn="শর্তাবলি">Terms & Conditions</a>
+    <a class="sidebar-link" href="#privacy" data-en="Privacy Policy" data-bn="গোপনীয়তা নীতি">Privacy Policy</a>
+  </div>
+</aside>
 
 <main>
 
@@ -1243,6 +1279,28 @@ $('answerBtn').addEventListener('click',async () => {
   $('score').textContent = score;
   active = false;
 
+});
+
+// SIDEBAR NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const siteSidebar = document.getElementById('siteSidebar');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+function setSidebarOpen(open) {
+  if (!siteSidebar || !menuToggle || !sidebarBackdrop) return;
+  siteSidebar.classList.toggle('is-open', open);
+  sidebarBackdrop.classList.toggle('is-visible', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+if (menuToggle) menuToggle.addEventListener('click', () => {
+  setSidebarOpen(!siteSidebar.classList.contains('is-open'));
+});
+if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
+if (siteSidebar) siteSidebar.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => setSidebarOpen(false));
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') setSidebarOpen(false);
 });
 
 // STARTUP
