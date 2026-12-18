@@ -239,12 +239,10 @@ jobs:
           }
 
           const requiredCommunitySections = ['promotion', 'referral', 'dailyRewards', 'vip', 'tournament'];
-          const sectionIds = [...html.matchAll(/<section\\b[^>]*\\bid=["']([^"']+)["']/gi)]
-            .map(match => match[1]);
           for (const sectionId of requiredCommunitySections) {
-            const sectionCount = sectionIds.filter(id => id === sectionId).length;
-            if (!html.includes(`href="#${sectionId}"`) || sectionCount !== 1) {
-              throw new Error(`Community section ${sectionId} must have one section and a matching navigation link.`);
+            const sectionCount = (html.match(new RegExp('<section[^>]*id="' + sectionId + '"', 'g')) || []).length;
+            if (!html.includes('href="#' + sectionId + '"') || sectionCount !== 1) {
+              throw new Error('Community section ' + sectionId + ' must have one section and a matching navigation link.');
             }
           }
 
