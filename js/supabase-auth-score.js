@@ -759,11 +759,25 @@ startApp();
 
 // DEMO-ONLY WALLET TRANSFERS
 let selectedWalletRecipient = null;
+let recipientSearchRequestId = 0;
 const recipientSearchButton = $('walletRecipientSearch');
 const recipientConfirmButton = $('walletTransferConfirm');
+const recipientQueryField = $('walletRecipientQuery');
+
+if (recipientQueryField) recipientQueryField.addEventListener('input', () => {
+  recipientSearchRequestId += 1;
+  selectedWalletRecipient = null;
+  $('walletRecipientSelected')?.classList.add('hidden');
+  const status = $('walletRecipientStatus');
+  if (status) status.textContent = walletLanguage(
+    'Search again to verify the updated recipient.',
+    'প্রাপকের তথ্য পরিবর্তন হয়েছে। আবার খুঁজে যাচাই করুন।'
+  );
+});
 
 if (recipientSearchButton) recipientSearchButton.addEventListener('click', async () => {
   const query = $('walletRecipientQuery')?.value.trim() || '';
+  const requestId = ++recipientSearchRequestId;
   const status = $('walletRecipientStatus');
   const selected = $('walletRecipientSelected');
   selectedWalletRecipient = null;
@@ -780,6 +794,7 @@ if (recipientSearchButton) recipientSearchButton.addEventListener('click', async
   if (status) status.textContent = walletLanguage('Searching...', 'খোঁজা হচ্ছে...');
   try {
     const {data, error} = await supabase.rpc('find_takiya_wallet_recipient', {p_query:query});
+    if (requestId !== recipientSearchRequestId || $('walletRecipientQuery')?.value.trim() !== query) return;
     if (error) throw error;
     const recipient = Array.isArray(data) ? data[0] : data;
     if (!recipient) {
