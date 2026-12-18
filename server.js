@@ -11,7 +11,14 @@ const server = http.createServer((req, res) => {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 
-  const pathname = new URL(req.url, `http://${req.headers.host || "localhost"}`).pathname;
+  let pathname;
+  try {
+    // Do not trust the client-controlled Host header when parsing request paths.
+    pathname = new URL(req.url, "http://localhost").pathname;
+  } catch {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    return res.end(req.method === "HEAD" ? undefined : "Bad Request");
+  }
 
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { "Content-Type": "text/plain; charset=utf-8", "Allow": "GET, HEAD" });
@@ -19,13 +26,19 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === "/health") {
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({ status: "ok" }));
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    });
+    return res.end(req.method === "HEAD" ? undefined : JSON.stringify({ status: "ok" }));
   }
 
   if (pathname === "/config-check") {
-    res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    return res.end(JSON.stringify({
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    });
+    return res.end(req.method === "HEAD" ? undefined : JSON.stringify({
       hasSupabaseUrl: Boolean(process.env.SUPABASE_URL)
     }));
   }
