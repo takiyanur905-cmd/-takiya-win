@@ -39,8 +39,13 @@ $math('answerBtn').addEventListener('click',async () => {
     score++;
     $math('result').textContent = window.localizeTakiya('অভিনন্দন! সঠিক উত্তর।');
 
-    if (window.isTakiyaUserLoggedIn()) {
-      const saved = await window.saveTakiyaGameScore(score, 'quick_math');
+    if (typeof window.isTakiyaUserLoggedIn === 'function' && window.isTakiyaUserLoggedIn() && typeof window.saveTakiyaGameScore === 'function') {
+      let saved = false;
+      try {
+        saved = await window.saveTakiyaGameScore(score, 'quick_math');
+      } catch (error) {
+        console.error('Quick Math score save error:', error);
+      }
       // Do not let an older save response overwrite a newer question's state.
       if (questionVersion === submittedVersion) {
         $math('result').textContent = saved
