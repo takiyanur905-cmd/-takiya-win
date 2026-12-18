@@ -44,7 +44,7 @@
     <a class="sidebar-link" href="#promotion" data-en="🎉 Promotion" data-bn="🎉 প্রচার">🎉 Promotion</a>
     <a class="sidebar-link" href="#referral" data-en="🤝 Referral" data-bn="🤝 বন্ধু আমন্ত্রণ">🤝 Referral</a>
     <a class="sidebar-link" href="#dailyRewards" data-en="📅 Daily Rewards" data-bn="📅 দৈনিক পুরস্কার">📅 Daily Rewards</a>
-    <a class="sidebar-link" href="/?vip=specialist" data-en="⭐ VIP" data-bn="⭐ ভিআইপি">⭐ VIP</a>
+    <a class="sidebar-link" href="#vip" data-en="⭐ VIP" data-bn="⭐ ভিআইপি">⭐ VIP</a>
     <a class="sidebar-link" href="#tournament" data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</a>
   </div>
   <div class="sidebar-group">
