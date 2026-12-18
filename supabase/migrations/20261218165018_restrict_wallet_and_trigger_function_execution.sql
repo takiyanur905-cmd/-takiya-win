@@ -1,13 +1,5 @@
--- Restrict callable permissions on privileged functions.
--- Trigger-only functions are never intended to be called through the Data API.
-REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.protect_verified_phone() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.sync_verified_phone() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
-
--- Retire the legacy transfer RPC: it targets the removed wallet_accounts table.
-REVOKE ALL ON FUNCTION public.transfer_cash_demo(text, bigint) FROM PUBLIC, anon, authenticated;
-
+-- No legacy trigger/RPC functions are created by the migration chain; only
+-- revoke privileges from functions that are defined in the migrations below.
 -- Keep only the authenticated API role on wallet/referral RPCs.
 REVOKE EXECUTE ON FUNCTION public.convert_takiya_rewards(bigint) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.convert_takiya_rewards(bigint) TO authenticated;
