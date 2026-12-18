@@ -8,7 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '/vip/weekly-rewards': 'weekly',
     '/vip/monthly-rewards': 'monthly'
   };
-  const selected = routeMap[window.location.pathname] || 'levels';
+  const params = new URLSearchParams(window.location.search);
+  const queryPage = params.get('vip');
+  const selected = ({ specialist: 'levels', weekly: 'weekly', monthly: 'monthly' })[queryPage] || routeMap[window.location.pathname] || 'levels';
   const titles = {
     levels: { en: 'VIP Specialist', bn: 'VIP বিশেষাধিকার' },
     weekly: { en: 'Weekly Rewards', bn: 'সাপ্তাহিক পুরস্কার' },
