@@ -172,11 +172,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <h3 data-en="Create a new account" data-bn="নতুন অ্যাকাউন্ট খুলুন">Create a new account</h3>
 
-<input id="username" type="text" autocomplete="name" aria-label="Your name" placeholder="Your name" data-en-placeholder="Your name" data-bn-placeholder="আপনার নাম">
+<input id="username" type="text" autocomplete="name" aria-label="Your name" data-en-aria-label="Your name" data-bn-aria-label="আপনার নাম" placeholder="Your name" data-en-placeholder="Your name" data-bn-placeholder="আপনার নাম">
 
-<input id="email" type="email" autocomplete="email" aria-label="Email address" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
+<input id="email" type="email" autocomplete="email" aria-label="Email" data-en-aria-label="Email" data-bn-aria-label="ইমেইল" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
 
-<input id="password" type="password" autocomplete="new-password" aria-label="Create password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
+<input id="password" type="password" autocomplete="new-password" aria-label="Password" data-en-aria-label="Password" data-bn-aria-label="পাসওয়ার্ড" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
 
 <button id="signupBtn" data-en="Sign Up" data-bn="অ্যাকাউন্ট খুলুন">Sign Up</button>
 
@@ -184,9 +184,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <h3 data-en="Log in to your account" data-bn="আগের অ্যাকাউন্টে লগইন">Log in to your account</h3>
 
-<input id="loginEmail" type="email" autocomplete="username" aria-label="Login email address" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
+<input id="loginEmail" type="email" autocomplete="username" aria-label="Email" data-en-aria-label="Email" data-bn-aria-label="ইমেইল" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
 
-<input id="loginPassword" type="password" autocomplete="current-password" aria-label="Login password" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
+<input id="loginPassword" type="password" autocomplete="current-password" aria-label="Password" data-en-aria-label="Password" data-bn-aria-label="পাসওয়ার্ড" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
 
 <button id="loginBtn" data-en="Log In" data-bn="লগইন">Log In</button>
 
@@ -207,7 +207,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <h3 data-en="Reset your password" data-bn="পাসওয়ার্ড রিসেট করুন">Reset your password</h3>
 <p data-en="Enter your email. We will send you a reset link." data-bn="আপনার ইমেইল লিখুন। আমরা রিসেট লিংক পাঠাব।">Enter your email. We will send you a reset link.</p>
 
-<input id="forgotEmail" type="email" autocomplete="email" aria-label="Password reset email address" placeholder="Your email" data-en-placeholder="Your email" data-bn-placeholder="আপনার ইমেইল">
+<input id="forgotEmail" type="email" autocomplete="email" aria-label="Your email" data-en-aria-label="Your email" data-bn-aria-label="আপনার ইমেইল" placeholder="Your email" data-en-placeholder="Your email" data-bn-placeholder="আপনার ইমেইল">
 
 <button id="sendResetBtn" data-en="Send Reset Link" data-bn="রিসেট লিংক পাঠান">Send Reset Link</button>
 
@@ -221,9 +221,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <h3 data-en="Set a new password" data-bn="নতুন পাসওয়ার্ড সেট করুন">Set a new password</h3>
 
-<input id="newPassword" type="password" autocomplete="new-password" aria-label="New password" placeholder="New password" data-en-placeholder="New password" data-bn-placeholder="নতুন পাসওয়ার্ড">
+<input id="newPassword" type="password" autocomplete="new-password" aria-label="New password" data-en-aria-label="New password" data-bn-aria-label="নতুন পাসওয়ার্ড" placeholder="New password" data-en-placeholder="New password" data-bn-placeholder="নতুন পাসওয়ার্ড">
 
-<input id="confirmPassword" type="password" autocomplete="new-password" aria-label="Confirm new password" placeholder="Confirm password" data-en-placeholder="Confirm password" data-bn-placeholder="আবার পাসওয়ার্ড লিখুন">
+<input id="confirmPassword" type="password" autocomplete="new-password" aria-label="Confirm password" data-en-aria-label="Confirm password" data-bn-aria-label="আবার পাসওয়ার্ড লিখুন" placeholder="Confirm password" data-en-placeholder="Confirm password" data-bn-placeholder="আবার পাসওয়ার্ড লিখুন">
 
 <button id="updatePasswordBtn" data-en="Update Password" data-bn="পাসওয়ার্ড আপডেট করুন">Update Password</button>
 
