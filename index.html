@@ -188,6 +188,8 @@
 
 <input id="email" type="email" autocomplete="email" aria-label="Email" data-en-aria-label="Email" data-bn-aria-label="ইমেইল" placeholder="Email" data-en-placeholder="Email" data-bn-placeholder="ইমেইল">
 
+<input id="phone" type="tel" autocomplete="tel" inputmode="tel" aria-label="Mobile number (optional)" data-en-aria-label="Mobile number (optional)" data-bn-aria-label="মোবাইল নম্বর (ঐচ্ছিক)" placeholder="Mobile number (optional)" data-en-placeholder="Mobile number (optional)" data-bn-placeholder="মোবাইল নম্বর (ঐচ্ছিক)">
+
 <input id="password" type="password" autocomplete="new-password" aria-label="Password" data-en-aria-label="Password" data-bn-aria-label="পাসওয়ার্ড" placeholder="Password" data-en-placeholder="Password" data-bn-placeholder="পাসওয়ার্ড">
 
 <button id="signupBtn" data-en="Sign Up" data-bn="অ্যাকাউন্ট খুলুন">Sign Up</button>
@@ -263,6 +265,21 @@
 </div>
 <h3 data-en="Wallet Transactions" data-bn="ওয়ালেট লেনদেন">Wallet Transactions</h3>
 <ul id="walletTransactions" class="recent-scores" aria-live="polite"></ul>
+
+<div class="wallet-convert" id="walletTransferPanel">
+  <h3 data-en="Send Cash Demo" data-bn="Cash Demo পাঠান">Send Cash Demo</h3>
+  <p class="payment-note" data-en="Demo credits only. Search by the recipient's registered email or mobile number." data-bn="শুধু ডেমো ক্রেডিট। প্রাপকের নিবন্ধিত ইমেইল বা মোবাইল নম্বর দিয়ে খুঁজুন।">Demo credits only. Search by the recipient's registered email or mobile number.</p>
+  <label for="walletRecipientQuery" data-en="Recipient email or mobile" data-bn="প্রাপকের ইমেইল বা মোবাইল">Recipient email or mobile</label>
+  <input id="walletRecipientQuery" type="text" autocomplete="off" placeholder="Email or mobile number" data-en-placeholder="Email or mobile number" data-bn-placeholder="ইমেইল বা মোবাইল নম্বর">
+  <button id="walletRecipientSearch" type="button" data-en="Find Recipient" data-bn="প্রাপক খুঁজুন">Find Recipient</button>
+  <p id="walletRecipientStatus" aria-live="polite"></p>
+  <div id="walletRecipientSelected" class="hidden">
+    <p id="walletRecipientName"></p>
+    <label for="walletTransferAmount" data-en="Amount (Cash Demo)" data-bn="পরিমাণ (Cash Demo)">Amount (Cash Demo)</label>
+    <input id="walletTransferAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00">
+    <button id="walletTransferConfirm" type="button" data-en="Confirm Transfer" data-bn="ট্রান্সফার নিশ্চিত করুন">Confirm Transfer</button>
+  </div>
+</div>
 </div>
 
 
