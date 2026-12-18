@@ -276,6 +276,10 @@ function createZiniPayHandlers({ env = process.env, fetchImpl = fetch, now = () 
     if (auth.error) return sendJson(res, auth.error, { error: auth.message });
     const user = auth.user;
     try {
+      if (!await consumeRateLimit(user.id, cfg)) {
+        res.setHeader("Retry-After", "900");
+        return sendJson(res, 429, { error: "Too many payment verification requests. Try again later." });
+      }
       const transaction = await findTransaction(cfg, {
         user_id: `eq.${user.id}`, provider: "eq.zinipay",
         provider_reference: `eq.${invoiceId}`
