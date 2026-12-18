@@ -19,7 +19,7 @@
     { en: 'Which planet is known as the Red Planet?', bn: 'কোন গ্রহকে লাল গ্রহ বলা হয়?', options: ['Venus','Mars','Jupiter','Mercury'], bnOptions: ['শুক্র','মঙ্গল','বৃহস্পতি','বুধ'], answer: 1 },
     { en: 'How many sides does a hexagon have?', bn: 'ষড়ভুজের কয়টি বাহু থাকে?', options: ['5','6','7','8'], bnOptions: ['৫','৬','৭','৮'], answer: 1 },
     { en: 'Which is the largest ocean?', bn: 'পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?', options: ['Atlantic','Indian','Pacific','Arctic'], bnOptions: ['আটলান্টিক','ভারত','প্রশান্ত','উত্তর মহাসাগর'], answer: 2 },
-    { en: 'What is  square root of 81?', bn: '৮১-এর বর্গমূল কত?', options: ['7','8','9','10'], bnOptions: ['৭','৮','৯','১০'], answer: 2 },
+    { en: 'What is the square root of 81?', bn: '৮১-এর বর্গমূল কত?', options: ['7','8','9','10'], bnOptions: ['৭','৮','৯','১০'], answer: 2 },
     { en: 'Which gas do plants absorb?', bn: 'উদ্ভিদ কোন গ্যাস গ্রহণ করে?', options: ['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'], bnOptions: ['অক্সিজেন','কার্বন ডাই-অক্সাইড','নাইট্রোজেন','হাইড্রোজেন'], answer: 1 },
     { en: 'What is 15 + 27?', bn: '১৫ + ২৭ কত?', options: ['40','41','42','43'], bnOptions: ['৪০','৪১','৪২','৪৩'], answer: 2 },
     { en: 'How many days are in a leap year?', bn: 'অধিবর্ষে কয় দিন থাকে?', options: ['365','366','364','367'], bnOptions: ['৩৬৫','৩৬৬','৩৬৪','৩৬৭'], answer: 1 },
