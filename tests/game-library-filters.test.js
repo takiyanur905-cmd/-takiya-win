@@ -30,10 +30,10 @@ function setup(){
 }
 test('filters by search, category and provider and updates the visible count',()=>{
  const s=setup();s.field.value='beta';s.field.listeners.input();
- assert.deepEqual(s.entries.map(e=>e.classList.contains('hidden')),[true,false,true]);
+ assert.equal(s.entries[0].classList.contains('hidden'),true);assert.equal(s.entries[1].classList.contains('hidden'),false);assert.equal(s.entries[2].classList.contains('hidden'),true);
  assert.equal(s.total.dataset.visibleCount,'1');
  s.field.value='';s.category.value='slot';s.category.listeners.change();
- assert.deepEqual(s.entries.map(e=>e.classList.contains('hidden')),[false,true,true]);
+ assert.equal(s.entries[0].classList.contains('hidden'),false);assert.equal(s.entries[1].classList.contains('hidden'),true);assert.equal(s.entries[2].classList.contains('hidden'),true);
 });
 test('empty special-category note is replaced by ordinary no-match text when search narrows results',()=>{
  const s=setup();s.category.value='live-casino';s.category.listeners.change();
