@@ -347,11 +347,15 @@
     <button type="button" data-tournament-filter="upcoming" aria-pressed="false" data-en="Upcoming" data-bn="আসন্ন">Upcoming</button>
     <button type="button" data-tournament-filter="completed" aria-pressed="false" data-en="Completed" data-bn="সম্পন্ন">Completed</button>
   </nav>
+  <div id="tournamentFeedStatus" class="small" role="status" aria-live="polite" data-en="Checking verified tournament records…" data-bn="যাচাইকৃত টুর্নামেন্টের তথ্য যাচাই হচ্ছে…">Checking verified tournament records…</div>
+  <div id="tournamentEvents" class="tournament-events-grid" aria-live="polite"></div>
   <div class="tournament-empty-state" data-tournament-empty role="status" aria-live="polite">
     <span class="tournament-empty-icon" aria-hidden="true">🏆</span>
     <h3 data-tournament-empty-title data-en="No tournaments available" data-bn="কোনো টুর্নামেন্ট পাওয়া যায়নি">No tournaments available</h3>
     <p data-tournament-empty-copy data-en="There are no published tournament records in this category yet. Check again later for verified updates." data-bn="এই বিভাগে এখনো কোনো প্রকাশিত টুর্নামেন্টের তথ্য নেই। যাচাইকৃত আপডেটের জন্য পরে আবার দেখুন।">There are no published tournament records in this category yet. Check again later for verified updates.</p>
   </div>
+  <button type="button" id="refreshTournaments" data-en="Refresh tournaments" data-bn="টুর্নামেন্ট রিফ্রেশ">Refresh tournaments</button>
+  <p class="small" data-en="Provider setup: configure TOURNAMENT_FEED_URL and TOURNAMENT_FEED_TOKEN on the server. Only published events with verified status are displayed." data-bn="প্রোভাইডার সেটআপ: সার্ভারে TOURNAMENT_FEED_URL ও TOURNAMENT_FEED_TOKEN সেট করুন। শুধু যাচাইকৃত অবস্থা-সহ প্রকাশিত ইভেন্ট দেখানো হবে।">Provider setup: configure TOURNAMENT_FEED_URL and TOURNAMENT_FEED_TOKEN on the server. Only published events with verified status are displayed.</p>
   <p class="payment-note" data-en="Only verified skill-based events will be listed. No betting, paid entry, cash prizes or money transactions are enabled." data-bn="শুধু যাচাইকৃত দক্ষতাভিত্তিক ইভেন্ট এখানে দেখানো হবে। কোনো বাজি, অর্থ দিয়ে প্রবেশ, নগদ পুরস্কার বা টাকা লেনদেন চালু নেই।">Only verified skill-based events will be listed. No betting, paid entry, cash prizes or money transactions are enabled.</p>
  </section>
 
