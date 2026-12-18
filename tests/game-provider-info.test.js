@@ -26,7 +26,7 @@ function element(tag='div'){
 }
 function boot(language='en'){
  const games=['quickChallengeGame','quickMathGame','numberPatternGame','knowledgeQuiz','scienceExplorer','wordGame'].map(id=>{
-  const game=element();game.id=id;game.heading=element('h3');game.heading.textContent=id;return game;
+  const game=element();game.id=id;game.heading=element('h3');game.heading.textContent=id;game.children.push(game.heading);return game;
  });
  const count=element();const listeners={};
  const document={querySelectorAll(selector){return selector==='#games .game-entry'?games:[];},getElementById(id){return id==='providerGameCount'?count:null;},createElement:tag=>element(tag),addEventListener(name,fn){listeners[name]=fn;}};
