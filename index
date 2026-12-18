@@ -563,7 +563,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   if(!answered){feedbackKey='answer';feedbackExtra=words[order[index]].word;$('wordFeedback').textContent=t('answer')+feedbackExtra;}
   index++;render();
  });
- $('wordAnswer').addEventListener('keydown',event=>{if(event.key==='Enter')$('checkWordBtn').click();});
+ $('wordAnswer').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();$('checkWordBtn').click();}});
  document.addEventListener('takiya-language-changed',updateLabels);
  start();
 })();
