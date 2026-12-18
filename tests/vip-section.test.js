@@ -1,0 +1,64 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+test("VIP page title and active panel follow route and language changes", () => {
+  const listeners = {};
+  const makeNode = dataset => ({
+    dataset: { ...dataset },
+    hidden: false,
+    attributes: {},
+    classes: new Set(),
+    classList: {
+      toggle(name, enabled) { if (enabled) this.owner.classes.add(name); else this.owner.classes.delete(name); },
+      owner: null
+    },
+    setAttribute(name, value) { this.attributes[name] = value; },
+    removeAttribute(name) { delete this.attributes[name]; }
+  });
+  const panels = ["levels", "weekly", "monthly"].map(name => makeNode({ vipPanel: name }));
+  const links = ["levels", "weekly", "monthly"].map(name => {
+    const link = makeNode({ vipPageLink: name });
+    link.classList.owner = link;
+    return link;
+  });
+  panels.forEach(panel => { panel.classList.owner = panel; });
+  const pageTitle = { textContent: "", dataset: {} };
+  const vip = {
+    querySelectorAll(selector) {
+      if (selector === "[data-vip-panel]") return panels;
+      if (selector === "[data-vip-page-link]") return links;
+      return [];
+    },
+    querySelector(selector) {
+      return selector === "[data-vip-page-title]" ? pageTitle : null;
+    }
+  };
+  const document = {
+    title: "",
+    documentElement: { lang: "en" },
+    getElementById(id) { return id === "vip" ? vip : null; },
+    addEventListener(name, callback) { listeners[name] = callback; }
+  };
+  const window = { location: { pathname: "/vip/weekly-rewards", search: "" } };
+  const code = fs.readFileSync(require.resolve("../js/vip-section.js"), "utf8");
+  vm.runInNewContext(code, { document, window, URLSearchParams });
+  listeners.DOMContentLoaded();
+  assert.equal(pageTitle.textContent, "Weekly Rewards");
+  assert.equal(document.title, "Weekly Rewards | Takiya Win");
+  assert.equal(panels[1].hidden, false);
+  assert.equal(links[1].attributes["aria-current"], "page");
+
+  document.documentElement.lang = "bn";
+  listeners["takiya-language-changed"]();
+  assert.equal(pageTitle.textContent, "সাপ্তাহিক পুরস্কার");
+  assert.equal(document.title, "সাপ্তাহিক পুরস্কার | Takiya Win");
+
+  listeners["takiya-vip-page-change"]({ detail: { page: "monthly" } });
+  assert.equal(pageTitle.textContent, "মাসিক পুরস্কার");
+  assert.equal(panels[2].hidden, false);
+  assert.equal(links[2].attributes["aria-current"], "page");
+});
