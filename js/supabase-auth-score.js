@@ -648,28 +648,6 @@ $('logoutBtn').addEventListener('click',async () => {
   document.addEventListener('takiya-language-changed',render);
 })();
 
-// SIDEBAR NAVIGATION
-const menuToggle = document.getElementById('menuToggle');
-const siteSidebar = document.getElementById('siteSidebar');
-const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-function setSidebarOpen(open) {
-  if (!siteSidebar || !menuToggle || !sidebarBackdrop) return;
-  siteSidebar.classList.toggle('is-open', open);
-  sidebarBackdrop.classList.toggle('is-visible', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  document.body.style.overflow = open ? 'hidden' : '';
-}
-if (menuToggle) menuToggle.addEventListener('click', () => {
-  setSidebarOpen(!siteSidebar.classList.contains('is-open'));
-});
-if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
-if (siteSidebar) siteSidebar.querySelectorAll('a, [data-browse-category], [data-browse-provider-category]').forEach(link => {
-  link.addEventListener('click', () => setSidebarOpen(false));
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') setSidebarOpen(false);
-});
-
 // STARTUP
 
 async function startApp() {
