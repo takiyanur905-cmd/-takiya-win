@@ -42,6 +42,13 @@ test("recent game activity is scoped to the signed-in user and capped at 20 rows
   assert.match(client, /currentUser\?\.id !== user\.id/);
 });
 
+test("account switching clears previous activity immediately and starts a scoped refresh", () => {
+  assert.match(client, /if \(previousUserId !== \(user\?\.id \|\| null\)\) \{\s*\/\/ Invalidate pending account reads and clear the previous user's activity immediately\.\s*activityRequestId \+= 1;/);
+  assert.match(client, /if \(activitySummary\) activitySummary\.textContent = ''/);
+  assert.match(client, /if \(recentScores\) recentScores\.replaceChildren\(\)/);
+  assert.match(client, /if \(user\) loadRecentActivity\(user\)/);
+});
+
 test("wallet is explicitly demo-only and never represented as withdrawable money", () => {
   assert.match(html, /Cash Demo has no real monetary value and cannot be withdrawn or used for payments/);
   assert.match(html, /শুধু ডেমো ব্যালেন্স/);
