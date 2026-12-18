@@ -32,13 +32,19 @@
     <a class="sidebar-link" href="#categories" data-en="▦ Explore" data-bn="▦ এক্সপ্লোর">▦ Explore</a>
     <a class="sidebar-link" href="#games" data-en="🎮 Games Library" data-bn="🎮 গেম লাইব্রেরি">🎮 Games Library</a>
     <a class="sidebar-link" href="#account" data-en="♙ Login / Sign Up" data-bn="♙ লগইন / সাইন আপ">♙ Login / Sign Up</a>
+    <a class="sidebar-link" href="#wallet" data-en="💳 Wallet & Payments" data-bn="💳 ওয়ালেট ও পেমেন্ট">💳 Wallet &amp; Payments</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-heading" data-en="Discover" data-bn="আবিষ্কার">Discover</span>
+    <a class="sidebar-link" href="#hotGames" data-en="Hot Games" data-bn="জনপ্রিয় গেম">Hot Games</a>
+    <a class="sidebar-link" href="#liveSports" data-en="Live Sports" data-bn="লাইভ স্পোর্টস">Live Sports</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-heading" data-en="Community" data-bn="কমিউনিটি">Community</span>
     <a class="sidebar-link" href="#promotion" data-en="🎉 Promotion" data-bn="🎉 প্রচার">🎉 Promotion</a>
     <a class="sidebar-link" href="#referral" data-en="🤝 Referral" data-bn="🤝 বন্ধু আমন্ত্রণ">🤝 Referral</a>
     <a class="sidebar-link" href="#dailyRewards" data-en="📅 Daily Rewards" data-bn="📅 দৈনিক পুরস্কার">📅 Daily Rewards</a>
-    <a class="sidebar-link" href="#vip" data-en="⭐ VIP" data-bn="⭐ ভিআইপি">⭐ VIP</a>
+    <a class="sidebar-link" href="/?vip=specialist" data-en="⭐ VIP" data-bn="⭐ ভিআইপি">⭐ VIP</a>
     <a class="sidebar-link" href="#tournament" data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</a>
   </div>
   <div class="sidebar-group">
@@ -46,11 +52,14 @@
     <button class="sidebar-category" type="button" data-browse-provider-category="eSport" data-en="🎮 eSport" data-bn="🎮 ই-স্পোর্ট">🎮 eSport</button>
     <button class="sidebar-category" type="button" data-browse-provider-category="Sports" data-en="⚽ Sports" data-bn="⚽ স্পোর্টস">⚽ Sports</button>
     <button class="sidebar-category" type="button" data-browse-provider-category="Cricket" data-en="🏏 Cricket" data-bn="🏏 ক্রিকেট">🏏 Cricket</button>
+    <button class="sidebar-category" type="button" data-browse-provider-category="Crash" data-en="💥 Crash" data-bn="💥 ক্র্যাশ">💥 Crash</button>
     <button class="sidebar-category" type="button" data-browse-category="math" data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</button>
     <button class="sidebar-category" type="button" data-browse-category="word" data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</button>
     <button class="sidebar-category" type="button" data-browse-category="puzzles" data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</button>
      <button class="sidebar-category" type="button" data-browse-category="learning" data-en="📚 Learning Games" data-bn="📚 শেখার গেম">📚 Learning Games</button>
     <button class="sidebar-category" type="button" data-browse-provider-category="Casino" data-en="🎰 Casino" data-bn="🎰 ক্যাসিনো">🎰 Casino</button>
+    <button class="sidebar-category" type="button" data-browse-provider-category="Live Casino" data-en="🎥 Live Casino" data-bn="🎥 লাইভ ক্যাসিনো">🎥 Live Casino</button>
+    <button class="sidebar-category" type="button" data-browse-provider-category="Casino Games" data-en="🎰 Casino Games" data-bn="🎰 ক্যাসিনো গেমস">🎰 Casino Games</button>
     <button class="sidebar-category" type="button" data-browse-provider-category="Slot" data-en="🎲 Slot" data-bn="🎲 স্লট">🎲 Slot</button>
     <button class="sidebar-category" type="button" data-browse-provider-category="Fishing" data-en="🎣 Fishing" data-bn="🎣 ফিশিং">🎣 Fishing</button>
     <button class="sidebar-category" type="button" data-browse-provider-category="Lottery" data-en="🎟 Lottery" data-bn="🎟 লটারি">🎟 Lottery</button>
@@ -75,7 +84,7 @@
   <span class="home-slide-kicker" data-en="WELCOME TO TAKIYA WIN" data-bn="TAKIYA WIN-এ স্বাগতম">WELCOME TO TAKIYA WIN</span>
   <h2 data-en="Play, think and learn" data-bn="খেলুন, ভাবুন ও শিখুন">Play, think and learn</h2>
   <p data-en="Enjoy skill-based games and discover something new every day." data-bn="দক্ষতাভিত্তিক গেম উপভোগ করুন এবং প্রতিদিন নতুন কিছু জানুন।">Enjoy skill-based games and discover something new every day.</p>
-  <button type="button" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})" data-en="Explore Games" data-bn="গেম দেখুন">Explore Games</button>
+  <button type="button" data-open-page="games" data-en="Explore Games" data-bn="গেম দেখুন">Explore Games</button>
  </article>
  <article class="home-slide" data-home-slide aria-hidden="true" hidden>
   <span class="home-slide-kicker" data-en="MATH & LOGIC" data-bn="গণিত ও যুক্তি">MATH &amp; LOGIC</span>
@@ -103,6 +112,7 @@
  <article class="catalog-card"><h3 data-en="🎮 eSport" data-bn="🎮 ই-স্পোর্ট">🎮 eSport</h3><p data-en="This reference category is listed; no eSport game is connected to the current library yet." data-bn="রেফারেন্সে এই ক্যাটাগরিটি আছে; বর্তমান লাইব্রেরিতে এখনো কোনো ই-স্পোর্ট গেম যুক্ত নেই।">This reference category is listed; no eSport game is connected to the current library yet.</p><span class="status" data-en="No games listed" data-bn="এখনো গেম নেই">No games listed</span><button type="button" data-browse-provider-category="eSport" data-en="Browse providers" data-bn="প্রোভাইডার দেখুন">Browse providers</button></article>
  <article class="catalog-card"><h3 data-en="⚽ Sports" data-bn="⚽ স্পোর্টস">⚽ Sports</h3><p data-en="This reference category is listed; no sports game is connected to the current library yet." data-bn="রেফারেন্সে এই ক্যাটাগরিটি আছে; বর্তমান লাইব্রেরিতে এখনো কোনো স্পোর্টস গেম যুক্ত নেই।">This reference category is listed; no sports game is connected to the current library yet.</p><span class="status" data-en="No games listed" data-bn="এখনো গেম নেই">No games listed</span><button type="button" data-browse-provider-category="Sports" data-en="Browse providers" data-bn="প্রোভাইডার দেখুন">Browse providers</button></article>
  <article class="catalog-card"><h3 data-en="🏏 Cricket" data-bn="🏏 ক্রিকেট">🏏 Cricket</h3><p data-en="This reference category is listed; no cricket game is connected to the current library yet." data-bn="রেফারেন্সে এই ক্যাটাগরিটি আছে; বর্তমান লাইব্রেরিতে এখনো কোনো ক্রিকেট গেম যুক্ত নেই।">This reference category is listed; no cricket game is connected to the current library yet.</p><span class="status" data-en="No games listed" data-bn="এখনো গেম নেই">No games listed</span><button type="button" data-browse-provider-category="Cricket" data-en="Browse providers" data-bn="প্রোভাইডার দেখুন">Browse providers</button></article>
+ <article class="catalog-card"><h3 data-en="💥 Crash" data-bn="💥 ক্র্যাশ">💥 Crash</h3><p data-en="The reference provider directory includes a Crash category. Its listed provider is shown in the provider directory; no game launch is connected here." data-bn="রেফারেন্স প্রোভাইডার ডিরেক্টরিতে Crash ক্যাটাগরি রয়েছে। এর তালিকাভুক্ত প্রোভাইডার ডিরেক্টরিতে দেখা যাবে; এখানে গেম চালুর সংযোগ নেই।">The reference provider directory includes a Crash category. Its listed provider is shown in the provider directory; no game launch is connected here.</p><span class="status" data-en="Provider listed · Not connected" data-bn="প্রোভাইডার তালিকাভুক্ত · সংযুক্ত নয়">Provider listed · Not connected</span><button type="button" data-browse-provider-category="Crash" data-en="Browse providers" data-bn="প্রোভাইডার দেখুন">Browse providers</button></article>
  <article class="catalog-card"><h3 data-en="🎰 Casino" data-bn="🎰 ক্যাসিনো">🎰 Casino</h3><p data-en="Reference category and provider directory are listed. Provider game connections are not configured." data-bn="রেফারেন্সের ক্যাটাগরি ও প্রোভাইডার তালিকা রাখা হয়েছে। গেম সংযোগ এখনো কনফিগার করা হয়নি।">Reference category and provider directory are listed. Provider game connections are not configured.</p><span class="status" data-en="Provider list available" data-bn="প্রোভাইডার তালিকা আছে">Provider list available</span><button type="button" data-browse-provider-category="Casino" data-en="Browse providers" data-bn="প্রোভাইডার দেখুন">Browse providers</button></article>
 <article class="catalog-card"><h3 data-en="🎲 Slot" data-bn="🎲 স্লট">🎲 Slot</h3><p data-en="Reference category and provider directory are listed. Provider game connections are not configured." data-bn="রেফারেন্সের ক্যাটাগরি ও প্রোভাইডার তালিকা রাখা হয়েছে। গেম সংযোগ এখনো কনফিগার করা হয়নি।">Reference category and provider directory are listed. Provider game connections are not configured.</p><span class="status" data-en="Provider list available" data-bn="প্রোভাইডার তালিকা আছে">Provider list available</span><button type="button" data-browse-provider-category="Slot" data-en="Browse providers" data-bn="প্রোভাইডার দেখুন">Browse providers</button></article>
 <article class="catalog-card"><h3 data-en="🎣 Fishing" data-bn="🎣 ফিশিং">🎣 Fishing</h3><p data-en="Reference category and provider directory are listed. Provider game connections are not configured." data-bn="রেফারেন্সের ক্যাটাগরি ও প্রোভাইডার তালিকা রাখা হয়েছে। গেম সংযোগ এখনো কনফিগার করা হয়নি।">Reference category and provider directory are listed. Provider game connections are not configured.</p><span class="status" data-en="Provider list available" data-bn="প্রোভাইডার তালিকা আছে">Provider list available</span><button type="button" data-browse-provider-category="Fishing" data-en="Browse providers" data-bn="প্রোভাইডার দেখুন">Browse providers</button></article>
@@ -111,7 +121,7 @@
 <article class="catalog-card"><h3 data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</h3><p data-en="Try the available Quick Math challenge and sharpen your thinking." data-bn="দ্রুত গণিত গেম খেলুন এবং চিন্তাশক্তি বাড়ান।">Try the available Quick Math challenge and sharpen your thinking.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="math" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
  <article class="catalog-card"><h3 data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</h3><p data-en="Unscramble letters, use a clue and build your vocabulary." data-bn="এলোমেলো অক্ষর সাজান, ইঙ্গিত ব্যবহার করুন এবং শব্দভান্ডার বাড়ান।">Unscramble letters, use a clue and build your vocabulary.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="word" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
  <article class="catalog-card"><h3 data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</h3><p data-en="Find the missing number and discover the pattern." data-bn="অনুপস্থিত সংখ্যাটি খুঁজে বের করে ধারার নিয়ম বুঝুন।">Find the missing number and discover the pattern.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="puzzles" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
- <article class="catalog-card"><h3 data-en="📚 Learning Games" data-bn="📚 শেখার গেম">📚 Learning Games</h3><p data-en="Answer short general-knowledge questions and learn as you play." data-bn="সাধারণ জ্ঞানের ছোট প্রশ্নের উত্তর দিন, খেলতে খেলতে শিখুন।">Answer short general-knowledge questions and learn as you play.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="learning" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
+ <article class="catalog-card"><h3 data-en="📚 Learning Games" data-bn="📚 শেখার গেম">📚 Learning Games</h3><p data-en="Explore science topics and answer general-knowledge questions as you play." data-bn="বিজ্ঞান বিষয় জানুন এবং সাধারণ জ্ঞানের প্রশ্নের উত্তর দিয়ে শিখুন।">Answer short general-knowledge questions and learn as you play.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="learning" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
 </div>
 </section>
 
@@ -144,13 +154,29 @@
  </section>
 
  <section class="panel" id="promotion">
-  <h2 data-en="🎉 Promotion" data-bn="🎉 প্রচার">🎉 Promotion</h2>
-  <p data-en="Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided." data-bn="এখানে নতুন দক্ষতাভিত্তিক গেম ও প্ল্যাটফর্মের আপডেট দেখুন। কোনো নগদ বোনাস, বাজির অফার বা অর্থের বিনিময়ে প্রচার নেই।">Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided.</p>
-  <article class="catalog-card">
-    <h3 data-en="Explore the Takiya Win game library" data-bn="Takiya Win গেম লাইব্রেরি ঘুরে দেখুন">Explore the Takiya Win game library</h3>
-    <p data-en="Try the available math, word, puzzle and learning games." data-bn="চালু থাকা গণিত, শব্দ, ধাঁধা ও শেখার গেমগুলো চেষ্টা করুন।">Try the available math, word, puzzle and learning games.</p>
-    <button type="button" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})" data-en="View Games" data-bn="গেম দেখুন">View Games</button>
-  </article>
+  <div class="section-heading">
+    <h2 data-en="🎉 Promotion & Updates" data-bn="🎉 প্রচার ও আপডেট">🎉 Promotion &amp; Updates</h2>
+    <span class="small" data-en="News and announcements" data-bn="খবর ও ঘোষণা">News and announcements</span>
+  </div>
+  <p data-en="Check this section for verified Takiya Win announcements, new game releases and platform notices. No cash bonuses, wagering offers or paid promotions are provided." data-bn="Takiya Win-এর যাচাইকৃত ঘোষণা, নতুন গেম প্রকাশ এবং প্ল্যাটফর্মের নোটিশ এখানে দেখুন। কোনো নগদ বোনাস, বাজির অফার বা অর্থের বিনিময়ে প্রচার দেওয়া হয় না।">Check this section for verified Takiya Win announcements, new game releases and platform notices. No cash bonuses, wagering offers or paid promotions are provided.</p>
+  <div class="promotion-feed" aria-live="polite">
+    <div class="promotion-feed-heading">
+      <h3 data-en="Latest announcements" data-bn="সর্বশেষ ঘোষণা">Latest announcements</h3>
+      <span class="promotion-feed-label" data-en="Official updates" data-bn="অফিশিয়াল আপডেট">Official updates</span>
+    </div>
+    <div class="promotion-empty-state" role="status">
+      <span aria-hidden="true">📢</span>
+      <h3 data-en="No announcements yet" data-bn="এখনো কোনো ঘোষণা নেই">No announcements yet</h3>
+      <p data-en="There are no verified announcements to show right now. New updates will appear here when they are published." data-bn="এই মুহূর্তে দেখানোর মতো কোনো যাচাইকৃত ঘোষণা নেই। নতুন আপডেট প্রকাশিত হলে এখানে দেখা যাবে।">There are no verified announcements to show right now. New updates will appear here when they are published.</p>
+    </div>
+  </div>
+  <div class="promotion-library-link">
+    <div>
+      <h3 data-en="Explore the game library" data-bn="গেম লাইব্রেরি ঘুরে দেখুন">Explore the game library</h3>
+      <p data-en="Try the available math, word, puzzle and learning games." data-bn="চালু থাকা গণিত, শব্দ, ধাঁধা ও শেখার গেমগুলো চেষ্টা করুন।">Try the available math, word, puzzle and learning games.</p>
+    </div>
+    <a href="#hotGames" class="promotion-view-games" data-en="View Games" data-bn="গেম দেখুন">View Games</a>
+  </div>
 </section>
 
 <section class="panel" id="referral">
@@ -168,7 +194,7 @@
   </div>
   <details class="referral-more-info">
     <summary data-en="More Info" data-bn="আরও তথ্য">More Info</summary>
-    <p class="small" data-en="New signups can be attributed to the account that shared their referral link after the latest Supabase setup is applied. This is tracking only; no cash, commission or reward calculation is active." data-bn="সর্বশেষ Supabase সেটআপ চালু থাকলে রেফারেল লিংক থেকে আসা নতুন অ্যাকাউন্ট শনাক্ত করা যাবে। এটি শুধু ট্র্যাকিং; কোনো নগদ অর্থ, কমিশন বা পুরস্কার গণনা চালু নেই।">Referral link sharing is available as a basic share action. Account attribution, downline records and any reward calculation require a verified referral system and are not active.</p>
+    <p class="small" data-en="Referral links use your signed-in account ID. When a new user signs up through your link, the referral is recorded by the Supabase signup trigger. You can view up to 100 attributed signups here. Only the display name and join date are shown. This is tracking only; no cash, commission or reward calculation is active. The latest Supabase setup must be applied for attribution and the downline list to work." data-bn="রেফারেল লিংকে আপনার লগইন করা অ্যাকাউন্টের আইডি ব্যবহার হয়। নতুন ব্যবহারকারী আপনার লিংক দিয়ে নিবন্ধন করলে Supabase signup trigger রেফারেলটি সংরক্ষণ করে। এখানে সর্বোচ্চ ১০০টি রেফারেল নিবন্ধন দেখা যাবে। শুধু প্রদর্শিত নাম ও যোগদানের তারিখ দেখানো হয়। এটি কেবল ট্র্যাকিং; কোনো নগদ অর্থ, কমিশন বা পুরস্কার গণনা চালু নেই। রেফারেল শনাক্তকরণ ও তালিকা চালাতে সর্বশেষ Supabase setup প্রয়োগ করা থাকতে হবে।">Referral links use your signed-in account ID. When a new user signs up through your link, the referral is recorded by the Supabase signup trigger. You can view up to 100 attributed signups here. Only the display name and join date are shown. This is tracking only; no cash, commission or reward calculation is active. The latest Supabase setup must be applied for attribution and the downline list to work.</p>
   </details>
 </section>
 
@@ -190,11 +216,12 @@
   </div>
   <div class="vip-level-card">
     <h3 data-en="VIP level increases based on monthly total bets" data-bn="মাসিক মোট বাজির ভিত্তিতে VIP লেভেল বৃদ্ধি পায়">VIP level increases based on monthly total bets</h3>
-    <div class="vip-tabs" role="tablist">
-      <button class="vip-tab is-active" type="button" role="tab" aria-selected="true" data-vip-tab="levels" data-en="VIP specialist" data-bn="VIP বিশেষাধিকার">VIP specialist</button>
-      <button class="vip-tab" type="button" role="tab" aria-selected="false" data-vip-tab="weekly" data-en="Weekly rewards" data-bn="সাপ্তাহিক পুরস্কার">Weekly rewards</button>
-      <button class="vip-tab" type="button" role="tab" aria-selected="false" data-vip-tab="monthly" data-en="Monthly rewards" data-bn="মাসিক পুরস্কার">Monthly rewards</button>
-    </div>
+    <nav class="vip-tabs vip-page-nav" aria-label="VIP pages">
+      <a class="vip-tab" href="/?vip=specialist" data-vip-page-link="levels" data-en="VIP specialist" data-bn="VIP বিশেষাধিকার">VIP specialist</a>
+      <a class="vip-tab" href="/?vip=weekly" data-vip-page-link="weekly" data-en="Weekly rewards" data-bn="সাপ্তাহিক পুরস্কার">Weekly rewards</a>
+      <a class="vip-tab" href="/?vip=monthly" data-vip-page-link="monthly" data-en="Monthly rewards" data-bn="মাসিক পুরস্কার">Monthly rewards</a>
+    </nav>
+    <p class="vip-page-breadcrumb" data-vip-page-title aria-live="polite">VIP specialist</p>
     <div class="vip-tab-panel" data-vip-panel="levels"><div class="vip-table-wrap"><table class="vip-level-table">
       <thead><tr><th data-en="Level" data-bn="স্তর">Level</th><th data-en="Monthly turnover" data-bn="মাসিক টার্নওভার">Monthly turnover</th><th data-en="Upgrade reward" data-bn="আপগ্রেড পুরস্কার">Upgrade reward</th><th data-en="Rebate rate" data-bn="রিবেট হার">Rebate rate</th></tr></thead>
       <tbody>
@@ -307,8 +334,22 @@
 </section>
 
 <section class="panel" id="tournament">
-  <h2 data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</h2>
-  <p data-en="The reference website lists a Tournament section. Its exact features and current tournament information have not yet been confirmed, so no events, entry rules or prizes are being invented here." data-bn="রেফারেন্স ওয়েবসাইটে Tournament অংশ রয়েছে। এর নির্দিষ্ট ফিচার ও বর্তমান টুর্নামেন্টের তথ্য এখনো নিশ্চিত করা যায়নি, তাই এখানে কোনো ইভেন্ট, প্রবেশের নিয়ম বা পুরস্কার বানিয়ে দেখানো হচ্ছে না।">The reference website lists a Tournament section. Its exact features and current tournament information have not yet been confirmed, so no events, entry rules or prizes are being invented here.</p>
+  <div class="section-heading">
+    <h2 data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</h2>
+    <span class="small" data-en="Browse tournament status" data-bn="টুর্নামেন্টের অবস্থা দেখুন">Browse tournament status</span>
+  </div>
+  <nav class="tournament-status-tabs" aria-label="Tournament status filters">
+    <button type="button" class="is-active" data-tournament-filter="all" aria-pressed="true" data-en="All" data-bn="সব">All</button>
+    <button type="button" data-tournament-filter="ongoing" aria-pressed="false" data-en="Ongoing" data-bn="চলমান">Ongoing</button>
+    <button type="button" data-tournament-filter="upcoming" aria-pressed="false" data-en="Upcoming" data-bn="আসন্ন">Upcoming</button>
+    <button type="button" data-tournament-filter="completed" aria-pressed="false" data-en="Completed" data-bn="সম্পন্ন">Completed</button>
+  </nav>
+  <div class="tournament-empty-state" data-tournament-empty role="status" aria-live="polite">
+    <span class="tournament-empty-icon" aria-hidden="true">🏆</span>
+    <h3 data-tournament-empty-title data-en="No tournaments available" data-bn="কোনো টুর্নামেন্ট পাওয়া যায়নি">No tournaments available</h3>
+    <p data-tournament-empty-copy data-en="There are no published tournament records in this category yet. Check again later for verified updates." data-bn="এই বিভাগে এখনো কোনো প্রকাশিত টুর্নামেন্টের তথ্য নেই। যাচাইকৃত আপডেটের জন্য পরে আবার দেখুন।">There are no published tournament records in this category yet. Check again later for verified updates.</p>
+  </div>
+  <p class="payment-note" data-en="Only verified skill-based events will be listed. No betting, paid entry, cash prizes or money transactions are enabled." data-bn="শুধু যাচাইকৃত দক্ষতাভিত্তিক ইভেন্ট এখানে দেখানো হবে। কোনো বাজি, অর্থ দিয়ে প্রবেশ, নগদ পুরস্কার বা টাকা লেনদেন চালু নেই।">Only verified skill-based events will be listed. No betting, paid entry, cash prizes or money transactions are enabled.</p>
  </section>
 
 <section class="panel" id="account">
@@ -385,6 +426,34 @@
 <p><span data-en="Welcome, " data-bn="স্বাগতম, ">Welcome, </span><b id="userName"></b>!</p>
 <p id="userEmail"></p>
 
+<div class="wallet-convert" id="profileEditPanel">
+  <h3 data-en="Profile details" data-bn="প্রোফাইলের তথ্য">Profile details</h3>
+  <label for="profileUsername" data-en="Display name" data-bn="প্রদর্শিত নাম">Display name</label>
+  <input id="profileUsername" type="text" maxlength="40" autocomplete="name" data-en-placeholder="Your display name" data-bn-placeholder="আপনার প্রদর্শিত নাম" placeholder="Your display name">
+  <label for="profilePhone" data-en="Mobile number (optional)" data-bn="মোবাইল নম্বর (ঐচ্ছিক)">Mobile number (optional)</label>
+  <input id="profilePhone" type="tel" maxlength="24" autocomplete="tel" data-en-placeholder="Mobile number" data-bn-placeholder="মোবাইল নম্বর" placeholder="Mobile number">
+  <button id="saveProfileBtn" type="button" data-en="Save profile" data-bn="প্রোফাইল সংরক্ষণ করুন">Save profile</button>
+  <p id="profileMessage" aria-live="polite"></p>
+</div>
+
+<div class="activity-panel">
+<h3 data-en="My Game Activity" data-bn="আমার গেমের কার্যক্রম">My Game Activity</h3>
+<p id="activitySummary" class="payment-note" aria-live="polite" data-en="Your latest saved game scores will appear here." data-bn="আপনার সর্বশেষ সংরক্ষিত গেম স্কোর এখানে দেখা যাবে।">Your latest saved game scores will appear here.</p>
+<ul id="recentScores" class="recent-scores" aria-live="polite"></ul>
+</div>
+
+<button id="logoutBtn" data-en="Log Out" data-bn="লগআউট">Log Out</button>
+
+</div>
+
+<p id="authMessage" aria-live="polite"></p>
+
+</section>
+
+<section class="panel" id="wallet">
+  <h2 data-en="Wallet & Payments" data-bn="ওয়ালেট ও পেমেন্ট">Wallet &amp; Payments</h2>
+  <p id="walletSignInPrompt" class="payment-note" data-en="Log in to view your personal wallet and payment methods." data-bn="আপনার ব্যক্তিগত ওয়ালেট ও পেমেন্ট মেথড দেখতে লগইন করুন।">Log in to view your personal wallet and payment methods.</p>
+  <div id="walletPageContent" class="hidden">
 <div class="activity-panel" id="walletPanel">
 <h3 data-en="My Wallet" data-bn="আমার ওয়ালেট">My Wallet</h3>
 <p class="payment-note" data-en="Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments." data-bn="শুধু ডেমো ব্যালেন্স। Cash Demo-এর কোনো বাস্তব আর্থিক মূল্য নেই; এটি উত্তোলন বা পেমেন্টে ব্যবহার করা যায় না।">Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments.</p>
@@ -445,20 +514,7 @@
     <button type="button" disabled data-en="Payment" data-bn="পেমেন্ট">Payment</button>
   </div>
 </div>
-
-
-<div class="activity-panel">
-<h3 data-en="My Game Activity" data-bn="আমার গেমের কার্যক্রম">My Game Activity</h3>
-<p id="activitySummary" class="payment-note" aria-live="polite" data-en="Your latest saved game scores will appear here." data-bn="আপনার সর্বশেষ সংরক্ষিত গেম স্কোর এখানে দেখা যাবে।">Your latest saved game scores will appear here.</p>
-<ul id="recentScores" class="recent-scores" aria-live="polite"></ul>
-</div>
-
-<button id="logoutBtn" data-en="Log Out" data-bn="লগআউট">Log Out</button>
-
-</div>
-
-<p id="authMessage" aria-live="polite"></p>
-
+  </div>
 </section>
 
 <!-- GAMES -->
@@ -469,7 +525,7 @@
 <p class="small" data-en="Choose an available game. More skill-based games will be added over time." data-bn="চালু থাকা গেম বেছে নিন। সময়ের সঙ্গে আরও দক্ষতাভিত্তিক গেম যোগ হবে।">Choose an available game. More skill-based games will be added over time.</p>
 <div class="game-search"><input id="gameSearch" type="search" autocomplete="off" placeholder="Search Games" data-en-placeholder="Search Games" data-bn-placeholder="গেম খুঁজুন" aria-label="Search games" data-en-aria-label="Search games" data-bn-aria-label="গেম খুঁজুন"><div class="game-search-actions"><button id="resetGameFilters" type="button" class="linkButton" data-en="Show All Games" data-bn="সব গেম দেখুন">Show All Games</button></div></div>
 <div class="game-catalog-controls">
- <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category" data-en-aria-label="Filter by game category" data-bn-aria-label="গেমের ক্যাটাগরি অনুযায়ী বাছাই করুন"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="esport" data-en="eSport" data-bn="ই-স্পোর্ট">eSport</option><option value="sports" data-en="Sports" data-bn="স্পোর্টস">Sports</option><option value="cricket" data-en="Cricket" data-bn="ক্রিকেট">Cricket</option><option value="casino" data-en="Casino" data-bn="ক্যাসিনো">Casino</option><option value="slot" data-en="Slot" data-bn="স্লট">Slot</option><option value="fishing" data-en="Fishing" data-bn="ফিশিং">Fishing</option><option value="lottery" data-en="Lottery" data-bn="লটারি">Lottery</option><option value="horse" data-en="Horse" data-bn="হর্স">Horse</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option><option value="puzzles" data-en="Puzzles" data-bn="ধাঁধা">Puzzles</option><option value="learning" data-en="Learning Games" data-bn="শেখার গেম">Learning Games</option></select></div>
+ <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category" data-en-aria-label="Filter by game category" data-bn-aria-label="গেমের ক্যাটাগরি অনুযায়ী বাছাই করুন"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="esport" data-en="eSport" data-bn="ই-স্পোর্ট">eSport</option><option value="sports" data-en="Sports" data-bn="স্পোর্টস">Sports</option><option value="cricket" data-en="Cricket" data-bn="ক্রিকেট">Cricket</option><option value="crash" data-en="Crash" data-bn="ক্র্যাশ">Crash</option><option value="casino" data-en="Casino" data-bn="ক্যাসিনো">Casino</option><option value="slot" data-en="Slot" data-bn="স্লট">Slot</option><option value="fishing" data-en="Fishing" data-bn="ফিশিং">Fishing</option><option value="lottery" data-en="Lottery" data-bn="লটারি">Lottery</option><option value="horse" data-en="Horse" data-bn="হর্স">Horse</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option><option value="puzzles" data-en="Puzzles" data-bn="ধাঁধা">Puzzles</option><option value="learning" data-en="Learning Games" data-bn="শেখার গেম">Learning Games</option></select></div>
  <div><label for="gameProvider" data-en="Provider" data-bn="প্রোভাইডার">Provider</label><select id="gameProvider" aria-label="Filter by game provider" data-en-aria-label="Filter by game provider" data-bn-aria-label="গেম প্রোভাইডার অনুযায়ী বাছাই করুন"><option value="all" data-en="All Providers" data-bn="সব প্রোভাইডার">All Providers</option><option value="takiya" data-en="Takiya Win" data-bn="Takiya Win">Takiya Win</option></select></div>
  <div><label for="gameSort" data-en="Sort Games" data-bn="গেম সাজান">Sort Games</label><select id="gameSort" aria-label="Sort games" data-en-aria-label="Sort games" data-bn-aria-label="গেম সাজান"><option value="default" data-en="Default" data-bn="ডিফল্ট">Default</option><option value="az" data-en="Name: A to Z" data-bn="নাম: ক থেকে য়">Name: A to Z</option></select></div>
 </div>
@@ -537,19 +593,48 @@
 <!-- ABOUT -->
 
 <section class="panel" id="about">
-
-<h2 data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</h2>
-
-<p data-en="Takiya Win is an entertainment gaming platform." data-bn="Takiya Win একটি বিনোদনমূলক গেমিং প্ল্যাটফর্ম।">Takiya Win is an entertainment gaming platform.</p>
-
-<p class="small" data-en="Play games, have fun, and learn something new." data-bn="গেম খেলুন, আনন্দ করুন এবং নতুন কিছু শিখুন।">Play games, have fun, and learn something new.</p>
-
+ <div class="about-intro">
+  <span class="about-kicker" data-en="ABOUT THE PLATFORM" data-bn="প্ল্যাটফর্ম পরিচিতি">ABOUT THE PLATFORM</span>
+  <h2 data-en="About Takiya Win" data-bn="Takiya Win সম্পর্কে">About Takiya Win</h2>
+  <p data-en="Takiya Win is a browser-based entertainment and learning platform. Explore skill-based activities, practise what you know and enjoy games at your own pace." data-bn="Takiya Win একটি ব্রাউজারভিত্তিক বিনোদন ও শেখার প্ল্যাটফর্ম। দক্ষতাভিত্তিক কার্যক্রম ঘুরে দেখুন, নিজের জানা বিষয় অনুশীলন করুন এবং নিজের গতিতে গেম উপভোগ করুন।">Takiya Win is a browser-based entertainment and learning platform. Explore skill-based activities, practise what you know and enjoy games at your own pace.</p>
+ </div>
+ <div class="about-feature-grid">
+  <article class="about-feature-card">
+   <span aria-hidden="true">🎮</span>
+   <h3 data-en="Game Library" data-bn="গেম লাইব্রেরি">Game Library</h3>
+   <p data-en="Browse available games and find activities across learning, word, puzzle, math and logic categories." data-bn="শেখা, শব্দ, ধাঁধা, গণিত ও যুক্তির ক্যাটাগরিতে থাকা গেমগুলো ঘুরে দেখুন।">Browse available games and find activities across learning, word, puzzle, math and logic categories.</p>
+  </article>
+  <article class="about-feature-card">
+   <span aria-hidden="true">🧠</span>
+   <h3 data-en="Learn by Playing" data-bn="খেলার মাধ্যমে শেখা">Learn by Playing</h3>
+   <p data-en="Try available quizzes, number challenges and word activities to practise knowledge and problem-solving." data-bn="জ্ঞান ও সমস্যা সমাধানের অনুশীলনে কুইজ, সংখ্যার চ্যালেঞ্জ এবং শব্দভিত্তিক কার্যক্রম চেষ্টা করুন।">Try available quizzes, number challenges and word activities to practise knowledge and problem-solving.</p>
+  </article>
+  <article class="about-feature-card">
+   <span aria-hidden="true">🌐</span>
+   <h3 data-en="Language Choices" data-bn="ভাষা নির্বাচন">Language Choices</h3>
+   <p data-en="Use the language selector to switch the interface between the languages currently provided by the website." data-bn="ওয়েবসাইটে বর্তমানে দেওয়া ভাষাগুলোর মধ্যে ইন্টারফেস পরিবর্তন করতে ভাষা নির্বাচন ব্যবহার করুন।">Use the language selector to switch the interface between the languages currently provided by the website.</p>
+  </article>
+  <article class="about-feature-card">
+   <span aria-hidden="true">👤</span>
+   <h3 data-en="Account & Progress" data-bn="অ্যাকাউন্ট ও অগ্রগতি">Account & Progress</h3>
+   <p data-en="Sign in to use account features and view supported game activity. Some progress and reward displays are demonstrations only." data-bn="অ্যাকাউন্টের ফিচার ব্যবহার ও সমর্থিত গেমের কার্যক্রম দেখতে লগইন করুন। কিছু অগ্রগতি ও পুরস্কারের প্রদর্শন শুধু ডেমো।">Sign in to use account features and view supported game activity. Some progress and reward displays are demonstrations only.</p>
+  </article>
+ </div>
+ <p class="about-disclaimer" data-en="Takiya Win is currently accessed through this website. Demo wallet balances and demo reward records have no cash value and are not payment services." data-bn="Takiya Win বর্তমানে এই ওয়েবসাইটের মাধ্যমে ব্যবহার করা যায়। ডেমো ওয়ালেট ব্যালেন্স ও ডেমো পুরস্কারের রেকর্ডের কোনো নগদ মূল্য নেই এবং এগুলো পেমেন্ট সেবা নয়।">Takiya Win is currently accessed through this website. Demo wallet balances and demo reward records have no cash value and are not payment services.</p>
 </section>
 
 <section class="panel" id="download">
-  <h2 data-en="⬇ Download Takiya Win" data-bn="⬇ Takiya Win ডাউনলোড">⬇ Download Takiya Win</h2>
-  <p data-en="Takiya Win is currently available through this website. An official Android or iOS app package has not been published yet." data-bn="Takiya Win বর্তমানে এই ওয়েবসাইটের মাধ্যমেই ব্যবহার করা যাচ্ছে। এখনো কোনো অফিসিয়াল Android বা iOS অ্যাপ প্রকাশ করা হয়নি।">Takiya Win is currently available through this website. An official Android or iOS app package has not been published yet.</p>
-  <p class="small" data-en="For your security, do not install files claiming to be the Takiya Win app from unofficial websites or messages. Use this website until an official download is announced here." data-bn="আপনার নিরাপত্তার জন্য অননুমোদিত ওয়েবসাইট বা মেসেজ থেকে Takiya Win অ্যাপ দাবি করা কোনো ফাইল ইনস্টল করবেন না। এখানে অফিসিয়াল ডাউনলোড ঘোষণা না দেওয়া পর্যন্ত এই ওয়েবসাইট ব্যবহার করুন।">For your security, do not install files claiming to be the Takiya Win app from unofficial websites or messages. Use this website until an official download is announced here.</p>
+ <div class="download-intro">
+  <span class="download-icon" aria-hidden="true">🌐</span>
+  <h2 data-en="Access Takiya Win" data-bn="Takiya Win ব্যবহার করুন">Access Takiya Win</h2>
+  <p data-en="Takiya Win is currently available as a website. There is no official Android APK or iOS app download at this time." data-bn="Takiya Win বর্তমানে ওয়েবসাইট হিসেবে ব্যবহার করা যায়। এই মুহূর্তে কোনো অফিসিয়াল Android APK বা iOS অ্যাপ ডাউনলোড নেই।">Takiya Win is currently available as a website. There is no official Android APK or iOS app download at this time.</p>
+ </div>
+ <div class="download-steps">
+  <article><strong>01</strong><h3 data-en="Open the official website" data-bn="অফিসিয়াল ওয়েবসাইট খুলুন">Open the official website</h3><p><a href="https://takiya-win.onrender.com/" target="_blank" rel="noopener noreferrer">takiya-win.onrender.com</a></p></article>
+  <article><strong>02</strong><h3 data-en="Save it for later" data-bn="পরে ব্যবহারের জন্য সংরক্ষণ করুন">Save it for later</h3><p data-en="Use your browser’s bookmark or add-to-home-screen option if available." data-bn="আপনার ব্রাউজারে সুবিধাটি থাকলে বুকমার্ক বা Add to Home Screen অপশন ব্যবহার করুন।">Use your browser’s bookmark or add-to-home-screen option if available.</p></article>
+  <article><strong>03</strong><h3 data-en="Check official updates" data-bn="অফিসিয়াল আপডেট দেখুন">Check official updates</h3><p data-en="Any future official app release or download link will be announced in Promotion & Updates on this website." data-bn="ভবিষ্যতে কোনো অফিসিয়াল অ্যাপ বা ডাউনলোড লিংক প্রকাশ হলে এই ওয়েবসাইটের Promotion & Updates অংশে জানানো হবে।">Any future official app release or download link will be announced in Promotion & Updates on this website.</p></article>
+ </div>
+ <p class="download-safety" data-en="Security reminder: do not install APK files or apps sent through unofficial websites, social messages or unknown links. Only trust download announcements published on this website." data-bn="নিরাপত্তা সতর্কতা: অননুমোদিত ওয়েবসাইট, সামাজিক যোগাযোগের মেসেজ বা অজানা লিংক থেকে APK বা অ্যাপ ইনস্টল করবেন না। শুধু এই ওয়েবসাইটে প্রকাশিত ডাউনলোড ঘোষণাকেই বিশ্বাস করুন।">Security reminder: do not install APK files or apps sent through unofficial websites, social messages or unknown links. Only trust download announcements published on this website.</p>
 </section>
 
 <section class="panel" id="contact">
@@ -564,6 +649,25 @@
   <p data-en="A verified support email or contact channel has not been configured yet. We will publish it here before opening public support. Please do not send account details to unofficial contacts." data-bn="এখনো যাচাইকৃত সহায়তা ইমেইল বা যোগাযোগ মাধ্যম যুক্ত করা হয়নি। সবার জন্য সহায়তা চালুর আগে এখানে তা প্রকাশ করা হবে। অননুমোদিত কারও কাছে অ্যাকাউন্টের তথ্য পাঠাবেন না।">A verified support email or contact channel has not been configured yet. We will publish it here before opening public support. Please do not send account details to unofficial contacts.</p>
   <p><a href="#account" data-en="Go to Login / Sign Up" data-bn="লগইন / সাইন আপ-এ যান">Go to Login / Sign Up</a></p>
  </div>
+ <div class="support-faq">
+  <h3 data-en="Frequently asked questions" data-bn="সাধারণ জিজ্ঞাসা">Frequently asked questions</h3>
+  <details>
+   <summary data-en="How do I create or access my account?" data-bn="কীভাবে অ্যাকাউন্ট খুলব বা প্রবেশ করব?">How do I create or access my account?</summary>
+   <p data-en="Open the Your Account section, complete the sign-up fields, or use the login form if you already have an account. Use the password reset option if needed." data-bn="Your Account অংশে গিয়ে সাইন আপ ফর্ম পূরণ করুন, অথবা আগে অ্যাকাউন্ট থাকলে লগইন করুন। প্রয়োজন হলে পাসওয়ার্ড রিসেট অপশন ব্যবহার করুন।">Open the Your Account section, complete the sign-up fields, or use the login form if you already have an account. Use the password reset option if needed.</p>
+  </details>
+  <details>
+   <summary data-en="Why are some game categories unavailable?" data-bn="কিছু গেম ক্যাটাগরি চালু নেই কেন?">Why are some game categories unavailable?</summary>
+   <p data-en="A category may be listed before its provider connection is ready. Only games marked Available now can currently be played." data-bn="প্রোভাইডার সংযোগ প্রস্তুত হওয়ার আগেও ক্যাটাগরি তালিকায় থাকতে পারে। বর্তমানে শুধু Available now লেখা গেমগুলো খেলা যাবে।">A category may be listed before its provider connection is ready. Only games marked Available now can currently be played.</p>
+  </details>
+  <details>
+   <summary data-en="Are wallet balances real money?" data-bn="ওয়ালেটের ব্যালেন্স কি আসল টাকা?">Are wallet balances real money?</summary>
+   <p data-en="No. Reward Points and Cash Demo are demonstration records only. They have no cash value and cannot be deposited, withdrawn or used for payments." data-bn="না। Reward Points ও Cash Demo শুধুই ডেমো রেকর্ড। এগুলোর কোনো নগদ মূল্য নেই এবং জমা, উত্তোলন বা পেমেন্টে ব্যবহার করা যায় না।">No. Reward Points and Cash Demo are demonstration records only. They have no cash value and cannot be deposited, withdrawn or used for payments.</p>
+  </details>
+  <details>
+   <summary data-en="Where can I find official updates?" data-bn="অফিশিয়াল আপডেট কোথায় পাব?">Where can I find official updates?</summary>
+   <p data-en="Check the Promotion & Updates section on this website. Only announcements published there should be treated as Takiya Win updates." data-bn="এই ওয়েবসাইটের Promotion & Updates অংশ দেখুন। সেখানে প্রকাশিত ঘোষণাগুলোকেই Takiya Win-এর আপডেট হিসেবে ধরুন।">Check the Promotion & Updates section on this website. Only announcements published there should be treated as Takiya Win updates.</p>
+  </details>
+ </div>
 </section>
 
 <section class="panel" id="privacy">
@@ -576,6 +680,8 @@
 <li data-en="Demo wallet records: Reward Points, Cash Demo balances and demo-credit transfer or conversion history associated with your account. These are platform demo records, not real-money deposits or payments." data-bn="ডেমো ওয়ালেটের তথ্য: আপনার অ্যাকাউন্টের Reward Points, Cash Demo ব্যালেন্স এবং ডেমো ক্রেডিট ট্রান্সফার বা কনভার্সনের ইতিহাস। এগুলো প্ল্যাটফর্মের ডেমো রেকর্ড, প্রকৃত অর্থ জমা বা পেমেন্ট নয়।">Demo wallet records: Reward Points, Cash Demo balances and demo-credit transfer or conversion history associated with your account. These are platform demo records, not real-money deposits or payments.</li>
 <li data-en="Device storage: Daily Rewards demo check-in progress is stored locally in your browser on this device; it is not credited to your account wallet." data-bn="ডিভাইসে সংরক্ষিত তথ্য: Daily Rewards-এর ডেমো চেক-ইন অগ্রগতি এই ডিভাইসের ব্রাউজারে স্থানীয়ভাবে রাখা হয়; এটি আপনার অ্যাকাউন্টের ওয়ালেটে যোগ হয় না।">Daily Rewards demo check-in progress is stored locally in your browser on this device; it is not credited to your account wallet.</li>
 <li data-en="Authentication: sign-in, account verification and password-reset requests are handled through the configured Supabase authentication service." data-bn="লগইন-সংক্রান্ত তথ্য: সাইন-ইন, অ্যাকাউন্ট যাচাই ও পাসওয়ার্ড রিসেটের অনুরোধ সংযুক্ত Supabase authentication সেবার মাধ্যমে পরিচালিত হয়।">Authentication: sign-in, account verification and password-reset requests are handled through the configured Supabase authentication service.</li>
+<li data-en="Referral records: when a new account signs up using a referral link, the referring account ID and signup time are recorded. The referrer can see the referred account's display name and join date." data-bn="রেফারেল তথ্য: রেফারেল লিংক ব্যবহার করে নতুন অ্যাকাউন্ট খুললে রেফারকারী অ্যাকাউন্টের আইডি ও নিবন্ধনের সময় সংরক্ষিত হয়। রেফারকারী সংশ্লিষ্ট ব্যবহারকারীর প্রদর্শিত নাম ও যোগদানের তারিখ দেখতে পারেন।">Referral records: when a new account signs up using a referral link, the referring account ID and signup time are recorded. The referrer can see the referred account's display name and join date.</li>
+<li data-en="Language preference: your selected interface language is saved in this browser using local storage." data-bn="ভাষার পছন্দ: আপনার নির্বাচিত ইন্টারফেসের ভাষা এই ব্রাউজারের local storage-এ সংরক্ষিত হয়।">Language preference: your selected interface language is saved in this browser using local storage.</li>
 </ul>
 <h3 data-en="Your choices" data-bn="আপনার নিয়ন্ত্রণ">Your choices</h3>
 <p data-en="Use an email address you control, keep your password private, and do not enter sensitive personal information into game fields. Contact and account-deletion procedures must be published before public launch." data-bn="আপনার নিয়ন্ত্রণে থাকা ইমেইল ব্যবহার করুন, পাসওয়ার্ড গোপন রাখুন এবং গেমের ঘরে সংবেদনশীল ব্যক্তিগত তথ্য লিখবেন না। সবার জন্য চালুর আগে যোগাযোগ ও অ্যাকাউন্ট মুছে ফেলার নিয়ম প্রকাশ করতে হবে।">Use an email address you control, keep your password private, and do not enter sensitive personal information into game fields. Contact and account-deletion procedures must be published before public launch.</p>
@@ -589,11 +695,15 @@
  <p data-en="Takiya Win is for entertainment, learning and skill-based games. Play fairly and do not use bots, scripts or attempts to manipulate scores." data-bn="Takiya Win বিনোদন, শেখা ও দক্ষতাভিত্তিক গেমের জন্য। ন্যায্যভাবে খেলুন; বট, স্ক্রিপ্ট বা স্কোর জালিয়াতির চেষ্টা করবেন না।">Takiya Win is for entertainment, learning and skill-based games. Play fairly and do not use bots, scripts or attempts to manipulate scores.</p>
  <h3 data-en="Account security" data-bn="অ্যাকাউন্টের নিরাপত্তা">Account security</h3>
  <p data-en="Keep your password private and use only an account you are authorized to access. Report suspicious activity through the official support channel once it is published." data-bn="আপনার পাসওয়ার্ড গোপন রাখুন এবং কেবল নিজের অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন। অফিসিয়াল সহায়তা মাধ্যম প্রকাশিত হলে সন্দেহজনক কার্যক্রম জানান।">Keep your password private and use only an account you are authorized to access. Report suspicious activity through the official support channel once it is published.</p>
- <p class="payment-note" data-en="These are basic platform-use rules, not a complete legal agreement. Full privacy, data-retention and consumer terms must be published before public launch." data-bn="এগুলো প্ল্যাটফর্ম ব্যবহারের প্রাথমিক নিয়ম, পূর্ণাঙ্গ আইনি চুক্তি নয়। সবার জন্য চালুর আগে পূর্ণাঙ্গ গোপনীয়তা, তথ্য সংরক্ষণ ও ভোক্তা-সংক্রান্ত শর্ত প্রকাশ করতে হবে।">These are basic platform-use rules, not a complete legal agreement. Full privacy, data-retention and consumer terms must be published before public launch.</p>
+ <h3 data-en="Demo balances and transfers" data-bn="ডেমো ব্যালেন্স ও ট্রান্সফার">Demo balances and transfers</h3>
+ <p data-en="Reward Points and Cash Demo are internal demonstration records only. They have no cash value, cannot be deposited or withdrawn, and are not a payment method. Any conversion or transfer shown in the current demo wallet only moves demo records between accounts; it does not send money." data-bn="Reward Points ও Cash Demo কেবল অভ্যন্তরীণ ডেমো রেকর্ড। এগুলোর কোনো নগদ মূল্য নেই, জমা বা উত্তোলন করা যায় না এবং এগুলো পেমেন্টের মাধ্যম নয়। বর্তমান ডেমো ওয়ালেটে কোনো কনভার্সন বা ট্রান্সফার থাকলে তা শুধু অ্যাকাউন্টের মধ্যে ডেমো রেকর্ড স্থানান্তর করে; প্রকৃত অর্থ পাঠায় না।">Reward Points and Cash Demo are internal demonstration records only. They have no cash value, cannot be deposited or withdrawn, and are not a payment method. Any conversion or transfer shown in the current demo wallet only moves demo records between accounts; it does not send money.</p>
+ <h3 data-en="Scores and referrals" data-bn="স্কোর ও রেফারেল">Scores and referrals</h3>
+ <p data-en="Game scores are submitted by the browser and are not guaranteed to be cheat-proof or suitable for official competition decisions. Referral records only attribute signups; no commission, cash reward or guaranteed benefit is promised." data-bn="গেমের স্কোর ব্রাউজার থেকে জমা হয়; এগুলো সম্পূর্ণ প্রতারণা-প্রতিরোধী বা আনুষ্ঠানিক প্রতিযোগিতার সিদ্ধান্তের জন্য নিশ্চিত বলে ধরা যাবে না। রেফারেল রেকর্ড শুধু নিবন্ধনের উৎস শনাক্ত করে; কোনো কমিশন, নগদ পুরস্কার বা নিশ্চিত সুবিধার প্রতিশ্রুতি দেওয়া হয় না।">Game scores are submitted by the browser and are not guaranteed to be cheat-proof or suitable for official competition decisions. Referral records only attribute signups; no commission, cash reward or guaranteed benefit is promised.</p>
+ <h3 data-en="Feature availability" data-bn="ফিচারের প্রাপ্যতা">Feature availability</h3>
+ <p data-en="Some categories or provider integrations may be listed before games are connected. A listing does not guarantee that a game, event or service is available. Follow only notices published in the Promotion & Updates section." data-bn="কিছু ক্যাটাগরি বা প্রোভাইডার সংযোগ গেম যুক্ত হওয়ার আগেই তালিকায় থাকতে পারে। তালিকায় থাকা মানেই কোনো গেম, ইভেন্ট বা সেবা চালু আছে—এমন নিশ্চয়তা নয়। শুধু Promotion & Updates অংশে প্রকাশিত ঘোষণার ওপর নির্ভর করুন।">Some categories or provider integrations may be listed before games are connected. A listing does not guarantee that a game, event or service is available. Follow only notices published in the Promotion & Updates section.</p>
+ <p class="payment-note" data-en="These are basic platform-use rules, not a complete legal agreement. Full privacy, data-retention, account-closure and consumer terms must be published before public launch." data-bn="এগুলো প্ল্যাটফর্ম ব্যবহারের প্রাথমিক নিয়ম, পূর্ণাঙ্গ আইনি চুক্তি নয়। সবার জন্য চালুর আগে পূর্ণাঙ্গ গোপনীয়তা, তথ্য সংরক্ষণ, অ্যাকাউন্ট বন্ধ এবং ভোক্তা-সংক্রান্ত শর্ত প্রকাশ করতে হবে।">These are basic platform-use rules, not a complete legal agreement. Full privacy, data-retention, account-closure and consumer terms must be published before public launch.</p>
 </div>
 </section>
-
-</main>
 
 <section class="panel" id="responsibleGaming">
  <h2 data-en="Responsible Gaming" data-bn="দায়িত্বশীল গেমিং">Responsible Gaming</h2>
@@ -605,12 +715,15 @@
  <p data-en="No certification or approval is currently claimed. Verified certificates will be listed here only when supporting details are available." data-bn="বর্তমানে কোনো সার্টিফিকেশন বা অনুমোদনের দাবি করা হচ্ছে না। প্রমাণসহ যাচাইকৃত সনদ পাওয়া গেলে শুধু তখনই এখানে তালিকাভুক্ত করা হবে।">No certification or approval is currently claimed. Verified certificates will be listed here only when supporting details are available.</p>
 </section>
 
+</main>
+
 <footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#download" data-en="Download" data-bn="ডাউনলোড">Download</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a><a href="#responsibleGaming" data-en="Responsible Gaming" data-bn="দায়িত্বশীল গেমিং">Responsible Gaming</a><a href="#certifiedBy" data-en="Certified By" data-bn="সার্টিফিকেশন">Certified By</a><a href="#contact" data-en="Connect with Us" data-bn="যোগাযোগ করুন">Connect with Us</a></div><p class="small" data-en="Skill-based entertainment only." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন।">Skill-based entertainment only.</p></footer>
 
 <script src="/js/mobile-navigation.js"></script>
 <script src="/js/multilingual-interface.js"></script>
 <script src="/js/daily-rewards.js"></script>
 <script src="/js/vip-section.js"></script>
+<script src="/js/tournament-page.js"></script>
 
 <script src="/games/word-scramble.js"></script>
 
@@ -623,5 +736,7 @@
 
 <script src="/js/game-launch-controls.js"></script>
 <script src="/js/reference-provider-catalog.js" defer></script>
+<script src="/js/reference-category-merge.js" defer></script>
+<script src="/js/page-navigation.js"></script>
 </body>
 </html>
