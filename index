@@ -229,16 +229,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 </div>
 </section>
 
-<section class="panel" id="hotGames">
-  <div class="section-heading"><h2 data-en="🔥 Hot Games" data-bn="🔥 জনপ্রিয় গেম">🔥 Hot Games</h2><span class="small" data-en="Try these available Takiya Win games" data-bn="Takiya Win-এ চালু থাকা এই গেমগুলো খেলুন">Try these available Takiya Win games</span></div>
-  <div class="catalog-grid">
-    <article class="catalog-card"><h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3><p data-en="Answer quick arithmetic questions and practise mental maths." data-bn="দ্রুত গণিতের প্রশ্নের উত্তর দিন এবং মানসিক গণিত অনুশীলন করুন।">Answer quick arithmetic questions and practise mental maths.</p><button type="button" data-browse-category="math" data-en="Play now" data-bn="এখন খেলুন">Play now</button></article>
-    <article class="catalog-card"><h3 data-en="🧩 Number Pattern" data-bn="🧩 সংখ্যার ধাঁধা">🧩 Number Pattern</h3><p data-en="Find the missing number in a sequence." data-bn="সংখ্যার ধারায় অনুপস্থিত সংখ্যাটি খুঁজুন।">Find the missing number in a sequence.</p><button type="button" data-browse-category="puzzles" data-en="Play now" data-bn="এখন খেলুন">Play now</button></article>
-    <article class="catalog-card"><h3 data-en="📚 General Knowledge Quiz" data-bn="📚 সাধারণ জ্ঞান কুইজ">📚 General Knowledge Quiz</h3><p data-en="Test your knowledge with short learning questions." data-bn="ছোট ছোট প্রশ্নের মাধ্যমে সাধারণ জ্ঞান যাচাই করুন।">Test your knowledge with short learning questions.</p><button type="button" data-browse-category="learning" data-en="Play now" data-bn="এখন খেলুন">Play now</button></article>
-    <article class="catalog-card"><h3 data-en="🔤 Word Scramble" data-bn="🔤 শব্দ সাজান">🔤 Word Scramble</h3><p data-en="Rearrange letters and discover the hidden word." data-bn="অক্ষরগুলো সাজিয়ে লুকানো শব্দটি খুঁজে বের করুন।">Rearrange letters and discover the hidden word.</p><button type="button" data-browse-category="word" data-en="Play now" data-bn="এখন খেলুন">Play now</button></article>
-  </div>
-</section>
-
 <section class="panel" id="promotion">
   <h2 data-en="🎉 Promotion &amp; Updates" data-bn="🎉 প্রচার ও আপডেট">🎉 Promotion &amp; Updates</h2>
   <p data-en="Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided." data-bn="এখানে নতুন দক্ষতাভিত্তিক গেম ও প্ল্যাটফর্মের আপডেট দেখুন। কোনো নগদ বোনাস, বাজির অফার বা অর্থের বিনিময়ে প্রচার নেই।">Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided.</p>
