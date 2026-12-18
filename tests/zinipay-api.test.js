@@ -10,6 +10,7 @@ const transactionId = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 const env = {
   BUSINESS_PAYMENT_ZINIPAY_ENABLED: "true",
   ZINIPAY_API_KEY: "server-only-zinipay-test-key",
+  ZINIPAY_API_BASE_URL: "https://api.zinipay.com",
   SUPABASE_URL: "https://example.supabase.co",
   SUPABASE_ANON_KEY: "public-test-key",
   SUPABASE_SERVICE_ROLE_KEY: "server-only-supabase-key",
