@@ -183,7 +183,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   <div class="sidebar-group">
     <span class="sidebar-heading" data-en="More Information" data-bn="আরও তথ্য">More Information</span>
     <a class="sidebar-link" href="#about" data-en="ⓘ About Takiya Win" data-bn="ⓘ Takiya Win সম্পর্কে">ⓘ About Takiya Win</a>
-    <a class="sidebar-link" href="#about" data-en="✉ Contact Us" data-bn="✉ যোগাযোগ">✉ Contact Us</a>
+    <a class="sidebar-link" href="#contact" data-en="✉ Contact Us" data-bn="✉ যোগাযোগ">✉ Contact Us</a>
     <a class="sidebar-link" href="#terms" data-en="Terms & Conditions" data-bn="শর্তাবলি">Terms & Conditions</a>
     <a class="sidebar-link" href="#privacy" data-en="Privacy Policy" data-bn="গোপনীয়তা নীতি">Privacy Policy</a>
   </div>
@@ -510,6 +510,20 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 </section>
 
+<section class="panel" id="contact">
+ <h2 data-en="Contact &amp; Support" data-bn="যোগাযোগ ও সহায়তা">Contact &amp; Support</h2>
+ <p data-en="Need help with your account or a game? Check the guidance below before contacting support." data-bn="অ্যাকাউন্ট বা গেম নিয়ে সাহায্য দরকার? সহায়তার জন্য যোগাযোগের আগে নিচের নির্দেশনা দেখুন।">Need help with your account or a game? Check the guidance below before contacting support.</p>
+ <div class="terms-list">
+  <h3 data-en="Account access" data-bn="অ্যাকাউন্টে প্রবেশ">Account access</h3>
+  <p data-en="Use the Login / Sign Up area to manage access. If you forget your password, use the Forgot password option on the sign-in form." data-bn="অ্যাকাউন্ট ব্যবহারের জন্য লগইন / সাইন আপ অংশে যান। পাসওয়ার্ড ভুলে গেলে লগইন ফর্মের পাসওয়ার্ড ভুলে গেছেন অপশন ব্যবহার করুন।">Use the Login / Sign Up area to manage access. If you forget your password, use the Forgot password option on the sign-in form.</p>
+  <h3 data-en="Game issue" data-bn="গেমের সমস্যা">Game issue</h3>
+  <p data-en="When reporting a game issue, include the game name, what you expected to happen and what happened instead. Do not include your password or verification codes." data-bn="গেমের সমস্যা জানালে গেমের নাম, কী হওয়ার কথা ছিল এবং বাস্তবে কী হয়েছে তা উল্লেখ করুন। পাসওয়ার্ড বা যাচাইকরণ কোড দেবেন না।">When reporting a game issue, include the game name, what you expected to happen and what happened instead. Do not include your password or verification codes.</p>
+  <h3 data-en="Official support channel" data-bn="অফিসিয়াল সহায়তা মাধ্যম">Official support channel</h3>
+  <p data-en="A verified support email or contact channel has not been configured yet. We will publish it here before opening public support. Please do not send account details to unofficial contacts." data-bn="এখনো যাচাইকৃত সহায়তা ইমেইল বা যোগাযোগ মাধ্যম যুক্ত করা হয়নি। সবার জন্য সহায়তা চালুর আগে এখানে তা প্রকাশ করা হবে। অননুমোদিত কারও কাছে অ্যাকাউন্টের তথ্য পাঠাবেন না।">A verified support email or contact channel has not been configured yet. We will publish it here before opening public support. Please do not send account details to unofficial contacts.</p>
+  <p><a href="#account" data-en="Go to Login / Sign Up" data-bn="লগইন / সাইন আপ-এ যান">Go to Login / Sign Up</a></p>
+ </div>
+</section>
+
 <section class="panel" id="privacy">
 <h2 data-en="Privacy &amp; Data" data-bn="গোপনীয়তা ও তথ্য">Privacy &amp; Data</h2>
 <p data-en="This preliminary notice explains the information used by the current Takiya Win features. It is not a complete privacy policy." data-bn="এই প্রাথমিক নোটিশে Takiya Win-এর বর্তমান ফিচারে ব্যবহৃত তথ্যের কথা বলা হয়েছে। এটি পূর্ণাঙ্গ গোপনীয়তা নীতিমালা নয়।">This preliminary notice explains the information used by the current Takiya Win features. It is not a complete privacy policy.</p>
@@ -537,7 +551,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 </main>
 
-<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a></div><p class="small" data-en="Skill-based entertainment only." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন।">Skill-based entertainment only.</p></footer>
+<footer><div>© 2026 Takiya Win</div><div class="footer-links"><a href="#home" data-en="Home" data-bn="হোম">Home</a><a href="#categories" data-en="Explore" data-bn="এক্সপ্লোর">Explore</a><a href="#games" data-en="Games" data-bn="গেম">Games</a><a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a><a href="#account" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a><a href="#terms" data-en="Terms" data-bn="শর্তাবলি">Terms</a><a href="#privacy" data-en="Privacy" data-bn="গোপনীয়তা">Privacy</a></div><p class="small" data-en="Skill-based entertainment only." data-bn="শুধু দক্ষতাভিত্তিক বিনোদন।">Skill-based entertainment only.</p></footer>
 
 <script>
 (function(){
