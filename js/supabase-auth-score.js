@@ -248,6 +248,7 @@ if (convertButton) convertButton.addEventListener('click', async () => {
     await loadTakiyaWallet(currentUser);
     if (currentUser?.id === conversionUserId && status) status.textContent = walletLanguage('Conversion completed.', 'রূপান্তর সম্পন্ন হয়েছে।');
   } catch (error) {
+    if (currentUser?.id !== conversionUserId) return;
     if (status) status.textContent = error.message || walletLanguage('Conversion failed.', 'রূপান্তর করা যায়নি।');
     console.error('Wallet conversion error:', error);
   } finally { convertButton.disabled = false; }
@@ -863,6 +864,7 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
       (result?.recipient_name || 'প্রাপক') + '-কে ডেমো ক্রেডিট পাঠানো হয়েছে।'
     );
   } catch (error) {
+    if (currentUser?.id !== transferUserId) return;
     if (status) status.textContent = error.message || walletLanguage('Transfer failed.', 'ট্রান্সফার করা যায়নি।');
     console.error('Wallet transfer error:', error);
   } finally {
