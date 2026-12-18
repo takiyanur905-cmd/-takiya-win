@@ -113,25 +113,3 @@ For each provider, obtain the merchant-issued integration pack through its offic
 Do not implement a generic gateway based on third-party aggregator documentation. The bKash public developer portal is the correct starting point for its merchant onboarding and product-specific API references; Nagad and Rocket contracts should come from their own approved merchant onboarding channels. Each provider adapter must be independently reviewed and tested against its sandbox before production credentials or feature flags are enabled.
 
 
-## ZiniPay hosted checkout integration (credential-gated)
-
-The repository now includes a server-only ZiniPay invoice flow based on the provider's official API documentation. The public invoice reference labels its API as Sandbox API v1.0, so the live merchant base URL must be confirmed with ZiniPay before production use. The flow is deliberately disabled unless the following Render environment variables are configured:
-
-- `BUSINESS_PAYMENT_ZINIPAY_ENABLED=true`
-- `ZINIPAY_API_KEY` (merchant-issued key; never a browser variable)
-- `ZINIPAY_API_BASE_URL` (required HTTPS base URL confirmed for the merchant production account; do not assume the documented sandbox endpoint is the live endpoint)
-- `TAKIYA_PUBLIC_URL` (the verified HTTPS website origin registered to the ZiniPay brand)
-- Existing `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`
-
-Routes:
-
-- `POST /api/zinipay/create`: authenticates the Supabase user, applies the database payment rate limit, creates an owned `zinipay` transaction record, creates a hosted invoice server-to-server, validates the returned checkout host, and transitions the record from `created` to `pending`.
-- `POST /api/zinipay/verify`: requires the authenticated owner and invoice reference, verifies status server-to-server, checks invoice ID and exact amount, and only transitions to `succeeded` when ZiniPay reports `COMPLETED` with a transaction reference. Pending/failed results never credit a wallet.
-
-The schema migration expands the provider allowlist to include `zinipay`; it must be applied together with the existing business-payment foundation, update guards, service-role grants, and rate-limit migrations before enabling these routes. The live database currently does not report the business-payment foundation migrations as applied, so this code must remain disabled until the reviewed migration sequence is applied.
-
-No sandbox key or test payment is used. The invoice callback section documents an invoice/status payload but does not define its signature scheme. ZiniPay also documents a separate SMS-payment webhook using `x-zinipay-signature` with HMAC-SHA256; that separate event contract is not assumed to be interchangeable with hosted-invoice callbacks. This integration therefore does not trust callback payloads or browser redirects as proof of payment; the backend calls the invoice verification endpoint before recording success.
-
-This integration does not credit Cash Demo, Reward Points, or any wallet balance. A verified payment is only recorded as a payment transaction; wallet crediting requires a separately reviewed real-money ledger and reconciliation design.
-
-The ZiniPay verification route shares the same database-backed per-user limit (8 create/verify requests per 15-minute window). It rejects excess verification attempts before querying the transaction or calling ZiniPay.
