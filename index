@@ -142,6 +142,27 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:600px){header{padding:14px 12px}.language-bar{justify-content:center}nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:6px;padding:9px 10px;scrollbar-width:thin}nav a{flex:0 0 auto;white-space:nowrap;padding:9px 10px;font-size:13px}main{padding:16px 10px}.panel{padding:18px 13px}#home{padding:30px 16px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-card{padding:13px;min-height:145px}}
 
+
+/* Mobile-first game controls: larger touch targets and compact puzzle layouts */
+#promotion,#referral,#dailyRewards,#games,#contact{scroll-margin-top:82px}
+#games .game-board,#games .word-game{box-sizing:border-box;width:100%;min-width:0}
+#games input,#games select{box-sizing:border-box;max-width:100%;min-height:46px}
+#games button{min-height:44px;touch-action:manipulation}
+#games .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#games .quiz-options button{width:100%;margin:0;white-space:normal;overflow-wrap:anywhere}
+#games .word-letters{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){
+ #games .game-board{padding:16px 12px;margin:14px auto}
+ #games .game-board button,#games .word-game button{width:100%;margin:5px 0;padding:12px 14px}
+ #games .quiz-options{grid-template-columns:1fr}
+ #games .word-meta{flex-wrap:wrap;gap:8px 16px}
+ #games input{font-size:16px}
+}
+@media(max-width:360px){
+ .catalog-grid{grid-template-columns:1fr}
+ .catalog-card{min-height:0}
+}
+
 </style>
 </head>
 
