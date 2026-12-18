@@ -40,6 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let active = 'all';
   let loading = false;
   const language = () => document.documentElement.lang === 'bn' ? 'bn' : 'en';
+  const statusLabels = {
+    en: { ongoing: 'Ongoing', upcoming: 'Upcoming', completed: 'Completed' },
+    bn: { ongoing: 'চলমান', upcoming: 'আসন্ন', completed: 'সম্পন্ন' }
+  };
 
   function setEmpty(messageKey) {
     const words = messages[language()];
@@ -61,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       game.textContent = event.game;
       const meta = document.createElement('small');
       const date = event.startTime ? new Date(event.startTime).toLocaleString(language() === 'bn' ? 'bn-BD' : 'en-GB') : '';
-      meta.textContent = [event.status, date].filter(Boolean).join(' · ');
+      meta.textContent = [statusLabels[language()][event.status] || event.status, date].filter(Boolean).join(' · ');
       card.append(heading, game, meta);
       if (event.description) {
         const description = document.createElement('p');
