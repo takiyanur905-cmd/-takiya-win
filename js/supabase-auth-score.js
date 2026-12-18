@@ -261,13 +261,21 @@ function updateAccount(user) {
   const previousUserId = currentUser?.id || null;
   currentUser = user;
   if (previousUserId !== (user?.id || null)) {
+    // Invalidate pending wallet reads so balances from the previous account cannot linger.
+    walletRequestId += 1;
+    $('rewardPointsBalance').textContent = '0';
+    $('cashDemoBalance').textContent = '0.00';
+    $('walletTransactions').replaceChildren();
     recipientSearchRequestId += 1;
     selectedWalletRecipient = null;
     if ($('walletRecipientQuery')) $('walletRecipientQuery').value = '';
     if ($('walletTransferAmount')) $('walletTransferAmount').value = '';
+    $('walletRecipientSearch').disabled = false;
     $('walletRecipientSelected')?.classList.add('hidden');
     const recipientStatus = $('walletRecipientStatus');
     if (recipientStatus) recipientStatus.textContent = '';
+    const walletStatus = $('walletMessage');
+    if (walletStatus) walletStatus.textContent = '';
   }
   if (!user) loadRecentActivity(null);
 
