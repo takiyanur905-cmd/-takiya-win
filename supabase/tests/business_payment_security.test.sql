@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(37);
+select plan(44);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -24,6 +24,36 @@ select ok(not has_function_privilege('authenticated',
 select ok(not has_function_privilege('anon',
   'public.consume_business_payment_rate_limit(uuid, integer, integer)', 'EXECUTE'),
   'anonymous browser role cannot call rate-limit RPC');
+
+select ok(
+  (select relrowsecurity from pg_class
+   where oid = 'public.business_payment_rate_limits'::regclass),
+  'payment rate-limit table has row level security enabled'
+);
+select ok(not has_table_privilege('authenticated',
+  'public.business_payment_rate_limits', 'SELECT'),
+  'authenticated browser role cannot read rate-limit counters');
+select ok(not has_table_privilege('authenticated',
+  'public.business_payment_rate_limits', 'INSERT'),
+  'authenticated browser role cannot insert rate-limit counters');
+select ok(not has_table_privilege('anon',
+  'public.business_payment_rate_limits', 'SELECT'),
+  'anonymous browser role cannot read rate-limit counters');
+select ok(has_table_privilege('service_role',
+  'public.business_payment_rate_limits', 'INSERT'),
+  'trusted server role can maintain rate-limit counters');
+select ok(
+  exists (select 1 from pg_constraint
+          where conrelid = 'public.business_payment_transactions'::regclass
+            and conname = 'business_payment_user_idempotency_unique'
+            and contype = 'u'),
+  'payment records enforce per-user idempotency keys');
+select ok(
+  exists (select 1 from pg_constraint
+          where conrelid = 'public.business_payment_provider_events'::regclass
+            and conname = 'business_payment_provider_event_unique'
+            and contype = 'u'),
+  'provider receipts enforce unique provider event identifiers');
 
 select has_trigger('public', 'business_payment_transactions',
   'business_payment_transactions_set_updated_at',
