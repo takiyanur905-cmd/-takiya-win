@@ -73,6 +73,80 @@ jobs:
           console.log(`Validated ${rpcCalls.length} frontend RPC calls and ${gameTypes.length} allowed game types.`);
           NODE
 
+      - name: Smoke-test the HTTP server and static asset delivery
+        run: |
+          node <<'NODE'
+          const { spawn } = require('node:child_process');
+
+          const port = 3187;
+          const base = `http://127.0.0.1:${port}`;
+          const child = spawn(process.execPath, ['server.js'], {
+            env: { ...process.env, PORT: String(port) },
+            stdio: ['ignore', 'pipe', 'pipe']
+          });
+          let output = '';
+          child.stdout.on('data', chunk => { output += chunk.toString(); });
+          child.stderr.on('data', chunk => { output += chunk.toString(); });
+
+          async function waitForServer() {
+            for (let attempt = 0; attempt < 50; attempt++) {
+              if (child.exitCode !== null) throw new Error(`Server exited early: ${output}`);
+              try {
+                const response = await fetch(`${base}/health`);
+                if (response.ok) return;
+              } catch {}
+              await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            throw new Error(`Server did not become ready: ${output}`);
+          }
+
+          async function check(path, expectedType) {
+            const response = await fetch(`${base}${path}`);
+            if (response.status !== 200) {
+              throw new Error(`${path} returned HTTP ${response.status}`);
+            }
+            if (expectedType && !response.headers.get('content-type')?.includes(expectedType)) {
+              throw new Error(`${path} returned an unexpected Content-Type`);
+            }
+            if (!(await response.arrayBuffer()).byteLength) {
+              throw new Error(`${path} returned an empty response`);
+            }
+          }
+
+          (async () => {
+            try {
+              await waitForServer();
+              await check('/', 'text/html');
+              await check('/health', 'application/json');
+
+              const htmlResponse = await fetch(base);
+              const html = await htmlResponse.text();
+              const assets = [...html.matchAll(/(?:src|href)=["'](\/[^"'?#]+)["']/g)]
+                .map(match => match[1])
+                .filter(asset => asset.startsWith('/js/') || asset.startsWith('/games/') || asset.startsWith('/css/'));
+
+              for (const asset of [...new Set(assets)]) {
+                await check(asset, asset.endsWith('.css') ? 'text/css' : 'text/javascript');
+              }
+
+              const missing = await fetch(`${base}/not-a-real-page`);
+              if (missing.status !== 404) throw new Error('Unknown paths must return HTTP 404.');
+
+              const rejectedMethod = await fetch(base, { method: 'POST' });
+              if (rejectedMethod.status !== 405 || rejectedMethod.headers.get('allow') !== 'GET, HEAD') {
+                throw new Error('Unsupported methods must return HTTP 405 with Allow: GET, HEAD.');
+              }
+
+              console.log(`HTTP smoke test passed: homepage, health endpoint, ${new Set(assets).size} assets, 404, and 405.`);
+            } finally {
+              child.kill('SIGTERM');
+            }
+          })().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
+
       - name: Validate homepage assets, duplicate IDs, and internal links
         run: |
           node <<'NODE'
