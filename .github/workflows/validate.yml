@@ -406,20 +406,20 @@ jobs:
           const sql = fs.readFileSync('supabase/migrations/20261218_business_payment_foundation.sql', 'utf8');
 
           const required = [
-            [/create table if not exists public\\.business_payment_transactions/i, 'transaction table'],
-            [/create table if not exists public\\.business_payment_provider_events/i, 'provider event table'],
-            [/references auth\\.users\\(id\\) on delete restrict/i, 'explicit user-retention behavior'],
-            [/unique \\(user_id, idempotency_key\\)/i, 'per-user idempotency'],
-            [/unique \\(provider, provider_event_id\\)/i, 'provider event deduplication'],
-            [/alter table public\\.business_payment_transactions enable row level security/i, 'transaction RLS'],
-            [/alter table public\\.business_payment_provider_events enable row level security/i, 'provider-event RLS'],
-            [/using \\(auth\\.uid\\(\\) = user_id\\)/i, 'owner-only transaction reads'],
-            [/revoke all on public\\.business_payment_transactions from public, anon, authenticated/i, 'transaction browser-write revocation'],
-            [/grant select on public\\.business_payment_transactions to authenticated/i, 'read-only authenticated transaction access'],
-            [/revoke all on public\\.business_payment_provider_events from public, anon, authenticated/i, 'provider-event browser-access revocation'],
-            [/provider in \\('bkash', 'nagad', 'rocket'\\)/i, 'supported provider allowlist'],
-            [/action in \\('send_money', 'cash_out', 'payment'\\)/i, 'supported action allowlist'],
-            [/status in \\('created', 'pending', 'succeeded', 'failed', 'cancelled', 'refunded'\\)/i, 'explicit transaction statuses'],
+            [/create table if not exists public\.business_payment_transactions/i, 'transaction table'],
+            [/create table if not exists public\.business_payment_provider_events/i, 'provider event table'],
+            [/references auth\.users\(id\) on delete restrict/i, 'explicit user-retention behavior'],
+            [/unique \(user_id, idempotency_key\)/i, 'per-user idempotency'],
+            [/unique \(provider, provider_event_id\)/i, 'provider event deduplication'],
+            [/alter table public\.business_payment_transactions enable row level security/i, 'transaction RLS'],
+            [/alter table public\.business_payment_provider_events enable row level security/i, 'provider-event RLS'],
+            [/using \(auth\.uid\(\) = user_id\)/i, 'owner-only transaction reads'],
+            [/revoke all on public\.business_payment_transactions from public, anon, authenticated/i, 'transaction browser-write revocation'],
+            [/grant select on public\.business_payment_transactions to authenticated/i, 'read-only authenticated transaction access'],
+            [/revoke all on public\.business_payment_provider_events from public, anon, authenticated/i, 'provider-event browser-access revocation'],
+            [/provider in \('bkash', 'nagad', 'rocket'\)/i, 'supported provider allowlist'],
+            [/action in \('send_money', 'cash_out', 'payment'\)/i, 'supported action allowlist'],
+            [/status in \('created', 'pending', 'succeeded', 'failed', 'cancelled', 'refunded'\)/i, 'explicit transaction statuses'],
             [/signature_verified boolean not null default false/i, 'signature verification audit field']
           ];
 
@@ -427,14 +427,14 @@ jobs:
             if (!pattern.test(sql)) throw new Error('Business payment migration check failed: missing ' + label + '.');
           }
 
-          if (/grant\\s+(insert|update|delete|all)\\s+on\\s+public\\.business_payment_(transactions|provider_events)\\s+to\\s+(anon|authenticated)/i.test(sql)) {
+          if (/grant\s+(insert|update|delete|all)\s+on\s+public\.business_payment_(transactions|provider_events)\s+to\s+(anon|authenticated)/i.test(sql)) {
             throw new Error('Browser roles must not receive business payment write privileges.');
           }
-          if (/create\\s+policy[\\s\\S]*?for\\s+(insert|update|delete|all)[\\s\\S]*?on\\s+public\\.business_payment_/i.test(sql)) {
+          if (/create\s+policy[\s\S]*?for\s+(insert|update|delete|all)[\s\S]*?on\s+public\.business_payment_/i.test(sql)) {
             throw new Error('Business payment migration must not add browser write policies.');
           }
 
-          const dollarQuotes = (sql.match(/\\$\\$/g) || []).length;
+          const dollarQuotes = (sql.match(/\$\$/g) || []).length;
           if (dollarQuotes % 2 !== 0) throw new Error('Unbalanced PostgreSQL function/block delimiters in business payment migration.');
 
           console.log('Business payment migration passed ' + required.length + ' structural/security checks.');
