@@ -246,5 +246,16 @@ jobs:
             throw new Error(`Games use categories missing from the library filter: ${missingGameCategories.join(', ')}`);
           }
 
-          console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, ${anchors.length} internal links, and ${launchTargets.length} game launch targets.`);
+          const providerScript = fs.readFileSync('js/reference-provider-catalog.js', 'utf8');
+          if (!html.includes('id="providerCatalogSearch"') ||
+              !providerScript.includes("getElementById('providerCatalogSearch')") ||
+              !providerScript.includes("addEventListener('input'") ||
+              !providerScript.includes('item[0],item[1],category')) {
+            throw new Error('Provider directory search input, event handler, or name/code/category matching is missing.');
+          }
+          if (!html.includes('data-provider-count aria-live="polite"')) {
+            throw new Error('Provider search result count must be announced to assistive technology.');
+          }
+
+          console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, ${anchors.length} internal links, ${launchTargets.length} game launch targets, and provider search wiring.`);
           NODE
