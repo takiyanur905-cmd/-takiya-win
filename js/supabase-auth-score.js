@@ -776,6 +776,7 @@ const recipientQueryField = $('walletRecipientQuery');
 
 if (recipientQueryField) recipientQueryField.addEventListener('input', () => {
   recipientSearchRequestId += 1;
+  if (recipientSearchButton) recipientSearchButton.disabled = false;
   selectedWalletRecipient = null;
   $('walletRecipientSelected')?.classList.add('hidden');
   const status = $('walletRecipientStatus');
