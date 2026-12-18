@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
   }
 
   // Serve only the known static assets used by the modular homepage.
-  if (pathname === "/css/style.css" || /^\/js\/script-\\d{2}\\.js$/.test(pathname)) {
+  if (pathname === "/css/style.css" || /^\/js\/script-\d{2}\.js$/.test(pathname)) {
     const assetPath = path.join(__dirname, pathname.slice(1));
     const contentType = pathname.endsWith(".css")
       ? "text/css; charset=utf-8"
