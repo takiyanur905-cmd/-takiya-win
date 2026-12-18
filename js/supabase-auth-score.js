@@ -783,8 +783,7 @@ $('logoutBtn').addEventListener('click',async () => {
   });
   window.loadTakiyaReferralDownline = loadReferralDownline;
   loadReferralDownline();
-  render();
-  document.addEventListener('takiya-language-changed',() => { render(); loadReferralDownline(); });
+  document.addEventListener('takiya-language-changed', loadReferralDownline);
 })();
 
 // STARTUP
