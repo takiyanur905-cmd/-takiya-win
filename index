@@ -228,7 +228,28 @@
         <tr><td>29</td><td>800,000,000</td><td>68,888</td><td>0.5%</td></tr>
         <tr><td>30</td><td>1,000,000,000</td><td>88,888</td><td>0.5%</td></tr>
       </tbody></table></div><p class="vip-reference-note" data-en="VIP Level 1–30 turnover, upgrade reward and rebate figures are transcribed from the supplied reference screenshots." data-bn="আপনার দেওয়া রেফারেন্স স্ক্রিনশট থেকে VIP Level 1–30-এর টার্নওভার, আপগ্রেড পুরস্কার ও রিবেটের মান যুক্ত করা হয়েছে।">Only levels visible in your reference screenshot are listed.</p></div>
-    <div class="vip-tab-panel" data-vip-panel="weekly" hidden><p data-en="Weekly reward details are not visible in the supplied screenshot." data-bn="আপনার দেওয়া স্ক্রিনশটে সাপ্তাহিক পুরস্কারের বিস্তারিত দেখা যায়নি।">Weekly reward details are not visible in the supplied screenshot.</p></div>
+    <div class="vip-tab-panel" data-vip-panel="weekly" hidden>
+      <div class="vip-table-wrap"><table class="vip-level-table">
+        <thead><tr><th data-en="Level" data-bn="স্তর">Level</th><th data-en="Weekly cumulative bets" data-bn="সাপ্তাহিক ক্রমবর্ধমান বাজি">Weekly cumulative bets</th><th data-en="Reward" data-bn="পুরস্কার">Reward</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>--</td><td>0</td></tr>
+          <tr><td>2</td><td>100</td><td>2</td></tr>
+          <tr><td>3</td><td>100</td><td>3</td></tr>
+          <tr><td>4</td><td>100</td><td>5</td></tr>
+          <tr><td>5</td><td>100</td><td>8</td></tr>
+          <tr><td>6</td><td>180</td><td>18</td></tr>
+          <tr><td>7</td><td>380</td><td>38</td></tr>
+          <tr><td>8</td><td>680</td><td>68</td></tr>
+          <tr><td>9</td><td>1,280</td><td>128</td></tr>
+          <tr><td>10</td><td>1,880</td><td>188</td></tr>
+          <tr><td>11</td><td>2,880</td><td>288</td></tr>
+          <tr><td>12</td><td>3,880</td><td>388</td></tr>
+          <tr><td>13</td><td>5,880</td><td>588</td></tr>
+          <tr><td>14</td><td>7,880</td><td>788</td></tr>
+          <tr><td>15</td><td>9,880</td><td>988</td></tr>
+        </tbody></table></div>
+      <p class="vip-reference-note" data-en="Levels 1–15 are transcribed from the supplied screenshot. Levels 16–30 are awaiting the lower part of the reference table." data-bn="আপনার দেওয়া স্ক্রিনশট থেকে Level 1–15 যুক্ত করা হয়েছে। Level 16–30-এর জন্য টেবিলের নিচের অংশের স্ক্রিনশট প্রয়োজন।">Levels 1–15 are transcribed from the supplied screenshot. Levels 16–30 are awaiting the lower part of the reference table.</p>
+    </div>
     <div class="vip-tab-panel" data-vip-panel="monthly" hidden><p data-en="Monthly reward details are not visible in the supplied screenshot." data-bn="আপনার দেওয়া স্ক্রিনশটে মাসিক পুরস্কারের বিস্তারিত দেখা যায়নি।">Monthly reward details are not visible in the supplied screenshot.</p></div>
   </div>
 </section>
