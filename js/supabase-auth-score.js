@@ -237,14 +237,16 @@ if (convertButton) convertButton.addEventListener('click', async () => {
     if (status) status.textContent = walletLanguage('Log in to use your wallet.', 'ওয়ালেট ব্যবহার করতে লগইন করুন।');
     return;
   }
+  const conversionUserId = currentUser.id;
   convertButton.disabled = true;
   if (status) status.textContent = walletLanguage('Converting...', 'রূপান্তর হচ্ছে...');
   try {
     const {error} = await supabase.rpc('convert_takiya_rewards', {p_points:points});
     if (error) throw error;
+    if (currentUser?.id !== conversionUserId) return;
     field.value = '';
     await loadTakiyaWallet(currentUser);
-    if (status) status.textContent = walletLanguage('Conversion completed.', 'রূপান্তর সম্পন্ন হয়েছে।');
+    if (currentUser?.id === conversionUserId && status) status.textContent = walletLanguage('Conversion completed.', 'রূপান্তর সম্পন্ন হয়েছে।');
   } catch (error) {
     if (status) status.textContent = error.message || walletLanguage('Conversion failed.', 'রূপান্তর করা যায়নি।');
     console.error('Wallet conversion error:', error);
@@ -270,6 +272,7 @@ function updateAccount(user) {
     selectedWalletRecipient = null;
     if ($('walletRecipientQuery')) $('walletRecipientQuery').value = '';
     if ($('walletTransferAmount')) $('walletTransferAmount').value = '';
+    if ($('rewardConvertAmount')) $('rewardConvertAmount').value = '';
     $('walletRecipientSearch').disabled = false;
     $('walletRecipientSelected')?.classList.add('hidden');
     const recipientStatus = $('walletRecipientStatus');
@@ -839,6 +842,7 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
     if (status) status.textContent = walletLanguage('Enter a valid amount with up to 2 decimals.', 'সঠিক পরিমাণ লিখুন (সর্বোচ্চ ২ দশমিক)।');
     return;
   }
+  const transferUserId = currentUser.id;
   recipientConfirmButton.disabled = true;
   if (status) status.textContent = walletLanguage('Transferring demo credits...', 'ডেমো ক্রেডিট পাঠানো হচ্ছে...');
   try {
@@ -847,6 +851,7 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
       p_amount:amount
     });
     if (error) throw error;
+    if (currentUser?.id !== transferUserId) return;
     const result = Array.isArray(data) ? data[0] : data;
     selectedWalletRecipient = null;
     $('walletRecipientSelected')?.classList.add('hidden');
