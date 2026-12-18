@@ -294,6 +294,9 @@ function updateAccount(user) {
     $('userArea').classList.remove('hidden');
 
     $('userEmail').textContent = user.email || '';
+    if ($('profileUsername')) $('profileUsername').value =
+      user.user_metadata?.username || user.user_metadata?.full_name || user.email?.split('@')[0] || '';
+    if ($('profilePhone')) $('profilePhone').value = user.user_metadata?.phone || '';
 
     $('userName').textContent =
       user.user_metadata?.username ||
@@ -582,6 +585,47 @@ $('updatePasswordBtn').addEventListener('click',async () => {
     $('updatePasswordBtn').disabled = false;
   }
 
+});
+
+// UPDATE PROFILE
+const saveProfileButton = $('saveProfileBtn');
+if (saveProfileButton) saveProfileButton.addEventListener('click', async () => {
+  const status = $('profileMessage');
+  const username = $('profileUsername')?.value.trim() || '';
+  const phone = $('profilePhone')?.value.trim() || '';
+  const bn = String(window.takiyaLang || 'en').startsWith('bn');
+  if (!currentUser || !supabase) {
+    if (status) status.textContent = bn ? 'প্রোফাইল বদলাতে আগে লগইন করুন।' : 'Log in to update your profile.';
+    return;
+  }
+  if (username.length < 2 || username.length > 40) {
+    if (status) status.textContent = bn ? 'নাম ২ থেকে ৪০ অক্ষরের মধ্যে দিন।' : 'Display name must be 2 to 40 characters.';
+    return;
+  }
+  if (phone && !/^[+0-9() .-]{7,24}$/.test(phone)) {
+    if (status) status.textContent = bn ? 'সঠিক মোবাইল নম্বর দিন।' : 'Enter a valid mobile number.';
+    return;
+  }
+  const ownerId = currentUser.id;
+  saveProfileButton.disabled = true;
+  if (status) status.textContent = bn ? 'প্রোফাইল সংরক্ষণ হচ্ছে...' : 'Saving profile...';
+  try {
+    const {data,error} = await supabase.auth.updateUser({
+      data:{username, phone}
+    });
+    if (error) throw error;
+    if (currentUser?.id !== ownerId) return;
+    updateAccount(data.user);
+    await saveProfile(data.user);
+    if (status) status.textContent = bn ? 'প্রোফাইল সংরক্ষণ হয়েছে।' : 'Profile saved.';
+  } catch (error) {
+    if (currentUser?.id === ownerId && status) status.textContent = bn
+      ? 'প্রোফাইল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।'
+      : 'Could not save profile. Please try again.';
+    console.error('Profile update error:', error);
+  } finally {
+    saveProfileButton.disabled = false;
+  }
 });
 
 // LOGOUT
