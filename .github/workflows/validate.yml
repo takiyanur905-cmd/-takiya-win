@@ -238,18 +238,19 @@ jobs:
             throw new Error(`Duplicate HTML IDs: ${[...new Set(duplicates)].join(', ')}`);
           }
 
-          const formControls = [...html.matchAll(/<(input|select|textarea)\\b([^>]*)>/gi)];
+          const formControls = [...html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)];
           const unlabeledControls = formControls.filter(([, tag, attributes]) => {
-            const idMatch = attributes.match(/\\bid=["']([^"']+)["']/i);
-            const hasAriaName = /\\baria-label=["']\\s*[^"']+["']/i.test(attributes) ||
-              /\\baria-labelledby=["']\\s*[^"']+["']/i.test(attributes);
-            const hasLinkedLabel = idMatch && new RegExp('<label\\\\b[^>]*\\\\bfor=["\\\\']' + idMatch[1] + '["\\\\']', 'i').test(html);
+            const idMatch = attributes.match(/\bid=["']([^"']+)["']/i);
+            const hasAriaName = /\baria-label=["']\s*[^"']+["']/i.test(attributes) ||
+              /\baria-labelledby=["']\s*[^"']+["']/i.test(attributes);
+            const hasLinkedLabel = idMatch &&
+              (html.includes('for="' + idMatch[1] + '"') || html.includes("for='" + idMatch[1] + "'"));
             return !hasAriaName && !hasLinkedLabel;
           });
           if (unlabeledControls.length) {
             throw new Error('Form controls need an associated label or accessible name: ' +
               unlabeledControls.map(([, tag, attributes]) =>
-                tag.toLowerCase() + '#' + (attributes.match(/\\bid=["']([^"']+)["']/i)?.[1] || 'missing-id')
+                tag.toLowerCase() + '#' + (attributes.match(/\bid=["']([^"']+)["']/i)?.[1] || 'missing-id')
               ).join(', '));
           }
 
