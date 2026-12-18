@@ -99,6 +99,21 @@ jobs:
             throw new Error(`Missing local assets: ${missingAssets.join(', ')}`);
           }
 
+          const server = fs.readFileSync('server.js', 'utf8');
+          const allowlistMatch = server.match(/\[(.*?)\]\.includes\(pathname\)/s);
+          if (!allowlistMatch) {
+            throw new Error('Could not find the server static-asset allowlist.');
+          }
+          const servedAssets = new Set(
+            [...allowlistMatch[1].matchAll(/["'](\/[^"']+)["']/g)].map(match => match[1])
+          );
+          const unservedAssets = [...new Set(assetRefs)].filter(ref =>
+            (ref.startsWith('/js/') || ref.startsWith('/games/')) && !servedAssets.has(ref)
+          );
+          if (unservedAssets.length) {
+            throw new Error(`Assets referenced by index.html but not served by server.js: ${unservedAssets.join(', ')}`);
+          }
+
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) {
