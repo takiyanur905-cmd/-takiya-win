@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(60);
+select plan(68);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -197,6 +197,57 @@ select ok((select qual ilike '%SELECT auth.uid%'
     and tablename = 'wallet_transactions'
     and policyname = 'Users can read own wallet transactions'),
   'wallet history policy uses statement-level auth identity evaluation');
+
+select ok((select relrowsecurity from pg_class
+  where oid = 'public.wallet_balances'::regclass),
+  'wallet balances enforce row level security');
+select ok((select relrowsecurity from pg_class
+  where oid = 'public.wallet_transactions'::regclass),
+  'wallet transactions enforce row level security');
+select ok((select qual ilike '%SELECT auth.uid%' and qual ilike '%user_id%'
+  from pg_policies where schemaname = 'public'
+    and tablename = 'wallet_balances'
+    and policyname = 'Users can read own wallet balance'),
+  'wallet balance reads are restricted to the signed-in owner');
+select ok((select qual ilike '%SELECT auth.uid%' and qual ilike '%sender_id%'
+    and qual ilike '%recipient_id%'
+  from pg_policies where schemaname = 'public'
+    and tablename = 'wallet_transactions'
+    and policyname = 'Users can read own wallet transactions'),
+  'wallet history reads are restricted to sender or recipient');
+select ok(
+  has_table_privilege('authenticated', 'public.wallet_balances', 'SELECT')
+  and not has_table_privilege('authenticated', 'public.wallet_balances', 'INSERT')
+  and not has_table_privilege('authenticated', 'public.wallet_balances', 'UPDATE')
+  and not has_table_privilege('authenticated', 'public.wallet_balances', 'DELETE')
+  and has_table_privilege('authenticated', 'public.wallet_transactions', 'SELECT')
+  and not has_table_privilege('authenticated', 'public.wallet_transactions', 'INSERT')
+  and not has_table_privilege('authenticated', 'public.wallet_transactions', 'UPDATE')
+  and not has_table_privilege('authenticated', 'public.wallet_transactions', 'DELETE')
+  and not has_table_privilege('anon', 'public.wallet_balances', 'SELECT')
+  and not has_table_privilege('anon', 'public.wallet_transactions', 'SELECT'),
+  'wallet tables expose read-only owner-scoped access to authenticated users');
+select ok(
+  has_function_privilege('authenticated', 'public.ensure_takiya_wallet()', 'EXECUTE')
+  and has_function_privilege('authenticated', 'public.convert_takiya_rewards(bigint)', 'EXECUTE')
+  and has_function_privilege('authenticated', 'public.find_takiya_wallet_recipient(text)', 'EXECUTE')
+  and has_function_privilege('authenticated', 'public.transfer_takiya_cash_demo(uuid, numeric)', 'EXECUTE')
+  and has_function_privilege('authenticated', 'public.get_takiya_referrals()', 'EXECUTE'),
+  'authenticated users can call the five owner-checked wallet and referral RPCs');
+select ok(
+  not has_function_privilege('anon', 'public.ensure_takiya_wallet()', 'EXECUTE')
+  and not has_function_privilege('anon', 'public.convert_takiya_rewards(bigint)', 'EXECUTE')
+  and not has_function_privilege('anon', 'public.find_takiya_wallet_recipient(text)', 'EXECUTE')
+  and not has_function_privilege('anon', 'public.transfer_takiya_cash_demo(uuid, numeric)', 'EXECUTE')
+  and not has_function_privilege('anon', 'public.get_takiya_referrals()', 'EXECUTE'),
+  'anonymous users cannot call wallet or referral RPCs');
+select ok(
+  (select bool_and(pg_get_functiondef(p.oid) ilike '%auth.uid()%')
+   from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public'
+     and p.proname in ('ensure_takiya_wallet', 'convert_takiya_rewards',
+       'find_takiya_wallet_recipient', 'transfer_takiya_cash_demo', 'get_takiya_referrals')),
+  'every wallet and referral RPC derives ownership from auth.uid()');
 
 -- Isolated fixtures exercise the database triggers, not only their existence.
 create temporary table payment_test_users (
