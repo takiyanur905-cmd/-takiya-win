@@ -22,6 +22,7 @@ header{
  border-bottom:2px solid #20d9a0;
 }
 h1{color:#20d9a0;margin:5px}
+.online-user-status{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px auto 0;padding:7px 12px;border:1px solid #344761;border-radius:999px;background:#101827;color:#b8c6d9;font-size:13px}.online-user-status strong{color:#20d9a0}
 nav{
  display:flex;
  justify-content:center;
@@ -175,6 +176,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <div class="language-bar"><label for="languageSelect" id="languageLabel">Language</label><select id="languageSelect" aria-label="Select language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ms">Bahasa Melayu</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="fil">Filipino</option><option value="zh">简体中文</option></select></div>
 <h1>TAKIYA WIN</h1>
 <p>Play • Learn • Enjoy</p>
+<div class="online-user-status" role="status" aria-live="polite"><strong data-en="Current Online User:" data-bn="বর্তমানে অনলাইনে:">Current Online User:</strong> <span data-en="Live count unavailable" data-bn="লাইভ সংখ্যা পাওয়া যাচ্ছে না">Live count unavailable</span></div>
 </header>
 
 
