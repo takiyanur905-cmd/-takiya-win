@@ -12,7 +12,7 @@
   {word:'rocket',hint:'A vehicle designed to travel into space.'}
  ];
  const $=id=>document.getElementById(id);
- let order=[],index=0,score=0,answered=false,finishedSaved=false,hintVisible=false,feedbackKey='',feedbackExtra='';
+ let order=[],index=0,score=0,answered=false,finishedSaved=false,hintVisible=false,feedbackKey='',feedbackExtra='',gameRunId=0;
  const labels={
   en:{instruction:'Unscramble the letters to make a word.',placeholder:'Type the correct word',check:'Check Answer',hint:'Show Hint',next:'Next Word',score:'Score:',round:'Round:',correct:'Correct! Well done.',wrong:'Not quite. Try again.',answer:'The answer was: ',finished:'You completed all 10 words! Final score: ',empty:'Please type an answer first.',saving:'Saving score...',saved:'Score saved to your account.',saveUnavailable:'Score not saved. Log in and check your connection.',answerLabel:"Your word answer"},
   bn:{instruction:'অক্ষরগুলো সাজিয়ে সঠিক শব্দটি তৈরি করুন।',placeholder:'সঠিক শব্দ লিখুন',check:'উত্তর যাচাই',hint:'ইঙ্গিত দেখুন',next:'পরের শব্দ',score:'স্কোর:',round:'পর্ব:',correct:'সঠিক! খুব ভালো করেছেন।',wrong:'এখনো সঠিক হয়নি। আবার চেষ্টা করুন।',answer:'সঠিক উত্তর ছিল: ',finished:'১০টি শব্দ শেষ করেছেন! মোট স্কোর: ',empty:'প্রথমে একটি উত্তর লিখুন।',saving:'স্কোর সংরক্ষণ হচ্ছে...',saved:'আপনার অ্যাকাউন্টে স্কোর সংরক্ষিত হয়েছে।',saveUnavailable:'স্কোর সংরক্ষণ হয়নি। লগইন করে সংযোগ পরীক্ষা করুন।',answerLabel:"আপনার শব্দের উত্তর"},
@@ -64,13 +64,13 @@
   $('wordFeedback').textContent=feedbackKey?t(feedbackKey)+feedbackExtra:'';
  }
  function render(){
-  if(index>=order.length){$('scrambledWord').textContent='✓';$('wordHint').textContent=t('finished')+score+'/10';if(!finishedSaved){finishedSaved=true;if(typeof window.saveTakiyaGameScore==='function'){feedbackKey='saving';updateLabels();window.saveTakiyaGameScore(score).then(saved=>{feedbackKey=saved?'saved':'saveUnavailable';updateLabels();});}else{feedbackKey='saveUnavailable';updateLabels();}} $('wordAnswer').disabled=true;$('checkWordBtn').disabled=true;$('wordHintBtn').disabled=true;$('nextWordBtn').disabled=true;return;}
+  if(index>=order.length){$('scrambledWord').textContent='✓';$('wordHint').textContent=t('finished')+score+'/10';if(!finishedSaved){finishedSaved=true;const submittedRunId=gameRunId;if(typeof window.saveTakiyaGameScore==='function'){feedbackKey='saving';updateLabels();window.saveTakiyaGameScore(score).then(saved=>{if(gameRunId!==submittedRunId||index<order.length)return;feedbackKey=saved?'saved':'saveUnavailable';updateLabels();});}else{feedbackKey='saveUnavailable';updateLabels();}} $('wordAnswer').disabled=true;$('checkWordBtn').disabled=true;$('wordHintBtn').disabled=true;$('nextWordBtn').disabled=true;return;}
   $('scrambledWord').textContent=shuffle(words[order[index]].word);
   hintVisible=false;$('wordHint').textContent=t('instruction');$('wordAnswer').value='';$('wordAnswer').disabled=false;
   $('checkWordBtn').disabled=false;$('wordHintBtn').disabled=false;$('nextWordBtn').disabled=false;
   feedbackKey='';feedbackExtra='';$('wordFeedback').textContent='';$('wordScore').textContent=score;$('wordRound').textContent=index+1;answered=false;
  }
- function start(){finishedSaved=false;order=words.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;updateLabels();render();}
+ function start(){gameRunId++;finishedSaved=false;order=words.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;updateLabels();render();}
  $('checkWordBtn').addEventListener('click',()=>{
   if(answered||index>=order.length)return;
   const answer=$('wordAnswer').value.trim().toLowerCase();
