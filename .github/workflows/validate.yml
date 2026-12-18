@@ -162,6 +162,11 @@ jobs:
           console.log(`Validated ${rpcCalls.length} frontend RPC calls, ${gameTypes.length} allowed game types, ${referralChecks.length} referral security checks, and ${walletChecks.length} wallet security checks.`);
           NODE
 
+      - name: Validate homepage links, navigation targets, and asset parity
+        run: |
+          node --check tests/site-structure.test.js
+          node --test tests/site-structure.test.js
+
       - name: Smoke-test the HTTP server and static asset delivery
         run: |
           node <<'NODE'
