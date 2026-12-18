@@ -4,6 +4,8 @@ const path = require("node:path");
 
 const PORT = Number(process.env.PORT) || 3000;
 const HTML_FILE = path.join(__dirname, "index.html");
+const { createBusinessPaymentRecordHandler } = require("./business-payment-api");
+const handleBusinessPaymentRecord = createBusinessPaymentRecordHandler();
 
 const server = http.createServer((req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -18,6 +20,10 @@ const server = http.createServer((req, res) => {
   } catch {
     res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end(req.method === "HEAD" ? undefined : "Bad Request");
+  }
+
+  if (pathname === "/api/business-payment-records") {
+    return handleBusinessPaymentRecord(req, res);
   }
 
   if (req.method !== "GET" && req.method !== "HEAD") {
