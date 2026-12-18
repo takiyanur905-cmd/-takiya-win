@@ -55,6 +55,13 @@
  const reset=document.getElementById('resetGameFilters');
  if(reset)reset.addEventListener('click',()=>{field.value='';category.value='all';provider.value='all';sort.value='default';filterGames();field.focus();});
  field.addEventListener('input',filterGames);
+ field.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&field.value){
+   event.preventDefault();
+   field.value='';
+   filterGames();
+  }
+ });
  category.addEventListener('change',filterGames);
  provider.addEventListener('change',filterGames);
  sort.addEventListener('change',filterGames);
