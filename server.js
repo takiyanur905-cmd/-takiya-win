@@ -8,8 +8,6 @@ const { createBusinessPaymentRecordHandler } = require("./business-payment-api")
 const { createBusinessPaymentWebhookHandler } = require("./business-payment-webhooks");
 const { createLiveSportsHandler } = require("./live-sports-api");
 const { createTournamentFeedHandler } = require("./tournament-feed-api");
-const { createZiniPayHandlers } = require("./zinipay-api");
-const { handleCreate: handleZiniPayCreate, handleVerify: handleZiniPayVerify } = createZiniPayHandlers();
 const handleBusinessPaymentRecord = createBusinessPaymentRecordHandler();
 const handleBusinessPaymentWebhook = createBusinessPaymentWebhookHandler();
 const handleLiveSports = createLiveSportsHandler();
@@ -42,13 +40,6 @@ const server = http.createServer((req, res) => {
     return handleBusinessPaymentRecord(req, res);
   }
 
-  if (pathname === "/api/zinipay/create") {
-    return handleZiniPayCreate(req, res);
-  }
-
-  if (pathname === "/api/zinipay/verify") {
-    return handleZiniPayVerify(req, res);
-  }
 
   const webhookMatch = pathname.match(/^\/api\/payment-webhooks\/(bkash|nagad|rocket)$/);
   if (webhookMatch) {
