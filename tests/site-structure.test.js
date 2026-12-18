@@ -78,3 +78,21 @@ test("business payment methods stay unavailable until real merchant integration 
   assert.match(section, /Merchant API credentials and provider approval are not connected yet/);
   assert.match(section, /কোনো পেমেন্ট, ট্রান্সফার বা ক্যাশ-আউট করা যাবে না/);
 });
+
+test("all visible form controls have programmatic labels", () => {
+  const labels = new Set(
+    [...html.matchAll(/<label\\b[^>]*\\bfor=["']([^"']+)["'][^>]*>/gi)]
+      .map(match => match[1])
+  );
+  const controls = [...html.matchAll(/<(input|select|textarea)\\b([^>]*)>/gi)];
+  const unlabeled = controls.filter(match => {
+    const attributes = match[2];
+    if (/\\btype=["']hidden/i.test(attributes)) return false;
+    const id = (attributes.match(/\\bid=["']([^"']+)["']/i) || [])[1];
+    const hasAccessibleName = /\\baria-label=["'][^"']+["']|\\baria-labelledby=["'][^"']+["']/i.test(attributes);
+    return !hasAccessibleName && (!id || !labels.has(id));
+  }).map(match => match[0].slice(0, 180));
+
+  assert.deepEqual(unlabeled, [], "every visible input, select, and textarea needs a label");
+  assert.ok(controls.length > 0, "expected the homepage to contain form controls");
+});
