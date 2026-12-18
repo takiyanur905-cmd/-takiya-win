@@ -32,7 +32,7 @@ test("password and profile inputs are validated before account updates", () => {
   assert.ok(client.includes('!/[A-Za-z]/.test(password)'));
   assert.ok(client.includes('!/[0-9]/.test(password)'));
   assert.match(client, /username\.length < 2 \|\| username\.length > 40/);
-  assert.ok(client.includes('!/[0-9]/.test(password)'));
+  assert.ok(client.includes('phone && !/^[+0-9() .-]{7,24}$/.test(phone)'));
   assert.match(client, /updateUser\(\{\s*data:\{username, phone\}\s*\}\)/);
 });
 
