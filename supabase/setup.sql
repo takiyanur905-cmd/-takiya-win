@@ -13,6 +13,29 @@ create table if not exists public.game_scores (
 alter table public.game_scores
   add column if not exists game_type text not null default 'legacy';
 
+-- Keep stored game identifiers aligned with the five supported games and legacy rows.
+do $
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conrelid = 'public.game_scores'::regclass
+      and conname = 'game_scores_game_type_check'
+  ) then
+    alter table public.game_scores
+      add constraint game_scores_game_type_check
+      check (game_type in (
+        'quick_math',
+        'word_scramble',
+        'number_pattern',
+        'general_knowledge_quiz',
+        'science_explorer',
+        'legacy'
+      ));
+  end if;
+end
+$;
+
 create index if not exists game_scores_user_created_idx
   on public.game_scores (user_id, created_at desc);
 
