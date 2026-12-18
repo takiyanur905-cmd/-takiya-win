@@ -37,6 +37,7 @@
   let answered = false;
   let selectedChoice = null;
   let saved = false;
+  let finishedByTimeout = false;
 
   const isBangla = () => (window.takiyaLang || 'en').startsWith('bn');
   const localize = (bn, en) => window.localizeTakiya ? window.localizeTakiya(bn) : (isBangla() ? bn : en);
@@ -49,6 +50,7 @@
   function finish({ timeExpired = false } = {}) {
     if (!running) return;
     running = false;
+    finishedByTimeout = timeExpired;
     stopTimer();
     questionNode.textContent = localize('চ্যালেঞ্জ শেষ!', 'Challenge complete!');
     optionsNode.replaceChildren();
@@ -130,6 +132,7 @@
     seconds = 60;
     running = true;
     saved = false;
+    finishedByTimeout = false;
     answered = false;
     selectedChoice = null;
     timerNode.textContent = '60';
@@ -162,11 +165,10 @@
     else if (saved) {
       questionNode.textContent = localize('চ্যালেঞ্জ শেষ!', 'Challenge complete!');
       startButton.textContent = localize('আবার খেলুন', 'Play Again');
-      progressNode.textContent = index >= 9
-        ? localize('১০টি প্রশ্নের রাউন্ড শেষ', 'All 10 questions completed')
-        : localize('সময় শেষ · সম্পন্ন প্রশ্ন: ', 'Time is up · Questions completed: ') + (index + (answered ? 1 : 0)) + '/10';
+      progressNode.textContent = finishedByTimeout
+        ? localize('সময় শেষ · সম্পন্ন প্রশ্ন: ', 'Time is up · Questions completed: ') + (index + (answered ? 1 : 0)) + '/10'
+        : localize('১০টি প্রশ্নের রাউন্ড শেষ', 'All 10 questions completed');
       feedbackNode.textContent = localize('আপনার চূড়ান্ত স্কোর: ', 'Your final score: ') + score + '/10';
-      resultNode.textContent = localize('স্কোর সংরক্ষণ হয়েছে কি না, উপরের ফলাফল দেখুন।', 'See the result above for score-saving status.');
     }
   });
 })();
