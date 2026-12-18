@@ -143,7 +143,8 @@ async function saveProfile(user) {
     .from('profiles')
     .upsert({
       id:user.id,
-      username:username
+      username:username,
+      phone:user.user_metadata?.phone || null
 }, {onConflict:'id'});
 
   if (error) {
@@ -282,7 +283,7 @@ function bindEnterSubmit(inputIds,buttonId) {
     });
   });
 }
-bindEnterSubmit(['username','email','password'],'signupBtn');
+bindEnterSubmit(['username','email','phone','password'],'signupBtn');
 bindEnterSubmit(['loginEmail','loginPassword'],'loginBtn');
 bindEnterSubmit(['forgotEmail'],'sendResetBtn');
 bindEnterSubmit(['newPassword','confirmPassword'],'updatePasswordBtn');
@@ -298,6 +299,7 @@ $('signupBtn').addEventListener('click', async () => {
 
   const username = $('username').value.trim();
   const email = $('email').value.trim();
+  const phone = $('phone')?.value.trim() || '';
   const password = $('password').value;
 
   if (!username || !email || !password) {
@@ -323,7 +325,7 @@ $('signupBtn').addEventListener('click', async () => {
       email,
       password,
       options:{
-        data:{username},
+        data:{username, phone},
         emailRedirectTo:location.origin
       }
     });
@@ -734,3 +736,84 @@ async function startApp() {
 }
 
 startApp();
+
+
+// DEMO-ONLY WALLET TRANSFERS
+let selectedWalletRecipient = null;
+const recipientSearchButton = $('walletRecipientSearch');
+const recipientConfirmButton = $('walletTransferConfirm');
+
+if (recipientSearchButton) recipientSearchButton.addEventListener('click', async () => {
+  const query = $('walletRecipientQuery')?.value.trim() || '';
+  const status = $('walletRecipientStatus');
+  const selected = $('walletRecipientSelected');
+  selectedWalletRecipient = null;
+  selected?.classList.add('hidden');
+  if (!currentUser || !supabase) {
+    if (status) status.textContent = walletLanguage('Log in to find a recipient.', 'প্রাপক খুঁজতে লগইন করুন।');
+    return;
+  }
+  if (query.length < 5) {
+    if (status) status.textContent = walletLanguage('Enter an email or mobile number.', 'ইমেইল বা মোবাইল নম্বর লিখুন।');
+    return;
+  }
+  recipientSearchButton.disabled = true;
+  if (status) status.textContent = walletLanguage('Searching...', 'খোঁজা হচ্ছে...');
+  try {
+    const {data, error} = await supabase.rpc('find_takiya_wallet_recipient', {p_query:query});
+    if (error) throw error;
+    const recipient = Array.isArray(data) ? data[0] : data;
+    if (!recipient) {
+      if (status) status.textContent = walletLanguage('No matching Takiya Win account found.', 'মিল পাওয়া Takiya Win অ্যাকাউন্ট পাওয়া যায়নি।');
+      return;
+    }
+    selectedWalletRecipient = recipient;
+    $('walletRecipientName').textContent = walletLanguage('Recipient: ', 'প্রাপক: ') + (recipient.username || recipient.email || 'Takiya Win user');
+    selected?.classList.remove('hidden');
+    if (status) status.textContent = walletLanguage('Check the recipient before transferring.', 'ট্রান্সফারের আগে প্রাপক যাচাই করুন।');
+  } catch (error) {
+    if (status) status.textContent = error.message || walletLanguage('Recipient search failed.', 'প্রাপক খোঁজা যায়নি।');
+    console.error('Wallet recipient search error:', error);
+  } finally {
+    recipientSearchButton.disabled = false;
+  }
+});
+
+if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', async () => {
+  const amountField = $('walletTransferAmount');
+  const status = $('walletRecipientStatus');
+  const amountText = amountField?.value.trim() || '';
+  const amount = Number(amountText);
+  if (!selectedWalletRecipient || !currentUser || !supabase) {
+    if (status) status.textContent = walletLanguage('Find and verify a recipient first.', 'আগে প্রাপক খুঁজে যাচাই করুন।');
+    return;
+  }
+  if (!/^\d+(?:\.\d{1,2})?$/.test(amountText) || !Number.isFinite(amount) || amount <= 0) {
+    if (status) status.textContent = walletLanguage('Enter a valid amount with up to 2 decimals.', 'সঠিক পরিমাণ লিখুন (সর্বোচ্চ ২ দশমিক)।');
+    return;
+  }
+  recipientConfirmButton.disabled = true;
+  if (status) status.textContent = walletLanguage('Transferring demo credits...', 'ডেমো ক্রেডিট পাঠানো হচ্ছে...');
+  try {
+    const {data, error} = await supabase.rpc('transfer_takiya_cash_demo', {
+      p_recipient_id:selectedWalletRecipient.user_id,
+      p_amount:amount
+    });
+    if (error) throw error;
+    const result = Array.isArray(data) ? data[0] : data;
+    selectedWalletRecipient = null;
+    $('walletRecipientSelected')?.classList.add('hidden');
+    $('walletRecipientQuery').value = '';
+    amountField.value = '';
+    await loadTakiyaWallet(currentUser);
+    if (status) status.textContent = walletLanguage(
+      'Demo credits sent successfully to ' + (result?.recipient_name || 'the recipient') + '.',
+      (result?.recipient_name || 'প্রাপক') + '-কে ডেমো ক্রেডিট পাঠানো হয়েছে।'
+    );
+  } catch (error) {
+    if (status) status.textContent = error.message || walletLanguage('Transfer failed.', 'ট্রান্সফার করা যায়নি।');
+    console.error('Wallet transfer error:', error);
+  } finally {
+    recipientConfirmButton.disabled = false;
+  }
+});
