@@ -26,8 +26,9 @@ function setup(){
  const ids={gameSearch:field,gameCategory:category,gameProvider:provider,gameSort:sort,gameSearchStatus:empty,gameResultCount:total,providerGameCount:count,resetGameFilters:reset};
  const docListeners={};
  const document={getElementById:id=>ids[id]||null,querySelectorAll:selector=>selector==='#games .game-entry'?entries:selector==='[data-browse-category]'?[browseShortcut]:[],addEventListener:(name,fn)=>{docListeners[name]=fn;}};
- vm.runInNewContext(script,{document,window:{takiyaLang:'en'},Intl});
- return {entries,parent,field,category,provider,sort,empty,total,count,reset,docListeners,browseShortcut};
+ const language={takiyaLang:'en'};
+ vm.runInNewContext(script,{document,window:language,Intl});
+ return {entries,parent,field,category,provider,sort,empty,total,count,reset,docListeners,browseShortcut,language};
 }
 test('filters by search, category and provider and updates the visible count',()=>{
  const s=setup();s.field.value='beta';s.field.listeners.input();
@@ -59,9 +60,13 @@ test('category shortcuts clear an unrelated provider filter before showing categ
  assert.equal(s.total.dataset.visibleCount,'1');
 });
 
-test('language changes refresh the empty-state message',()=>{
+test('language changes refresh the empty-state message in the active locale',()=>{
  const s=setup();s.category.value='live-casino';s.category.listeners.change();
- s.docListeners['takiya-language-changed'](); 
+ assert.match(s.empty.textContent,/Live Casino/);
+ s.language.takiyaLang='bn';
+ s.docListeners['takiya-language-changed']();
+ assert.match(s.empty.textContent,/লাইভ ক্যাসিনো/);
+ assert.equal(s.empty.dataset.bn,s.empty.textContent);
 });
 
 
@@ -91,4 +96,23 @@ test('provider mismatch produces a truthful empty result and reset restores all 
  s.reset.listeners.click();
  assert.equal(s.total.dataset.visibleCount,'3');
  assert.equal(s.provider.value,'all');
+});
+
+
+test('Escape clears the search query without resetting selected filters',()=>{
+ const s=setup();s.field.value='beta';s.category.value='puzzles';s.provider.value='takiya';
+ let prevented=false;
+ s.field.listeners.keydown({key:'Escape',preventDefault(){prevented=true;}});
+ assert.equal(prevented,true);
+ assert.equal(s.field.value,'');
+ assert.equal(s.category.value,'puzzles');
+ assert.equal(s.provider.value,'takiya');
+ assert.equal(s.total.dataset.visibleCount,'1');
+});
+
+test('Escape with an empty search leaves the event untouched',()=>{
+ const s=setup();let prevented=false;
+ s.field.listeners.keydown({key:'Escape',preventDefault(){prevented=true;}});
+ assert.equal(prevented,false);
+ assert.equal(s.total.dataset.visibleCount,'3');
 });
