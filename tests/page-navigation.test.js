@@ -124,3 +124,39 @@ test("malformed hashes and unknown page targets safely fall back to home", () =>
   assert.equal(app.historyCalls.length, 0);
   assert.equal(app.pages.find(page => page.id === "home").attributes["aria-hidden"], "false");
 });
+
+
+test("all supported VIP deep links select the VIP panel without rewriting browser history", () => {
+  const routes = [
+    ["https://takiya.test/vip", "specialist"],
+    ["https://takiya.test/vip/specialist", "specialist"],
+    ["https://takiya.test/vip/weekly-rewards", "weekly"],
+    ["https://takiya.test/vip/monthly-rewards", "monthly"],
+    ["https://takiya.test/?vip=specialist", "specialist"],
+    ["https://takiya.test/?vip=weekly", "weekly"],
+    ["https://takiya.test/?vip=monthly", "monthly"]
+  ];
+  for (const [url, expected] of routes) {
+    const app = boot(url);
+    assert.equal(app.pages.find(page => page.id === "vip").attributes["aria-hidden"], "false", url);
+    assert.equal(app.historyCalls.length, 0, "initial deep-link loading must not push history");
+    assert.ok(app.dispatched.some(event =>
+      event.type === "takiya-vip-page-change" && event.detail.page === expected
+    ), url);
+  }
+});
+
+test("VIP path links update the selected VIP subpage and preserve the matching URL", () => {
+  const app = boot();
+  let prevented = false;
+  app.listeners.click({
+    target: clickTarget({ link: app.links[2] }),
+    preventDefault() { prevented = true; }
+  });
+  assert.equal(prevented, true);
+  assert.equal(app.pages.find(page => page.id === "vip").attributes["aria-hidden"], "false");
+  assert.equal(app.historyCalls.at(-1).next, "/?vip=weekly");
+  assert.ok(app.dispatched.some(event =>
+    event.type === "takiya-vip-page-change" && event.detail.page === "weekly"
+  ));
+});
