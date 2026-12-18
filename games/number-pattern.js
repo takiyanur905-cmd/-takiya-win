@@ -36,11 +36,14 @@
    solved++;scoreNode.textContent=String(solved);
    feedbackKey='correct';locked=true;
    const submittedVersion=puzzleVersion;
-   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()){
+   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()&&typeof window.saveTakiyaGameScore==='function'){
     feedbackKey='saving';showFeedback();
-    window.saveTakiyaGameScore(solved,'number_pattern').then(saved=>{
+    Promise.resolve().then(()=>window.saveTakiyaGameScore(solved,'number_pattern')).then(saved=>{
      if(puzzleVersion!==submittedVersion||!locked)return;
      feedbackKey=saved?'saved':'saveFailed';showFeedback();
+    }).catch(error=>{
+     if(puzzleVersion!==submittedVersion||!locked)return;
+     console.error('Number Pattern score save error:',error);feedbackKey='saveFailed';showFeedback();
     });
    }else{
     feedbackKey='login';showFeedback();
