@@ -70,7 +70,27 @@ jobs:
             throw new Error(`Game types missing from SQL constraint: ${missingTypes.join(', ')}`);
           }
 
-          console.log(`Validated ${rpcCalls.length} frontend RPC calls and ${gameTypes.length} allowed game types.`);
+          const referralChecks = [
+            [/create table if not exists public\\.takiya_referrals/i, 'referral table'],
+            [/after insert on auth\\.users/i, 'signup trigger'],
+            [/execute function public\\.capture_takiya_referral_on_signup\\(\\)/i, 'signup trigger function'],
+            [/revoke all on public\\.takiya_referrals from public, anon, authenticated/i, 'client write/read revocation'],
+            [/create or replace function public\\.get_takiya_referrals\\(\\)/i, 'downline RPC'],
+            [/where r\\.referrer_id = auth\\.uid\\(\\)/i, 'current-user referral scope'],
+            [/grant execute on function public\\.get_takiya_referrals\\(\\) to authenticated/i, 'authenticated downline access']
+          ];
+          for (const [pattern, label] of referralChecks) {
+            if (!pattern.test(sql)) throw new Error(`Referral SQL check failed: missing ${label}.`);
+          }
+          if (!/referrer_id\s*:\s*referrerId/i.test(client) ||
+              !/get_takiya_referrals/.test(client)) {
+            throw new Error('Referral signup metadata or downline client integration is missing.');
+          }
+          if (/rpc\(['"]register_takiya_referral['"]/.test(client)) {
+            throw new Error('Referral registration must remain server-triggered, not client-invoked.');
+          }
+
+          console.log(`Validated ${rpcCalls.length} frontend RPC calls, ${gameTypes.length} allowed game types, and ${referralChecks.length} referral security checks.`);
           NODE
 
       - name: Smoke-test the HTTP server and static asset delivery
