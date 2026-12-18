@@ -9,7 +9,7 @@
  const empty=document.getElementById('gameSearchStatus');
  const resultCount=document.getElementById('gameResultCount');
  if(!field||!category||!provider||!sort||!entries.length||!empty||!resultCount)return;
- document.querySelectorAll('[data-browse-category]').forEach(button=>button.addEventListener('click',()=>{category.value=button.dataset.browseCategory;field.value='';filterGames();document.getElementById('games').scrollIntoView({behavior:'smooth'});}));
+ document.querySelectorAll('[data-browse-category]').forEach(button=>button.addEventListener('click',()=>{category.value=button.dataset.browseCategory;field.value='';filterGames();}));
  function filterGames(){
   const locale=window.takiyaLang||'en';
   const query=field.value.trim().toLocaleLowerCase(locale);
