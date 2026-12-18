@@ -58,6 +58,12 @@ jobs:
           node --check tests/tournament-feed-api.test.js
           node --test tests/tournament-feed-api.test.js
 
+      - name: Test reference provider catalog categories, search, and language
+        run: |
+          node --check js/reference-provider-catalog.js
+          node --check tests/reference-provider-catalog.test.js
+          node --test tests/reference-provider-catalog.test.js
+
       - name: Test VIP page routing and language updates
         run: |
           node --check js/vip-section.js
