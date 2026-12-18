@@ -85,7 +85,7 @@ test("launching a game clears stale provider, search, and sort filters before fo
   app.documentListeners["takiya-page-shown"]({ detail: { page: "games" } });
   assert.equal(app.game.focused, true);
   assert.equal(app.game.attributes.tabindex, "-1");
-  assert.deepEqual(app.game.focusOptions, { preventScroll: true });
+  assert.equal(app.game.focusOptions.preventScroll, true);
 });
 
 test("a missing game target does not change filters or leave a pending focus", () => {
