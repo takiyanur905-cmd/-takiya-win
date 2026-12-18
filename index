@@ -775,7 +775,7 @@ $('signupBtn').addEventListener('click', async () => {
     }
 
   } catch(error) {
-    message('সমস্যা: '+error.message);
+    message('সমস্যা: আবার চেষ্টা করুন।');
 
   } finally {
     $('signupBtn').disabled = false;
@@ -819,7 +819,7 @@ $('loginBtn').addEventListener('click', async () => {
     message('সফলভাবে লগইন হয়েছে!');
 
   } catch(error) {
-    message('সমস্যা: '+error.message);
+    message('সমস্যা: আবার চেষ্টা করুন।');
 
   } finally {
     $('loginBtn').disabled = false;
@@ -851,7 +851,7 @@ $('googleLoginBtn').addEventListener('click', async () => {
     if (error) throw error;
 
   } catch(error) {
-    message('Google Login সমস্যা: '+error.message);
+    message('Google Login সমস্যা: আবার চেষ্টা করুন।');
     $('googleLoginBtn').disabled = false;
   }
 
@@ -897,7 +897,7 @@ $('sendResetBtn').addEventListener('click',async () => {
     message('রিসেট লিংক পাঠানো হয়েছে। Gmail চেক করুন।');
 
   } catch(error) {
-    message('সমস্যা: '+error.message);
+    message('সমস্যা: আবার চেষ্টা করুন।');
 
   } finally {
     $('sendResetBtn').disabled = false;
@@ -965,7 +965,7 @@ $('updatePasswordBtn').addEventListener('click',async () => {
     );
 
   } catch(error) {
-    message('পাসওয়ার্ড আপডেট হয়নি: '+error.message);
+    message('পাসওয়ার্ড আপডেট হয়নি: আবার চেষ্টা করুন।');
 
   } finally {
     $('updatePasswordBtn').disabled = false;
@@ -977,6 +977,12 @@ $('updatePasswordBtn').addEventListener('click',async () => {
 
 $('logoutBtn').addEventListener('click',async () => {
 
+  if (!supabase) {
+    message('Supabase সংযোগ হয়নি।');
+    return;
+  }
+
+  $('logoutBtn').disabled = true;
   try {
 
     const {error} = await supabase.auth.signOut();
@@ -987,7 +993,9 @@ $('logoutBtn').addEventListener('click',async () => {
     message('লগআউট হয়েছে।');
 
   } catch(error) {
-    message(error.message);
+    message('লগআউট হয়নি। আবার চেষ্টা করুন।');
+  } finally {
+    $('logoutBtn').disabled = false;
   }
 
 });
