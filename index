@@ -487,7 +487,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   {word:'rocket',hint:'A vehicle designed to travel into space.'}
  ];
  const $=id=>document.getElementById(id);
- let order=[],index=0,score=0,answered=false;
+ let order=[],index=0,score=0,answered=false,finishedSaved=false;
  const labels={
   en:{instruction:'Unscramble the letters to make a word.',placeholder:'Type the correct word',check:'Check Answer',hint:'Show Hint',next:'Next Word',score:'Score:',round:'Round:',correct:'Correct! Well done.',wrong:'Not quite. Try again.',answer:'The answer was: ',finished:'You completed all 10 words! Final score: ',empty:'Please type an answer first.'},
   bn:{instruction:'অক্ষরগুলো সাজিয়ে সঠিক শব্দটি তৈরি করুন।',placeholder:'সঠিক শব্দ লিখুন',check:'উত্তর যাচাই',hint:'ইঙ্গিত দেখুন',next:'পরের শব্দ',score:'স্কোর:',round:'পর্ব:',correct:'সঠিক! খুব ভালো করেছেন।',wrong:'এখনো সঠিক হয়নি। আবার চেষ্টা করুন।',answer:'সঠিক উত্তর ছিল: ',finished:'১০টি শব্দ শেষ করেছেন! মোট স্কোর: ',empty:'প্রথমে একটি উত্তর লিখুন।'},
@@ -537,13 +537,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   $('wordScoreLabel').textContent=t('score');$('wordRoundLabel').textContent=t('round');
  }
  function render(){
-  if(index>=order.length){$('scrambledWord').textContent='✓';$('wordHint').textContent=t('finished')+score+'/10';$('wordAnswer').disabled=true;$('checkWordBtn').disabled=true;$('wordHintBtn').disabled=true;$('nextWordBtn').disabled=true;$('wordFeedback').textContent='';return;}
+  if(index>=order.length){$('scrambledWord').textContent='✓';$('wordHint').textContent=t('finished')+score+'/10';if(!finishedSaved&&typeof window.saveTakiyaGameScore==='function'){finishedSaved=true;window.saveTakiyaGameScore(score);} $('wordAnswer').disabled=true;$('checkWordBtn').disabled=true;$('wordHintBtn').disabled=true;$('nextWordBtn').disabled=true;$('wordFeedback').textContent='';return;}
   $('scrambledWord').textContent=shuffle(words[order[index]].word);
   $('wordHint').textContent=t('instruction');$('wordAnswer').value='';$('wordAnswer').disabled=false;
   $('checkWordBtn').disabled=false;$('wordHintBtn').disabled=false;$('nextWordBtn').disabled=false;
   $('wordFeedback').textContent='';$('wordScore').textContent=score;$('wordRound').textContent=index+1;answered=false;
  }
- function start(){order=words.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;updateLabels();render();}
+ function start(){finishedSaved=false;order=words.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}index=0;score=0;updateLabels();render();}
  $('checkWordBtn').addEventListener('click',()=>{
   if(answered||index>=order.length)return;
   const answer=$('wordAnswer').value.trim().toLowerCase();
@@ -652,6 +652,22 @@ async function loadRecentActivity(user) {
     console.error('Recent activity error:',error);
   }
 }
+
+// Shared score saver for games running outside this module.
+window.saveTakiyaGameScore = async function(gameScore) {
+  if (!currentUser || !supabase || !Number.isInteger(gameScore) || gameScore < 0 || gameScore > 100000) return false;
+  try {
+    const {error} = await supabase
+      .from('game_scores')
+      .insert({user_id:currentUser.id,score:gameScore});
+    if (error) throw error;
+    await loadRecentActivity(currentUser);
+    return true;
+  } catch (error) {
+    console.error('Game score save error:',error);
+    return false;
+  }
+};
 
 // PROFILE
 
