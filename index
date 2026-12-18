@@ -120,7 +120,7 @@
  <div class="section-heading"><h2 data-en="Game Providers" data-bn="গেম প্রোভাইডার">Game Providers</h2><span class="small" data-en="Provider directory based on the reference list" data-bn="রেফারেন্স তালিকা অনুযায়ী প্রোভাইডার ডিরেক্টরি">Provider directory based on the reference list</span></div>
  <p class="small" data-provider-count aria-live="polite"></p>
  <label class="sr-only" for="providerCatalogSearch" data-en="Search providers" data-bn="প্রোভাইডার খুঁজুন">Search providers</label>
- <input id="providerCatalogSearch" type="search" autocomplete="off" placeholder="Search providers" data-en-placeholder="Search providers" data-bn-placeholder="প্রোভাইডার খুঁজুন" aria-label="Search providers" data-en-aria-label="Search providers" data-bn-aria-label="প্রোভাইডার খুঁজুন">
+ <input class="provider-catalog-search" id="providerCatalogSearch" type="search" autocomplete="off" placeholder="Search providers" data-en-placeholder="Search providers" data-bn-placeholder="প্রোভাইডার খুঁজুন" aria-label="Search providers" data-en-aria-label="Search providers" data-bn-aria-label="প্রোভাইডার খুঁজুন">
  <div class="provider-catalog-tabs" data-provider-tabs aria-label="Filter providers by category"></div>
  <div class="provider-catalog-grid" data-provider-list></div>
  <p class="payment-note" data-en="Provider names and maintenance labels reflect the supplied reference text. Game launch connections are not configured here." data-bn="প্রোভাইডারের নাম ও মেইনটেন্যান্স অবস্থা আপনার দেওয়া রেফারেন্স টেক্সট অনুযায়ী। এখানে গেম চালুর সংযোগ এখনো কনফিগার করা হয়নি।">Provider names and maintenance labels reflect the supplied reference text. Game launch connections are not configured here.</p>
