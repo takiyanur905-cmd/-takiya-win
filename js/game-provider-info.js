@@ -2,6 +2,8 @@
  const games=[...document.querySelectorAll('#games .game-entry')];
  if(!games.length)return;
  const details={
+  quickChallengeGame:{en:'Answer 10 mixed questions in a 60-second round. Choose an option, review the feedback, and continue to the next question. Log in to save your final score.',bn:'৬০ সেকেন্ডে ১০টি মিশ্র প্রশ্নের উত্তর দিন। একটি বিকল্প বেছে ফিডব্যাক দেখুন, তারপর পরের প্রশ্নে যান। চূড়ান্ত স্কোর সংরক্ষণ করতে লগইন করুন।'},
+  scienceExplorer:{en:'Answer eight science questions. Each answer includes a short explanation. Use Next Question to continue and Restart to begin a new round.',bn:'বিজ্ঞানের আটটি প্রশ্নের উত্তর দিন। প্রতিটি উত্তরের সঙ্গে ছোট ব্যাখ্যা পাবেন। Next Question দিয়ে এগিয়ে যান এবং Restart দিয়ে নতুন রাউন্ড শুরু করুন।'},
   quickmath:{en:'Answer each arithmetic question. Use New Question to generate another problem. Your score increases for each correct answer.',bn:'প্রতিটি গণিতের প্রশ্নের উত্তর দিন। নতুন প্রশ্ন বাটনে নতুন অঙ্ক পাবেন। প্রতিটি সঠিক উত্তরে স্কোর বাড়বে।'},
   numberPatternGame:{en:'Study the number sequence and enter the missing middle value. You can retry until you solve it, then choose New Puzzle.',bn:'সংখ্যার ধারাটি দেখে মাঝের অনুপস্থিত সংখ্যাটি লিখুন। সমাধান না হওয়া পর্যন্ত চেষ্টা করতে পারবেন; সমাধানের পর নতুন ধাঁধা নিন।'},
   knowledgeQuiz:{en:'Choose one of four answers for each general-knowledge question. Read the explanation, then continue. Restart Quiz begins a fresh round.',bn:'সাধারণ জ্ঞানের প্রতিটি প্রশ্নে চারটি বিকল্প থেকে একটি বেছে নিন। ব্যাখ্যাটি পড়ে পরের প্রশ্নে যান। Restart Quiz দিয়ে নতুন করে শুরু করুন।'},
