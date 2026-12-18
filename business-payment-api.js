@@ -138,6 +138,35 @@ function createBusinessPaymentRecordHandler({
       "Content-Type": "application/json"
     };
 
+    const rateLimitUrl = new URL("/rest/v1/rpc/consume_business_payment_rate_limit", baseUrl);
+    let rateLimitResponse;
+    try {
+      rateLimitResponse = await fetchImpl(rateLimitUrl, {
+        method: "POST",
+        headers: restHeaders,
+        body: JSON.stringify({
+          p_user_id: user.id,
+          p_limit: 8,
+          p_window_seconds: 900
+        })
+      });
+    } catch {
+      return sendJson(res, 503, { error: "Payment record rate limiter is unavailable" });
+    }
+    if (!rateLimitResponse.ok) {
+      return sendJson(res, 503, { error: "Payment record rate limiter is not configured" });
+    }
+    let rateLimitAllowed;
+    try {
+      rateLimitAllowed = await rateLimitResponse.json();
+    } catch {
+      return sendJson(res, 503, { error: "Payment record rate limiter returned an invalid response" });
+    }
+    if (rateLimitAllowed !== true) {
+      res.setHeader("Retry-After", "900");
+      return sendJson(res, 429, { error: "Too many payment record requests. Try again later." });
+    }
+
     async function findExisting() {
       const url = new URL(restUrl);
       url.search = query.toString();
