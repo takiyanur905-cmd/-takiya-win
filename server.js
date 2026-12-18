@@ -77,7 +77,8 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (pathname !== "/" && pathname !== "/index" && pathname !== "/index.html") {
+  const vipRoutes = ["/vip", "/vip/", "/vip/specialist", "/vip/weekly-rewards", "/vip/monthly-rewards"];
+  if (pathname !== "/" && pathname !== "/index" && pathname !== "/index.html" && !vipRoutes.includes(pathname)) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end("Not Found");
   }
