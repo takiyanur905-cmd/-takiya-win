@@ -68,3 +68,17 @@ The route is disabled by default. It returns HTTP 503 unless all of these Render
 Before enabling this route in production, complete rate limiting/abuse controls, request monitoring, deployment environment configuration, and an authorized Supabase migration rollout. The current frontend does not call this endpoint. Do not enable it merely to test a UI.
 
 The new migration `20261221_business_payment_service_role_grants.sql` grants the trusted `service_role` select/insert/update access to the payment bookkeeping tables; browser roles remain unable to write these tables. Apply it only as part of the reviewed migration sequence after a backup.
+
+
+## Payment-record API abuse protection
+
+The endpoint now consumes an atomic, database-backed per-user rate-limit slot after Supabase Auth verifies the account and before it looks up or inserts a transaction record.
+
+- Limit: 8 requests per authenticated user per 15-minute fixed window.
+- The counter is stored in `business_payment_rate_limits`, not process memory, so it survives backend restarts and is shared across backend instances.
+- The `consume_business_payment_rate_limit` RPC uses an atomic upsert to serialize concurrent requests for the same user.
+- Only the Supabase `service_role` can execute the RPC. Anonymous and authenticated browser roles have no execute grant and no table access.
+- A request over the limit receives HTTP 429 and `Retry-After: 900`.
+- If the rate-limit RPC is unavailable or returns an unexpected response, the endpoint fails closed with HTTP 503 and does not query or create a payment record.
+
+This is an authenticated-user request limit, not a complete network-edge DDoS defense. Before production activation, also configure Render/WAF edge protections and monitoring appropriate to the deployment. The API feature flag remains disabled by default.
