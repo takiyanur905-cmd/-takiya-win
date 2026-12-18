@@ -614,12 +614,18 @@ function showRecovery() {
 }
 
 // RECENT GAME ACTIVITY
+let activityRequestId = 0;
+
 async function loadRecentActivity(user) {
+  const requestId = ++activityRequestId;
   const summary = $('activitySummary');
   const list = $('recentScores');
   if (!summary || !list) return;
   list.replaceChildren();
-  if (!user || !supabase) return;
+  if (!user || !supabase) {
+    summary.textContent = '';
+    return;
+  }
   summary.textContent = window.localizeTakiya('সর্বশেষ স্কোর লোড হচ্ছে...');
   try {
     const {data,error} = await supabase
@@ -628,6 +634,7 @@ async function loadRecentActivity(user) {
       .eq('user_id',user.id)
       .order('created_at',{ascending:false})
       .limit(5);
+    if (requestId !== activityRequestId || currentUser?.id !== user.id) return;
     if (error) throw error;
     if (!data || data.length === 0) {
       summary.textContent = window.localizeTakiya('এখনো কোনো সংরক্ষিত গেম স্কোর নেই।');
@@ -646,6 +653,7 @@ async function loadRecentActivity(user) {
       list.append(row);
     });
   } catch (error) {
+    if (requestId !== activityRequestId || currentUser?.id !== user.id) return;
     summary.textContent = window.localizeTakiya('গেমের কার্যক্রম এখন লোড করা যাচ্ছে না।');
     console.error('Recent activity error:',error);
   }
@@ -657,13 +665,14 @@ document.addEventListener('takiya-language-changed', () => {
 
 // Shared score saver for games running outside this module.
 window.saveTakiyaGameScore = async function(gameScore) {
-  if (!currentUser || !supabase || !Number.isInteger(gameScore) || gameScore < 0 || gameScore > 100000) return false;
+  const scoreOwner = currentUser;
+  if (!scoreOwner || !supabase || !Number.isInteger(gameScore) || gameScore < 0 || gameScore > 100000) return false;
   try {
     const {error} = await supabase
       .from('game_scores')
-      .insert({user_id:currentUser.id,score:gameScore});
+      .insert({user_id:scoreOwner.id,score:gameScore});
     if (error) throw error;
-    await loadRecentActivity(currentUser);
+    if (currentUser?.id === scoreOwner.id) await loadRecentActivity(scoreOwner);
     return true;
   } catch (error) {
     console.error('Game score save error:',error);
@@ -700,6 +709,7 @@ async function saveProfile(user) {
 
 function updateAccount(user) {
   currentUser = user;
+  if (!user) loadRecentActivity(null);
 
   if (user) {
     $('authForms').classList.add('hidden');
