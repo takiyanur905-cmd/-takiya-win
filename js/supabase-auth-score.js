@@ -583,13 +583,13 @@ $('logoutBtn').addEventListener('click',async () => {
     if(grid){grid.replaceChildren();for(let day=1;day<=7;day++){
       const card=document.createElement('article');card.className='daily-reward-card'+(day<nextDay?' is-claimed':'');
       const title=document.createElement('strong');title.textContent=(bn?'দিন ':'Day ')+day;
-      const amount=document.createElement('span');amount.textContent='1.0 Credits';
+      const amount=document.createElement('span');amount.textContent=bn?'1.0 ডেমো ক্রেডিট':'1.0 Demo Credit';
       const button=document.createElement('button');button.type='button';button.textContent=day<nextDay?(bn?'সংগ্রহ করা হয়েছে':'Claimed'):(day===nextDay&&!claimed?'Claim':(bn?'লক':'Locked'));
       button.disabled=day!==nextDay||claimed;
       button.addEventListener('click',()=>{if(button.disabled)return;const current=readProgress();const now=todayKey();if(current.lastDay===now)return;const daysGap=current.lastDay?dayNumber(now)-dayNumber(current.lastDay):0;const reset=daysGap>1||daysGap<0;const next=reset?1:Math.min(7,(Number(current.claimedDay)||0)+1);progress.lastDay=now;progress.claimedDay=next;progress.streak=reset?1:Math.max(0,Number(current.streak)||0)+1;try{localStorage.setItem('takiyaDailyDemoRewards',JSON.stringify(progress));}catch(_){/* Keep this session's display responsive. */}render();});
       card.append(title,amount,button);grid.append(card);
     }}
-    if(status)status.textContent=claimed?(bn?'আজকের 1.0 ডেমো ক্রেডিট সংগ্রহ করা হয়েছে।':'Today’s 1.0 demo credit has been claimed.'):(bn?'আজকের ডেমো ক্রেডিট সংগ্রহ করতে Claim চাপুন।':'Press Claim to collect today’s demo credit.');
+    if(status)status.textContent=claimed?(bn?'আজকের ডেমো চেক-ইন শুধু এই ডিভাইসে সংরক্ষিত হয়েছে; ওয়ালেটে কোনো ব্যালেন্স যোগ হয়নি।':'Today’s demo check-in is recorded on this device only; it does not add funds to your wallet.'):(bn?'আজকের ডেমো ক্রেডিট সংগ্রহ করতে Claim চাপুন।':'Press Claim to collect today’s demo credit.');
   };
   const share = $id('shareInviteBtn');
   const copyReferral = $id('copyReferralLinkBtn');
