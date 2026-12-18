@@ -8,6 +8,7 @@
   if (!section || !list || !status || !refresh) return;
 
   let loading = false;
+  let currentEvents = [];
   const language = () => document.documentElement.lang === 'bn' ? 'bn' : 'en';
   const messages = {
     en: {
@@ -34,6 +35,7 @@
   }
 
   function render(events) {
+    currentEvents = events;
     const fragment = document.createDocumentFragment();
     events.forEach(event => {
       const card = document.createElement('article');
@@ -76,12 +78,14 @@
     if (event.detail && event.detail.page === 'liveSports') load();
   });
   document.addEventListener('takiya-language-changed', () => {
-    if (!list.children.length) {
-      const current = status.textContent;
-      if (current) {
-        const key = Object.keys(messages.en).find(name => messages.en[name] === current || messages.bn[name] === current);
-        if (key) status.textContent = messages[language()][key];
-      }
+    if (currentEvents.length) {
+      render(currentEvents);
+      return;
+    }
+    const current = status.textContent;
+    if (current) {
+      const key = Object.keys(messages.en).find(name => messages.en[name] === current || messages.bn[name] === current);
+      if (key) status.textContent = messages[language()][key];
     }
   });
   load();
