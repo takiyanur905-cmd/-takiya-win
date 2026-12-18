@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(53);
+select plan(59);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -167,6 +167,28 @@ select ok(
   and pg_get_functiondef('public.get_takiya_referrals()'::regprocedure) ilike '%phone_confirmed_at%',
   'referral summary is owner-scoped and lists only verified signups'
 );
+
+
+-- Wallet and payment query indexes cover both ownership foreign keys and recent-history ordering.
+select ok(to_regclass('public.wallet_transactions_sender_created_idx') is not null,
+  'wallet history sender index exists');
+select ok(to_regclass('public.wallet_transactions_recipient_created_idx') is not null,
+  'wallet history recipient index exists');
+select ok(to_regclass('public.payment_requests_user_created_idx') is not null,
+  'payment request owner index exists');
+select ok(not exists (select 1 from pg_policies
+  where schemaname = 'public' and tablename = 'game_scores'
+    and policyname = 'Users insert own scores'),
+  'duplicate legacy game score insert policy is removed');
+select ok(not exists (select 1 from pg_policies
+  where schemaname = 'public' and tablename = 'demo_coin_transactions'
+    and policyname = 'read own demo transactions'),
+  'duplicate legacy demo coin read policy is removed');
+select ok((select qual ilike '%SELECT auth.uid%'
+  from pg_policies where schemaname = 'public'
+    and tablename = 'wallet_transactions'
+    and policyname = 'Users can read own wallet transactions'),
+  'wallet history policy uses statement-level auth identity evaluation');
 
 -- Isolated fixtures exercise the database triggers, not only their existence.
 create temporary table payment_test_users (
