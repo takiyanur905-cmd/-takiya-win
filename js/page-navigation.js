@@ -14,7 +14,7 @@
       const queryPage = params.get('vip');
       return ['specialist', 'weekly', 'monthly'].includes(queryPage) ? queryPage : 'specialist';
     }
-    const path = window.location.pathname.replace(/\\/+$/, '') || '/';
+    const path = window.location.pathname.endsWith('/') ? window.location.pathname.slice(0, -1) || '/' : window.location.pathname;
     return ({
       '/vip': 'specialist',
       '/vip/specialist': 'specialist',
@@ -62,7 +62,7 @@
     const link = event.target.closest('a[href]');
     if (link) {
       const url = new URL(link.href, window.location.href);
-      const vipPath = url.pathname.replace(/\\/+$/, '') || '/';
+      const vipPath = url.pathname.endsWith('/') ? url.pathname.slice(0, -1) || '/' : url.pathname;
       const vipPathPage = ({ '/vip': 'specialist', '/vip/specialist': 'specialist', '/vip/weekly-rewards': 'weekly', '/vip/monthly-rewards': 'monthly' })[vipPath];
       const vipLink = url.origin === window.location.origin && (url.searchParams.has('vip') || Boolean(vipPathPage));
       const hash = url.hash ? decodeURIComponent(url.hash.slice(1)) : '';
