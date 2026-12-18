@@ -1040,18 +1040,11 @@ $('answerBtn').addEventListener('click',async () => {
 
     if (currentUser && supabase) {
 
-      const {error} = await supabase
-        .from('game_scores')
-        .insert({
-          user_id:currentUser.id,
-          score:score
-        });
-
-      if (error) {
-        $('result').textContent = window.localizeTakiya('স্কোর জমা হয়নি: ')+error.message;
-      } else {
+      const saved = await window.saveTakiyaGameScore(score);
+      if (saved) {
         $('result').textContent = window.localizeTakiya('সঠিক উত্তর! স্কোর জমা হয়েছে।');
-        await loadRecentActivity(currentUser);
+      } else {
+        $('result').textContent = window.localizeTakiya('স্কোর জমা হয়নি: আবার চেষ্টা করুন।');
       }
 
     } else {
