@@ -302,3 +302,17 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .about-feature-card p{margin:0;color:#bdcadd;font-size:.9rem;line-height:1.65}
 .about-disclaimer{margin:16px 0 0;padding:13px 15px;border-left:3px solid #20d9a0;border-radius:7px;background:#121e31;color:#b9c8d9;font-size:.88rem;line-height:1.65}
 @media(max-width:520px){.about-feature-grid{grid-template-columns:1fr}.about-feature-card{padding:15px}}
+
+/* Website access and safe download guidance */
+.download-intro{max-width:680px;margin:0 auto 20px;text-align:center}
+.download-icon{display:inline-grid;place-items:center;width:58px;height:58px;border:1px solid #345b5a;border-radius:16px;background:#173b3a;font-size:29px}
+.download-intro h2{margin:10px 0 8px;font-size:clamp(23px,4vw,32px)}
+.download-intro p{margin:0;color:#c5d3e4;line-height:1.7}
+.download-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.download-steps article{min-width:0;padding:16px;border:1px solid #344761;border-radius:12px;background:#17243a}
+.download-steps article>strong{display:inline-block;margin-bottom:12px;color:#20d9a0;font-size:1.15rem;letter-spacing:.08em}
+.download-steps h3{margin:0 0 8px;font-size:.98rem}
+.download-steps p{margin:0;color:#bdcadd;font-size:.88rem;line-height:1.6;overflow-wrap:anywhere}
+.download-steps a{color:#7fe2c5;overflow-wrap:anywhere}
+.download-safety{margin:16px 0 0;padding:14px 16px;border-left:3px solid #e5b75c;border-radius:8px;background:#292719;color:#e9d9ae;font-size:.88rem;line-height:1.65}
+@media(max-width:620px){.download-steps{grid-template-columns:1fr}.download-steps article{padding:14px}}
