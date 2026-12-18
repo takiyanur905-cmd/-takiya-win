@@ -476,9 +476,9 @@ jobs:
           const dots = [mockElement(), mockElement(), mockElement()];
           const previous = mockElement();
           const following = mockElement();
-          const documentListeners = {};
+          const carousel = mockElement();
           const fakeDocument = {
-            activeElement: null,
+            querySelector(selector) { return selector === '.home-carousel' ? carousel : null; },
             querySelectorAll(selector) {
               if (selector === '[data-home-slide]') return slides;
               if (selector === '[data-home-dot]') return dots;
@@ -486,8 +486,7 @@ jobs:
             },
             getElementById(id) {
               return id === 'homeSlidePrev' ? previous : id === 'homeSlideNext' ? following : null;
-            },
-            addEventListener(name, callback) { documentListeners[name] = callback; }
+            }
           };
           vm.runInNewContext(carouselScript, { document: fakeDocument });
           assert.equal(slides[0].hidden, false, 'first slide should be visible initially');
@@ -500,12 +499,10 @@ jobs:
           assert.equal(dots[1].attributes.get('aria-current'), 'true');
           dots[2].click();
           assert.equal(slides[2].hidden, false, 'dot should select its slide');
-          fakeDocument.activeElement = previous;
-          documentListeners.keydown({ key: 'ArrowLeft' });
+          carousel.listeners.keydown({ key: 'ArrowLeft', target: carousel, preventDefault() {} });
           assert.equal(slides[1].hidden, false, 'left arrow on previous should move back');
           assert.equal(dots[1].attributes.get('aria-current'), 'true');
-          fakeDocument.activeElement = following;
-          documentListeners.keydown({ key: 'ArrowRight' });
+          carousel.listeners.keydown({ key: 'ArrowRight', target: carousel, preventDefault() {} });
           assert.equal(slides[2].hidden, false, 'right arrow on next should move forward');
           assert.equal(dots[2].attributes.get('aria-current'), 'true');
           following.click();
