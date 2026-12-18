@@ -616,12 +616,12 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
-          if (!/select plan\(60\);/i.test(test)) {
-            throw new Error('Security pgTAP test plan must declare 60 assertions.');
+          if (!/select plan\(68\);/i.test(test)) {
+            throw new Error('Security pgTAP test plan must declare 68 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 60) {
-            throw new Error('Expected 60 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 68) {
+            throw new Error('Expected 68 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
@@ -677,9 +677,17 @@ jobs:
             'duplicate legacy game score insert policy is removed',
             'duplicate legacy demo coin read policy is removed',
             'wallet history policy uses statement-level auth identity evaluation',
+            'wallet balances enforce row level security',
+            'wallet transactions enforce row level security',
+            'wallet balance reads are restricted to the signed-in owner',
+            'wallet history reads are restricted to sender or recipient',
+            'wallet tables expose read-only owner-scoped access to authenticated users',
+            'authenticated users can call the five owner-checked wallet and referral RPCs',
+            'anonymous users cannot call wallet or referral RPCs',
+            'every wallet and referral RPC derives ownership from auth.uid()',
             'redundant game score read policy is removed while public leaderboard remains'
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 60 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 68 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
