@@ -60,7 +60,7 @@
     try {
       const response = await fetch('/api/live-sports', { headers: { Accept: 'application/json' }, cache: 'no-store' });
       const payload = await response.json();
-      if (payload.status === 'connected' && Array.isArray(payload.events)) render(payload.events);
+      if (response.ok && payload.status === 'connected' && Array.isArray(payload.events)) render(payload.events);
       else if (payload.status === 'unconfigured') showMessage('unconfigured');
       else showMessage('unavailable');
     } catch {
