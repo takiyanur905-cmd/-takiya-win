@@ -40,13 +40,17 @@
   progress.textContent=bank.length+' / '+bank.length;next.disabled=true;
   if(!resultSaveStarted){
    resultSaveStarted=true;const submittedRunId=runId;
-   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()){
+   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()&&typeof window.saveTakiyaGameScore==='function'){
     resultMessage=tr('Saving score...','স্কোর সংরক্ষণ হচ্ছে...');
     feedback.textContent=tr('Your score: ','তোমার স্কোর: ')+score+' / '+bank.length+' · '+resultMessage;
-    window.saveTakiyaGameScore(score,'science_explorer').then(saved=>{
+    Promise.resolve().then(()=>window.saveTakiyaGameScore(score,'science_explorer')).then(saved=>{
      if(runId!==submittedRunId||!finished)return;
      resultMessage=saved?tr('Score saved to your account.','আপনার অ্যাকাউন্টে স্কোর সংরক্ষিত হয়েছে।'):tr('Score could not be saved.','স্কোর সংরক্ষণ করা যায়নি।');
      showResults();
+    }).catch(error=>{
+     if(runId!==submittedRunId||!finished)return;
+     console.error('Science Explorer score save error:',error);
+     resultMessage=tr('Score could not be saved.','স্কোর সংরক্ষণ করা যায়নি।');showResults();
     });
    }else resultMessage=tr('Log in to save your score.','স্কোর সংরক্ষণ করতে লগইন করুন।');
   }
