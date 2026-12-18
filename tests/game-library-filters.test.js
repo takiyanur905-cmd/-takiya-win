@@ -26,7 +26,7 @@ function setup(){
  const docListeners={};
  const document={getElementById:id=>ids[id]||null,querySelectorAll:selector=>selector==='#games .game-entry'?entries:[],addEventListener:(name,fn)=>{docListeners[name]=fn;}};
  vm.runInNewContext(script,{document,window:{takiyaLang:'en'},Intl});
- return {entries,field,category,provider,sort,empty,total,count,reset,docListeners};
+ return {entries,parent,field,category,provider,sort,empty,total,count,reset,docListeners};
 }
 test('filters by search, category and provider and updates the visible count',()=>{
  const s=setup();s.field.value='beta';s.field.listeners.input();
@@ -56,9 +56,12 @@ test('language changes refresh the empty-state message',()=>{
 test('provider filter and alphabetical sorting work together without changing the source entries',()=>{
  const s=setup();
  s.provider.value='takiya';
+ s.entries[0].heading.textContent='Zulu';
+ s.entries[1].heading.textContent='Echo';
+ s.entries[2].heading.textContent='Alpha';
  s.sort.value='az';
  s.provider.listeners.change();
- assert.deepEqual(s.entries.map(entry=>entry.heading.textContent),['Alpha','Beta','Gamma']);
+ assert.deepEqual(s.parent.children.map(entry=>entry.heading.textContent),['Alpha','Echo','Zulu']);
  assert.equal(s.total.dataset.visibleCount,'3');
  s.field.value='gamma';
  s.field.listeners.input();
