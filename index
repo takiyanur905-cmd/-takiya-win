@@ -443,6 +443,24 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  };
  Object.keys(providerLabels).forEach(lang=>{mapByLang[lang]['Provider']=providerLabels[lang][0];mapByLang[lang]['All Providers']=providerLabels[lang][1];});
  Object.keys(catalogueLabels).forEach(lang=>catalogueEnglish.forEach((phrase,i)=>{mapByLang[lang][phrase]=catalogueLabels[lang][i];}));
+ const accountPlaceholderTranslations={
+ hi:['आपका नाम','ईमेल','पासवर्ड','आपका ईमेल','नया पासवर्ड','पासवर्ड की पुष्टि करें'],
+ ur:['آپ کا نام','ای میل','پاس ورڈ','آپ کا ای میل','نیا پاس ورڈ','پاس ورڈ کی تصدیق کریں'],
+ ne:['तपाईंको नाम','इमेल','पासवर्ड','तपाईंको इमेल','नयाँ पासवर्ड','पासवर्ड पुष्टि गर्नुहोस्'],
+ si:['ඔබේ නම','විද්‍යුත් තැපෑල','මුරපදය','ඔබේ විද්‍යුත් තැපෑල','නව මුරපදය','මුරපදය තහවුරු කරන්න'],
+ ar:['اسمك','البريد الإلكتروني','كلمة المرور','بريدك الإلكتروني','كلمة مرور جديدة','تأكيد كلمة المرور'],
+ fr:['Votre nom','E-mail','Mot de passe','Votre e-mail','Nouveau mot de passe','Confirmer le mot de passe'],
+ es:['Tu nombre','Correo electrónico','Contraseña','Tu correo electrónico','Nueva contraseña','Confirmar contraseña'],
+ pt:['Seu nome','E-mail','Senha','Seu e-mail','Nova senha','Confirmar senha'],
+ ru:['Ваше имя','Электронная почта','Пароль','Ваша электронная почта','Новый пароль','Подтвердите пароль'],
+ ms:['Nama anda','E-mel','Kata laluan','E-mel anda','Kata laluan baharu','Sahkan kata laluan'],
+ id:['Nama Anda','Email','Kata sandi','Email Anda','Kata sandi baru','Konfirmasi kata sandi'],
+ th:['ชื่อของคุณ','อีเมล','รหัสผ่าน','อีเมลของคุณ','รหัสผ่านใหม่','ยืนยันรหัสผ่าน'],
+ fil:['Iyong pangalan','Email','Password','Iyong email','Bagong password','Kumpirmahin ang password'],
+ zh:['您的姓名','电子邮箱','密码','您的电子邮箱','新密码','确认密码']
+ };
+ const accountPlaceholderKeys=['Your name','Email','Password','Your email','New password','Confirm password'];
+ Object.keys(accountPlaceholderTranslations).forEach(lang=>accountPlaceholderKeys.forEach((key,i)=>{mapByLang[lang][key]=accountPlaceholderTranslations[lang][i];}));
  const policyTranslations={
  hi:{
  'Privacy & Data':'गोपनीयता और डेटा','This preliminary notice explains the information used by the current Takiya Win features. It is not a complete privacy policy.':'यह प्रारंभिक सूचना वर्तमान Takiya Win सुविधाओं में उपयोग की जाने वाली जानकारी बताती है। यह पूरी गोपनीयता नीति नहीं है।','Information used':'उपयोग की जाने वाली जानकारी','Account details: email address and the name you provide when creating an account.':'खाते का विवरण: ईमेल पता और खाता बनाते समय दिया गया नाम।','Game activity: scores saved for supported games and the time they were recorded.':'गेम गतिविधि: समर्थित खेलों के सहेजे गए स्कोर और उन्हें दर्ज करने का समय।','Authentication: sign-in, account verification and password-reset requests are handled through the configured Supabase authentication service.':'प्रमाणीकरण: साइन-इन, खाता सत्यापन और पासवर्ड रीसेट अनुरोध कॉन्फ़िगर की गई Supabase सेवा द्वारा संभाले जाते हैं।','Your choices':'आपके विकल्प','Use an email address you control, keep your password private, and do not enter sensitive personal information into game fields. Contact and account-deletion procedures must be published before public launch.':'अपने नियंत्रण वाला ईमेल उपयोग करें, पासवर्ड गोपनीय रखें और गेम फ़ील्ड में संवेदनशील व्यक्तिगत जानकारी न डालें। सार्वजनिक लॉन्च से पहले संपर्क और खाता हटाने की प्रक्रिया प्रकाशित होनी चाहिए।','Before public launch, the owner must complete and review the full policy, including data retention, deletion requests, service-provider details and a working support contact. Do not treat this notice as legal advice or a final policy.':'सार्वजनिक लॉन्च से पहले डेटा रखने की अवधि, हटाने के अनुरोध, सेवा प्रदाता के विवरण और सहायता संपर्क सहित पूरी नीति तैयार और समीक्षा की जानी चाहिए। इसे कानूनी सलाह या अंतिम नीति न मानें।','Terms & Safe Play':'नियम और सुरक्षित खेल','Skill-based entertainment':'कौशल-आधारित मनोरंजन','Takiya Win is for entertainment, learning and skill-based games. Play fairly and do not use bots, scripts or attempts to manipulate scores.':'Takiya Win मनोरंजन, सीखने और कौशल-आधारित खेलों के लिए है। निष्पक्ष खेलें और स्कोर बदलने के लिए बॉट या स्क्रिप्ट का उपयोग न करें।','Account security':'खाते की सुरक्षा','Keep your password private and use only an account you are authorized to access. Report suspicious activity through the official support channel once it is published.':'अपना पासवर्ड गोपनीय रखें और केवल अधिकृत खाते का उपयोग करें। आधिकारिक सहायता माध्यम प्रकाशित होने पर संदिग्ध गतिविधि की सूचना दें।','These are basic platform-use rules, not a complete legal agreement. Full privacy, data-retention and consumer terms must be published before public launch.':'ये प्लेटफ़ॉर्म उपयोग के बुनियादी नियम हैं, पूर्ण कानूनी समझौता नहीं। सार्वजनिक लॉन्च से पहले पूरी गोपनीयता, डेटा-रखने और उपभोक्ता शर्तें प्रकाशित होनी चाहिए।'
