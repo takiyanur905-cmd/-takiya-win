@@ -18,27 +18,36 @@ jobs:
         with:
           node-version: 20
 
-      - name: Check server JavaScript syntax
-        run: node --check server.js
+      - name: Check server and browser JavaScript syntax
+        run: |
+          node --check server.js
+          find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
-      - name: Validate website scripts and page links
+      - name: Validate homepage assets, duplicate IDs, and internal links
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const html = fs.readFileSync('index', 'utf8');
+          const path = require('node:path');
 
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
-          if (scripts.length === 0) {
-            throw new Error('No inline scripts were found in index.');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const legacyHtml = fs.readFileSync('index', 'utf8');
+
+          if (html !== legacyHtml) {
+            throw new Error('index and index.html must remain identical.');
           }
 
-          scripts.forEach((match, index) => {
-            try {
-              new Function(match[1]);
-            } catch (error) {
-              throw new Error(`Inline script ${index + 1} has invalid syntax: ${error.message}`);
-            }
+          const assetRefs = [
+            ...html.matchAll(/(?:src|href)=["'](\/[^"'?#]+)["']/g)
+          ].map(match => match[1]).filter(ref => !ref.startsWith('//'));
+
+          const missingAssets = [...new Set(assetRefs)].filter(ref => {
+            const localPath = path.join(process.cwd(), ref.replace(/^\//, ''));
+            return !fs.existsSync(localPath) || !fs.statSync(localPath).isFile();
           });
+
+          if (missingAssets.length) {
+            throw new Error(`Missing local assets: ${missingAssets.join(', ')}`);
+          }
 
           const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
@@ -53,5 +62,5 @@ jobs:
             throw new Error(`Broken internal links: ${broken.join(', ')}`);
           }
 
-          console.log(`Validated ${scripts.length} inline scripts, ${ids.length} unique IDs, and ${anchors.length} internal links.`);
+          console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, and ${anchors.length} internal links.`);
           NODE
