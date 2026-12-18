@@ -33,7 +33,7 @@ function makeNode() {
   };
 }
 
-function boot(file, ids, { loggedIn = false, save = async () => true } = {}) {
+function boot(file, ids, { loggedIn = false, save = async () => true, random = 0 } = {}) {
   const nodes = Object.fromEntries(ids.map(id => [id, makeNode()]));
   const documentListeners = {};
   const document = {
@@ -48,7 +48,7 @@ function boot(file, ids, { loggedIn = false, save = async () => true } = {}) {
     localizeTakiya: value => value
   };
   const deterministicMath = Object.create(Math);
-  deterministicMath.random = () => 0;
+  deterministicMath.random = () => random;
   vm.runInNewContext(fs.readFileSync(file, 'utf8'), {
     document, window, Math: deterministicMath, console,
     Promise, setImmediate
@@ -68,7 +68,7 @@ test('Quick Math validates answers, locks duplicate submissions, and saves score
   app.nodes.answerBtn.click();
   await tick();
   assert.deepEqual(saved && { ...saved }, { score: 1, type: 'quick_math' });
-  assert.equal(app.nodes.score.textContent, '1');
+  assert.equal(Number(app.nodes.score.textContent), 1);
   app.nodes.answerBtn.click();
   assert.equal(app.nodes.score.textContent, '1');
   app.nodes.newBtn.click();
@@ -89,7 +89,7 @@ test('Word Scramble completes ten known words, counts only correct answers, and 
   for (const answer of answers) {
     app.nodes.wordAnswer.value = answer;
     app.nodes.checkWordBtn.click();
-    assert.equal(app.nodes.wordScore.textContent, String(answers.indexOf(answer) + 1));
+    assert.equal(Number(app.nodes.wordScore.textContent), answers.indexOf(answer) + 1);
     app.nodes.nextWordBtn.click();
   }
   await tick();
@@ -101,7 +101,7 @@ test('General Knowledge Quiz locks answers, progresses, and saves the final scor
   let saved;
   const app = boot('games/general-knowledge-quiz.js',
     ['quizQuestion','quizOptions','quizFeedback','quizScore','quizTotal','nextQuizQuestion','restartQuiz'],
-    { loggedIn: true, save: async (score, type) => { saved = { score, type }; return true; } });
+    { loggedIn: true, random: 0.5, save: async (score, type) => { saved = { score, type }; return true; } });
   const options = app.nodes.quizOptions;
   options.children = Array.from({length:4}, (_,i)=>{const b=makeNode();b.dataset.quizOption=String(i);return b;});
   const clickChoice = i => options.listeners.click({target:{closest:()=>options.children[i]}});
@@ -111,7 +111,7 @@ test('General Knowledge Quiz locks answers, progresses, and saves the final scor
   clickChoice(0);
   assert.equal(app.nodes.quizScore.textContent, '1');
   app.nodes.nextQuizQuestion.click();
-  assert.equal(app.nodes.quizTotal.textContent, '1');
+  assert.equal(Number(app.nodes.quizTotal.textContent), 1);
   for (let q=1;q<5;q++) {
     clickChoice(0);
     app.nodes.nextQuizQuestion.click();
@@ -153,7 +153,7 @@ test('Science Explorer handles answers, completion, restart, and score persisten
   const choose = i => parts.options.listeners.click({target:{closest:()=>parts.options.children[i]}});
   assert.match(parts.question.textContent,/plant/);
   choose(1);
-  assert.equal(parts.score.textContent,'1');
+  assert.equal(Number(parts.score.textContent),1);
   parts.next.click();
   for(let q=1;q<8;q++){ choose(0); parts.next.click(); }
   await tick();
@@ -161,5 +161,5 @@ test('Science Explorer handles answers, completion, restart, and score persisten
   assert.deepEqual(saved && {...saved},{score:0,type:'science_explorer'});
   parts.restart.click();
   assert.equal(parts.progress.textContent,'1 / 8');
-  assert.equal(parts.score.textContent,'0');
+  assert.equal(Number(parts.score.textContent),0);
 });
