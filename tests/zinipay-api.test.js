@@ -116,6 +116,7 @@ test("verification keeps pending invoices uncredited", async () => {
     fetchImpl: async (url, options = {}) => {
       const path = new URL(url).pathname;
       if (path === "/auth/v1/user") return authResponse();
+      if (path === "/rest/v1/rpc/consume_business_payment_rate_limit") return rateResponse();
       if (path === "/rest/v1/business_payment_transactions") return jsonResponse([transaction]);
       if (path === "/v1/payment/verify") return jsonResponse({ invoice_id: "INV-123", amount: 250, status: "PENDING" });
       if (options.method === "PATCH") patched = true;
@@ -138,6 +139,7 @@ test("verified completed invoice is the only path that marks a payment succeeded
     fetchImpl: async (url, options = {}) => {
       const path = new URL(url).pathname;
       if (path === "/auth/v1/user") return authResponse();
+      if (path === "/rest/v1/rpc/consume_business_payment_rate_limit") return rateResponse();
       if (path === "/rest/v1/business_payment_transactions" && !options.method) return jsonResponse([transaction]);
       if (path === "/v1/payment/verify") return jsonResponse({ invoice_id: "INV-123", amount: 250, status: "COMPLETED", payment_method: "bkash", transaction_id: "ZINI-TXN-99" });
       if (path === "/rest/v1/business_payment_transactions" && options.method === "PATCH") {
@@ -164,6 +166,7 @@ test("amount mismatch from provider never marks the transaction succeeded", asyn
     fetchImpl: async (url, options = {}) => {
       const path = new URL(url).pathname;
       if (path === "/auth/v1/user") return authResponse();
+      if (path === "/rest/v1/rpc/consume_business_payment_rate_limit") return rateResponse();
       if (path === "/rest/v1/business_payment_transactions") return jsonResponse([transaction]);
       if (path === "/v1/payment/verify") return jsonResponse({ invoice_id: "INV-123", amount: 1, status: "COMPLETED", transaction_id: "ZINI-TXN-99" });
       if (options.method === "PATCH") patched = true;
