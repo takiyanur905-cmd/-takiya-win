@@ -163,6 +163,13 @@ async function saveProfile(user) {
     console.error('Profile error:',error);
   }
 
+  // Register referral attribution from signup metadata; safe to retry on later logins.
+  try {
+    await supabase.rpc('register_takiya_referral');
+  } catch (referralError) {
+    console.error('Referral registration error:',referralError);
+  }
+
   // Do not let a delayed profile request refresh activity for a previous account.
   if (currentUser?.id !== user.id) return;
   await loadRecentActivity(user);
@@ -358,12 +365,16 @@ $('signupBtn').addEventListener('click', async () => {
   message('অ্যাকাউন্ট তৈরি হচ্ছে...');
 
   try {
+    const referralCandidate = new URLSearchParams(location.search).get('ref') || '';
+    const referrerId = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(referralCandidate)
+      ? referralCandidate
+      : null;
 
     const {data,error} = await supabase.auth.signUp({
       email,
       password,
       options:{
-        data:{username, phone},
+        data:{username, phone, ...(referrerId ? {referrer_id:referrerId} : {})},
         emailRedirectTo:location.origin
       }
     });
@@ -610,6 +621,49 @@ $('logoutBtn').addEventListener('click',async () => {
   const $id = id => document.getElementById(id);
   const share = $id('shareInviteBtn');
   const copyReferral = $id('copyReferralLinkBtn');
+  const downlineStatus = $id('referralDownlineStatus');
+  const downlineList = $id('referralDownlineList');
+  async function loadReferralDownline() {
+    if (!downlineStatus || !downlineList) return;
+    downlineList.replaceChildren();
+    if (!currentUser || !supabase) {
+      downlineStatus.textContent = String(window.takiyaLang||'en').startsWith('bn')
+        ? 'ডাউনলাইন দেখতে লগইন করুন।' : 'Log in to view your downline.';
+      return;
+    }
+    downlineStatus.textContent = String(window.takiyaLang||'en').startsWith('bn')
+      ? 'রেফারেল তথ্য লোড হচ্ছে...' : 'Loading referral signups...';
+    const ownerId = currentUser.id;
+    try {
+      const {data,error} = await supabase.rpc('get_takiya_referrals');
+      if (error) throw error;
+      if (currentUser?.id !== ownerId) return;
+      const rows = Array.isArray(data) ? data : [];
+      const bn = String(window.takiyaLang||'en').startsWith('bn');
+      downlineStatus.textContent = bn
+        ? `নিবন্ধিত রেফারেল: ${rows.length}`
+        : `Registered referrals: ${rows.length}`;
+      rows.forEach(item => {
+        const li = document.createElement('li');
+        const name = document.createElement('strong');
+        const date = document.createElement('time');
+        name.textContent = item.username || (bn ? 'নতুন সদস্য' : 'New member');
+        date.dateTime = item.joined_at;
+        const parsed = new Date(item.joined_at);
+        date.textContent = Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleDateString(window.takiyaLang||'en');
+        li.append(name, date);
+        downlineList.append(li);
+      });
+      if (!rows.length) downlineStatus.textContent = bn
+        ? 'এখনো কোনো যাচাইকৃত রেফারেল নিবন্ধন নেই।' : 'No attributed signups yet.';
+    } catch (error) {
+      if (currentUser?.id !== ownerId) return;
+      downlineStatus.textContent = String(window.takiyaLang||'en').startsWith('bn')
+        ? 'রেফারেল তথ্য লোড করা যায়নি। সর্বশেষ Supabase SQL চালানো হয়েছে কি না যাচাই করুন।'
+        : 'Could not load referrals. Check that the latest Supabase SQL has been applied.';
+      console.error('Referral list error:',error);
+    }
+  }
   const inviteUrl = () => {
     const url = new URL(location.origin + location.pathname);
     if (currentUser?.id) url.searchParams.set('ref', currentUser.id);
@@ -626,7 +680,7 @@ $('logoutBtn').addEventListener('click',async () => {
     try {
       if(!currentUser?.id) throw new Error('login required');
       await copyText(inviteUrl());
-      if(out) out.textContent=bn?'আপনার রেফারেল লিংক কপি হয়েছে। তবে ডাউনলাইন ট্র্যাকিং এখনো চালু নয়।':'Referral link copied. Downline tracking is not active yet.';
+      if(out) out.textContent=bn?'আপনার রেফারেল লিংক কপি হয়েছে।':'Referral link copied.';
     } catch(error) {
       if(out) out.textContent=bn?(error.message==='login required'?'রেফারেল লিংক তৈরি করতে আগে লগইন করুন।':'লিংক কপি করা যায়নি।'):(error.message==='login required'?'Log in to create your referral link.':'Could not copy the link.');
     }
@@ -639,13 +693,14 @@ $('logoutBtn').addEventListener('click',async () => {
     try {
       if(navigator.share) await navigator.share({title:'Takiya Win',text:message,url});
       else await copyText(url);
-      if(out) out.textContent=bn?'আমন্ত্রণের লিংক শেয়ার/কপি হয়েছে। ডাউনলাইন ট্র্যাকিং এখনো চালু নয়।':'Invite link shared or copied. Downline tracking is not active yet.';
+      if(out) out.textContent=bn?'আমন্ত্রণের লিংক শেয়ার/কপি হয়েছে।':'Invite link shared or copied.';
     } catch(error) {
       if(out) out.textContent=bn?'শেয়ার করা যায়নি। পরে আবার চেষ্টা করুন।':'Could not share the link. Please try again.';
     }
   });
+  loadReferralDownline();
   render();
-  document.addEventListener('takiya-language-changed',render);
+  document.addEventListener('takiya-language-changed',() => { render(); loadReferralDownline(); });
 })();
 
 // STARTUP
