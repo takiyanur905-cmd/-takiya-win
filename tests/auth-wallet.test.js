@@ -111,7 +111,7 @@ test("password recovery and account recovery states are connected to real Supaba
   assert.match(client, /function showForgot\(\)/);
   assert.match(client, /function showRecovery\(\)/);
   assert.match(client, /resetPasswordForEmail\(/);
-  assert.match(client, /updateUser\(\{password\}\)/);
+  assert.match(client, /updateUser\(\{\s*password\s*\}\)/);
   assert.match(client, /PASSWORD_RECOVERY/);
   assert.match(html, /id="recoveryArea"/);
   assert.match(html, /id="confirmPassword"/);
