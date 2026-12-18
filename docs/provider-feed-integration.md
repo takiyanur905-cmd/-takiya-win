@@ -83,5 +83,6 @@ The adapter currently accepts up to 100 events per response and drops malformed 
 ## Remaining external dependencies
 
 - Live Sports and Tournament require approved provider URLs and tokens.
-- Live Casino and Casino Games require the provider's approved launch API/SDK, game identifiers, and permitted domains.
-- Zili payment integration requires official merchant documentation, approved credentials, callback/signature rules, and a reviewed real-money ledger design. Do not use a demo payment flow as a substitute.
+- Live Casino and Casino Games require the provider's approved launch API/SDK, game identifiers, and permitted domains. A provider name in the catalog does not mean its games can launch.
+- Business payments are limited to the requested bKash, Nagad, and Rocket methods. Their Send Money, Cash Out, and Payment actions remain unavailable until the respective official merchant API contracts, approved credentials, callback/signature rules, and a reviewed real-money ledger design are in place. Do not create demo transactions or automatically credit a wallet.
+- JILI is a game-provider catalog entry only at this stage; no JILI operator launch API or wallet deposit/withdrawal integration is configured.
