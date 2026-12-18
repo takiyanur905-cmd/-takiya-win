@@ -46,3 +46,25 @@ The existing `cash_demo` and Reward Points are demo/game balances, not real mone
 ## Current backend limitation
 
 The current `server.js` serves static pages and health/config checks and allows only GET/HEAD. No payment initiation or webhook route exists. Keep that boundary until the official provider contracts are available and reviewed.
+
+## Server-side record API (provider-neutral, not a payment gateway)
+
+The backend now has `POST /api/business-payment-records`. It:
+
+- requires a Supabase user access token and verifies it through Supabase Auth;
+- validates provider/action/BDT amount and a 16–128 character idempotency key;
+- uses the server-only service-role key to create a row owned by the authenticated user;
+- stores the initial state as `created` only and returns the existing row for a matching idempotent retry;
+- rejects reuse of an idempotency key with different payment details;
+- never calls bKash, Nagad, or Rocket, never marks a record paid, and never changes either wallet balance.
+
+The route is disabled by default. It returns HTTP 503 unless all of these Render backend environment variables are configured:
+
+- `BUSINESS_PAYMENT_RECORDS_ENABLED=true` (explicit feature flag; leave unset/false until reviewed);
+- `SUPABASE_URL`;
+- `SUPABASE_ANON_KEY` (server-side only for verifying the user's session);
+- `SUPABASE_SERVICE_ROLE_KEY` (server-side secret; never expose to browser code).
+
+Before enabling this route in production, complete rate limiting/abuse controls, request monitoring, deployment environment configuration, and an authorized Supabase migration rollout. The current frontend does not call this endpoint. Do not enable it merely to test a UI.
+
+The new migration `20261221_business_payment_service_role_grants.sql` grants the trusted `service_role` select/insert/update access to the payment bookkeeping tables; browser roles remain unable to write these tables. Apply it only as part of the reviewed migration sequence after a backup.
