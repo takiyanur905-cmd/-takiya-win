@@ -223,6 +223,24 @@
 <p><span data-en="Welcome, " data-bn="স্বাগতম, ">Welcome, </span><b id="userName"></b>!</p>
 <p id="userEmail"></p>
 
+<div class="activity-panel" id="walletPanel">
+<h3 data-en="My Wallet" data-bn="আমার ওয়ালেট">My Wallet</h3>
+<p class="payment-note" data-en="Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments." data-bn="শুধু ডেমো ব্যালেন্স। Cash Demo-এর কোনো বাস্তব আর্থিক মূল্য নেই; এটি উত্তোলন বা পেমেন্টে ব্যবহার করা যায় না।">Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments.</p>
+<div class="wallet-balances">
+<p><strong data-en="Reward Points" data-bn="রিওয়ার্ড পয়েন্ট">Reward Points</strong>: <span id="rewardPointsBalance">0</span></p>
+<p><strong data-en="Cash Demo" data-bn="ক্যাশ ডেমো">Cash Demo</strong>: <span id="cashDemoBalance">0.00</span></p>
+</div>
+<div class="wallet-convert">
+<label for="rewardConvertAmount" data-en="Convert Reward Points (10 points = 1 Cash Demo)" data-bn="রিওয়ার্ড পয়েন্ট রূপান্তর (১০ পয়েন্ট = ১ Cash Demo)">Convert Reward Points (10 points = 1 Cash Demo)</label>
+<input id="rewardConvertAmount" type="number" min="10" step="10" inputmode="numeric" placeholder="Enter points" data-en-placeholder="Enter points" data-bn-placeholder="পয়েন্ট লিখুন">
+<button id="convertRewardsBtn" type="button" data-en="Convert Points" data-bn="পয়েন্ট রূপান্তর করুন">Convert Points</button>
+<p id="walletMessage" aria-live="polite"></p>
+</div>
+<h3 data-en="Wallet Transactions" data-bn="ওয়ালেট লেনদেন">Wallet Transactions</h3>
+<ul id="walletTransactions" class="recent-scores" aria-live="polite"></ul>
+</div>
+
+
 <div class="activity-panel">
 <h3 data-en="My Game Activity" data-bn="আমার গেমের কার্যক্রম">My Game Activity</h3>
 <p id="activitySummary" class="payment-note" aria-live="polite" data-en="Your latest saved game scores will appear here." data-bn="আপনার সর্বশেষ সংরক্ষিত গেম স্কোর এখানে দেখা যাবে।">Your latest saved game scores will appear here.</p>
