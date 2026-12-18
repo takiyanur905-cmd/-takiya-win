@@ -58,6 +58,13 @@
       }
     }
 
+    const pageButton = event.target.closest('[data-open-page]');
+    if (pageButton && pageIds.has(pageButton.dataset.openPage)) {
+      event.preventDefault();
+      showPage(pageButton.dataset.openPage, true);
+      return;
+    }
+
     const categoryButton = event.target.closest('[data-browse-category]');
     const providerButton = event.target.closest('[data-browse-provider-category]');
     const gameButton = event.target.closest('[data-open-game]');
