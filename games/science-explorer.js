@@ -13,7 +13,7 @@
  {en:'Which force pulls objects toward Earth?',bn:'কোন বল বস্তুকে পৃথিবীর দিকে টানে?',a:['Magnetism','Gravity','Friction','Sound'],b:['চুম্বকত্ব','মাধ্যাকর্ষণ','ঘর্ষণ','শব্দ'],correct:1,why:'Gravity attracts objects toward Earth.',whyBn:'মাধ্যাকর্ষণ বস্তুকে পৃথিবীর দিকে আকর্ষণ করে।'},
  {en:'Which natural process makes water vapour from liquid water?',bn:'তরল পানি থেকে জলীয় বাষ্প তৈরির প্রাকৃতিক প্রক্রিয়া কোনটি?',a:['Freezing','Melting','Evaporation','Condensation'],b:['জমাট বাঁধা','গলে যাওয়া','বাষ্পীভবন','ঘনীভবন'],correct:2,why:'Evaporation changes liquid water into water vapour.',whyBn:'বাষ্পীভবনে তরল পানি জলীয় বাষ্পে পরিণত হয়।'}
  ];
- let order=[],index=0,score=0,answered=false,finished=false,selectedChoice=null;
+ let order=[],index=0,score=0,answered=false,finished=false,selectedChoice=null,resultSaveStarted=false,runId=0,resultMessage='';
  const bn=()=>String(window.takiyaLang||'en').startsWith('bn');
  const tr=(en,b)=>bn()?b:en;
  function render(){
@@ -36,8 +36,20 @@
  }
  function showResults(){
   finished=true;options.replaceChildren();question.textContent=tr('Science Explorer complete!','বিজ্ঞান অন্বেষণ শেষ!');
-  feedback.textContent=tr('Your score: ','তোমার স্কোর: ')+score+' / '+bank.length;
+  feedback.textContent=tr('Your score: ','তোমার স্কোর: ')+score+' / '+bank.length+(resultMessage?' · '+resultMessage:'');
   progress.textContent=bank.length+' / '+bank.length;next.disabled=true;
+  if(!resultSaveStarted){
+   resultSaveStarted=true;const submittedRunId=runId;
+   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()){
+    resultMessage=tr('Saving score...','স্কোর সংরক্ষণ হচ্ছে...');
+    feedback.textContent=tr('Your score: ','তোমার স্কোর: ')+score+' / '+bank.length+' · '+resultMessage;
+    window.saveTakiyaGameScore(score,'science_explorer').then(saved=>{
+     if(runId!==submittedRunId||!finished)return;
+     resultMessage=saved?tr('Score saved to your account.','আপনার অ্যাকাউন্টে স্কোর সংরক্ষিত হয়েছে।'):tr('Score could not be saved.','স্কোর সংরক্ষণ করা যায়নি।');
+     showResults();
+    });
+   }else resultMessage=tr('Log in to save your score.','স্কোর সংরক্ষণ করতে লগইন করুন।');
+  }
  }
  function choose(button){
   if(answered||finished)return;
@@ -46,6 +58,7 @@
   render();
  }
  function start(){
+  runId++;resultSaveStarted=false;resultMessage='';
   order=bank.map((_,i)=>i).sort(()=>Math.random()-.5);index=0;score=0;
   finished=false;answered=false;selectedChoice=null;render();
  }
