@@ -641,7 +641,7 @@ async function loadRecentActivity(user) {
       const date = document.createElement('time');
       const parsed = new Date(item.created_at);
       date.dateTime = item.created_at;
-      date.textContent = Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleString();
+      date.textContent = Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleString(window.takiyaLang||'en');
       row.append(scoreText,date);
       list.append(row);
     });
@@ -650,6 +650,10 @@ async function loadRecentActivity(user) {
     console.error('Recent activity error:',error);
   }
 }
+
+document.addEventListener('takiya-language-changed', () => {
+  if (currentUser) loadRecentActivity(currentUser);
+});
 
 // Shared score saver for games running outside this module.
 window.saveTakiyaGameScore = async function(gameScore) {
