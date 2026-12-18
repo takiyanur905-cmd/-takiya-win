@@ -23,6 +23,12 @@ jobs:
           node --check server.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Test featured carousel controls and keyboard accessibility
+        run: |
+          node --check js/home-banner-carousel.js
+          node --check tests/home-banner-carousel.test.js
+          node --test tests/home-banner-carousel.test.js
+
       - name: Test game library filtering and reset behavior
         run: |
           node --check js/game-library-filters.js
