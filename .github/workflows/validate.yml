@@ -23,6 +23,12 @@ jobs:
           node --check server.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Test game library filtering and reset behavior
+        run: |
+          node --check js/game-library-filters.js
+          node --check tests/game-library-filters.test.js
+          node --test tests/game-library-filters.test.js
+
       - name: Test game launch filter reset and focus behavior
         run: |
           node --check js/game-launch-controls.js
