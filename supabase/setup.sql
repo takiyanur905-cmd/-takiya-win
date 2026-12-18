@@ -204,9 +204,23 @@ as $$
 declare
   v_query text := lower(trim(coalesce(p_query, '')));
   v_digits text := regexp_replace(coalesce(p_query, ''), '[^0-9]', '', 'g');
+  v_match_count integer;
 begin
   if auth.uid() is null then raise exception 'Authentication required'; end if;
   if length(v_query) < 5 then raise exception 'Enter a valid email or mobile number'; end if;
+
+  select count(*) into v_match_count
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  where u.id <> auth.uid()
+    and (
+      lower(coalesce(u.email, '')) = v_query
+      or (length(v_digits) >= 8 and regexp_replace(coalesce(p.phone, ''), '[^0-9]', '', 'g') = v_digits)
+    );
+
+  if v_match_count > 1 then
+    raise exception 'Multiple accounts match this mobile number. Search by exact email instead.';
+  end if;
 
   return query
   select u.id, coalesce(p.username, split_part(u.email, '@', 1))
@@ -216,8 +230,7 @@ begin
     and (
       lower(coalesce(u.email, '')) = v_query
       or (length(v_digits) >= 8 and regexp_replace(coalesce(p.phone, ''), '[^0-9]', '', 'g') = v_digits)
-    )
-  limit 1;
+    );
 end;
 $$;
 
