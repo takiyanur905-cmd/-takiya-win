@@ -21,7 +21,6 @@ jobs:
       - name: Check server and browser JavaScript syntax
         run: |
           node --check server.js
-          node --check zinipay-api.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Test Quick Challenge gameplay and score handling
@@ -54,11 +53,6 @@ jobs:
           node --check tests/business-payment-webhooks.test.js
           node --test tests/business-payment-webhooks.test.js
 
-      - name: Test credential-gated ZiniPay invoice and verification API
-        run: |
-          node --check zinipay-api.js
-          node --check tests/zinipay-api.test.js
-          node --test tests/zinipay-api.test.js
 
       - name: Validate Supabase SQL and frontend RPC contracts
         run: |
@@ -481,7 +475,7 @@ jobs:
             [/revoke all on public\.business_payment_transactions from public, anon, authenticated/i, 'transaction browser-write revocation'],
             [/grant select on public\.business_payment_transactions to authenticated/i, 'read-only authenticated transaction access'],
             [/revoke all on public\.business_payment_provider_events from public, anon, authenticated/i, 'provider-event browser-access revocation'],
-            [/provider in \('bkash', 'nagad', 'rocket', 'zinipay'\)/i, 'supported provider allowlist'],
+            [/provider in \\('bkash', 'nagad', 'rocket'\\)/i, 'supported provider allowlist'],
             [/action in \('send_money', 'cash_out', 'payment'\)/i, 'supported action allowlist'],
             [/status in \('created', 'pending', 'succeeded', 'failed', 'cancelled', 'refunded'\)/i, 'explicit transaction statuses'],
             [/signature_verified boolean not null default false/i, 'signature verification audit field']
