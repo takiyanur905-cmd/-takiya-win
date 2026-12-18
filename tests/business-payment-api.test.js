@@ -94,6 +94,10 @@ test("authenticated record is created in created state, never marked paid", asyn
       if (String(url).includes("/auth/v1/user")) {
         return { ok: true, json: async () => ({ id: userId }) };
       }
+      if (String(url).includes("/rpc/consume_business_payment_rate_limit")) {
+        assert.deepEqual(JSON.parse(options.body), { p_user_id: userId, p_limit: 8, p_window_seconds: 900 });
+        return { ok: true, json: async () => true };
+      }
       if (!options.method) return { ok: true, json: async () => [] };
       return { ok: true, status: 201, json: async () => [record] };
     }
@@ -108,10 +112,11 @@ test("authenticated record is created in created state, never marked paid", asyn
   const payload = JSON.parse(res.body);
   assert.equal(payload.transaction.status, "created");
   assert.equal(payload.reused, false);
-  assert.equal(calls.length, 3);
-  assert.equal(calls[2].options.method, "POST");
-  assert.equal(calls[2].options.headers.Authorization, `Bearer ${enabledEnv.SUPABASE_SERVICE_ROLE_KEY}`);
-  const inserted = JSON.parse(calls[2].options.body);
+  assert.equal(calls.length, 4);
+  assert.equal(calls[2].url.includes("/rpc/consume_business_payment_rate_limit"), true);
+  assert.equal(calls[3].options.method, "POST");
+  assert.equal(calls[3].options.headers.Authorization, `Bearer ${enabledEnv.SUPABASE_SERVICE_ROLE_KEY}`);
+  const inserted = JSON.parse(calls[3].options.body);
   assert.equal(inserted.user_id, userId);
   assert.equal(inserted.currency, "BDT");
   assert.equal(inserted.status, "created");
@@ -133,6 +138,9 @@ test("matching idempotency key reuses the existing record", async () => {
     fetchImpl: async (url, options = {}) => {
       if (String(url).includes("/auth/v1/user")) {
         return { ok: true, json: async () => ({ id: "11111111-2222-4333-8444-555555555555" }) };
+      }
+      if (String(url).includes("/rpc/consume_business_payment_rate_limit")) {
+        return { ok: true, json: async () => true };
       }
       if (options.method === "POST") insertAttempted = true;
       return { ok: true, json: async () => [existing] };
@@ -163,6 +171,9 @@ test("idempotency key cannot be reused with different payment details", async ()
       if (String(url).includes("/auth/v1/user")) {
         return { ok: true, json: async () => ({ id: "11111111-2222-4333-8444-555555555555" }) };
       }
+      if (String(url).includes("/rpc/consume_business_payment_rate_limit")) {
+        return { ok: true, json: async () => true };
+      }
       return { ok: true, json: async () => [existing] };
     }
   });
@@ -172,4 +183,53 @@ test("idempotency key cannot be reused with different payment details", async ()
     body: validBody
   }), res);
   assert.equal(res.statusCode, 409);
+});
+
+test("rate-limited account cannot create or look up payment records", async () => {
+  let transactionRequests = 0;
+  const handler = createBusinessPaymentRecordHandler({
+    env: enabledEnv,
+    fetchImpl: async (url) => {
+      if (String(url).includes("/auth/v1/user")) {
+        return { ok: true, json: async () => ({ id: "11111111-2222-4333-8444-555555555555" }) };
+      }
+      if (String(url).includes("/rpc/consume_business_payment_rate_limit")) {
+        return { ok: true, json: async () => false };
+      }
+      transactionRequests++;
+      throw new Error("transaction request must not run after rate limit");
+    }
+  });
+  const res = makeResponse();
+  await handler(makeRequest({
+    headers: { authorization: "Bearer verified-user-token" },
+    body: validBody
+  }), res);
+  assert.equal(res.statusCode, 429);
+  assert.equal(res.headers["retry-after"], "900");
+  assert.equal(transactionRequests, 0);
+});
+
+test("rate limiter failure blocks payment record creation", async () => {
+  let transactionRequests = 0;
+  const handler = createBusinessPaymentRecordHandler({
+    env: enabledEnv,
+    fetchImpl: async (url) => {
+      if (String(url).includes("/auth/v1/user")) {
+        return { ok: true, json: async () => ({ id: "11111111-2222-4333-8444-555555555555" }) };
+      }
+      if (String(url).includes("/rpc/consume_business_payment_rate_limit")) {
+        return { ok: false, status: 500, json: async () => ({}) };
+      }
+      transactionRequests++;
+      throw new Error("transaction request must not run when rate limiter fails");
+    }
+  });
+  const res = makeResponse();
+  await handler(makeRequest({
+    headers: { authorization: "Bearer verified-user-token" },
+    body: validBody
+  }), res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(transactionRequests, 0);
 });
