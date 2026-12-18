@@ -211,9 +211,27 @@ async function loadTakiyaWallet(user) {
       const li = document.createElement('li');
       const detail = document.createElement('span');
       const time = document.createElement('time');
-      detail.textContent = item.transaction_type === 'cash_transfer' && item.recipient_id === user.id
-        ? walletLanguage(`Received ${item.amount} Cash Demo`, `${item.amount} Cash Demo পেয়েছেন`)
-        : (item.description || `${item.transaction_type}: ${item.amount} ${item.asset}`);
+      const amount = Number(item.amount);
+      const amountText = Number.isFinite(amount)
+        ? amount.toLocaleString(window.takiyaLang || 'en', {
+            minimumFractionDigits: item.asset === 'cash_demo' ? 2 : 0,
+            maximumFractionDigits: item.asset === 'cash_demo' ? 2 : 0
+          })
+        : String(item.amount ?? '');
+      if (item.transaction_type === 'reward_to_cash') {
+        const cashAmount = Number.isFinite(amount) ? (amount / 10).toFixed(2) : '—';
+        detail.textContent = walletLanguage(
+          `Converted ${amountText} Reward Points into ${cashAmount} Cash Demo`,
+          `${amountText} রিওয়ার্ড পয়েন্ট থেকে ${cashAmount} Cash Demo-তে রূপান্তর করেছেন`
+        );
+      } else if (item.transaction_type === 'cash_transfer') {
+        const isIncoming = item.recipient_id === user.id;
+        detail.textContent = isIncoming
+          ? walletLanguage(`Received ${amountText} Cash Demo`, `${amountText} Cash Demo পেয়েছেন`)
+          : walletLanguage(`Sent ${amountText} Cash Demo`, `${amountText} Cash Demo পাঠিয়েছেন`);
+      } else {
+        detail.textContent = item.description || `${item.transaction_type}: ${amountText} ${item.asset}`;
+      }
       const date = new Date(item.created_at);
       time.dateTime = item.created_at;
       time.textContent = Number.isNaN(date.getTime()) ? '' : date.toLocaleString(window.takiyaLang || 'en');
