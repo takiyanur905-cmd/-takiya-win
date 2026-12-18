@@ -129,6 +129,7 @@
 <section class="panel" id="hotGames">
  <div class="section-heading"><h2 data-en="🔥 Hot Games" data-bn="🔥 জনপ্রিয় গেম">🔥 Hot Games</h2><span class="small" data-en="Featured games from the Takiya Win library" data-bn="Takiya Win গেম লাইব্রেরির নির্বাচিত গেম">Featured games from the Takiya Win library</span></div>
  <div class="catalog-grid">
+  <article class="catalog-card"><h3 data-en="⚡ Quick Challenge" data-bn="⚡ কুইক চ্যালেঞ্জ">⚡ Quick Challenge</h3><p data-en="Answer ten mixed questions before the 60-second timer runs out." data-bn="৬০ সেকেন্ডের মধ্যে দশটি মিশ্র প্রশ্নের উত্তর দিন।">Answer ten mixed questions before the 60-second timer runs out.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="quickChallengeGame" data-en="Start Challenge" data-bn="চ্যালেঞ্জ শুরু">Start Challenge</button></article>
   <article class="catalog-card"><h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3><p data-en="Solve quick arithmetic questions and build your mental-math skills." data-bn="দ্রুত অঙ্কের উত্তর দিয়ে মানসিক গণনার দক্ষতা বাড়ান।">Solve quick arithmetic questions and build your mental-math skills.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="quickMathGame" data-en="Play Game" data-bn="গেম খেলুন">Play Game</button></article>
   <article class="catalog-card"><h3 data-en="🧩 Number Pattern" data-bn="🧩 সংখ্যার ধাঁধা">🧩 Number Pattern</h3><p data-en="Find the missing number and solve the sequence." data-bn="অনুপস্থিত সংখ্যা খুঁজে ধারাটি সমাধান করুন।">Find the missing number and solve the sequence.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="numberPatternGame" data-en="Play Game" data-bn="গেম খেলুন">Play Game</button></article>
   <article class="catalog-card"><h3 data-en="📚 General Knowledge Quiz" data-bn="📚 সাধারণ জ্ঞান কুইজ">📚 General Knowledge Quiz</h3><p data-en="Test your knowledge with short learning questions." data-bn="ছোট ছোট শিক্ষামূলক প্রশ্নে নিজের জ্ঞান যাচাই করুন।">Test your knowledge with short learning questions.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="knowledgeQuiz" data-en="Play Game" data-bn="গেম খেলুন">Play Game</button></article>
@@ -475,6 +476,18 @@
 <div id="providerOverview" class="small" aria-live="polite"><strong data-en="Game Provider:" data-bn="গেম প্রোভাইডার:">Game Provider:</strong> <span data-en="Takiya Win Originals" data-bn="Takiya Win-এর নিজস্ব গেম">Takiya Win Originals</span> · <span id="providerGameCount">5</span> <span data-en="available games" data-bn="টি চালু গেম">available games</span></div>
 <p id="gameResultCount" class="small" aria-live="polite" data-en="Showing all available games" data-bn="সব চালু গেম দেখানো হচ্ছে">Showing all available games</p>
 <p id="gameSearchStatus" class="game-search-status hidden" aria-live="polite" data-en="No games match your search." data-bn="আপনার খোঁজার সঙ্গে মেলে এমন গেম নেই।">No games match your search.</p>
+ <div class="game-board game-entry quick-challenge-board" id="quickChallengeGame" data-game-search="quick challenge timed quiz mixed questions" data-game-category="puzzles" data-game-provider="takiya" data-game-name="quick challenge">
+  <h3 data-en="⚡ Quick Challenge" data-bn="⚡ কুইক চ্যালেঞ্জ">⚡ Quick Challenge</h3>
+  <p data-en="Answer 10 mixed questions in 60 seconds. This is a skill challenge with no paid entry and no cash prizes." data-bn="৬০ সেকেন্ডে ১০টি মিশ্র প্রশ্নের উত্তর দিন। এটি দক্ষতার চ্যালেঞ্জ—কোনো প্রবেশ ফি বা নগদ পুরস্কার নেই।">Answer 10 mixed questions in 60 seconds. This is a skill challenge with no paid entry and no cash prizes.</p>
+  <div class="quick-challenge-stats"><p><span data-en="Time left" data-bn="বাকি সময়">Time left</span><strong data-challenge-timer>60</strong></p><p><span data-en="Score" data-bn="স্কোর">Score</span><strong data-challenge-score>0</strong></p></div>
+  <p data-challenge-progress aria-live="polite" data-en="Ready when you are." data-bn="আপনি প্রস্তুত হলে শুরু করুন।">Ready when you are.</p>
+  <p class="quick-challenge-question" data-challenge-question data-en="Press Start Challenge to begin." data-bn="শুরু করতে চ্যালেঞ্জ শুরু চাপ দিন।">Press Start Challenge to begin.</p>
+  <div class="quick-challenge-options" data-challenge-options></div>
+  <p data-challenge-feedback aria-live="polite"></p>
+  <button type="button" data-challenge-start data-en="Start Challenge" data-bn="চ্যালেঞ্জ শুরু">Start Challenge</button>
+  <button type="button" data-challenge-next hidden data-en="Next Question" data-bn="পরের প্রশ্ন">Next Question</button>
+  <p class="payment-note" data-challenge-result aria-live="polite"></p>
+ </div>
 <div class="game-board game-entry" id="quickMathGame" data-game-search="quick math math logic" data-game-category="math" data-game-provider="takiya" data-game-name="quick math">
 
 <h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3>
@@ -603,6 +616,7 @@
 
 <script type="module" src="/js/supabase-auth-score.js"></script>
 <script type="module" src="/games/quick-math.js"></script>
+<script src="/games/quick-challenge.js" defer></script>
 
 
 <script src="/js/home-banner-carousel.js"></script>
