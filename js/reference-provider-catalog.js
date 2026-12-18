@@ -1,4 +1,5 @@
 (function(){'use strict';const groups={
+Crash:[['HUNDREDHP','HUNDREDHP']],
 eSport:[['CMD368','CMD368',1],['IBCD','IBCBET'],['TF','TF GAMING'],['SBOS','SBOBET']],
 Sports:[['CMD368','CMD368',1],['IBCD','IBCBET'],['BTI','BTI'],['TBC','2BC'],['SABA','SABA Sports'],['OBET','OBET SPORTS'],['LUCKYSPORTS','LUCKY SPORTS'],['WBET','WBET'],['WS','WS SPORTS'],['GABSYS','GABSYS SPORTS',1],['SBOS','SBOBET']],
 Cricket:[['BTI','BTI'],['WCKT','WICKET']],
