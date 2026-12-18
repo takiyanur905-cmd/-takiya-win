@@ -21,7 +21,7 @@ function element(tag='div'){
   },
   querySelectorAll(selector){return selector==='span.small'?this.descendants().filter(n=>n.tagName==='SPAN'):[];}
  };
- Object.defineProperty(node,'className',{get(){return [...classes].join(' ');},set(value){classes.clear();String(value).split(/\\s+/).filter(Boolean).forEach(name=>classes.add(name));}});
+ Object.defineProperty(node,'className',{get(){return [...classes].join(' ');},set(value){classes.clear();String(value).split(/\s+/).filter(Boolean).forEach(name=>classes.add(name));}});
  return node;
 }
 function boot(language='en'){
