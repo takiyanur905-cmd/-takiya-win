@@ -75,7 +75,7 @@ test("rejects invalid provider payloads and unsupported methods", async () => {
 test("sanitizes provider text, rejects incomplete rows, and caps feed size", async () => {
   const rows = Array.from({ length: 105 }, (_, index) => ({
     id: String(index), sport: "Football", competition: "League",
-    home: index === 0 ? "Home\\u0000 FC" : "Home", away: "Away", status: "Live"
+    home: index === 0 ? "Home\u0000 FC" : "Home", away: "Away", status: "Live"
   }));
   rows.push({ id: "bad", sport: "Football" });
   const res = response();
