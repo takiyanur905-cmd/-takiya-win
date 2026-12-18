@@ -356,6 +356,9 @@ function updateAccount(user) {
     $('recoveryArea').classList.add('hidden');
     $('userArea').classList.add('hidden');
   }
+
+  // Refresh/clear referral data whenever the active account changes or signs out.
+  window.loadTakiyaReferralDownline?.();
 }
 
 // KEYBOARD SUBMISSION FOR ACCOUNT FLOWS
