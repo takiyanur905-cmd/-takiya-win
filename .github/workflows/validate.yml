@@ -291,7 +291,7 @@ jobs:
           if (!slideCount || slideCount !== dotCount ||
               !carouselScript.includes("setAttribute('role','group')") ||
               !carouselScript.includes("setAttribute('aria-roledescription','slide')") ||
-              !carouselScript.includes("setAttribute('aria-label',`\u005c\${index+1} of \u005c\${slides.length}`)") ||
+              !carouselScript.includes("setAttribute('aria-label',`${index+1} of ${slides.length}`)") ||
               !carouselScript.includes("removeAttribute('aria-current')")) {
             throw new Error('Featured carousel slides and controls must stay in sync and expose accessible slide labels.');
           }
