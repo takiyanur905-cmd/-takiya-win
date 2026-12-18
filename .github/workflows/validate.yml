@@ -561,12 +561,12 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
-          if (!/select plan\(37\);/i.test(test)) {
-            throw new Error('Business payment pgTAP test plan must declare 37 assertions.');
+          if (!/select plan\(44\);/i.test(test)) {
+            throw new Error('Business payment pgTAP test plan must declare 44 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 37) {
-            throw new Error('Expected 37 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 44) {
+            throw new Error('Expected 44 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
@@ -577,6 +577,13 @@ jobs:
             'transaction table has row level security enabled',
             'provider event table has row level security enabled',
             'durable payment rate-limit table exists',
+            'payment rate-limit table has row level security enabled',
+            'authenticated browser role cannot read rate-limit counters',
+            'authenticated browser role cannot insert rate-limit counters',
+            'anonymous browser role cannot read rate-limit counters',
+            'trusted server role cannot directly insert rate-limit counters',
+            'payment records enforce per-user idempotency keys',
+            'provider receipts enforce unique provider event identifiers',
             'atomic rate-limit RPC exists',
             'trusted server role can consume rate-limit slots',
             'authenticated browser role cannot call rate-limit RPC',
@@ -603,5 +610,5 @@ jobs:
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 37 business payment pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 44 business payment pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
