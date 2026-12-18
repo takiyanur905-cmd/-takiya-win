@@ -285,8 +285,8 @@
  <div class="word-meta"><span><span id="wordScoreLabel">Score:</span> <strong id="wordScore">0</strong></span><span><span id="wordRoundLabel">Round:</span> <strong id="wordRound">1</strong>/10</span></div>
 </div>
 <script src="/js/script-01.js"></script>
-<script src="/js/script-02.js"></script>
-<script src="/js/script-03.js"></script>
+<script src="/games/number-pattern.js"></script>
+<script src="/games/general-knowledge-quiz.js"></script>
 <script src="/js/script-04.js"></script>
 </section>
 
