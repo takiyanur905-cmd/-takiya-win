@@ -6,12 +6,29 @@
   const backdrop = document.getElementById('sidebarBackdrop');
   if (!toggle || !sidebar || !backdrop) return;
 
+  const mobileQuery = window.matchMedia('(max-width: 760px)');
+  const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let previousBodyOverflow = '';
+
   function setOpen(open, returnFocus) {
+    const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
     sidebar.classList.toggle('is-open', open);
     backdrop.classList.toggle('is-visible', open);
     toggle.setAttribute('aria-expanded', String(open));
-    sidebar.setAttribute('aria-hidden', String(!open && window.matchMedia('(max-width: 760px)').matches));
+    sidebar.setAttribute('aria-hidden', String(!open && mobileQuery.matches));
     backdrop.setAttribute('aria-hidden', String(!open));
+
+    if (mobileQuery.matches) {
+      if (open && !wasOpen) {
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const firstItem = sidebar.querySelector(focusableSelector);
+        if (firstItem) firstItem.focus();
+      } else if (!open && wasOpen) {
+        document.body.style.overflow = previousBodyOverflow;
+      }
+    }
+
     if (!open && returnFocus) toggle.focus();
   }
 
@@ -29,13 +46,36 @@
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
       setOpen(false, true);
+      return;
+    }
+
+    if (event.key !== 'Tab' || !mobileQuery.matches) return;
+    const items = Array.from(sidebar.querySelectorAll(focusableSelector))
+      .filter(item => item.getClientRects().length > 0);
+    if (!items.length) {
+      event.preventDefault();
+      sidebar.focus();
+      return;
+    }
+
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !sidebar.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !sidebar.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
   window.addEventListener('resize', function () {
-    if (!window.matchMedia('(max-width: 760px)').matches) setOpen(false, false);
+    if (!mobileQuery.matches) setOpen(false, false);
   });
 
   setOpen(false, false);
