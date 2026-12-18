@@ -75,7 +75,7 @@ async function loadRecentActivity(user) {
   try {
     const {data,error} = await supabase
       .from('game_scores')
-      .select('score,created_at')
+      .select('score,game_type,created_at')
       .eq('user_id',user.id)
       .order('created_at',{ascending:false})
       .limit(20);
@@ -89,7 +89,16 @@ async function loadRecentActivity(user) {
     data.forEach(item => {
       const row = document.createElement('li');
       const scoreText = document.createElement('strong');
-      scoreText.textContent = window.localizeTakiya('স্কোর: ') + item.score;
+      const gameNames = {
+        quick_math: window.takiyaLang?.startsWith('bn') ? 'দ্রুত গণিত' : 'Quick Math',
+        word_scramble: window.takiyaLang?.startsWith('bn') ? 'শব্দ সাজানো' : 'Word Scramble',
+        number_pattern: window.takiyaLang?.startsWith('bn') ? 'সংখ্যার ধারা' : 'Number Pattern',
+        general_knowledge_quiz: window.takiyaLang?.startsWith('bn') ? 'সাধারণ জ্ঞান কুইজ' : 'General Knowledge Quiz',
+        science_explorer: window.takiyaLang?.startsWith('bn') ? 'বিজ্ঞান অন্বেষণ' : 'Science Explorer',
+        legacy: window.takiyaLang?.startsWith('bn') ? 'পুরোনো স্কোর' : 'Legacy score'
+      };
+      const gameName = gameNames[item.game_type] || gameNames.legacy;
+      scoreText.textContent = gameName + ' · ' + window.localizeTakiya('স্কোর: ') + item.score;
       const date = document.createElement('time');
       const parsed = new Date(item.created_at);
       date.dateTime = item.created_at;
@@ -109,13 +118,14 @@ document.addEventListener('takiya-language-changed', () => {
 });
 
 // Shared score saver for games running outside this module.
-window.saveTakiyaGameScore = async function(gameScore) {
+window.saveTakiyaGameScore = async function(gameScore, gameType = 'legacy') {
   const scoreOwner = currentUser;
-  if (!scoreOwner || !supabase || !Number.isInteger(gameScore) || gameScore < 0 || gameScore > 100000) return false;
+  const allowedGameTypes = ['quick_math','word_scramble','number_pattern','general_knowledge_quiz','science_explorer','legacy'];
+  if (!scoreOwner || !supabase || !Number.isInteger(gameScore) || gameScore < 0 || gameScore > 100000 || !allowedGameTypes.includes(gameType)) return false;
   try {
     const {error} = await supabase
       .from('game_scores')
-      .insert({user_id:scoreOwner.id,score:gameScore});
+      .insert({user_id:scoreOwner.id,score:gameScore,game_type:gameType});
     if (error) throw error;
     // A completed request must not report success to a different account after an account switch.
     if (currentUser?.id !== scoreOwner.id) return false;
