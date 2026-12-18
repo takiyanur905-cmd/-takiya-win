@@ -177,6 +177,24 @@ async function saveProfile(user) {
 let walletRequestId = 0;
 const walletLanguage = (en, bn) => String(window.takiyaLang || 'en').startsWith('bn') ? bn : en;
 
+function walletTransferErrorMessage(error, operation) {
+  const raw = String(error?.message || '').toLowerCase();
+  const messages = [
+    [/authentication required|not authenticated/, 'Please log in again.', 'অনুগ্রহ করে আবার লগইন করুন।'],
+    [/enter a valid email or mobile number/, 'Enter a valid email or mobile number.', 'সঠিক ইমেইল বা মোবাইল নম্বর লিখুন।'],
+    [/multiple accounts match/, 'More than one account matches this mobile number. Search by exact email instead.', 'এই মোবাইল নম্বরে একাধিক অ্যাকাউন্ট পাওয়া গেছে। নির্দিষ্ট ইমেইল দিয়ে খুঁজুন।'],
+    [/choose another registered user/, 'You cannot transfer credits to your own account.', 'নিজের অ্যাকাউন্টে ক্রেডিট পাঠানো যাবে না।'],
+    [/enter an amount greater than zero/, 'Enter an amount greater than zero with up to 2 decimals.', 'শূন্যের বেশি পরিমাণ লিখুন (সর্বোচ্চ ২ দশমিক)।'],
+    [/recipient account not found/, 'The recipient account is no longer available. Search again.', 'প্রাপকের অ্যাকাউন্ট পাওয়া যাচ্ছে না। আবার খুঁজুন।'],
+    [/insufficient cash demo balance/, 'Your Cash Demo balance is insufficient.', 'আপনার Cash Demo ব্যালেন্স পর্যাপ্ত নয়।']
+  ];
+  const match = messages.find(([pattern]) => pattern.test(raw));
+  if (match) return walletLanguage(match[1], match[2]);
+  return operation === 'search'
+    ? walletLanguage('Recipient search failed. Please try again.', 'প্রাপক খোঁজা যায়নি। আবার চেষ্টা করুন।')
+    : walletLanguage('Transfer failed. No success was confirmed; check your wallet history before retrying.', 'ট্রান্সফার ব্যর্থ হয়েছে। সফলতা নিশ্চিত হয়নি; আবার পাঠানোর আগে লেনদেনের ইতিহাস দেখুন।');
+}
+
 async function loadTakiyaWallet(user) {
   const requestId = ++walletRequestId;
   const reward = $('rewardPointsBalance');
@@ -924,7 +942,7 @@ if (recipientSearchButton) recipientSearchButton.addEventListener('click', async
     if (status) status.textContent = walletLanguage('Check the recipient before transferring.', 'ট্রান্সফারের আগে প্রাপক যাচাই করুন।');
   } catch (error) {
     if (requestId === recipientSearchRequestId && currentUser?.id === searchUserId && $('walletRecipientQuery')?.value.trim() === query) {
-      if (status) status.textContent = error.message || walletLanguage('Recipient search failed.', 'প্রাপক খোঁজা যায়নি।');
+      if (status) status.textContent = walletTransferErrorMessage(error, 'search');
       console.error('Wallet recipient search error:', error);
     }
   } finally {
@@ -972,7 +990,7 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
     );
   } catch (error) {
     if (transferRequestId !== walletTransferRequestId || currentUser?.id !== transferUserId) return;
-    if (status) status.textContent = error.message || walletLanguage('Transfer failed.', 'ট্রান্সফার করা যায়নি।');
+    if (status) status.textContent = walletTransferErrorMessage(error, 'transfer');
     console.error('Wallet transfer error:', error);
   } finally {
     if (transferRequestId === walletTransferRequestId) {
