@@ -186,9 +186,10 @@ alter table public.profiles add column if not exists phone text;
 create index if not exists profiles_phone_lookup_idx on public.profiles (phone);
 
 -- Find a registered recipient by exact email or normalized mobile number.
--- Only authenticated users may search; never return the caller's own account.
-create or replace function public.find_takiya_wallet_recipient(p_query text)
-returns table(user_id uuid, username text, email text, phone text)
+-- Return only the account identifier and display name; never expose contact details.
+drop function if exists public.find_takiya_wallet_recipient(text);
+create function public.find_takiya_wallet_recipient(p_query text)
+returns table(user_id uuid, username text)
 language plpgsql
 security definer
 set search_path = public, auth
@@ -201,7 +202,7 @@ begin
   if length(v_query) < 5 then raise exception 'Enter a valid email or mobile number'; end if;
 
   return query
-  select u.id, coalesce(p.username, split_part(u.email, '@', 1)), u.email, p.phone
+  select u.id, coalesce(p.username, split_part(u.email, '@', 1))
   from auth.users u
   left join public.profiles p on p.id = u.id
   where u.id <> auth.uid()
