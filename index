@@ -152,9 +152,20 @@
 
 <section class="panel" id="referral">
   <h2 data-en="🤝 Invite Friends" data-bn="🤝 বন্ধুদের আমন্ত্রণ জানান">🤝 Invite Friends</h2>
-  <p data-en="Share Takiya Win with friends so they can enjoy skill-based games too. Invites do not provide cash, commissions or other financial rewards." data-bn="বন্ধুদের সঙ্গে Takiya Win শেয়ার করুন, যাতে তারাও দক্ষতাভিত্তিক গেম উপভোগ করতে পারে। আমন্ত্রণের জন্য কোনো নগদ অর্থ, কমিশন বা আর্থিক পুরস্কার দেওয়া হয় না।">Share Takiya Win with friends so they can enjoy skill-based games too. Invites do not provide cash, commissions or other financial rewards.</p>
-  <button type="button" id="shareInviteBtn" data-en="Share Invite Link" data-bn="আমন্ত্রণের লিংক শেয়ার করুন">Share Invite Link</button>
+  <p data-en="Share Takiya Win with friends so they can enjoy skill-based games too. This version does not activate cash, commission or deposit-based rewards." data-bn="বন্ধুদের সঙ্গে Takiya Win শেয়ার করুন, যাতে তারাও দক্ষতাভিত্তিক গেম উপভোগ করতে পারে। এই সংস্করণে নগদ অর্থ, কমিশন বা ডিপোজিট-ভিত্তিক পুরস্কার চালু নেই।">Share Takiya Win with friends so they can enjoy skill-based games too. This version does not activate cash, commission or deposit-based rewards.</p>
+  <div class="referral-actions">
+    <button type="button" id="shareInviteBtn" data-en="Share Invite Link" data-bn="আমন্ত্রণের লিংক শেয়ার করুন">Share Invite Link</button>
+    <button type="button" id="copyReferralLinkBtn" data-en="Copy Referral Link" data-bn="রেফারেল লিংক কপি করুন">Copy Referral Link</button>
+  </div>
   <p id="inviteStatus" class="small" aria-live="polite"></p>
+  <div class="referral-downline">
+    <h3 data-en="Downline" data-bn="ডাউনলাইন">Downline</h3>
+    <p class="small" data-en="Downline tracking is not connected yet. No member list or referral count is being fabricated." data-bn="ডাউনলাইন ট্র্যাকিং এখনো সংযুক্ত নয়। তাই কোনো সদস্য তালিকা বা রেফারেল সংখ্যা বানিয়ে দেখানো হচ্ছে না।">Downline tracking is not connected yet. No member list or referral count is being fabricated.</p>
+  </div>
+  <details class="referral-more-info">
+    <summary data-en="More Info" data-bn="আরও তথ্য">More Info</summary>
+    <p class="small" data-en="Referral link sharing is available as a basic share action. Account attribution, downline records and any reward calculation require a verified referral system and are not active." data-bn="রেফারেল লিংক সাধারণ শেয়ার হিসেবে ব্যবহার করা যাবে। অ্যাকাউন্ট শনাক্তকরণ, ডাউনলাইন রেকর্ড ও পুরস্কার গণনার জন্য যাচাইকৃত রেফারেল ব্যবস্থা প্রয়োজন; সেগুলো এখনো চালু নয়।">Referral link sharing is available as a basic share action. Account attribution, downline records and any reward calculation require a verified referral system and are not active.</p>
+  </details>
 </section>
 
 <section class="panel" id="dailyRewards">
