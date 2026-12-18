@@ -71,13 +71,13 @@ jobs:
           }
 
           const referralChecks = [
-            [/create table if not exists public\\.takiya_referrals/i, 'referral table'],
-            [/after insert on auth\\.users/i, 'signup trigger'],
-            [/execute function public\\.capture_takiya_referral_on_signup\\(\\)/i, 'signup trigger function'],
-            [/revoke all on public\\.takiya_referrals from public, anon, authenticated/i, 'client write/read revocation'],
-            [/create or replace function public\\.get_takiya_referrals\\(\\)/i, 'downline RPC'],
-            [/where r\\.referrer_id = auth\\.uid\\(\\)/i, 'current-user referral scope'],
-            [/grant execute on function public\\.get_takiya_referrals\\(\\) to authenticated/i, 'authenticated downline access']
+            [/create table if not exists public\.takiya_referrals/i, 'referral table'],
+            [/after insert on auth\.users/i, 'signup trigger'],
+            [/execute function public\.capture_takiya_referral_on_signup\(\)/i, 'signup trigger function'],
+            [/revoke all on public\.takiya_referrals from public, anon, authenticated/i, 'client write/read revocation'],
+            [/create or replace function public\.get_takiya_referrals\(\)/i, 'downline RPC'],
+            [/where r\.referrer_id = auth\.uid\(\)/i, 'current-user referral scope'],
+            [/grant execute on function public\.get_takiya_referrals\(\) to authenticated/i, 'authenticated downline access']
           ];
           for (const [pattern, label] of referralChecks) {
             if (!pattern.test(sql)) throw new Error(`Referral SQL check failed: missing ${label}.`);
