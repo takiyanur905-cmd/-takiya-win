@@ -308,8 +308,22 @@
 </section>
 
 <section class="panel" id="tournament">
-  <h2 data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</h2>
-  <p data-en="The reference website lists a Tournament section. Its exact features and current tournament information have not yet been confirmed, so no events, entry rules or prizes are being invented here." data-bn="রেফারেন্স ওয়েবসাইটে Tournament অংশ রয়েছে। এর নির্দিষ্ট ফিচার ও বর্তমান টুর্নামেন্টের তথ্য এখনো নিশ্চিত করা যায়নি, তাই এখানে কোনো ইভেন্ট, প্রবেশের নিয়ম বা পুরস্কার বানিয়ে দেখানো হচ্ছে না।">The reference website lists a Tournament section. Its exact features and current tournament information have not yet been confirmed, so no events, entry rules or prizes are being invented here.</p>
+  <div class="section-heading">
+    <h2 data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</h2>
+    <span class="small" data-en="Browse tournament status" data-bn="টুর্নামেন্টের অবস্থা দেখুন">Browse tournament status</span>
+  </div>
+  <nav class="tournament-status-tabs" aria-label="Tournament status filters">
+    <button type="button" class="is-active" data-tournament-filter="all" aria-pressed="true" data-en="All" data-bn="সব">All</button>
+    <button type="button" data-tournament-filter="ongoing" aria-pressed="false" data-en="Ongoing" data-bn="চলমান">Ongoing</button>
+    <button type="button" data-tournament-filter="upcoming" aria-pressed="false" data-en="Upcoming" data-bn="আসন্ন">Upcoming</button>
+    <button type="button" data-tournament-filter="completed" aria-pressed="false" data-en="Completed" data-bn="সম্পন্ন">Completed</button>
+  </nav>
+  <div class="tournament-empty-state" data-tournament-empty role="status" aria-live="polite">
+    <span class="tournament-empty-icon" aria-hidden="true">🏆</span>
+    <h3 data-tournament-empty-title data-en="No tournaments available" data-bn="কোনো টুর্নামেন্ট পাওয়া যায়নি">No tournaments available</h3>
+    <p data-tournament-empty-copy data-en="There are no published tournament records in this category yet. Check again later for verified updates." data-bn="এই বিভাগে এখনো কোনো প্রকাশিত টুর্নামেন্টের তথ্য নেই। যাচাইকৃত আপডেটের জন্য পরে আবার দেখুন।">There are no published tournament records in this category yet. Check again later for verified updates.</p>
+  </div>
+  <p class="payment-note" data-en="Only verified skill-based events will be listed. No betting, paid entry, cash prizes or money transactions are enabled." data-bn="শুধু যাচাইকৃত দক্ষতাভিত্তিক ইভেন্ট এখানে দেখানো হবে। কোনো বাজি, অর্থ দিয়ে প্রবেশ, নগদ পুরস্কার বা টাকা লেনদেন চালু নেই।">Only verified skill-based events will be listed. No betting, paid entry, cash prizes or money transactions are enabled.</p>
  </section>
 
 <section class="panel" id="account">
@@ -612,6 +626,7 @@
 <script src="/js/multilingual-interface.js"></script>
 <script src="/js/daily-rewards.js"></script>
 <script src="/js/vip-section.js"></script>
+<script src="/js/tournament-page.js"></script>
 
 <script src="/games/word-scramble.js"></script>
 
