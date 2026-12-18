@@ -330,7 +330,7 @@ jobs:
           }
 
           const gameFilterScript = fs.readFileSync('js/game-library-filters.js', 'utf8');
-          const gameEntryCount = [...html.matchAll(/class=["'][^"']*\\bgame-entry\\b[^"']*["'][^>]*>/g)].length;
+          const gameEntryCount = [...html.matchAll(/class=["'][^"']*\bgame-entry\b[^"']*["'][^>]*>/g)].length;
           if (!html.includes('id="providerGameCount"') ||
               !gameFilterScript.includes("getElementById('providerGameCount')") ||
               !gameFilterScript.includes('String(entries.length)') ||
