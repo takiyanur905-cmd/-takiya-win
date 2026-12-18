@@ -307,7 +307,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   const query=field.value.trim().toLocaleLowerCase();
   const selected=category.value;
   const selectedProvider=provider.value;
-  const ordered=[...entries].sort((a,b)=>sort.value==='az'?a.dataset.gameName.localeCompare(b.dataset.gameName):entries.indexOf(a)-entries.indexOf(b));
+  const collator=new Intl.Collator(window.takiyaLang||'en',{sensitivity:'base',numeric:true});
+  const ordered=[...entries].sort((a,b)=>sort.value==='az'
+   ?collator.compare(a.querySelector('h3')?.textContent||a.dataset.gameName,b.querySelector('h3')?.textContent||b.dataset.gameName)
+   :entries.indexOf(a)-entries.indexOf(b));
   ordered.forEach(entry=>{
    const terms=((entry.dataset.gameSearch||'')+' '+(entry.querySelector('h3')?.textContent||'')).toLocaleLowerCase();
    const matchesText=!query||terms.includes(query);
@@ -318,6 +321,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   });
   empty.classList.toggle('hidden',ordered.some(entry=>!entry.classList.contains('hidden')));
  }
+ document.addEventListener('takiya-language-changed',filterGames);
  const reset=document.getElementById('resetGameFilters');
  if(reset)reset.addEventListener('click',()=>{field.value='';category.value='all';provider.value='all';sort.value='default';filterGames();field.focus();});
  field.addEventListener('input',filterGames);
