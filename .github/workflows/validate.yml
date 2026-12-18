@@ -225,5 +225,26 @@ jobs:
             throw new Error(`Broken internal links: ${broken.join(', ')}`);
           }
 
-          console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, and ${anchors.length} internal links.`);
+          const gameIds = new Set(
+            [...html.matchAll(/<[^>]*\\bid=["']([^"']+)["'][^>]*\\bdata-game-category=["']([^"']+)["'][^>]*>/g)]
+              .map(match => match[1])
+          );
+          const launchTargets = [...html.matchAll(/\\bdata-open-game=["']([^"']+)["']/g)]
+            .map(match => match[1]);
+          const invalidLaunchTargets = [...new Set(launchTargets.filter(id => !gameIds.has(id)))];
+          if (invalidLaunchTargets.length) {
+            throw new Error(`Game launch controls point to missing or unclassified games: ${invalidLaunchTargets.join(', ')}`);
+          }
+
+          const filterCategories = new Set(
+            [...html.matchAll(/<option\\b[^>]*\\bvalue=["']([^"']+)["']/g)].map(match => match[1])
+          );
+          const gameCategories = [...html.matchAll(/<[^>]*\\bdata-game-category=["']([^"']+)["'][^>]*>/g)]
+            .map(match => match[1]);
+          const missingGameCategories = [...new Set(gameCategories.filter(category => !filterCategories.has(category)))];
+          if (missingGameCategories.length) {
+            throw new Error(`Games use categories missing from the library filter: ${missingGameCategories.join(', ')}`);
+          }
+
+          console.log(`Validated ${assetRefs.length} local asset references, ${ids.length} HTML IDs, ${anchors.length} internal links, and ${launchTargets.length} game launch targets.`);
           NODE
