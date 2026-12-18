@@ -1003,6 +1003,9 @@ $('answerBtn').addEventListener('click',async () => {
     return;
   }
 
+  // Lock this question before any asynchronous score request to prevent duplicate submissions.
+  active = false;
+
   if (Number(answer) === a+b) {
 
     score++;
