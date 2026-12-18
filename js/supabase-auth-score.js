@@ -294,6 +294,9 @@ function updateAccount(user) {
     $('cashDemoBalance').textContent = '0.00';
     $('walletTransactions').replaceChildren();
     recipientSearchRequestId += 1;
+    walletTransferRequestId += 1;
+    if (recipientConfirmButton) recipientConfirmButton.disabled = false;
+    if (recipientQueryField) recipientQueryField.disabled = false;
     selectedWalletRecipient = null;
     if ($('walletRecipientQuery')) $('walletRecipientQuery').value = '';
     if ($('walletTransferAmount')) $('walletTransferAmount').value = '';
@@ -871,6 +874,7 @@ startApp();
 // DEMO-ONLY WALLET TRANSFERS
 let selectedWalletRecipient = null;
 let recipientSearchRequestId = 0;
+let walletTransferRequestId = 0;
 const recipientSearchButton = $('walletRecipientSearch');
 const recipientConfirmButton = $('walletTransferConfirm');
 const recipientQueryField = $('walletRecipientQuery');
@@ -942,15 +946,19 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
     return;
   }
   const transferUserId = currentUser.id;
+  const transferRequestId = ++walletTransferRequestId;
+  const transferRecipientId = selectedWalletRecipient.user_id;
   recipientConfirmButton.disabled = true;
+  if (recipientQueryField) recipientQueryField.disabled = true;
+  if (recipientSearchButton) recipientSearchButton.disabled = true;
   if (status) status.textContent = walletLanguage('Transferring demo credits...', 'ডেমো ক্রেডিট পাঠানো হচ্ছে...');
   try {
     const {data, error} = await supabase.rpc('transfer_takiya_cash_demo', {
-      p_recipient_id:selectedWalletRecipient.user_id,
+      p_recipient_id:transferRecipientId,
       p_amount:amount
     });
     if (error) throw error;
-    if (currentUser?.id !== transferUserId) return;
+    if (transferRequestId !== walletTransferRequestId || currentUser?.id !== transferUserId) return;
     const result = Array.isArray(data) ? data[0] : data;
     selectedWalletRecipient = null;
     $('walletRecipientSelected')?.classList.add('hidden');
@@ -962,10 +970,14 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
       (result?.recipient_name || 'প্রাপক') + '-কে ডেমো ক্রেডিট পাঠানো হয়েছে।'
     );
   } catch (error) {
-    if (currentUser?.id !== transferUserId) return;
+    if (transferRequestId !== walletTransferRequestId || currentUser?.id !== transferUserId) return;
     if (status) status.textContent = error.message || walletLanguage('Transfer failed.', 'ট্রান্সফার করা যায়নি।');
     console.error('Wallet transfer error:', error);
   } finally {
-    recipientConfirmButton.disabled = false;
+    if (transferRequestId === walletTransferRequestId) {
+      recipientConfirmButton.disabled = false;
+      if (recipientQueryField) recipientQueryField.disabled = false;
+      if (recipientSearchButton) recipientSearchButton.disabled = false;
+    }
   }
 });
