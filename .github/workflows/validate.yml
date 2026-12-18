@@ -23,6 +23,17 @@ jobs:
           node --check server.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Test core mini-game flows and score persistence
+        run: |
+          node --check tests/mini-games.test.js
+          node --test tests/mini-games.test.js
+
+      - name: Test Number Pattern gameplay and score handling
+        run: |
+          node --check games/number-pattern.js
+          node --check tests/number-pattern.test.js
+          node --test tests/number-pattern.test.js
+
       - name: Test Quick Challenge gameplay and score handling
         run: |
           node --check games/quick-challenge.js
