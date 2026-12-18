@@ -244,3 +244,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .vip-reference-note{font-size:12px;opacity:.78;margin:12px 4px 2px}
 .vip-tab-panel[hidden]{display:none}
 @media(min-width:640px){.vip-summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.vip-summary-card{min-height:155px}}
+
+
+/* Quick Challenge */
+.quick-challenge-board{max-width:680px;margin:18px auto;padding:18px;background:#17243a;border:1px solid #344761;border-radius:14px}.quick-challenge-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-challenge-stats p{display:flex;justify-content:space-between;align-items:center;padding:12px;margin:0;border:1px solid #344761;border-radius:10px}.quick-challenge-stats strong{font-size:1.4rem;color:#20d9a0}.quick-challenge-question{font-size:1.1rem;font-weight:700;line-height:1.5;min-height:52px}.quick-challenge-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-challenge-options button{width:100%;margin:0;white-space:normal}.quick-challenge-options button.correct{background:#16875f}.quick-challenge-options button.incorrect{background:#b84949}.quick-challenge-options button:disabled{opacity:.85}.quick-challenge-board>[data-challenge-start],.quick-challenge-board>[data-challenge-next]{min-width:150px}@media(max-width:560px){.quick-challenge-board{padding:15px 12px}.quick-challenge-options{grid-template-columns:1fr}.quick-challenge-board>[data-challenge-start],.quick-challenge-board>[data-challenge-next]{width:100%}}
