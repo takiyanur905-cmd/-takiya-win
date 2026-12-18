@@ -133,7 +133,13 @@
  </div>
 </section>
 
-<section class="panel" id="promotion">
+<section class="panel" id="liveSports">
+  <div class="section-heading"><h2 data-en="⚽ Live Sports" data-bn="⚽ লাইভ স্পোর্টস">⚽ Live Sports</h2><span class="small" data-en="Sports information" data-bn="খেলাধুলার তথ্য">Sports information</span></div>
+  <p data-en="This area is reserved for live sports information from an authorized data source. No live feed is connected yet." data-bn="অনুমোদিত ডেটা সোর্স থেকে লাইভ খেলার তথ্য এখানে দেখানো হবে। এখনো কোনো লাইভ ফিড সংযুক্ত করা হয়নি।">This area is reserved for live sports information from an authorized data source. No live feed is connected yet.</p>
+  <p class="payment-note" data-en="Information display only. No betting, odds, wagers or cash-out features." data-bn="শুধু তথ্য প্রদর্শনের জন্য। কোনো বাজি, অডস, অর্থের ঝুঁকি বা ক্যাশ-আউট ফিচার নেই।">Information display only. No betting, odds, wagers or cash-out features.</p>
+ </section>
+
+ <section class="panel" id="promotion">
   <h2 data-en="🎉 Promotion &amp; Updates" data-bn="🎉 প্রচার ও আপডেট">🎉 Promotion &amp; Updates</h2>
   <p data-en="Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided." data-bn="এখানে নতুন দক্ষতাভিত্তিক গেম ও প্ল্যাটফর্মের আপডেট দেখুন। কোনো নগদ বোনাস, বাজির অফার বা অর্থের বিনিময়ে প্রচার নেই।">Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided.</p>
   <article class="catalog-card">
