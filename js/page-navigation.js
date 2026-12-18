@@ -55,6 +55,7 @@
       const selectedVipPage = vipPage || vipPageFromLocation() || 'specialist';
       document.dispatchEvent(new CustomEvent('takiya-vip-page-change', { detail: { page: selectedVipPage } }));
     }
+    document.dispatchEvent(new CustomEvent('takiya-page-shown', { detail: { page: target } }));
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
