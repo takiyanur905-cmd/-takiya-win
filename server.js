@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
     }));
   }
 
-  if (pathname !== "/" && pathname !== "/index") {
+  if (pathname !== "/" && pathname !== "/index" && pathname !== "/index.html") {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end("Not Found");
   }
