@@ -163,14 +163,6 @@ async function saveProfile(user) {
     console.error('Profile error:',error);
   }
 
-  // Register referral attribution from signup metadata; safe to retry on later logins.
-  try {
-    const {error:referralError} = await supabase.rpc('register_takiya_referral');
-    if (referralError) throw referralError;
-  } catch (referralError) {
-    console.error('Referral registration error:',referralError);
-  }
-
   // Do not let a delayed profile request refresh activity for a previous account.
   if (currentUser?.id !== user.id) return;
   await loadRecentActivity(user);
