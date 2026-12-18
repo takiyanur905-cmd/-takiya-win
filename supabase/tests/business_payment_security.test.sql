@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(27);
+select plan(30);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -80,6 +80,16 @@ select ok(not has_table_privilege('anon',
 select ok(not has_table_privilege('anon',
   'public.business_payment_provider_events', 'INSERT'),
   'anonymous role cannot insert provider event receipts');
+
+select ok(has_table_privilege('service_role',
+  'public.business_payment_transactions', 'SELECT'),
+  'trusted server role can read business payment transactions');
+select ok(has_table_privilege('service_role',
+  'public.business_payment_transactions', 'INSERT'),
+  'trusted server role can create business payment records');
+select ok(has_table_privilege('service_role',
+  'public.business_payment_provider_events', 'INSERT'),
+  'trusted server role can store provider event receipts');
 
 -- Isolated fixtures exercise the database triggers, not only their existence.
 create temporary table payment_test_users (
