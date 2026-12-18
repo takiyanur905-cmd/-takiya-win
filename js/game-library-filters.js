@@ -4,6 +4,8 @@
  const provider=document.getElementById('gameProvider');
  const sort=document.getElementById('gameSort');
  const entries=[...document.querySelectorAll('#games .game-entry')];
+ const providerGameCount=document.getElementById('providerGameCount');
+ if(providerGameCount)providerGameCount.textContent=String(entries.length);
  const empty=document.getElementById('gameSearchStatus');
  const resultCount=document.getElementById('gameResultCount');
  if(!field||!category||!provider||!sort||!entries.length||!empty||!resultCount)return;
