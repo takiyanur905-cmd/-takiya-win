@@ -44,6 +44,18 @@ test("ZiniPay is disabled unless every production setting is explicitly configur
   assert.equal(calls, 0);
 });
 
+test("ZiniPay remains disabled when no explicit merchant API base URL is configured", async () => {
+  let calls = 0;
+  const handlers = createZiniPayHandlers({
+    env: { ...env, ZINIPAY_API_BASE_URL: undefined },
+    fetchImpl: async () => { calls++; throw new Error("must not call"); }
+  });
+  const res = response();
+  await handlers.handleCreate(request({ headers: { authorization: "Bearer session-token" } }), res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(calls, 0);
+});
+
 test("invoice creation requires an authenticated user", async () => {
   const handlers = createZiniPayHandlers({ env, fetchImpl: async () => { throw new Error("must not call"); } });
   const res = response();
