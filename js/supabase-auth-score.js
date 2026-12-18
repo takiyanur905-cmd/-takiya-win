@@ -149,8 +149,96 @@ async function saveProfile(user) {
   if (error) {
     console.error('Profile error:',error);
   }
+
   await loadRecentActivity(user);
+  await loadTakiyaWallet(user);
 }
+
+// DEMO-ONLY WALLET
+let walletRequestId = 0;
+const walletLanguage = (en, bn) => String(window.takiyaLang || 'en').startsWith('bn') ? bn : en;
+
+async function loadTakiyaWallet(user) {
+  const requestId = ++walletRequestId;
+  const reward = $('rewardPointsBalance');
+  const cash = $('cashDemoBalance');
+  const list = $('walletTransactions');
+  if (!reward || !cash || !list) return;
+  if (!user || !supabase) {
+    reward.textContent = '0'; cash.textContent = '0.00'; list.replaceChildren(); return;
+  }
+  const status = $('walletMessage');
+  if (status) status.textContent = walletLanguage('Loading wallet...', 'ওয়ালেট লোড হচ্ছে...');
+  try {
+    const {data, error} = await supabase.rpc('ensure_takiya_wallet');
+    if (error) throw error;
+    if (requestId !== walletRequestId || currentUser?.id !== user.id) return;
+    const balance = Array.isArray(data) ? data[0] : data;
+    if (!balance) throw new Error('Wallet balance unavailable');
+    reward.textContent = String(balance.reward_points ?? 0);
+    cash.textContent = Number(balance.cash_demo ?? 0).toFixed(2);
+    const result = await supabase.from('wallet_transactions')
+      .select('transaction_type,asset,amount,description,created_at')
+      .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
+      .order('created_at', {ascending:false}).limit(30);
+    if (result.error) throw result.error;
+    if (requestId !== walletRequestId || currentUser?.id !== user.id) return;
+    list.replaceChildren();
+    if (!result.data?.length) {
+      const li = document.createElement('li');
+      li.textContent = walletLanguage('No wallet transactions yet.', 'এখনো কোনো ওয়ালেট লেনদেন নেই।');
+      list.append(li);
+    } else result.data.forEach(item => {
+      const li = document.createElement('li');
+      const detail = document.createElement('span');
+      const time = document.createElement('time');
+      detail.textContent = item.description || `${item.transaction_type}: ${item.amount} ${item.asset}`;
+      const date = new Date(item.created_at);
+      time.dateTime = item.created_at;
+      time.textContent = Number.isNaN(date.getTime()) ? '' : date.toLocaleString(window.takiyaLang || 'en');
+      li.append(detail, time); list.append(li);
+    });
+    if (status) status.textContent = '';
+  } catch (error) {
+    if (requestId !== walletRequestId || currentUser?.id !== user.id) return;
+    if (status) status.textContent = walletLanguage(
+      'Wallet is not ready. Run the latest supabase/setup.sql in Supabase SQL Editor.',
+      'ওয়ালেট প্রস্তুত নয়। Supabase SQL Editor-এ সর্বশেষ supabase/setup.sql চালান।'
+    );
+    console.error('Wallet load error:', error);
+  }
+}
+
+const convertButton = $('convertRewardsBtn');
+if (convertButton) convertButton.addEventListener('click', async () => {
+  const field = $('rewardConvertAmount');
+  const status = $('walletMessage');
+  const points = Number(field?.value);
+  if (!Number.isSafeInteger(points) || points < 10 || points % 10 !== 0) {
+    if (status) status.textContent = walletLanguage('Enter a whole number in multiples of 10.', '১০-এর গুণিতকে পূর্ণসংখ্যা লিখুন।');
+    return;
+  }
+  if (!currentUser || !supabase) {
+    if (status) status.textContent = walletLanguage('Log in to use your wallet.', 'ওয়ালেট ব্যবহার করতে লগইন করুন।');
+    return;
+  }
+  convertButton.disabled = true;
+  if (status) status.textContent = walletLanguage('Converting...', 'রূপান্তর হচ্ছে...');
+  try {
+    const {error} = await supabase.rpc('convert_takiya_rewards', {p_points:points});
+    if (error) throw error;
+    field.value = '';
+    await loadTakiyaWallet(currentUser);
+    if (status) status.textContent = walletLanguage('Conversion completed.', 'রূপান্তর সম্পন্ন হয়েছে।');
+  } catch (error) {
+    if (status) status.textContent = error.message || walletLanguage('Conversion failed.', 'রূপান্তর করা যায়নি।');
+    console.error('Wallet conversion error:', error);
+  } finally { convertButton.disabled = false; }
+});
+
+document.addEventListener('takiya-language-changed', () => {
+  if (currentUser) loadTakiyaWallet(currentUser);
+});
 
 // UPDATE ACCOUNT
 
@@ -620,6 +708,7 @@ async function startApp() {
 
       } else if (event === 'SIGNED_OUT') {
         updateAccount(null);
+        loadTakiyaWallet(null);
       }
 
     });
