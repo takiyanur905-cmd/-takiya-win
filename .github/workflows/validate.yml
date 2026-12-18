@@ -254,10 +254,10 @@ jobs:
           }
 
           const gameIds = new Set(
-            [...html.matchAll(/<[^>]*\\bid=["']([^"']+)["'][^>]*\\bdata-game-category=["']([^"']+)["'][^>]*>/g)]
+            [...html.matchAll(/<[^>]*\bid=["']([^"']+)["'][^>]*\bdata-game-category=["']([^"']+)["'][^>]*>/g)]
               .map(match => match[1])
           );
-          const launchTargets = [...html.matchAll(/\\bdata-open-game=["']([^"']+)["']/g)]
+          const launchTargets = [...html.matchAll(/\bdata-open-game=["']([^"']+)["']/g)]
             .map(match => match[1]);
           const invalidLaunchTargets = [...new Set(launchTargets.filter(id => !gameIds.has(id)))];
           if (invalidLaunchTargets.length) {
@@ -265,9 +265,9 @@ jobs:
           }
 
           const filterCategories = new Set(
-            [...html.matchAll(/<option\\b[^>]*\\bvalue=["']([^"']+)["']/g)].map(match => match[1])
+            [...html.matchAll(/<option\b[^>]*\bvalue=["']([^"']+)["']/g)].map(match => match[1])
           );
-          const gameCategories = [...html.matchAll(/<[^>]*\\bdata-game-category=["']([^"']+)["'][^>]*>/g)]
+          const gameCategories = [...html.matchAll(/<[^>]*\bdata-game-category=["']([^"']+)["'][^>]*>/g)]
             .map(match => match[1]);
           const missingGameCategories = [...new Set(gameCategories.filter(category => !filterCategories.has(category)))];
           if (missingGameCategories.length) {
