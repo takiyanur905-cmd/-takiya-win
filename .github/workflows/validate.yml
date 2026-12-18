@@ -617,11 +617,11 @@ jobs:
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
           if (!/select plan\(44\);/i.test(test)) {
-            throw new Error('Business payment pgTAP test plan must declare 44 assertions.');
+            throw new Error('Security pgTAP test plan must declare 53 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 44) {
-            throw new Error('Expected 44 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 53) {
+            throw new Error('Expected 53 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
@@ -661,9 +661,18 @@ jobs:
             'pending can move to succeeded when verified_at is set',
             'succeeded can move to refunded while retaining verification',
             'failed is terminal and cannot return to pending',
-            'settled transactions cannot have verified_at cleared'
+            'settled transactions cannot have verified_at cleared',
+            'referral attribution table exists',
+            'referral attribution has row level security enabled',
+            'new auth users receive one-time referral attribution',
+            'authenticated users cannot forge referral rows',
+            'authenticated users cannot rewrite referral attribution',
+            'anonymous users cannot read referral attribution',
+            'authenticated users can read their own referral summary through RPC',
+            'anonymous users cannot call the referral summary RPC',
+            'referral summary is owner-scoped and lists only verified signups'
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 44 business payment pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 53 payment and referral security pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
