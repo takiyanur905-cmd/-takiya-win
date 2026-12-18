@@ -87,9 +87,16 @@
     questionNode.textContent = (index + 1) + '/10 · ' + (bn ? item.bn : item.en);
     progressNode.textContent = localize('প্রশ্ন ', 'Question ') + (index + 1) + '/10';
     scoreNode.textContent = String(score);
-    feedbackNode.textContent = '';
+    feedbackNode.textContent = answered
+      ? (selectedChoice === item.answer
+        ? localize('সঠিক উত্তর!', 'Correct answer!')
+        : localize('সঠিক উত্তরটি হাইলাইট করা হয়েছে।', 'The correct answer is highlighted.'))
+      : '';
     resultNode.textContent = '';
-    nextButton.hidden = true;
+    nextButton.hidden = !answered;
+    if (answered) nextButton.textContent = index === 9
+      ? localize('ফলাফল দেখুন', 'See Result')
+      : localize('পরের প্রশ্ন', 'Next Question');
     optionsNode.replaceChildren();
     (bn ? item.bnOptions : item.options).forEach((label, optionIndex) => {
       const button = document.createElement('button');
