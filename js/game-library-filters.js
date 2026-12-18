@@ -13,6 +13,9 @@
  const originalOrder=new Map(entries.map((entry,index)=>[entry,index]));
  document.querySelectorAll('[data-browse-category]').forEach(button=>button.addEventListener('click',()=>{
   category.value=button.dataset.browseCategory;
+  // A category shortcut starts a fresh category browse instead of retaining
+  // a provider filter that could hide every game in the selected category.
+  provider.value='all';
   field.value='';
   filterGames();
  }));
