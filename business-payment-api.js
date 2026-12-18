@@ -3,7 +3,7 @@
 const MAX_BODY_BYTES = 16 * 1024;
 const PAYMENT_PROVIDERS = new Set(["bkash", "nagad", "rocket"]);
 const PAYMENT_ACTIONS = new Set(["send_money", "cash_out", "payment"]);
-const SELECT_FIELDS = "id,status,provider,action,amount,currency,created_at";
+const SELECT_FIELDS = "id,status,provider,action,amount,currency,description,created_at";
 
 function sendJson(res, status, payload) {
   res.writeHead(status, {
@@ -59,7 +59,7 @@ function createBusinessPaymentRecordHandler({
     const supabaseUrl = env.SUPABASE_URL;
     const anonKey = env.SUPABASE_ANON_KEY;
     const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!supabaseUrl || !anonKey || !serviceRoleKey) {
+    if (env.BUSINESS_PAYMENT_RECORDS_ENABLED !== "true" || !supabaseUrl || !anonKey || !serviceRoleKey) {
       return sendJson(res, 503, { error: "Business payment record service is not configured" });
     }
 
@@ -151,7 +151,7 @@ function createBusinessPaymentRecordHandler({
       const existing = await findExisting();
       if (existing) {
         const sameRequest = existing.provider === provider && existing.action === action &&
-          Number(existing.amount).toFixed(2) === amount;
+          Number(existing.amount).toFixed(2) === amount && existing.description === description;
         if (!sameRequest) {
           return sendJson(res, 409, { error: "Idempotency key was already used for a different request" });
         }
@@ -176,7 +176,7 @@ function createBusinessPaymentRecordHandler({
       if (insertResponse.status === 409) {
         const racedExisting = await findExisting();
         if (racedExisting && racedExisting.provider === provider &&
-            racedExisting.action === action && Number(racedExisting.amount).toFixed(2) === amount) {
+            racedExisting.action === action && Number(racedExisting.amount).toFixed(2) === amount && racedExisting.description === description) {
           return sendJson(res, 200, { transaction: racedExisting, reused: true });
         }
         return sendJson(res, 409, { error: "Idempotency key conflict" });
