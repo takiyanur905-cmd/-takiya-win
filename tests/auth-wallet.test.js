@@ -1,0 +1,84 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const client = fs.readFileSync("js/supabase-auth-score.js", "utf8");
+const html = fs.readFileSync("index.html", "utf8");
+const sql = fs.readFileSync("supabase/setup.sql", "utf8");
+
+test("account UI exposes the complete sign-up, login, recovery, and profile controls", () => {
+  for (const id of [
+    "signupBtn", "loginBtn", "googleLoginBtn", "forgotBtn", "sendResetBtn",
+    "updatePasswordBtn", "saveProfileBtn", "logoutBtn", "profileUsername",
+    "profilePhone", "authMessage", "profileMessage"
+  ]) assert.match(html, new RegExp('id="' + id + '"'), "missing account control: " + id);
+});
+
+test("account client uses Supabase auth for registration, login, OAuth, recovery, and logout", () => {
+  for (const pattern of [
+    /supabase\.auth\.signUp\(/,
+    /supabase\.auth\.signInWithPassword\(/,
+    /supabase\.auth\.signInWithOAuth\(/,
+    /supabase\.auth\.resetPasswordForEmail\(/,
+    /supabase\.auth\.updateUser\(/,
+    /supabase\.auth\.signOut\(/
+  ]) assert.match(client, pattern);
+});
+
+test("password and profile inputs are validated before account updates", () => {
+  assert.match(client, /password\.length < 8/);
+  assert.match(client, /!\/[A-Za-z]\//);
+  assert.match(client, /!\/[0-9]\//);
+  assert.match(client, /username\.length < 2 \|\| username\.length > 40/);
+  assert.match(client, /phone && !\/\^\[\+0-9\(\) \.\-\]\{7,24\}\//);
+  assert.match(client, /updateUser\(\{\s*data:\{username, phone\}\s*\}\)/);
+});
+
+test("recent game activity is scoped to the signed-in user and capped at 20 rows", () => {
+  assert.match(client, /\.eq\('user_id',user\.id\)/);
+  assert.match(client, /\.limit\(20\)/);
+  assert.match(client, /currentUser\?\.id !== user\.id/);
+});
+
+test("wallet is explicitly demo-only and never represented as withdrawable money", () => {
+  assert.match(html, /Cash Demo has no real monetary value and cannot be withdrawn or used for payments/);
+  assert.match(html, /শুধু ডেমো ব্যালেন্স/);
+  assert.match(client, /DEMO-ONLY WALLET/);
+  assert.match(client, /DEMO-ONLY WALLET TRANSFERS/);
+});
+
+test("wallet mutations use guarded database RPCs rather than direct client ledger writes", () => {
+  assert.match(client, /rpc\('ensure_takiya_wallet'\)/);
+  assert.match(client, /rpc\('convert_takiya_rewards'/);
+  assert.match(client, /rpc\('find_takiya_wallet_recipient'/);
+  assert.match(client, /rpc\('transfer_takiya_cash_demo'/);
+  assert.doesNotMatch(client, /from\(['"]wallet_transactions['"]\)\s*\.insert/);
+  assert.match(sql, /revoke all on public\.wallet_transactions from anon, authenticated/i);
+  assert.match(sql, /grant select on public\.wallet_transactions to authenticated/i);
+});
+
+test("wallet transfer validates amount, prevents self-transfer, and protects account-switch races", () => {
+  assert.match(client, /Enter a valid amount with up to 2 decimals/);
+  assert.match(client, /recipientSearchRequestId/);
+  assert.match(client, /walletTransferRequestId/);
+  assert.match(client, /transferRequestId !== walletTransferRequestId \|\| currentUser\?\.id !== transferUserId/);
+  assert.match(sql, /u\.id <> auth\.uid\(\)/i);
+  assert.match(sql, /where user_id = v_sender and cash_demo >= p_amount/i);
+});
+
+test("bKash, Nagad, and Rocket payment actions remain disabled until merchant integration", () => {
+  const start = html.indexOf('id="businessPaymentMethods"');
+  const end = html.indexOf('<!-- GAMES -->', start);
+  assert.ok(start >= 0 && end > start, "business payment section must exist");
+  const section = html.slice(start, end);
+  for (const id of ["bkashPaymentMethod", "nagadPaymentMethod", "rocketPaymentMethod"]) {
+    const at = section.indexOf('id="' + id + '"');
+    assert.ok(at >= 0, "missing payment method " + id);
+    const card = section.slice(at, section.indexOf("</div>", at));
+    const buttons = [...card.matchAll(/<button\b([^>]*)>/g)];
+    assert.ok(buttons.length > 0, "expected payment actions for " + id);
+    assert.ok(buttons.every(match => /\bdisabled(?:\s|=|>)/i.test(match[1])), id + " actions must remain disabled");
+  }
+});
