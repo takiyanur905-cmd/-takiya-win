@@ -617,11 +617,11 @@ jobs:
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
           if (!/select plan\(53\);/i.test(test)) {
-            throw new Error('Security pgTAP test plan must declare 53 assertions.');
+            throw new Error('Security pgTAP test plan must declare 59 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 53) {
-            throw new Error('Expected 53 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 59) {
+            throw new Error('Expected 59 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
@@ -670,9 +670,15 @@ jobs:
             'anonymous users cannot read referral attribution',
             'authenticated users can read their own referral summary through RPC',
             'anonymous users cannot call the referral summary RPC',
-            'referral summary is owner-scoped and lists only verified signups'
+            'referral summary is owner-scoped and lists only verified signups',
+            'wallet history sender index exists',
+            'wallet history recipient index exists',
+            'payment request owner index exists',
+            'duplicate legacy game score insert policy is removed',
+            'duplicate legacy demo coin read policy is removed',
+            'wallet history policy uses statement-level auth identity evaluation'
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 53 payment and referral security pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 59 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
