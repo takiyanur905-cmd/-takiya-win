@@ -45,7 +45,7 @@ The existing `cash_demo` and Reward Points are demo/game balances, not real mone
 
 ## Current backend limitation
 
-The current `server.js` serves static pages and health/config checks and allows only GET/HEAD. No payment initiation or webhook route exists. Keep that boundary until the official provider contracts are available and reviewed.
+The backend has narrowly scoped POST routes for creating provider-neutral bookkeeping records and receiving provider webhook receipts. These are not payment initiation or settlement integrations. The record API remains feature-flagged off unless explicitly enabled with server-only Supabase credentials. The three webhook routes remain fail-closed with HTTP 503 until a provider-specific official verifier is implemented and configured. Neither route changes wallet balances or marks transactions successful.
 
 ## Server-side record API (provider-neutral, not a payment gateway)
 
@@ -96,3 +96,18 @@ The backend now routes `POST /api/payment-webhooks/bkash`, `/nagad`, and `/rocke
 - The normalized adapter interface is an internal integration boundary, not a claim about any provider's real header names, signature algorithm, or callback schema.
 
 Before enabling any adapter, obtain the provider's approved merchant webhook specification, implement its exact signature/timestamp/replay checks, and add provider-specific test fixtures. Transaction reconciliation and ledger status changes must be implemented separately and only after authoritative provider-side verification.
+
+
+## Current verification snapshot
+
+- The provider-neutral payment record API has automated tests for authentication, validation, idempotency, rate limiting, and fail-closed behavior.
+- The webhook receipt handler has automated tests for missing verifier, invalid signatures, sanitized receipt storage, duplicate event IDs, oversized payloads, unsupported methods, blank normalized event identifiers, and database receipt-write failures.
+- GitHub Actions run `50291137708` passed after the blank event identifier validation fix.
+- Backend commit `2d157a02f9d0ed29bca50cdeeb13711fc53c6906` is deployed to Render.
+- These checks do not prove any provider integration: no official bKash/Nagad/Rocket adapter is active, no provider credentials are configured, and the hosted Supabase migrations have not been applied.
+
+## Provider onboarding handoff
+
+For each provider, obtain the merchant-issued integration pack through its official merchant onboarding channel. It must include the sandbox and production base URLs, authentication and token lifecycle, create/query/execute/refund contracts as applicable, exact callback raw-body/signature/timestamp rules, event identifiers, retry policy, IP ranges if enforced, and test credentials. Keep the pack in a controlled project document store; never paste credentials into chat or commit them.
+
+Do not implement a generic gateway based on third-party aggregator documentation. The bKash public developer portal is the correct starting point for its merchant onboarding and product-specific API references; Nagad and Rocket contracts should come from their own approved merchant onboarding channels. Each provider adapter must be independently reviewed and tested against its sandbox before production credentials or feature flags are enabled.
