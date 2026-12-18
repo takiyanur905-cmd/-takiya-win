@@ -271,7 +271,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <p id="question" data-en="Press New Question to begin." data-bn="শুরু করতে নতুন প্রশ্ন চাপ দিন।">Press New Question to begin.</p>
 
-<input id="answer" type="number" placeholder="Enter your answer" data-en-placeholder="Enter your answer" data-bn-placeholder="উত্তর লিখুন">
+<input id="answer" type="number" aria-label="Enter your answer" data-en-aria-label="Enter your answer" data-bn-aria-label="উত্তর লিখুন" placeholder="Enter your answer" data-en-placeholder="Enter your answer" data-bn-placeholder="উত্তর লিখুন">
 
 <button id="answerBtn" data-en="Submit Answer" data-bn="উত্তর জমা দিন">Submit Answer</button>
 
