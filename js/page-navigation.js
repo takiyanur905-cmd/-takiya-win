@@ -15,7 +15,7 @@
     return pageIds.has(hash) ? hash : 'home';
   }
 
-  function showPage(id, updateHistory) {
+  function showPage(id, updateHistory, vipPage) {
     const target = pageIds.has(id) ? id : 'home';
     pages.forEach(page => {
       const active = page.id === target;
@@ -33,9 +33,13 @@
 
     if (updateHistory) {
       const nextUrl = target === 'vip'
-        ? '/?vip=specialist'
+        ? '/?vip=' + encodeURIComponent(vipPage || new URLSearchParams(window.location.search).get('vip') || 'specialist')
         : (target === 'home' ? '/' : '/#' + target);
       window.history.pushState({ takiyaPage: target }, '', nextUrl);
+    }
+    if (target === 'vip') {
+      const selectedVipPage = vipPage || new URLSearchParams(window.location.search).get('vip') || 'specialist';
+      document.dispatchEvent(new CustomEvent('takiya-vip-page-change', { detail: { page: selectedVipPage } }));
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -48,7 +52,7 @@
       const hash = url.hash ? decodeURIComponent(url.hash.slice(1)) : '';
       if (vipLink && pageIds.has('vip')) {
         event.preventDefault();
-        showPage('vip', true);
+        showPage('vip', true, url.searchParams.get('vip') || 'specialist');
         return;
       }
       if (url.origin === window.location.origin && pageIds.has(hash)) {
