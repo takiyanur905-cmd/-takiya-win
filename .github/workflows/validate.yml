@@ -27,7 +27,7 @@ jobs:
           const fs = require('node:fs');
           const html = fs.readFileSync('index', 'utf8');
 
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
           if (scripts.length === 0) {
             throw new Error('No inline scripts were found in index.');
           }
@@ -40,14 +40,14 @@ jobs:
             }
           });
 
-          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) {
             throw new Error(`Duplicate HTML IDs: ${[...new Set(duplicates)].join(', ')}`);
           }
 
           const idSet = new Set(ids);
-          const anchors = [...html.matchAll(/href=["']#([^"'\\s]+)["']/g)].map(match => match[1]);
+          const anchors = [...html.matchAll(/href=["']#([^"'\s]+)["']/g)].map(match => match[1]);
           const broken = [...new Set(anchors.filter(anchor => !idSet.has(anchor)))];
           if (broken.length) {
             throw new Error(`Broken internal links: ${broken.join(', ')}`);
