@@ -68,6 +68,13 @@ test("wallet transfer validates amount, prevents self-transfer, and protects acc
   assert.match(sql, /where user_id = v_sender and cash_demo >= p_amount/i);
 });
 
+test("referral list ignores stale requests after account or language changes", () => {
+  assert.match(client, /let referralRequestId = 0/);
+  assert.match(client, /const requestId = \+\+referralRequestId/);
+  assert.match(client, /requestId !== referralRequestId \|\| currentUser\?\.id !== ownerId/);
+  assert.match(client, /document\.addEventListener\('takiya-language-changed', loadReferralDownline\)/);
+});
+
 test("bKash, Nagad, and Rocket payment actions remain disabled until merchant integration", () => {
   const start = html.indexOf('id="businessPaymentMethods"');
   const end = html.indexOf('<!-- GAMES -->', start);
