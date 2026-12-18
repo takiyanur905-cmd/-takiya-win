@@ -24,11 +24,10 @@
         document.body.style.overflow = 'hidden';
         const firstItem = sidebar.querySelector(focusableSelector);
         if (firstItem) firstItem.focus();
-      } else if (!open && wasOpen) {
-        document.body.style.overflow = previousBodyOverflow;
       }
     }
 
+    if (!open && wasOpen) document.body.style.overflow = previousBodyOverflow;
     if (!open && returnFocus) toggle.focus();
   }
 
@@ -75,8 +74,14 @@
   });
 
   window.addEventListener('resize', function () {
-    if (!mobileQuery.matches) setOpen(false, false);
+    if (!mobileQuery.matches && toggle.getAttribute('aria-expanded') === 'true') setOpen(false, false);
   });
+
+  if (typeof mobileQuery.addEventListener === 'function') {
+    mobileQuery.addEventListener('change', function () {
+      setOpen(false, false);
+    });
+  }
 
   setOpen(false, false);
 })();
