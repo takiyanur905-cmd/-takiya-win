@@ -29,8 +29,8 @@ test("account client uses Supabase auth for registration, login, OAuth, recovery
 
 test("password and profile inputs are validated before account updates", () => {
   assert.match(client, /password\.length < 8/);
-  assert.match(client, /!\/[A-Za-z]\//);
-  assert.match(client, /!\/[0-9]\//);
+  assert.match(client, /\/[A-Za-z]\/\.test\(password\)/);
+  assert.match(client, /\/[0-9]\/\.test\(password\)/);
   assert.match(client, /username\.length < 2 \|\| username\.length > 40/);
   assert.match(client, /phone && !\/\^\[\+0-9\(\) \.\-\]\{7,24\}\//);
   assert.match(client, /updateUser\(\{\s*data:\{username, phone\}\s*\}\)/);
