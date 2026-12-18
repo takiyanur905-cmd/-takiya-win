@@ -336,8 +336,8 @@ on public.takiya_referrals for select
 to authenticated
 using (auth.uid() = referrer_id);
 
-revoke all on public.takiya_referrals from anon, authenticated;
-grant select on public.takiya_referrals to authenticated;
+revoke all on public.takiya_referrals from public, anon, authenticated;
+-- Referral rows are read only through get_takiya_referrals(), which scopes by auth.uid().
 
 -- Capture referral attribution once, at auth account creation.
 -- The client cannot insert or later rewrite referral rows.
