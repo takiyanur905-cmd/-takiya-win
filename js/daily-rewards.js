@@ -100,7 +100,11 @@
 
     grid.replaceChildren(fragment);
 
-    if (alreadyClaimed) {
+    if (alreadyClaimed && !storageAvailable) {
+      status.textContent = bn
+        ? 'আজকের চেক-ইন এই সেশনে সম্পন্ন। ব্রাউজারে সংরক্ষণ হয়নি; ওয়ালেটে কোনো অর্থ বা পয়েন্ট যোগ হয়নি।'
+        : 'Today’s check-in is complete for this session only. It could not be saved in this browser; no money or points were added to your wallet.';
+    } else if (alreadyClaimed) {
       status.textContent = bn
         ? 'আজকের চেক-ইন সম্পন্ন। এটি শুধু এই ডিভাইসে সংরক্ষিত; ওয়ালেটে কোনো অর্থ বা পয়েন্ট যোগ হয়নি।'
         : 'Today’s check-in is complete. This is saved on this device only; no money or points were added to your wallet.';
