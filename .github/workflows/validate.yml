@@ -436,14 +436,14 @@ jobs:
           }
 
           const guardChecks = [
-            [/before update on public\\.business_payment_transactions/i, 'guard runs on every transaction update'],
-            [/new\\.status in \\('succeeded', 'refunded'\\) and new\\.verified_at is null/i, 'settled transactions retain verified_at'],
-            [/revoke all on function public\\.guard_business_payment_status_transition\\(\\) from public, anon, authenticated/i, 'guard function is not browser-callable']
+            [/before update on public\.business_payment_transactions/i, 'guard runs on every transaction update'],
+            [/new\.status in \('succeeded', 'refunded'\) and new\.verified_at is null/i, 'settled transactions retain verified_at'],
+            [/revoke all on function public\.guard_business_payment_status_transition\(\) from public, anon, authenticated/i, 'guard function is not browser-callable']
           ];
           for (const [pattern, label] of guardChecks) {
             if (!pattern.test(guard)) throw new Error('Business payment update-guard check failed: missing ' + label + '.');
           }
-          const dollarQuotes = (sql.match(/\\$\\$/g) || []).length + (guard.match(/\\$\\$/g) || []).length;
+          const dollarQuotes = (sql.match(/\$\$/g) || []).length + (guard.match(/\$\$/g) || []).length;
           if (dollarQuotes % 2 !== 0) throw new Error('Unbalanced PostgreSQL function/block delimiters in business payment migrations.');
 
           console.log('Business payment migration passed ' + required.length + ' structural/security checks.');
