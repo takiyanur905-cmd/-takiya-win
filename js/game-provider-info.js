@@ -12,7 +12,7 @@
  function isBn(){return String(window.takiyaLang||'en').startsWith('bn');}
  games.forEach((game)=>{
   const id=game.id|| (game.dataset.gameName||'').replace(/[^a-z]/gi,'');
-  const key=details[id]?id:(id==='wordGame'?'wordGame':null);
+  const key=id==='quickMathGame'?'quickmath':(details[id]?id:(id==='wordGame'?'wordGame':null));
   const info=key?details[key]:null;
   const heading=game.querySelector('h3');
   if(!heading||game.querySelector('[data-game-info-toggle]'))return;
@@ -31,5 +31,5 @@
   provider.insertAdjacentElement('afterend',button);
   button.insertAdjacentElement('afterend',panel);
  });
- document.addEventListener('takiya-language-changed',()=>{games.forEach(game=>{const provider=[...game.querySelectorAll('span.small')].find(node=>node.textContent.includes('Provider:')||node.textContent.includes('প্রোভাইডার:'));if(provider)provider.textContent=isBn()?'প্রোভাইডার: Takiya Win':'Provider: Takiya Win';const button=game.querySelector('[data-game-info-toggle]');const panel=game.querySelector('[data-game-info-panel]');if(button&&panel){const open=!panel.classList.contains('hidden');button.textContent=open?(isBn()?'তথ্য লুকান':'Hide Info'):(isBn()?'গেমের তথ্য':'Game Info');const id=game.id||(game.dataset.gameName||'').replace(/[^a-z]/gi,'');const info=details[id];if(info)panel.textContent=isBn()?info.bn:info.en;}});});
+ document.addEventListener('takiya-language-changed',()=>{games.forEach(game=>{const provider=[...game.querySelectorAll('span.small')].find(node=>node.textContent.includes('Provider:')||node.textContent.includes('প্রোভাইডার:'));if(provider)provider.textContent=isBn()?'প্রোভাইডার: Takiya Win':'Provider: Takiya Win';const button=game.querySelector('[data-game-info-toggle]');const panel=game.querySelector('[data-game-info-panel]');if(button&&panel){const open=!panel.classList.contains('hidden');button.textContent=open?(isBn()?'তথ্য লুকান':'Hide Info'):(isBn()?'গেমের তথ্য':'Game Info');const id=game.id||(game.dataset.gameName||'').replace(/[^a-z]/gi,'');const key=id==='quickMathGame'?'quickmath':id;const info=details[key];if(info)panel.textContent=isBn()?info.bn:info.en;}});});
 })();
