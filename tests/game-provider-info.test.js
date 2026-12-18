@@ -7,19 +7,22 @@ const script=fs.readFileSync('js/game-provider-info.js','utf8');
 
 function element(tag='div'){
  const listeners={};const attrs={};const classes=new Set();
- return {tagName:tag.toUpperCase(),id:'',textContent:'',className:'',dataset:{},listeners,attrs,children:[],
+ const node={tagName:tag.toUpperCase(),id:'',textContent:'',dataset:{},listeners,attrs,children:[],
   classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);},contains(name){return classes.has(name);}},
   setAttribute(name,value){attrs[name]=String(value);},
   getAttribute(name){return attrs[name]??null;},
   addEventListener(name,fn){listeners[name]=fn;},
-  insertAdjacentElement(_position,node){this.children.push(node);node.parent=this;},
+  insertAdjacentElement(_position,child){this.children.push(child);child.parent=this;},
+  descendants(){return this.children.flatMap(child=>[child,...child.descendants()]);},
   querySelector(selector){
    if(selector==='h3')return this.heading;
-   const all=[...this.children,...(this.heading?.children||[])];
+   const all=this.descendants();
    return selector==='[data-game-info-toggle]'?all.find(n=>n.attrs['data-game-info-toggle']!==undefined):selector==='[data-game-info-panel]'?all.find(n=>n.attrs['data-game-info-panel']!==undefined):null;
   },
-  querySelectorAll(selector){return selector==='span.small'?[...this.children,...(this.heading?.children||[])].filter(n=>n.tagName==='SPAN'):[];}
+  querySelectorAll(selector){return selector==='span.small'?this.descendants().filter(n=>n.tagName==='SPAN'):[];}
  };
+ Object.defineProperty(node,'className',{get(){return [...classes].join(' ');},set(value){classes.clear();String(value).split(/\\s+/).filter(Boolean).forEach(name=>classes.add(name));}});
+ return node;
 }
 function boot(language='en'){
  const games=['quickChallengeGame','quickMathGame','numberPatternGame','knowledgeQuiz','scienceExplorer','wordGame'].map(id=>{
