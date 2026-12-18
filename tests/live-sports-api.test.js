@@ -71,3 +71,34 @@ test("rejects invalid provider payloads and unsupported methods", async () => {
   assert.equal(method.status, 405);
   assert.equal(method.headers.Allow, "GET, HEAD");
 });
+
+test("sanitizes provider text, rejects incomplete rows, and caps feed size", async () => {
+  const rows = Array.from({ length: 105 }, (_, index) => ({
+    id: String(index), sport: "Football", competition: "League",
+    home: index === 0 ? "Home\\u0000 FC" : "Home", away: "Away", status: "Live"
+  }));
+  rows.push({ id: "bad", sport: "Football" });
+  const res = response();
+  await createLiveSportsHandler({
+    env: { LIVE_SPORTS_FEED_URL: "https://sports.example/feed", LIVE_SPORTS_FEED_TOKEN: "secret" },
+    fetchImpl: async () => ({
+      ok: true, headers: { get: () => "application/json" },
+      json: async () => ({ events: rows })
+    })
+  })(request(), res);
+  const events = JSON.parse(res.body).events;
+  assert.equal(events.length, 100);
+  assert.equal(events[0].home, "Home FC");
+  assert.equal(events.some(event => event.id === "bad"), false);
+  assert.equal(res.headers["Cache-Control"], "no-store");
+});
+
+test("fails closed on provider network errors", async () => {
+  const res = response();
+  await createLiveSportsHandler({
+    env: { LIVE_SPORTS_FEED_URL: "https://sports.example/feed", LIVE_SPORTS_FEED_TOKEN: "secret" },
+    fetchImpl: async () => { throw new Error("network failure"); }
+  })(request(), res);
+  assert.equal(res.status, 502);
+  assert.equal(JSON.parse(res.body).status, "unavailable");
+});
