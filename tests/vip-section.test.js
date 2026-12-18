@@ -61,4 +61,16 @@ test("VIP page title and active panel follow route and language changes", () => 
   assert.equal(pageTitle.textContent, "মাসিক পুরস্কার");
   assert.equal(panels[2].hidden, false);
   assert.equal(links[2].attributes["aria-current"], "page");
+  assert.equal(panels[0].hidden, true);
+  assert.equal(panels[1].hidden, true);
+  assert.equal(links[0].attributes["aria-current"], undefined);
+  assert.equal(links[1].attributes["aria-current"], undefined);
+
+  listeners["takiya-vip-page-change"]({ detail: { page: "not-a-vip-page" } });
+  assert.equal(pageTitle.textContent, "VIP বিশেষাধিকার");
+  assert.equal(panels[0].hidden, false);
+  assert.equal(panels[1].hidden, true);
+  assert.equal(panels[2].hidden, true);
+  assert.equal(links[0].attributes["aria-current"], "page");
+  assert.equal(links[2].attributes["aria-current"], undefined);
 });
