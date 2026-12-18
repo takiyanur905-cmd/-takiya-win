@@ -20,7 +20,7 @@ jobs:
 
       - name: Check server and browser JavaScript syntax
         run: |
-          node --check server.js
+          node --check server.js\n          node --check zinipay-api.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Test Quick Challenge gameplay and score handling
@@ -52,6 +52,12 @@ jobs:
           node --check business-payment-webhooks.js
           node --check tests/business-payment-webhooks.test.js
           node --test tests/business-payment-webhooks.test.js
+
+      - name: Test credential-gated ZiniPay invoice and verification API
+        run: |
+          node --check zinipay-api.js
+          node --check tests/zinipay-api.test.js
+          node --test tests/zinipay-api.test.js
 
       - name: Validate Supabase SQL and frontend RPC contracts
         run: |
