@@ -310,6 +310,13 @@
 </div>
 <div class="game-board game-entry" id="numberPatternGame" data-game-search="number pattern missing number sequence logic puzzle" data-game-category="puzzles" data-game-provider="takiya" data-game-name="number pattern"><h3 data-en="🧩 Number Pattern" data-bn="🧩 সংখ্যার ধাঁধা">🧩 Number Pattern</h3><p data-en="Find the missing number in the sequence." data-bn="সংখ্যার ধারায় অনুপস্থিত সংখ্যাটি খুঁজুন।">Find the missing number in the sequence.</p><p id="patternSequence" aria-live="polite">Press New Puzzle to begin.</p><input id="patternAnswer" type="number" inputmode="numeric" placeholder="Missing number" data-en-placeholder="Missing number" data-bn-placeholder="অনুপস্থিত সংখ্যা" aria-label="Missing number"><button id="checkPatternBtn" type="button" data-en="Check Answer" data-bn="উত্তর যাচাই">Check Answer</button><button id="newPatternBtn" type="button" data-en="New Puzzle" data-bn="নতুন ধাঁধা">New Puzzle</button><p id="patternFeedback" aria-live="polite"></p><p><span data-en="Solved:" data-bn="সমাধান:">Solved:</span> <strong id="patternScore">0</strong></p></div>
 <div class="game-board game-entry" id="knowledgeQuiz" data-game-search="general knowledge learning quiz science geography nature" data-game-category="learning" data-game-provider="takiya" data-game-name="general knowledge quiz"><h3 data-en="📚 General Knowledge Quiz" data-bn="📚 সাধারণ জ্ঞান কুইজ">📚 General Knowledge Quiz</h3><p data-en="Choose the correct answer to learn something new." data-bn="নতুন কিছু শিখতে সঠিক উত্তরটি বেছে নিন।">Choose the correct answer to learn something new.</p><p id="quizQuestion" aria-live="polite"></p><div id="quizOptions" class="quiz-options"><button type="button" data-quiz-option="0"></button><button type="button" data-quiz-option="1"></button><button type="button" data-quiz-option="2"></button><button type="button" data-quiz-option="3"></button></div><p id="quizFeedback" aria-live="polite"></p><p><span data-en="Correct answers:" data-bn="সঠিক উত্তর:">Correct answers:</span> <strong id="quizScore">0</strong> / <strong id="quizTotal">0</strong></p><button type="button" id="nextQuizQuestion" data-en="Next Question" data-bn="পরের প্রশ্ন">Next Question</button><button type="button" id="restartQuiz" data-en="Restart Quiz" data-bn="আবার শুরু">Restart Quiz</button></div>
+<div class="game-board game-entry" id="scienceExplorer" data-game-search="science explorer nature biology physics astronomy learning quiz" data-game-category="learning" data-game-provider="takiya" data-game-name="science explorer">
+ <h3 data-en="🔬 Science Explorer" data-bn="🔬 বিজ্ঞান অন্বেষণ">🔬 Science Explorer</h3>
+ <p data-en="Explore basic science with eight short questions and explanations." data-bn="আটটি ছোট প্রশ্ন ও ব্যাখ্যার মাধ্যমে প্রাথমিক বিজ্ঞান জানুন।">Explore basic science with eight short questions and explanations.</p>
+ <p data-science-question aria-live="polite"></p><div class="quiz-options" data-science-options></div><p data-science-feedback aria-live="polite"></p>
+ <p><span data-en="Score:" data-bn="স্কোর:">Score:</span> <strong data-science-score>0</strong> · <span data-en="Question:" data-bn="প্রশ্ন:">Question:</span> <strong data-science-progress>1 / 8</strong></p>
+ <button type="button" data-science-next disabled data-en="Next Question" data-bn="পরের প্রশ্ন">Next Question</button><button type="button" data-science-restart data-en="Restart" data-bn="আবার শুরু">Restart</button>
+</div>
 <div class="word-game game-entry" id="wordGame" data-game-search="word scramble word games vocabulary" data-game-category="word" data-game-provider="takiya" data-game-name="word scramble">
  <h3 data-en="🔤 Word Scramble" data-bn="🔤 শব্দ সাজান">🔤 Word Scramble</h3>
  <p class="word-hint" id="wordHint">Unscramble the letters to make a word.</p>
@@ -324,6 +331,7 @@
 <script src="/js/game-library-filters.js"></script>
 <script src="/games/number-pattern.js"></script>
 <script src="/games/general-knowledge-quiz.js"></script>
+<script src="/games/science-explorer.js"></script>
 <script src="/js/game-provider-info.js"></script>
 </section>
 
