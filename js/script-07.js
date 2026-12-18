@@ -2,7 +2,6 @@ const $ = id => document.getElementById(id);
 
 let supabase = null;
 let currentUser = null;
-let a, b, score = 0, active = false;
 
 function message(text) {
   const target = $('authMessage');
