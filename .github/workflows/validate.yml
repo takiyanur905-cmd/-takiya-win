@@ -91,21 +91,21 @@ jobs:
           }
 
           const walletChecks = [
-            [/alter table public\\.wallet_balances enable row level security/i, 'wallet balance RLS'],
-            [/using\\s*\\(auth\\.uid\\(\\)\\s*=\\s*user_id\\)/i, 'wallet owner-only balance reads'],
-            [/revoke all on public\\.wallet_balances from anon, authenticated/i, 'direct wallet balance write revocation'],
-            [/grant select on public\\.wallet_balances to authenticated/i, 'authenticated read-only wallet access'],
-            [/alter table public\\.wallet_transactions enable row level security/i, 'wallet ledger RLS'],
-            [/auth\\.uid\\(\\)\\s*=\\s*sender_id\\s+or\\s+auth\\.uid\\(\\)\\s*=\\s*recipient_id/i, 'sender/recipient-only ledger reads'],
-            [/revoke all on public\\.wallet_transactions from anon, authenticated/i, 'direct wallet ledger write revocation'],
-            [/grant select on public\\.wallet_transactions to authenticated/i, 'authenticated read-only ledger access'],
-            [/create or replace function public\\.ensure_takiya_wallet\\(\\)[\\s\\S]*?auth\\.uid\\(\\) is null/i, 'authenticated wallet initialization'],
-            [/create or replace function public\\.convert_takiya_rewards\\(p_points bigint\\)[\\s\\S]*?mod\\(p_points, 10\\) <> 0/i, '10-point conversion validation'],
-            [/create function public\\.find_takiya_wallet_recipient\\(p_query text\\)[\\s\\S]*?u\\.id <> auth\\.uid\\(\\)/i, 'recipient lookup excludes current account'],
-            [/create or replace function public\\.transfer_takiya_cash_demo\\(p_recipient_id uuid, p_amount numeric\\)[\\s\\S]*?order by user_id[\\s\\S]*?for update/i, 'transfer locks both wallets in stable order'],
+            [/alter table public\.wallet_balances enable row level security/i, 'wallet balance RLS'],
+            [/using\s*\(auth\.uid\(\)\s*=\s*user_id\)/i, 'wallet owner-only balance reads'],
+            [/revoke all on public\.wallet_balances from anon, authenticated/i, 'direct wallet balance write revocation'],
+            [/grant select on public\.wallet_balances to authenticated/i, 'authenticated read-only wallet access'],
+            [/alter table public\.wallet_transactions enable row level security/i, 'wallet ledger RLS'],
+            [/auth\.uid\(\)\s*=\s*sender_id\s+or\s+auth\.uid\(\)\s*=\s*recipient_id/i, 'sender/recipient-only ledger reads'],
+            [/revoke all on public\.wallet_transactions from anon, authenticated/i, 'direct wallet ledger write revocation'],
+            [/grant select on public\.wallet_transactions to authenticated/i, 'authenticated read-only ledger access'],
+            [/create or replace function public\.ensure_takiya_wallet\(\)[\s\S]*?auth\.uid\(\) is null/i, 'authenticated wallet initialization'],
+            [/create or replace function public\.convert_takiya_rewards\(p_points bigint\)[\s\S]*?mod\(p_points, 10\) <> 0/i, '10-point conversion validation'],
+            [/create function public\.find_takiya_wallet_recipient\(p_query text\)[\s\S]*?u\.id <> auth\.uid\(\)/i, 'recipient lookup excludes current account'],
+            [/create or replace function public\.transfer_takiya_cash_demo\(p_recipient_id uuid, p_amount numeric\)[\s\S]*?order by user_id[\s\S]*?for update/i, 'transfer locks both wallets in stable order'],
             [/where user_id = v_sender and cash_demo >= p_amount/i, 'conditional sender debit'],
-            [/revoke all on function public\\.transfer_takiya_cash_demo\\(uuid, numeric\\) from public, anon/i, 'unauthenticated transfer RPC revocation'],
-            [/grant execute on function public\\.transfer_takiya_cash_demo\\(uuid, numeric\\) to authenticated/i, 'authenticated transfer RPC access']
+            [/revoke all on function public\.transfer_takiya_cash_demo\(uuid, numeric\) from public, anon/i, 'unauthenticated transfer RPC revocation'],
+            [/grant execute on function public\.transfer_takiya_cash_demo\(uuid, numeric\) to authenticated/i, 'authenticated transfer RPC access']
           ];
           for (const [pattern, label] of walletChecks) {
             if (!pattern.test(sql)) throw new Error(`Wallet security check failed: missing ${label}.`);
