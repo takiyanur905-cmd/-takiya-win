@@ -617,11 +617,11 @@ jobs:
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
           if (!/select plan\(53\);/i.test(test)) {
-            throw new Error('Security pgTAP test plan must declare 59 assertions.');
+            throw new Error('Security pgTAP test plan must declare 60 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 59) {
-            throw new Error('Expected 59 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 60) {
+            throw new Error('Expected 60 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
@@ -676,9 +676,10 @@ jobs:
             'payment request owner index exists',
             'duplicate legacy game score insert policy is removed',
             'duplicate legacy demo coin read policy is removed',
-            'wallet history policy uses statement-level auth identity evaluation'
+            'wallet history policy uses statement-level auth identity evaluation',
+            'redundant game score read policy is removed while public leaderboard remains'
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 59 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 60 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
