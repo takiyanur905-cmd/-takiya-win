@@ -5,7 +5,9 @@ const path = require("node:path");
 const PORT = Number(process.env.PORT) || 3000;
 const HTML_FILE = path.join(__dirname, "index.html");
 const { createBusinessPaymentRecordHandler } = require("./business-payment-api");
+const { createBusinessPaymentWebhookHandler } = require("./business-payment-webhooks");
 const handleBusinessPaymentRecord = createBusinessPaymentRecordHandler();
+const handleBusinessPaymentWebhook = createBusinessPaymentWebhookHandler();
 
 const server = http.createServer((req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -24,6 +26,11 @@ const server = http.createServer((req, res) => {
 
   if (pathname === "/api/business-payment-records") {
     return handleBusinessPaymentRecord(req, res);
+  }
+
+  const webhookMatch = pathname.match(/^\/api\/payment-webhooks\/(bkash|nagad|rocket)$/);
+  if (webhookMatch) {
+    return handleBusinessPaymentWebhook(req, res, webhookMatch[1]);
   }
 
   if (req.method !== "GET" && req.method !== "HEAD") {
