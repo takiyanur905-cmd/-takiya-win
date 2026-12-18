@@ -6,25 +6,36 @@
  const feedback=document.getElementById('patternFeedback');
  const scoreNode=document.getElementById('patternScore');
  if(!sequence||!answer||!check||!next||!feedback||!scoreNode)return;
- let expected=null,solved=0,locked=false;
+ let expected=null,solved=0,locked=false,feedbackKey='';
+ const bn=()=>String(window.takiyaLang||'en').startsWith('bn');
+ const messages={
+  empty:['Enter a number first.','আগে একটি সংখ্যা লিখুন।'],
+  correct:['Correct! Great pattern spotting.','সঠিক! আপনি ধারার নিয়মটি ভালোভাবে ধরেছেন।'],
+  wrong:['Not quite. Try again.','সঠিক হয়নি। আবার চেষ্টা করুন।']
+ };
+ function showFeedback(){
+  feedback.textContent=feedbackKey?(bn()?messages[feedbackKey][1]:messages[feedbackKey][0]):'';
+ }
  function makePuzzle(){
   const start=Math.floor(Math.random()*9)+2;
   const step=Math.floor(Math.random()*8)+2;
   const values=Array.from({length:5},(_,i)=>start+i*step);
   expected=values[2]; values[2]='?';
   sequence.textContent=values.join('   •   ');
-  answer.value=''; feedback.textContent=''; locked=false;
+  answer.value=''; feedbackKey=''; showFeedback(); locked=false;
  }
  function checkAnswer(){
   if(locked||expected===null)return;
-  if(answer.value.trim()===''){feedback.textContent='Enter a number first.';return;}
+  if(answer.value.trim()===''){feedbackKey='empty';showFeedback();return;}
   if(Number(answer.value)===expected){
    solved++;scoreNode.textContent=String(solved);
-   feedback.textContent='Correct! Great pattern spotting.'; locked=true;
-  }else feedback.textContent='Not quite. Try again.';
+   feedbackKey='correct';locked=true;
+  }else feedbackKey='wrong';
+  showFeedback();
  }
  check.addEventListener('click',checkAnswer);
- answer.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});
+ answer.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();checkAnswer();}});
  next.addEventListener('click',makePuzzle);
+ document.addEventListener('takiya-language-changed',showFeedback);
  makePuzzle();
 })();
