@@ -233,3 +233,76 @@ test("rate limiter failure blocks payment record creation", async () => {
   assert.equal(res.statusCode, 503);
   assert.equal(transactionRequests, 0);
 });
+
+
+test("invalid provider, action, idempotency key, and description are rejected before Supabase access", async () => {
+  let calls = 0;
+  const handler = createBusinessPaymentRecordHandler({
+    env: enabledEnv,
+    fetchImpl: async () => { calls++; throw new Error("invalid requests must not reach Supabase"); }
+  });
+  const invalidBodies = [
+    { ...validBody, provider: "unknown" },
+    { ...validBody, action: "refund" },
+    { ...validBody, idempotency_key: "short" },
+    { ...validBody, description: "x".repeat(161) }
+  ];
+
+  for (const body of invalidBodies) {
+    const res = makeResponse();
+    await handler(makeRequest({
+      headers: { authorization: "Bearer verified-user-token" },
+      body
+    }), res);
+    assert.equal(res.statusCode, 400);
+  }
+  assert.equal(calls, 0);
+});
+
+test("record endpoint rejects malformed and oversized JSON bodies", async () => {
+  const handler = createBusinessPaymentRecordHandler({ env: enabledEnv });
+  const malformed = Object.assign(Readable.from([Buffer.from("{broken")]), {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: "Bearer verified-user-token"
+    }
+  });
+  const malformedRes = makeResponse();
+  await handler(malformed, malformedRes);
+  assert.equal(malformedRes.statusCode, 400);
+
+  const oversized = Object.assign(Readable.from([Buffer.alloc(17 * 1024, 65)]), {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: "Bearer verified-user-token"
+    }
+  });
+  const oversizedRes = makeResponse();
+  await handler(oversized, oversizedRes);
+  assert.equal(oversizedRes.statusCode, 413);
+});
+
+test("record endpoint rejects unsupported methods and content types", async () => {
+  let calls = 0;
+  const handler = createBusinessPaymentRecordHandler({
+    env: enabledEnv,
+    fetchImpl: async () => { calls++; throw new Error("request must not reach Supabase"); }
+  });
+  const methodRes = makeResponse();
+  await handler(makeRequest({ method: "GET" }), methodRes);
+  assert.equal(methodRes.statusCode, 405);
+  assert.equal(methodRes.headers.allow, "POST");
+
+  const typeRes = makeResponse();
+  await handler(makeRequest({
+    headers: {
+      "content-type": "text/plain",
+      authorization: "Bearer verified-user-token"
+    },
+    body: validBody
+  }), typeRes);
+  assert.equal(typeRes.statusCode, 415);
+  assert.equal(calls, 0);
+});
