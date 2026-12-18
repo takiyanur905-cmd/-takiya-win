@@ -23,6 +23,56 @@ jobs:
           node --check server.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Validate Supabase SQL and frontend RPC contracts
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const sql = fs.readFileSync('supabase/setup.sql', 'utf8');
+          const client = fs.readFileSync('js/supabase-auth-score.js', 'utf8');
+
+          const dollarQuotes = (sql.match(/\$\$/g) || []).length;
+          if (dollarQuotes % 2 !== 0) {
+            throw new Error('Unbalanced PostgreSQL $ function/block delimiters.');
+          }
+
+          if (/\bdo\s+\$(?!\$)/i.test(sql)) {
+            throw new Error('PostgreSQL DO blocks must use $ delimiters.');
+          }
+
+          const rpcCalls = [...client.matchAll(/\.rpc\(['"]([a-z0-9_]+)['"]/g)]
+            .map(match => match[1]);
+          const sqlFunctions = new Set(
+            [...sql.matchAll(/create(?:\s+or\s+replace)?\s+function\s+public\.([a-z0-9_]+)/gi)]
+              .map(match => match[1])
+          );
+          const missingFunctions = [...new Set(rpcCalls)].filter(name => !sqlFunctions.has(name));
+          if (missingFunctions.length) {
+            throw new Error(`Frontend RPCs missing from setup.sql: ${missingFunctions.join(', ')}`);
+          }
+
+          const gameTypes = [
+            'quick_math',
+            'word_scramble',
+            'number_pattern',
+            'general_knowledge_quiz',
+            'science_explorer',
+            'legacy'
+          ];
+          const constraintStart = sql.indexOf('add constraint game_scores_game_type_check');
+          const constraintEnd = sql.indexOf('));', constraintStart);
+          if (constraintStart < 0 || constraintEnd < 0) {
+            throw new Error('game_scores_game_type_check constraint is missing.');
+          }
+          const constraint = sql.slice(constraintStart, constraintEnd);
+          const missingTypes = gameTypes.filter(type => !constraint.includes(`'${type}'`));
+          if (missingTypes.length) {
+            throw new Error(`Game types missing from SQL constraint: ${missingTypes.join(', ')}`);
+          }
+
+          console.log(`Validated ${rpcCalls.length} frontend RPC calls and ${gameTypes.length} allowed game types.`);
+          NODE
+
       - name: Validate homepage assets, duplicate IDs, and internal links
         run: |
           node <<'NODE'
