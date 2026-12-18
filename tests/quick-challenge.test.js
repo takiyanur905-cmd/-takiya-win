@@ -105,3 +105,11 @@ test('logged-out players are told to sign in to save scores', () => {
   }
   assert.match(app.nodes['data-challenge-result'].textContent, /Log in to save your score/);
 });
+
+
+test('Quick Challenge selects a ten-question round with a Fisher–Yates shuffle', () => {
+  assert.match(source, /for \(let i = shuffled\.length - 1; i > 0; i -= 1\)/);
+  assert.match(source, /Math\.floor\(Math\.random\(\) \* \(i \+ 1\)\)/);
+  assert.match(source, /round = shuffled\.slice\(0, 10\)/);
+  assert.doesNotMatch(source, /sort\(\(\) => Math\.random\(\) - 0\.5\)/);
+});
