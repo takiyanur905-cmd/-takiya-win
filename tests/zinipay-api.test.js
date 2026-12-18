@@ -178,3 +178,26 @@ test("amount mismatch from provider never marks the transaction succeeded", asyn
   assert.equal(res.statusCode, 409);
   assert.equal(patched, false);
 });
+
+
+test("invoice verification is rate-limited before database or provider lookup", async () => {
+  let downstreamCalls = 0;
+  const handlers = createZiniPayHandlers({
+    env,
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path === "/auth/v1/user") return authResponse();
+      if (path === "/rest/v1/rpc/consume_business_payment_rate_limit") return { ok: true, json: async () => false };
+      downstreamCalls++;
+      throw new Error("invoice lookup must not run after rate limit");
+    }
+  });
+  const res = response();
+  await handlers.handleVerify(request({
+    headers: { authorization: "Bearer session" },
+    body: { invoice_id: "INV-123" }
+  }), res);
+  assert.equal(res.statusCode, 429);
+  assert.equal(res.headers["retry-after"], "900");
+  assert.equal(downstreamCalls, 0);
+});
