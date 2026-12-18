@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const queryPage = params.get('vip');
   const selected = ({ specialist: 'levels', weekly: 'weekly', monthly: 'monthly' })[queryPage] || routeMap[window.location.pathname] || 'levels';
+  let currentPage = selected;
   const titles = {
     levels: { en: 'VIP Specialist', bn: 'VIP বিশেষাধিকার' },
     weekly: { en: 'Weekly Rewards', bn: 'সাপ্তাহিক পুরস্কার' },
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   function renderVipPage(page) {
     const activePage = Object.prototype.hasOwnProperty.call(titles, page) ? page : 'levels';
+    currentPage = activePage;
     const language = document.documentElement.lang || 'en';
     vip.querySelectorAll('[data-vip-panel]').forEach(panel => {
       panel.hidden = panel.dataset.vipPanel !== activePage;
@@ -38,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderVipPage(selected);
+  document.addEventListener('takiya-language-changed', () => renderVipPage(currentPage));
   document.addEventListener('takiya-vip-page-change', event => {
     renderVipPage(({ specialist: 'levels', weekly: 'weekly', monthly: 'monthly' })[event.detail?.page] || 'levels');
   });
