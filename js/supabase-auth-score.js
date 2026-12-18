@@ -769,16 +769,19 @@ $('logoutBtn').addEventListener('click',async () => {
     }
   });
   if(share) share.addEventListener('click',async()=>{
-    const url = inviteUrl();
     const bn = String(window.takiyaLang||'en').startsWith('bn');
-    const message = bn ? 'Takiya Win-এ দক্ষতাভিত্তিক গেম খেলতে আসুন!' : 'Join me on Takiya Win for skill-based games!';
     const out = $id('inviteStatus');
     try {
+      if(!currentUser?.id) throw new Error('login required');
+      const url = inviteUrl();
+      const message = bn ? 'Takiya Win-এ দক্ষতাভিত্তিক গেম খেলতে আসুন!' : 'Join me on Takiya Win for skill-based games!';
       if(navigator.share) await navigator.share({title:'Takiya Win',text:message,url});
       else await copyText(url);
       if(out) out.textContent=bn?'আমন্ত্রণের লিংক শেয়ার/কপি হয়েছে।':'Invite link shared or copied.';
     } catch(error) {
-      if(out) out.textContent=bn?'শেয়ার করা যায়নি। পরে আবার চেষ্টা করুন।':'Could not share the link. Please try again.';
+      if(out) out.textContent = error.message === 'login required'
+        ? (bn ? 'আমন্ত্রণের লিংক শেয়ার করতে আগে লগইন করুন।' : 'Log in to share your referral link.')
+        : (bn ? 'শেয়ার করা যায়নি। পরে আবার চেষ্টা করুন।' : 'Could not share the link. Please try again.');
     }
   });
   window.loadTakiyaReferralDownline = loadReferralDownline;
