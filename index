@@ -473,6 +473,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   });
   const languageLabels={en:'Language',bn:'ভাষা',hi:'भाषा',ur:'زبان',ne:'भाषा',si:'භාෂාව',ar:'اللغة',fr:'Langue',es:'Idioma',pt:'Idioma',ru:'Язык',ms:'Bahasa',id:'Bahasa',th:'ภาษา',fil:'Wika',zh:'语言'};
   const label=document.getElementById('languageLabel');if(label)label.textContent=languageLabels[lang]||'Language';
+  const languageSelect=document.getElementById('languageSelect');if(languageSelect)languageSelect.setAttribute('aria-label',languageLabels[lang]||'Language');
+  const navigationLabels={en:'Main navigation',bn:'প্রধান নেভিগেশন',hi:'मुख्य नेविगेशन',ur:'مرکزی نیویگیشن',ne:'मुख्य नेभिगेसन',si:'ප්‍රධාන සංචාලනය',ar:'التنقل الرئيسي',fr:'Navigation principale',es:'Navegación principal',pt:'Navegação principal',ru:'Главная навигация',ms:'Navigasi utama',id:'Navigasi utama',th:'เมนูนำทางหลัก',fil:'Pangunahing nabigasyon',zh:'主导航'};
+  const navigation=document.querySelector('nav[aria-label]');if(navigation)navigation.setAttribute('aria-label',navigationLabels[lang]||navigationLabels.en);
   try{localStorage.setItem('takiya-language',lang);}catch(e){}
  }
  let saved='en';try{saved=localStorage.getItem('takiya-language')||'en';}catch(e){}
