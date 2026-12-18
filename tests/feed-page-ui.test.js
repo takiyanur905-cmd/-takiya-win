@@ -27,6 +27,11 @@ test("live sports UI only renders connected provider events and handles all conn
   assert.doesNotMatch(sports, /innerHTML/);
 });
 
+test("live sports clears stale successful events when a later feed request fails", () => {
+  assert.match(sports, /function showMessage\(key\) \{\s*currentEvents = \[\];/);
+  assert.match(sports, /if \(currentEvents\.length\) \{\s*render\(currentEvents\)/);
+});
+
 test("live sports cards safely render provider fields as text and localize dates", () => {
   for (const expression of [
     /competition\.textContent = event\.competition/,
