@@ -299,6 +299,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  <div><label for="gameProvider" data-en="Provider" data-bn="প্রোভাইডার">Provider</label><select id="gameProvider" aria-label="Filter by game provider" data-en-aria-label="Filter by game provider" data-bn-aria-label="গেম প্রোভাইডার অনুযায়ী বাছাই করুন"><option value="all" data-en="All Providers" data-bn="সব প্রোভাইডার">All Providers</option><option value="takiya" data-en="Takiya Win" data-bn="Takiya Win">Takiya Win</option></select></div>
  <div><label for="gameSort" data-en="Sort Games" data-bn="গেম সাজান">Sort Games</label><select id="gameSort" aria-label="Sort games" data-en-aria-label="Sort games" data-bn-aria-label="গেম সাজান"><option value="default" data-en="Default" data-bn="ডিফল্ট">Default</option><option value="az" data-en="Name: A to Z" data-bn="নাম: ক থেকে য়">Name: A to Z</option></select></div>
 </div>
+<div id="providerOverview" class="small" aria-live="polite"><strong data-en="Game Provider:" data-bn="গেম প্রোভাইডার:">Game Provider:</strong> <span data-en="Takiya Win Originals" data-bn="Takiya Win-এর নিজস্ব গেম">Takiya Win Originals</span> · <span id="providerGameCount">4</span> <span data-en="available games" data-bn="টি চালু গেম">available games</span></div>
 <p id="gameSearchStatus" class="game-search-status hidden" aria-live="polite" data-en="No games match your search." data-bn="আপনার খোঁজার সঙ্গে মেলে এমন গেম নেই।">No games match your search.</p>
 <div class="game-board game-entry" data-game-search="quick math math logic" data-game-category="math" data-game-provider="takiya" data-game-name="quick math">
 
@@ -425,6 +426,43 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  restart.addEventListener('click',start);
  document.addEventListener('takiya-language-changed',()=>{if(!answered)render();else if(index===order.length-1)next.textContent=bn()?'ফলাফল দেখুন':'See Results';});
  start();
+})();
+</script>
+<script>
+(function(){
+ const games=[...document.querySelectorAll('#games .game-entry')];
+ if(!games.length)return;
+ const details={
+  quickMath:{en:'Answer each arithmetic question. Use New Question to generate another problem. Your score increases for each correct answer.',bn:'প্রতিটি গণিতের প্রশ্নের উত্তর দিন। নতুন প্রশ্ন বাটনে নতুন অঙ্ক পাবেন। প্রতিটি সঠিক উত্তরে স্কোর বাড়বে।'},
+  numberPatternGame:{en:'Study the number sequence and enter the missing middle value. You can retry until you solve it, then choose New Puzzle.',bn:'সংখ্যার ধারাটি দেখে মাঝের অনুপস্থিত সংখ্যাটি লিখুন। সমাধান না হওয়া পর্যন্ত চেষ্টা করতে পারবেন; সমাধানের পর নতুন ধাঁধা নিন।'},
+  knowledgeQuiz:{en:'Choose one of four answers for each general-knowledge question. Read the explanation, then continue. Restart Quiz begins a fresh round.',bn:'সাধারণ জ্ঞানের প্রতিটি প্রশ্নে চারটি বিকল্প থেকে একটি বেছে নিন। ব্যাখ্যাটি পড়ে পরের প্রশ্নে যান। Restart Quiz দিয়ে নতুন করে শুরু করুন।'},
+  wordGame:{en:'Rearrange the scrambled letters to form the hidden word. Use a hint if needed and move to the next word when ready.',bn:'এলোমেলো অক্ষর সাজিয়ে লুকানো শব্দটি তৈরি করুন। প্রয়োজন হলে ইঙ্গিত নিন এবং প্রস্তুত হলে পরের শব্দে যান।'}
+ };
+ const count=document.getElementById('providerGameCount');
+ if(count)count.textContent=String(games.length);
+ function isBn(){return String(window.takiyaLang||'en').startsWith('bn');}
+ games.forEach((game)=>{
+  const id=game.id|| (game.dataset.gameName||'').replace(/[^a-z]/gi,'');
+  const key=details[id]?id:(id==='wordGame'?'wordGame':null);
+  const info=key?details[key]:null;
+  const heading=game.querySelector('h3');
+  if(!heading||game.querySelector('[data-game-info-toggle]'))return;
+  const provider=document.createElement('span');
+  provider.className='small';
+  provider.textContent=isBn()?'প্রোভাইডার: Takiya Win':'Provider: Takiya Win';
+  heading.insertAdjacentElement('afterend',provider);
+  const button=document.createElement('button');
+  button.type='button';button.setAttribute('data-game-info-toggle','');
+  button.textContent=isBn()?'গেমের তথ্য':'Game Info';
+  const panel=document.createElement('p');
+  panel.className='small hidden';panel.setAttribute('data-game-info-panel','');
+  panel.textContent=info?(isBn()?info.bn:info.en):(isBn()?'এই গেমটি Takiya Win-এর নিজস্ব দক্ষতাভিত্তিক গেম।':'This is a Takiya Win original skill-based game.');
+  button.setAttribute('aria-expanded','false');
+  button.addEventListener('click',()=>{const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);button.setAttribute('aria-expanded',String(opening));button.textContent=opening?(isBn()?'তথ্য লুকান':'Hide Info'):(isBn()?'গেমের তথ্য':'Game Info');});
+  provider.insertAdjacentElement('afterend',button);
+  button.insertAdjacentElement('afterend',panel);
+ });
+ document.addEventListener('takiya-language-changed',()=>{games.forEach(game=>{const provider=[...game.querySelectorAll('span.small')].find(node=>node.textContent.includes('Provider:')||node.textContent.includes('প্রোভাইডার:'));if(provider)provider.textContent=isBn()?'প্রোভাইডার: Takiya Win':'Provider: Takiya Win';const button=game.querySelector('[data-game-info-toggle]');const panel=game.querySelector('[data-game-info-panel]');if(button&&panel){const open=!panel.classList.contains('hidden');button.textContent=open?(isBn()?'তথ্য লুকান':'Hide Info'):(isBn()?'গেমের তথ্য':'Game Info');const id=game.id;const info=details[id];if(info)panel.textContent=isBn()?info.bn:info.en;}});});
 })();
 </script>
 </section>
