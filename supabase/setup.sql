@@ -179,3 +179,95 @@ revoke all on function public.ensure_takiya_wallet() from public, anon;
 revoke all on function public.convert_takiya_rewards(bigint) from public, anon;
 grant execute on function public.ensure_takiya_wallet() to authenticated;
 grant execute on function public.convert_takiya_rewards(bigint) to authenticated;
+
+
+-- Optional mobile number used for exact recipient lookup in demo wallet transfers.
+alter table public.profiles add column if not exists phone text;
+create index if not exists profiles_phone_lookup_idx on public.profiles (phone);
+
+-- Find a registered recipient by exact email or normalized mobile number.
+-- Only authenticated users may search; never return the caller's own account.
+create or replace function public.find_takiya_wallet_recipient(p_query text)
+returns table(user_id uuid, username text, email text, phone text)
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_query text := lower(trim(coalesce(p_query, '')));
+  v_digits text := regexp_replace(coalesce(p_query, ''), '[^0-9]', '', 'g');
+begin
+  if auth.uid() is null then raise exception 'Authentication required'; end if;
+  if length(v_query) < 5 then raise exception 'Enter a valid email or mobile number'; end if;
+
+  return query
+  select u.id, coalesce(p.username, split_part(u.email, '@', 1)), u.email, p.phone
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  where u.id <> auth.uid()
+    and (
+      lower(coalesce(u.email, '')) = v_query
+      or (length(v_digits) >= 8 and regexp_replace(coalesce(p.phone, ''), '[^0-9]', '', 'g') = v_digits)
+    )
+  limit 1;
+end;
+$$;
+
+-- Move non-redeemable demo credits atomically between two registered users.
+create or replace function public.transfer_takiya_cash_demo(p_recipient_id uuid, p_amount numeric)
+returns table(sender_balance numeric, recipient_name text)
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_sender uuid := auth.uid();
+  v_recipient_name text;
+  v_sender_balance numeric(18,2);
+begin
+  if v_sender is null then raise exception 'Authentication required'; end if;
+  if p_recipient_id is null or p_recipient_id = v_sender then raise exception 'Choose another registered user'; end if;
+  if p_amount is null or p_amount <= 0 or p_amount <> round(p_amount, 2) then
+    raise exception 'Enter an amount greater than zero with up to 2 decimals';
+  end if;
+
+  select coalesce(p.username, split_part(u.email, '@', 1))
+    into v_recipient_name
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  where u.id = p_recipient_id;
+  if not found then raise exception 'Recipient account not found'; end if;
+
+  insert into public.wallet_balances(user_id) values (v_sender), (p_recipient_id)
+  on conflict (user_id) do nothing;
+
+  -- Lock both wallet rows in stable order to avoid transfer deadlocks.
+  perform 1 from public.wallet_balances
+  where user_id in (v_sender, p_recipient_id)
+  order by user_id
+  for update;
+
+  update public.wallet_balances
+  set cash_demo = cash_demo - p_amount, updated_at = now()
+  where user_id = v_sender and cash_demo >= p_amount
+  returning cash_demo into v_sender_balance;
+  if not found then raise exception 'Insufficient Cash Demo balance'; end if;
+
+  update public.wallet_balances
+  set cash_demo = cash_demo + p_amount, updated_at = now()
+  where user_id = p_recipient_id;
+
+  insert into public.wallet_transactions
+    (sender_id, recipient_id, transaction_type, asset, amount, description)
+  values
+    (v_sender, p_recipient_id, 'cash_transfer', 'cash_demo', p_amount,
+     'Sent ' || to_char(p_amount, 'FM999999999999990.00') || ' Cash Demo to ' || v_recipient_name);
+
+  return query select v_sender_balance, v_recipient_name;
+end;
+$$;
+
+revoke all on function public.find_takiya_wallet_recipient(text) from public, anon;
+revoke all on function public.transfer_takiya_cash_demo(uuid, numeric) from public, anon;
+grant execute on function public.find_takiya_wallet_recipient(text) to authenticated;
+grant execute on function public.transfer_takiya_cash_demo(uuid, numeric) to authenticated;
