@@ -6,8 +6,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const HTML_FILE = path.join(__dirname, "index.html");
 const { createBusinessPaymentRecordHandler } = require("./business-payment-api");
 const { createBusinessPaymentWebhookHandler } = require("./business-payment-webhooks");
+const { createLiveSportsHandler } = require("./live-sports-api");
 const handleBusinessPaymentRecord = createBusinessPaymentRecordHandler();
 const handleBusinessPaymentWebhook = createBusinessPaymentWebhookHandler();
+const handleLiveSports = createLiveSportsHandler();
 
 const server = http.createServer((req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -22,6 +24,10 @@ const server = http.createServer((req, res) => {
   } catch {
     res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end(req.method === "HEAD" ? undefined : "Bad Request");
+  }
+
+  if (pathname === "/api/live-sports") {
+    return handleLiveSports(req, res);
   }
 
   if (pathname === "/api/business-payment-records") {
@@ -57,7 +63,7 @@ const server = http.createServer((req, res) => {
   }
 
   // Serve only the known static assets used by the modular homepage.
-  if (pathname === "/css/style.css" || ["/js/game-library-filters.js", "/js/game-provider-info.js", "/js/mobile-navigation.js", "/js/multilingual-interface.js", "/js/daily-rewards.js", "/js/supabase-auth-score.js", "/js/home-banner-carousel.js", "/js/game-launch-controls.js", "/js/reference-provider-catalog.js", "/js/reference-category-merge.js", "/js/page-navigation.js", "/js/tournament-page.js", "/js/vip-section.js", "/games/word-scramble.js", "/games/number-pattern.js", "/games/general-knowledge-quiz.js", "/games/science-explorer.js", "/games/quick-math.js", "/games/quick-challenge.js"].includes(pathname)) {
+  if (pathname === "/css/style.css" || ["/js/game-library-filters.js", "/js/game-provider-info.js", "/js/mobile-navigation.js", "/js/multilingual-interface.js", "/js/daily-rewards.js", "/js/supabase-auth-score.js", "/js/home-banner-carousel.js", "/js/game-launch-controls.js", "/js/reference-provider-catalog.js", "/js/reference-category-merge.js", "/js/page-navigation.js", "/js/tournament-page.js", "/js/live-sports.js", "/js/vip-section.js", "/games/word-scramble.js", "/games/number-pattern.js", "/games/general-knowledge-quiz.js", "/games/science-explorer.js", "/games/quick-math.js", "/games/quick-challenge.js"].includes(pathname)) {
     const assetPath = path.join(__dirname, pathname.slice(1));
     const contentType = pathname.endsWith(".css")
       ? "text/css; charset=utf-8"
