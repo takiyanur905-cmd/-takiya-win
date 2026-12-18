@@ -163,6 +163,8 @@ async function saveProfile(user) {
     console.error('Profile error:',error);
   }
 
+  // Do not let a delayed profile request refresh activity for a previous account.
+  if (currentUser?.id !== user.id) return;
   await loadRecentActivity(user);
   await loadTakiyaWallet(user);
 }
