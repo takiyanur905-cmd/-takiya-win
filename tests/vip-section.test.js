@@ -74,3 +74,63 @@ test("VIP page title and active panel follow route and language changes", () => 
   assert.equal(links[0].attributes["aria-current"], "page");
   assert.equal(links[2].attributes["aria-current"], undefined);
 });
+
+
+test("VIP deep links resolve every supported path and query route", () => {
+  const cases = [
+    ["/vip", "", "levels"],
+    ["/vip/", "", "levels"],
+    ["/vip/specialist", "", "levels"],
+    ["/vip/weekly-rewards", "", "weekly"],
+    ["/vip/monthly-rewards", "", "monthly"],
+    ["/", "?vip=specialist", "levels"],
+    ["/", "?vip=weekly", "weekly"],
+    ["/", "?vip=monthly", "monthly"],
+    ["/vip/weekly-rewards", "?vip=monthly", "monthly"]
+  ];
+
+  for (const [pathname, search, expected] of cases) {
+    const listeners = {};
+    const panels = ["levels", "weekly", "monthly"].map(name => ({
+      dataset: { vipPanel: name }, hidden: false
+    }));
+    const links = ["levels", "weekly", "monthly"].map(name => ({
+      dataset: { vipPageLink: name }, attributes: {}, classes: new Set(),
+      classList: { toggle(name, enabled) { if (enabled) this.owner.classes.add(name); else this.owner.classes.delete(name); } },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; }
+    }));
+    links.forEach(link => { link.classList.owner = link; });
+    const title = { textContent: "", dataset: {} };
+    const vip = {
+      querySelectorAll(selector) {
+        return selector === "[data-vip-panel]" ? panels : links;
+      },
+      querySelector() { return title; }
+    };
+    const document = {
+      title: "", documentElement: { lang: "en" },
+      getElementById(id) { return id === "vip" ? vip : null; },
+      addEventListener(name, callback) { listeners[name] = callback; }
+    };
+    vm.runInNewContext(fs.readFileSync(require.resolve("../js/vip-section.js"), "utf8"), {
+      document, window: { location: { pathname, search } }, URLSearchParams
+    });
+    listeners.DOMContentLoaded();
+    assert.equal(panels.find(panel => !panel.hidden).dataset.vipPanel, expected, pathname + search);
+    assert.equal(links.find(link => link.attributes["aria-current"] === "page").dataset.vipPageLink, expected);
+  }
+});
+
+test("VIP script exits cleanly when the VIP section is not present", () => {
+  const listeners = {};
+  const document = {
+    getElementById() { return null; },
+    addEventListener(name, callback) { listeners[name] = callback; }
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve("../js/vip-section.js"), "utf8"), {
+    document, window: { location: { pathname: "/", search: "" } }, URLSearchParams
+  });
+  listeners.DOMContentLoaded();
+  assert.deepEqual(Object.keys(listeners), ["DOMContentLoaded"]);
+});
