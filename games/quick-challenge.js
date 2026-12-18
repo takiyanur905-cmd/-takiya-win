@@ -45,7 +45,7 @@
     timer = null;
   }
 
-  function finish() {
+  function finish({ timeExpired = false } = {}) {
     if (!running) return;
     running = false;
     stopTimer();
@@ -54,17 +54,24 @@
     nextButton.hidden = true;
     startButton.hidden = false;
     startButton.textContent = localize('আবার খেলুন', 'Play Again');
-    progressNode.textContent = localize('১০টি প্রশ্নের রাউন্ড শেষ', 'Round finished');
+    progressNode.textContent = timeExpired
+      ? localize('সময় শেষ · সম্পন্ন প্রশ্ন: ', 'Time is up · Questions completed: ') + (index + (answered ? 1 : 0)) + '/10'
+      : localize('১০টি প্রশ্নের রাউন্ড শেষ', 'All 10 questions completed');
     feedbackNode.textContent = localize('আপনার চূড়ান্ত স্কোর: ', 'Your final score: ') + score + '/10';
     resultNode.textContent = localize('স্কোর সংরক্ষণ হচ্ছে...', 'Saving score...');
     if (saved) return;
     saved = true;
     if (window.isTakiyaUserLoggedIn?.() && window.saveTakiyaGameScore) {
-      window.saveTakiyaGameScore(score, 'quick_challenge').then(ok => {
-        resultNode.textContent = ok
-          ? localize('আপনার স্কোর অ্যাকাউন্টে সংরক্ষিত হয়েছে।', 'Your score has been saved to your account.')
-          : localize('স্কোর সংরক্ষণ হয়নি। পরে আবার চেষ্টা করুন।', 'Score was not saved. Please try again later.');
-      });
+      Promise.resolve()
+        .then(() => window.saveTakiyaGameScore(score, 'quick_challenge'))
+        .then(ok => {
+          resultNode.textContent = ok
+            ? localize('আপনার স্কোর অ্যাকাউন্টে সংরক্ষিত হয়েছে।', 'Your score has been saved to your account.')
+            : localize('স্কোর সংরক্ষণ হয়নি। পরে আবার চেষ্টা করুন।', 'Score was not saved. Please try again later.');
+        })
+        .catch(() => {
+          resultNode.textContent = localize('স্কোর সংরক্ষণে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।', 'There was a problem saving your score. Please try again later.');
+        });
     } else {
       resultNode.textContent = localize('স্কোর সংরক্ষণ করতে লগইন করুন।', 'Log in to save your score.');
     }
@@ -128,7 +135,7 @@
     timer = setInterval(() => {
       seconds -= 1;
       timerNode.textContent = String(seconds);
-      if (seconds <= 0) finish();
+      if (seconds <= 0) finish({ timeExpired: true });
     }, 1000);
   }
 
