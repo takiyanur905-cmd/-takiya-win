@@ -416,6 +416,16 @@
 <p><span data-en="Welcome, " data-bn="স্বাগতম, ">Welcome, </span><b id="userName"></b>!</p>
 <p id="userEmail"></p>
 
+<div class="wallet-convert" id="profileEditPanel">
+  <h3 data-en="Profile details" data-bn="প্রোফাইলের তথ্য">Profile details</h3>
+  <label for="profileUsername" data-en="Display name" data-bn="প্রদর্শিত নাম">Display name</label>
+  <input id="profileUsername" type="text" maxlength="40" autocomplete="name" data-en-placeholder="Your display name" data-bn-placeholder="আপনার প্রদর্শিত নাম" placeholder="Your display name">
+  <label for="profilePhone" data-en="Mobile number (optional)" data-bn="মোবাইল নম্বর (ঐচ্ছিক)">Mobile number (optional)</label>
+  <input id="profilePhone" type="tel" maxlength="24" autocomplete="tel" data-en-placeholder="Mobile number" data-bn-placeholder="মোবাইল নম্বর" placeholder="Mobile number">
+  <button id="saveProfileBtn" type="button" data-en="Save profile" data-bn="প্রোফাইল সংরক্ষণ করুন">Save profile</button>
+  <p id="profileMessage" aria-live="polite"></p>
+</div>
+
 <div class="activity-panel" id="walletPanel">
 <h3 data-en="My Wallet" data-bn="আমার ওয়ালেট">My Wallet</h3>
 <p class="payment-note" data-en="Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments." data-bn="শুধু ডেমো ব্যালেন্স। Cash Demo-এর কোনো বাস্তব আর্থিক মূল্য নেই; এটি উত্তোলন বা পেমেন্টে ব্যবহার করা যায় না।">Demo balances only. Cash Demo has no real monetary value and cannot be withdrawn or used for payments.</p>
