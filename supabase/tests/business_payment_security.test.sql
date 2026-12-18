@@ -39,9 +39,9 @@ select ok(not has_table_privilege('authenticated',
 select ok(not has_table_privilege('anon',
   'public.business_payment_rate_limits', 'SELECT'),
   'anonymous browser role cannot read rate-limit counters');
-select ok(has_table_privilege('service_role',
+select ok(not has_table_privilege('service_role',
   'public.business_payment_rate_limits', 'INSERT'),
-  'trusted server role can maintain rate-limit counters');
+  'trusted server role cannot directly insert rate-limit counters');
 select ok(
   exists (select 1 from pg_constraint
           where conrelid = 'public.business_payment_transactions'::regclass
