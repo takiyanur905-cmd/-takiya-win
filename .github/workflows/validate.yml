@@ -505,12 +505,12 @@ jobs:
           const coreSchema = fs.readFileSync('supabase/migrations/20261218000000_core_profiles_scores.sql', 'utf8');
 
           const coreChecks = [
-            [/create table if not exists public\\.profiles/i, 'base profiles table'],
-            [/create table if not exists public\\.game_scores/i, 'base game scores table'],
-            [/alter table public\\.profiles enable row level security/i, 'profile row level security'],
-            [/alter table public\\.game_scores enable row level security/i, 'game score row level security'],
-            [/using \\(auth\\.uid\\(\\) = id\\)/i, 'owner-scoped profile reads'],
-            [/with check \\(auth\\.uid\\(\\) = user_id\\)/i, 'owner-scoped score writes']
+            [/create table if not exists public\.profiles/i, 'base profiles table'],
+            [/create table if not exists public\.game_scores/i, 'base game scores table'],
+            [/alter table public\.profiles enable row level security/i, 'profile row level security'],
+            [/alter table public\.game_scores enable row level security/i, 'game score row level security'],
+            [/using \(auth\.uid\(\) = id\)/i, 'owner-scoped profile reads'],
+            [/with check \(auth\.uid\(\) = user_id\)/i, 'owner-scoped score writes']
           ];
           for (const [pattern, label] of coreChecks) {
             if (!pattern.test(coreSchema)) throw new Error('Core schema migration check failed: missing ' + label + '.');
