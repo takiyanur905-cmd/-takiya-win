@@ -76,6 +76,13 @@ jobs:
           node --check tests/reference-provider-catalog.test.js
           node --test tests/reference-provider-catalog.test.js
 
+      - name: Test live sports and tournament page UI
+        run: |
+          node --check js/live-sports.js
+          node --check js/tournament-page.js
+          node --check tests/feed-page-ui.test.js
+          node --test tests/feed-page-ui.test.js
+
       - name: Test account flows and demo wallet safety
         run: |
           node --check js/supabase-auth-score.js
