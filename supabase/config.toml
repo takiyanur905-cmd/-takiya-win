@@ -1,0 +1,3 @@
+# Local Supabase configuration for Takiya Win database tests.
+# This is a local project identifier only; it does not link to a hosted project.
+project_id = "takiya-win"
