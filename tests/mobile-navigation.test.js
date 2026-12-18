@@ -1,0 +1,105 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+function element() {
+  const listeners = {};
+  const attributes = {};
+  const classes = new Set();
+  return {
+    listeners, attributes, focused: 0, visible: true,
+    classList: {
+      toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); },
+      contains(name) { return classes.has(name); }
+    },
+    addEventListener(name, callback) { listeners[name] = callback; },
+    setAttribute(name, value) { attributes[name] = String(value); },
+    getAttribute(name) { return attributes[name] ?? null; },
+    focus() { this.focused++; },
+    getClientRects() { return this.visible ? [{}] : []; },
+    closest() { return null; }
+  };
+}
+
+function boot() {
+  const toggle = element();
+  const sidebar = element();
+  const backdrop = element();
+  const first = element();
+  const last = element();
+  sidebar.querySelector = () => first;
+  sidebar.querySelectorAll = () => [first, last];
+  sidebar.contains = item => item === first || item === last;
+  const documentListeners = {};
+  const document = {
+    body: { style: { overflow: "auto" } },
+    activeElement: first,
+    getElementById(id) {
+      return ({ menuToggle: toggle, siteSidebar: sidebar, sidebarBackdrop: backdrop })[id] || null;
+    },
+    addEventListener(name, callback) { documentListeners[name] = callback; }
+  };
+  const mediaListeners = {};
+  const mobileQuery = {
+    matches: true,
+    addEventListener(name, callback) { mediaListeners[name] = callback; }
+  };
+  const windowListeners = {};
+  const window = {
+    matchMedia: () => mobileQuery,
+    addEventListener(name, callback) { windowListeners[name] = callback; }
+  };
+  vm.runInNewContext(fs.readFileSync("js/mobile-navigation.js", "utf8"), { document, window });
+  return { toggle, sidebar, backdrop, first, last, document, documentListeners, mediaListeners, mobileQuery, windowListeners };
+}
+
+test("mobile menu opens with focus and locks background scrolling", () => {
+  const app = boot();
+  app.toggle.listeners.click();
+  assert.equal(app.toggle.getAttribute("aria-expanded"), "true");
+  assert.equal(app.sidebar.getAttribute("aria-hidden"), "false");
+  assert.equal(app.backdrop.getAttribute("aria-hidden"), "false");
+  assert.equal(app.document.body.style.overflow, "hidden");
+  assert.equal(app.first.focused, 1);
+});
+
+test("Escape closes the menu, restores scrolling, and returns focus to the toggle", () => {
+  const app = boot();
+  app.toggle.listeners.click();
+  let prevented = false;
+  app.documentListeners.keydown({ key: "Escape", preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(app.toggle.getAttribute("aria-expanded"), "false");
+  assert.equal(app.sidebar.getAttribute("aria-hidden"), "true");
+  assert.equal(app.backdrop.getAttribute("aria-hidden"), "true");
+  assert.equal(app.document.body.style.overflow, "auto");
+  assert.equal(app.toggle.focused, 1);
+});
+
+test("Tab and Shift+Tab remain trapped inside the open mobile menu", () => {
+  const app = boot();
+  app.toggle.listeners.click();
+  app.document.activeElement = app.last;
+  let prevented = false;
+  app.documentListeners.keydown({ key: "Tab", shiftKey: false, preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(app.first.focused, 2);
+
+  prevented = false;
+  app.document.activeElement = app.first;
+  app.documentListeners.keydown({ key: "Tab", shiftKey: true, preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(app.last.focused, 1);
+});
+
+test("switching to desktop closes the mobile drawer and releases scroll lock", () => {
+  const app = boot();
+  app.toggle.listeners.click();
+  app.mobileQuery.matches = false;
+  app.windowListeners.resize();
+  assert.equal(app.toggle.getAttribute("aria-expanded"), "false");
+  assert.equal(app.document.body.style.overflow, "auto");
+});
