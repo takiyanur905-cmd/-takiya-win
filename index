@@ -304,7 +304,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  if(!field||!category||!provider||!sort||!entries.length||!empty)return;
  document.querySelectorAll('[data-browse-category]').forEach(button=>button.addEventListener('click',()=>{category.value=button.dataset.browseCategory;field.value='';filterGames();document.getElementById('games').scrollIntoView({behavior:'smooth'});}));
  function filterGames(){
-  const query=field.value.trim().toLocaleLowerCase();
+  const locale=window.takiyaLang||'en';
+  const query=field.value.trim().toLocaleLowerCase(locale);
   const selected=category.value;
   const selectedProvider=provider.value;
   const collator=new Intl.Collator(window.takiyaLang||'en',{sensitivity:'base',numeric:true});
@@ -312,7 +313,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
    ?collator.compare(a.querySelector('h3')?.textContent||a.dataset.gameName,b.querySelector('h3')?.textContent||b.dataset.gameName)
    :entries.indexOf(a)-entries.indexOf(b));
   ordered.forEach(entry=>{
-   const terms=((entry.dataset.gameSearch||'')+' '+(entry.querySelector('h3')?.textContent||'')).toLocaleLowerCase();
+   const visibleText=[...entry.querySelectorAll('h3,p')].map(node=>node.textContent||'').join(' ');
+   const terms=((entry.dataset.gameSearch||'')+' '+visibleText).toLocaleLowerCase(locale);
    const matchesText=!query||terms.includes(query);
    const matchesCategory=selected==='all'||entry.dataset.gameCategory===selected;
    const matchesProvider=selectedProvider==='all'||entry.dataset.gameProvider===selectedProvider;
