@@ -171,7 +171,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
     <span class="sidebar-heading" data-en="Game Categories" data-bn="গেম ক্যাটাগরি">Game Categories</span>
     <button class="sidebar-category" type="button" data-browse-category="math" data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</button>
     <button class="sidebar-category" type="button" data-browse-category="word" data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</button>
-    <button class="sidebar-category" type="button" data-browse-category="all" data-en="🧩 Puzzles & More" data-bn="🧩 ধাঁধা ও অন্যান্য">🧩 Puzzles & More</button>
+    <button class="sidebar-category" type="button" data-browse-category="puzzles" data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</button>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-heading" data-en="More Information" data-bn="আরও তথ্য">More Information</span>
@@ -195,7 +195,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <div class="catalog-grid">
  <article class="catalog-card"><h3 data-en="🧠 Math & Logic" data-bn="🧠 গণিত ও যুক্তি">🧠 Math & Logic</h3><p data-en="Try the available Quick Math challenge and sharpen your thinking." data-bn="দ্রুত গণিত গেম খেলুন এবং চিন্তাশক্তি বাড়ান।">Try the available Quick Math challenge and sharpen your thinking.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="math" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
  <article class="catalog-card"><h3 data-en="🔤 Word Games" data-bn="🔤 শব্দের গেম">🔤 Word Games</h3><p data-en="Unscramble letters, use a clue and build your vocabulary." data-bn="এলোমেলো অক্ষর সাজান, ইঙ্গিত ব্যবহার করুন এবং শব্দভান্ডার বাড়ান।">Unscramble letters, use a clue and build your vocabulary.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="word" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
- <article class="catalog-card"><h3 data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</h3><p data-en="Puzzle experiences are being prepared for the game library." data-bn="গেম লাইব্রেরির জন্য ধাঁধার গেম তৈরি করা হবে।">Puzzle experiences are being prepared for the game library.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
+ <article class="catalog-card"><h3 data-en="🧩 Puzzles" data-bn="🧩 ধাঁধা">🧩 Puzzles</h3><p data-en="Find the missing number and discover the pattern." data-bn="অনুপস্থিত সংখ্যাটি খুঁজে বের করে ধারার নিয়ম বুঝুন।">Find the missing number and discover the pattern.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-browse-category="puzzles" data-en="Browse games" data-bn="গেম দেখুন">Browse games</button></article>
  <article class="catalog-card"><h3 data-en="📚 Learning Games" data-bn="📚 শেখার গেম">📚 Learning Games</h3><p data-en="Simple learning activities will be added in later releases." data-bn="পরবর্তী সংস্করণে সহজ শেখার কার্যক্রম যোগ হবে।">Simple learning activities will be added in later releases.</p><span class="status" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></article>
 </div>
 </section>
@@ -294,7 +294,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <p class="small" data-en="Choose an available game. More skill-based games will be added over time." data-bn="চালু থাকা গেম বেছে নিন। সময়ের সঙ্গে আরও দক্ষতাভিত্তিক গেম যোগ হবে।">Choose an available game. More skill-based games will be added over time.</p>
 <div class="game-search"><input id="gameSearch" type="search" autocomplete="off" placeholder="Search Games" data-en-placeholder="Search Games" data-bn-placeholder="গেম খুঁজুন" aria-label="Search games" data-en-aria-label="Search games" data-bn-aria-label="গেম খুঁজুন"><div class="game-search-actions"><button id="resetGameFilters" type="button" class="linkButton" data-en="Show All Games" data-bn="সব গেম দেখুন">Show All Games</button></div></div>
 <div class="game-catalog-controls">
- <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category" data-en-aria-label="Filter by game category" data-bn-aria-label="গেমের ক্যাটাগরি অনুযায়ী বাছাই করুন"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option></select></div>
+ <div><label for="gameCategory" data-en="Game Category" data-bn="গেমের ক্যাটাগরি">Game Category</label><select id="gameCategory" aria-label="Filter by game category" data-en-aria-label="Filter by game category" data-bn-aria-label="গেমের ক্যাটাগরি অনুযায়ী বাছাই করুন"><option value="all" data-en="All Games" data-bn="সব গেম">All Games</option><option value="math" data-en="Math & Logic" data-bn="গণিত ও যুক্তি">Math & Logic</option><option value="word" data-en="Word Games" data-bn="শব্দের গেম">Word Games</option><option value="puzzles" data-en="Puzzles" data-bn="ধাঁধা">Puzzles</option></select></div>
  <div><label for="gameProvider" data-en="Provider" data-bn="প্রোভাইডার">Provider</label><select id="gameProvider" aria-label="Filter by game provider" data-en-aria-label="Filter by game provider" data-bn-aria-label="গেম প্রোভাইডার অনুযায়ী বাছাই করুন"><option value="all" data-en="All Providers" data-bn="সব প্রোভাইডার">All Providers</option><option value="takiya" data-en="Takiya Win" data-bn="Takiya Win">Takiya Win</option></select></div>
  <div><label for="gameSort" data-en="Sort Games" data-bn="গেম সাজান">Sort Games</label><select id="gameSort" aria-label="Sort games" data-en-aria-label="Sort games" data-bn-aria-label="গেম সাজান"><option value="default" data-en="Default" data-bn="ডিফল্ট">Default</option><option value="az" data-en="Name: A to Z" data-bn="নাম: ক থেকে য়">Name: A to Z</option></select></div>
 </div>
@@ -318,6 +318,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <p><span data-en="Your score:" data-bn="আপনার স্কোর:">Your score:</span> <span id="score">0</span></p>
 
 </div>
+<div class="game-board game-entry" id="numberPatternGame" data-game-search="number pattern missing number sequence logic puzzle" data-game-category="puzzles" data-game-provider="takiya" data-game-name="number pattern"><h3 data-en="🧩 Number Pattern" data-bn="🧩 সংখ্যার ধাঁধা">🧩 Number Pattern</h3><p data-en="Find the missing number in the sequence." data-bn="সংখ্যার ধারায় অনুপস্থিত সংখ্যাটি খুঁজুন।">Find the missing number in the sequence.</p><p id="patternSequence" aria-live="polite">Press New Puzzle to begin.</p><input id="patternAnswer" type="number" inputmode="numeric" placeholder="Missing number" data-en-placeholder="Missing number" data-bn-placeholder="অনুপস্থিত সংখ্যা" aria-label="Missing number"><button id="checkPatternBtn" type="button" data-en="Check Answer" data-bn="উত্তর যাচাই">Check Answer</button><button id="newPatternBtn" type="button" data-en="New Puzzle" data-bn="নতুন ধাঁধা">New Puzzle</button><p id="patternFeedback" aria-live="polite"></p><p><span data-en="Solved:" data-bn="সমাধান:">Solved:</span> <strong id="patternScore">0</strong></p></div>
 <div class="word-game game-entry" id="wordGame" data-game-search="word scramble word games vocabulary" data-game-category="word" data-game-provider="takiya" data-game-name="word scramble">
  <h3 data-en="🔤 Word Scramble" data-bn="🔤 শব্দ সাজান">🔤 Word Scramble</h3>
  <p class="word-hint" id="wordHint">Unscramble the letters to make a word.</p>
@@ -367,6 +368,38 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
  provider.addEventListener('change',filterGames);
  sort.addEventListener('change',filterGames);
  filterGames();
+})();
+</script>
+<script>
+(function(){
+ const sequence=document.getElementById('patternSequence');
+ const answer=document.getElementById('patternAnswer');
+ const check=document.getElementById('checkPatternBtn');
+ const next=document.getElementById('newPatternBtn');
+ const feedback=document.getElementById('patternFeedback');
+ const scoreNode=document.getElementById('patternScore');
+ if(!sequence||!answer||!check||!next||!feedback||!scoreNode)return;
+ let expected=null,solved=0,locked=false;
+ function makePuzzle(){
+  const start=Math.floor(Math.random()*9)+2;
+  const step=Math.floor(Math.random()*8)+2;
+  const values=Array.from({length:5},(_,i)=>start+i*step);
+  expected=values[2]; values[2]='?';
+  sequence.textContent=values.join('   •   ');
+  answer.value=''; feedback.textContent=''; locked=false;
+ }
+ function checkAnswer(){
+  if(locked||expected===null)return;
+  if(answer.value.trim()===''){feedback.textContent='Enter a number first.';return;}
+  if(Number(answer.value)===expected){
+   solved++;scoreNode.textContent=String(solved);
+   feedback.textContent='Correct! Great pattern spotting.'; locked=true;
+  }else feedback.textContent='Not quite. Try again.';
+ }
+ check.addEventListener('click',checkAnswer);
+ answer.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});
+ next.addEventListener('click',makePuzzle);
+ makePuzzle();
 })();
 </script>
 </section>
