@@ -404,6 +404,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const sql = fs.readFileSync('supabase/migrations/20261218_business_payment_foundation.sql', 'utf8');
+          const guard = fs.readFileSync('supabase/migrations/20261220_business_payment_verified_at_guard.sql', 'utf8');
 
           const required = [
             [/create table if not exists public\.business_payment_transactions/i, 'transaction table'],
@@ -434,8 +435,16 @@ jobs:
             throw new Error('Business payment migration must not add browser write policies.');
           }
 
-          const dollarQuotes = (sql.match(/\$\$/g) || []).length;
-          if (dollarQuotes % 2 !== 0) throw new Error('Unbalanced PostgreSQL function/block delimiters in business payment migration.');
+          const guardChecks = [
+            [/before update on public\\.business_payment_transactions/i, 'guard runs on every transaction update'],
+            [/new\\.status in \\('succeeded', 'refunded'\\) and new\\.verified_at is null/i, 'settled transactions retain verified_at'],
+            [/revoke all on function public\\.guard_business_payment_status_transition\\(\\) from public, anon, authenticated/i, 'guard function is not browser-callable']
+          ];
+          for (const [pattern, label] of guardChecks) {
+            if (!pattern.test(guard)) throw new Error('Business payment update-guard check failed: missing ' + label + '.');
+          }
+          const dollarQuotes = (sql.match(/\\$\\$/g) || []).length + (guard.match(/\\$\\$/g) || []).length;
+          if (dollarQuotes % 2 !== 0) throw new Error('Unbalanced PostgreSQL function/block delimiters in business payment migrations.');
 
           console.log('Business payment migration passed ' + required.length + ' structural/security checks.');
           NODE
@@ -446,18 +455,18 @@ jobs:
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
           if (!/select plan\(19\);/i.test(test)) {
-            throw new Error('Business payment pgTAP test plan must declare 19 assertions.');
+            throw new Error('Business payment pgTAP test plan must declare 27 assertions.');
           }
-          const assertions = (test.match(/^select (?:has_table|has_trigger|ok)\(/gim) || []).length;
-          if (assertions !== 19) {
-            throw new Error('Expected 19 pgTAP assertions, found ' + assertions + '.');
+          const assertions = (test.match(/^select (?:has_table|has_trigger|ok|lives_ok|throws_ok)\(/gim) || []).length;
+          if (assertions !== 27) {
+            throw new Error('Expected 27 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
           }
           for (const label of [
             'transaction updates refresh updated_at',
-            'transaction status changes use the transition guard',
+            'transaction updates use the status and verification guard',
             'transaction table has row level security enabled',
             'provider event table has row level security enabled',
             'authenticated transaction reads are constrained by auth.uid()',
@@ -466,9 +475,16 @@ jobs:
             'authenticated role cannot delete transactions',
             'anonymous role cannot read transactions',
             'authenticated role cannot read provider event receipts',
-            'anonymous role cannot insert provider event receipts'
+            'anonymous role cannot insert provider event receipts',
+            'created can move to pending and refresh updated_at',
+            'created cannot skip directly to succeeded',
+            'pending cannot succeed without verified_at',
+            'pending can move to succeeded when verified_at is set',
+            'succeeded can move to refunded while retaining verification',
+            'failed is terminal and cannot return to pending',
+            'settled transactions cannot have verified_at cleared'
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 19 business payment pgTAP assertions and rollback structure.');
+          console.log('Validated 27 business payment pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
