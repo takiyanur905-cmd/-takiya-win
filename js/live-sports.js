@@ -30,6 +30,7 @@
   };
 
   function showMessage(key) {
+    currentEvents = [];
     status.textContent = messages[language()][key] || messages[language()].unavailable;
     list.replaceChildren();
   }
