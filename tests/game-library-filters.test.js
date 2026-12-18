@@ -51,3 +51,29 @@ test('language changes refresh the empty-state message',()=>{
  const s=setup();s.category.value='live-casino';s.category.listeners.change();
  s.docListeners['takiya-language-changed'](); 
 });
+
+
+test('provider filter and alphabetical sorting work together without changing the source entries',()=>{
+ const s=setup();
+ s.provider.value='takiya';
+ s.sort.value='az';
+ s.provider.listeners.change();
+ assert.deepEqual(s.entries.map(entry=>entry.heading.textContent),['Alpha','Beta','Gamma']);
+ assert.equal(s.total.dataset.visibleCount,'3');
+ s.field.value='gamma';
+ s.field.listeners.input();
+ assert.equal(s.entries[2].classList.contains('hidden'),false);
+ assert.equal(s.entries[0].classList.contains('hidden'),true);
+ assert.equal(s.total.dataset.visibleCount,'1');
+});
+
+test('provider mismatch produces a truthful empty result and reset restores all entries',()=>{
+ const s=setup();
+ s.provider.value='unknown-provider';
+ s.provider.listeners.change();
+ assert.equal(s.total.dataset.visibleCount,'0');
+ assert.equal(s.empty.textContent,'No games match your search.');
+ s.reset.listeners.click();
+ assert.equal(s.total.dataset.visibleCount,'3');
+ assert.equal(s.provider.value,'all');
+});
