@@ -1,0 +1,94 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+function boot(savedLanguage = "en") {
+  const listeners = {};
+  const dispatched = [];
+  const select = {
+    value: "",
+    attributes: {},
+    addEventListener(name, callback) { listeners[name] = callback; },
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+  };
+  const label = { textContent: "" };
+  const nav = { attributes: {}, setAttribute(name, value) { this.attributes[name] = String(value); } };
+  const title = {
+    dataset: { en: "Home", bn: "হোম" },
+    textContent: ""
+  };
+  const placeholder = {
+    dataset: { enPlaceholder: "Search games", bnPlaceholder: "গেম খুঁজুন" },
+    placeholder: ""
+  };
+  const aria = {
+    dataset: { enAriaLabel: "Open menu", bnAriaLabel: "মেনু খুলুন" },
+    attributes: {},
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+  };
+  const document = {
+    documentElement: { lang: "en", dir: "ltr" },
+    querySelectorAll(selector) {
+      if (selector === "[data-en]") return [title];
+      if (selector === "[data-en-placeholder]") return [placeholder];
+      if (selector === "[data-en-aria-label]") return [aria];
+      return [];
+    },
+    querySelector(selector) { return selector === "nav[aria-label]" ? nav : null; },
+    getElementById(id) { return ({ languageSelect: select, languageLabel: label })[id] || null; },
+    addEventListener(name, callback) { listeners["document:" + name] = callback; },
+    dispatchEvent(event) { dispatched.push(event.type); }
+  };
+  const store = new Map([["takiya-language", savedLanguage]]);
+  const localStorage = {
+    getItem(key) { return store.get(key) ?? null; },
+    setItem(key, value) { store.set(key, String(value)); }
+  };
+  class Event { constructor(type) { this.type = type; } }
+  const window = {};
+  vm.runInNewContext(fs.readFileSync("js/multilingual-interface.js", "utf8"), {
+    document, window, localStorage, Event
+  });
+  return { select, label, nav, title, placeholder, aria, document, window, store, listeners, dispatched };
+}
+
+test("saved Arabic locale restores RTL direction and localized navigation labels", () => {
+  const app = boot("ar");
+  assert.equal(app.select.value, "ar");
+  assert.equal(app.document.documentElement.lang, "ar");
+  assert.equal(app.document.documentElement.dir, "rtl");
+  assert.equal(app.label.textContent, "اللغة");
+  assert.equal(app.nav.attributes["aria-label"], "التنقل الرئيسي");
+});
+
+test("language changes update text, placeholders, accessible labels, and notify the app", () => {
+  const app = boot("en");
+  app.select.value = "bn";
+  app.listeners.change();
+  assert.equal(app.document.documentElement.lang, "bn");
+  assert.equal(app.document.documentElement.dir, "ltr");
+  assert.equal(app.title.textContent, "হোম");
+  assert.equal(app.placeholder.placeholder, "গেম খুঁজুন");
+  assert.equal(app.aria.attributes["aria-label"], "মেনু খুলুন");
+  assert.equal(app.label.textContent, "ভাষা");
+  assert.equal(app.store.get("takiya-language"), "bn");
+  assert.deepEqual(app.dispatched, ["takiya-language-changed"]);
+});
+
+test("unsupported saved language falls back to English and localizes known game messages", () => {
+  const app = boot("xx");
+  assert.equal(app.select.value, "en");
+  assert.equal(app.document.documentElement.lang, "en");
+  assert.equal(app.window.localizeTakiya("অভিনন্দন! সঠিক উত্তর।"), "Congratulations! Correct answer.");
+  assert.equal(app.window.localizeTakiya("unmapped text"), "unmapped text");
+});
+
+test("Arabic and Urdu use RTL while other supported languages use LTR", () => {
+  const arabic = boot("ur");
+  assert.equal(arabic.document.documentElement.dir, "rtl");
+  const hindi = boot("hi");
+  assert.equal(hindi.document.documentElement.dir, "ltr");
+});
