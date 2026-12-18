@@ -96,3 +96,36 @@ test("bKash, Nagad, and Rocket payment actions remain disabled until merchant in
     assert.ok(buttons.every(match => /\bdisabled(?:\s|=|>)/i.test(match[1])), id + " actions must remain disabled");
   }
 });
+
+test("score persistence accepts only the active account, bounded integer scores, and known game types", () => {
+  assert.match(client, /const scoreOwner = currentUser/);
+  assert.match(client, /!Number\\.isInteger\\(gameScore\\)/);
+  assert.match(client, /gameScore < 0 \\|\\| gameScore > 100000/);
+  assert.match(client, /!allowedGameTypes\\.includes\\(gameType\\)/);
+  assert.match(client, /if \\(currentUser\\?\\.id !== scoreOwner\\.id\\) return false/);
+  assert.match(client, /quick_challenge/);
+  assert.match(client, /number_pattern/);
+});
+
+test("password recovery and account recovery states are connected to real Supabase actions", () => {
+  assert.match(client, /function showForgot\\(\\)/);
+  assert.match(client, /function showRecovery\\(\\)/);
+  assert.match(client, /resetPasswordForEmail\\(/);
+  assert.match(client, /updateUser\\(\\{password\\}\\)/);
+  assert.match(client, /PASSWORD_RECOVERY/);
+  assert.match(html, /id="recoveryArea"/);
+  assert.match(html, /id="confirmPassword"/);
+});
+
+test("account profile metadata is rendered as text and never injected as HTML", () => {
+  assert.match(client, /userEmail/);
+  assert.match(client, /userName/);
+  assert.doesNotMatch(client, /\\$\\(['"](?:userEmail|userName)['"]\\)\\.innerHTML/);
+});
+
+test("wallet history is read-only in the browser and scoped to the current account", () => {
+  assert.match(client, /from\\('wallet_transactions'\\)\\s*\\.select\\(/);
+  assert.match(client, /sender_id\\.eq\\.\\$\\{user\\.id\\},recipient_id\\.eq\\.\\$\\{user\\.id\\}/);
+  assert.match(client, /\\.limit\\(30\\)/);
+  assert.doesNotMatch(client, /from\\(['"]wallet_transactions['"]\\)\\s*\\.(?:insert|update|upsert|delete)/);
+});
