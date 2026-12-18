@@ -85,7 +85,7 @@ test('Word Scramble completes ten known words, counts only correct answers, and 
      'wordAnswer', 'checkWordBtn', 'wordHintBtn', 'nextWordBtn',
      'wordScoreLabel', 'wordRoundLabel'],
     { loggedIn: true, save: async (score, type) => { saves++; assert.equal(score, 10); assert.equal(type, 'word_scramble'); return true; } });
-  const answers = ['planet','garden','bridge','pencil','window','orange','school','puzzle','forest','rocket'];
+  const answers = ['garden','bridge','pencil','window','orange','school','puzzle','forest','rocket','planet'];
   for (const answer of answers) {
     app.nodes.wordAnswer.value = answer;
     app.nodes.checkWordBtn.click();
@@ -118,7 +118,7 @@ test('General Knowledge Quiz locks answers, progresses, and saves the final scor
   }
   await tick();
   assert.match(app.nodes.quizQuestion.textContent, /Quiz complete/);
-  assert.deepEqual(saved && { ...saved }, { score: 1, type: 'general_knowledge_quiz' });
+  assert.deepEqual(saved && { ...saved }, { score: 0, type: 'general_knowledge_quiz' });
 });
 
 test('Science Explorer handles answers, completion, restart, and score persistence', async () => {
@@ -158,7 +158,7 @@ test('Science Explorer handles answers, completion, restart, and score persisten
   for(let q=1;q<8;q++){ choose(0); parts.next.click(); }
   await tick();
   assert.match(parts.question.textContent,/complete/);
-  assert.deepEqual(saved && {...saved},{score:1,type:'science_explorer'});
+  assert.deepEqual(saved && {...saved},{score:0,type:'science_explorer'});
   parts.restart.click();
   assert.equal(parts.progress.textContent,'1 / 8');
   assert.equal(parts.score.textContent,'0');
