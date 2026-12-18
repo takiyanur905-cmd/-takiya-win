@@ -82,3 +82,17 @@ The endpoint now consumes an atomic, database-backed per-user rate-limit slot af
 - If the rate-limit RPC is unavailable or returns an unexpected response, the endpoint fails closed with HTTP 503 and does not query or create a payment record.
 
 This is an authenticated-user request limit, not a complete network-edge DDoS defense. Before production activation, also configure Render/WAF edge protections and monitoring appropriate to the deployment. The API feature flag remains disabled by default.
+
+
+## Provider webhook receipt endpoint (fail-closed foundation)
+
+The backend now routes `POST /api/payment-webhooks/bkash`, `/nagad`, and `/rocket` through a provider-verification adapter interface.
+
+- No provider adapter is configured in production yet. Each route therefore returns HTTP 503 and does not write a receipt until the corresponding official provider documentation and reviewed signature verifier are implemented.
+- A configured adapter must verify the signature against the exact raw request bytes and return normalized event metadata only after successful verification.
+- The handler rejects failed verification, limits request bodies to 16 KB, and stores only provider, provider event ID, event type, and `signature_verified=true`.
+- Duplicate event IDs are handled idempotently by the unique provider/event constraint and PostgREST ignore-duplicates insert.
+- This endpoint does not store raw callback payloads, credentials, or payment amounts; it does not link an event to a transaction, change transaction status, or credit a wallet.
+- The normalized adapter interface is an internal integration boundary, not a claim about any provider's real header names, signature algorithm, or callback schema.
+
+Before enabling any adapter, obtain the provider's approved merchant webhook specification, implement its exact signature/timestamp/replay checks, and add provider-specific test fixtures. Transaction reconciliation and ledger status changes must be implemented separately and only after authoritative provider-side verification.
