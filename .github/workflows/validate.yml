@@ -35,6 +35,12 @@ jobs:
           node --check tests/tournament-feed-api.test.js
           node --test tests/tournament-feed-api.test.js
 
+      - name: Test VIP page routing and language updates
+        run: |
+          node --check js/vip-section.js
+          node --check tests/vip-section.test.js
+          node --test tests/vip-section.test.js
+
       - name: Test verified live sports feed API
         run: |
           node --check live-sports-api.js
