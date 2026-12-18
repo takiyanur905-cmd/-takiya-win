@@ -1,7 +1,6 @@
 "use strict";
 
 const MAX_BODY_BYTES = 16 * 1024;
-const API_BASE = "https://api.zinipay.com";
 const PAYMENT_HOST = "secure.zinipay.com";
 const SELECT_FIELDS = "id,user_id,status,provider,action,amount,currency,idempotency_key,provider_reference,provider_transaction_id,description,created_at";
 
@@ -45,11 +44,11 @@ function validAmount(value) {
 function createZiniPayHandlers({ env = process.env, fetchImpl = fetch, now = () => new Date() } = {}) {
   const config = () => {
     if (env.BUSINESS_PAYMENT_ZINIPAY_ENABLED !== "true" ||
-        !env.ZINIPAY_API_KEY || !env.SUPABASE_URL ||
+        !env.ZINIPAY_API_KEY || !env.ZINIPAY_API_BASE_URL || !env.SUPABASE_URL ||
         !env.SUPABASE_ANON_KEY || !env.SUPABASE_SERVICE_ROLE_KEY ||
         !env.TAKIYA_PUBLIC_URL) return null;
     try {
-      const base = new URL(env.ZINIPAY_API_BASE_URL || API_BASE);
+      const base = new URL(env.ZINIPAY_API_BASE_URL);
       const publicUrl = new URL(env.TAKIYA_PUBLIC_URL);
       const supabaseUrl = new URL(env.SUPABASE_URL);
       if (base.protocol !== "https:" || publicUrl.protocol !== "https:" ||
