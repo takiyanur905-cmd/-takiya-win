@@ -75,7 +75,7 @@ test("both feed pages refresh on navigation and re-localize their displayed data
 
 test("empty tournament states re-localize on language change without unnecessary refetch", () => {
   assert.match(tournaments, /const messageKey = Object\.keys\(messages\.en\)\.find\(key =>/);
-  assert.match(tournaments, /if \(messageKey\)\s*status\.textContent = messages\[language\]\[messageKey\]/);
+  assert.match(tournaments, /if \(messageKey\)\s*status\.textContent = messages\[language\(\)\]\[messageKey\]/);
   assert.match(tournaments, /setEmpty\(active === 'all' \? 'all' : active\)/);
   assert.doesNotMatch(tournaments, /else if \(status\.textContent\) load\(\)/);
 });
