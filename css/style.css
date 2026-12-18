@@ -216,3 +216,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .daily-reward-card button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:700px){.daily-rewards-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:380px){.daily-rewards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.provider-catalog-search{display:block;width:100%;max-width:560px;min-height:46px;box-sizing:border-box;margin:12px 0 8px;padding:12px 14px;border:1px solid #56708b;border-radius:9px;background:#17243a;color:#fff;font:inherit;outline-offset:3px}.provider-catalog-search::placeholder{color:#aebed0;opacity:1}.provider-catalog-search:focus{border-color:#20d9a0;box-shadow:0 0 0 2px rgba(32,217,160,.2)}
