@@ -315,3 +315,80 @@ revoke all on function public.find_takiya_wallet_recipient(text) from public, an
 revoke all on function public.transfer_takiya_cash_demo(uuid, numeric) from public, anon;
 grant execute on function public.find_takiya_wallet_recipient(text) to authenticated;
 grant execute on function public.transfer_takiya_cash_demo(uuid, numeric) to authenticated;
+
+
+-- Basic referral attribution: one referrer per newly registered account.
+-- No commissions, cash rewards, or client-controlled referral writes.
+create table if not exists public.takiya_referrals (
+  referred_user_id uuid primary key references auth.users(id) on delete cascade,
+  referrer_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  constraint takiya_referrals_no_self_referral check (referred_user_id <> referrer_id)
+);
+
+create index if not exists takiya_referrals_referrer_created_idx
+  on public.takiya_referrals (referrer_id, created_at desc);
+
+alter table public.takiya_referrals enable row level security;
+drop policy if exists "Users can read own referral signups" on public.takiya_referrals;
+create policy "Users can read own referral signups"
+on public.takiya_referrals for select
+to authenticated
+using (auth.uid() = referrer_id);
+
+revoke all on public.takiya_referrals from anon, authenticated;
+grant select on public.takiya_referrals to authenticated;
+
+-- Read referral ID only from the signed-in user's immutable-at-signup metadata.
+create or replace function public.register_takiya_referral()
+returns boolean
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_referrer_id uuid;
+begin
+  if v_user_id is null then raise exception 'Authentication required'; end if;
+
+  begin
+    v_referrer_id := nullif(
+      (select u.raw_user_meta_data ->> 'referrer_id'
+       from auth.users u where u.id = v_user_id), ''
+    )::uuid;
+  exception when invalid_text_representation then
+    return false;
+  end;
+
+  if v_referrer_id is null or v_referrer_id = v_user_id then return false; end if;
+  if not exists (select 1 from auth.users where id = v_referrer_id) then return false; end if;
+
+  insert into public.takiya_referrals (referred_user_id, referrer_id)
+  values (v_user_id, v_referrer_id)
+  on conflict (referred_user_id) do nothing;
+
+  return found;
+end;
+$$;
+
+create or replace function public.get_takiya_referrals()
+returns table(username text, joined_at timestamptz)
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select coalesce(p.username, split_part(u.email, '@', 1)), r.created_at
+  from public.takiya_referrals r
+  join auth.users u on u.id = r.referred_user_id
+  left join public.profiles p on p.id = r.referred_user_id
+  where r.referrer_id = auth.uid()
+  order by r.created_at desc
+  limit 100;
+$$;
+
+revoke all on function public.register_takiya_referral() from public, anon;
+revoke all on function public.get_takiya_referrals() from public, anon;
+grant execute on function public.register_takiya_referral() to authenticated;
+grant execute on function public.get_takiya_referrals() to authenticated;
