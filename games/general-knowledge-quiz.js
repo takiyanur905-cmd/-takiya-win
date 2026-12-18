@@ -31,12 +31,16 @@
   next.disabled=true;
   if(!resultSaveStarted){
    resultSaveStarted=true;const submittedRunId=runId;
-   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()){
+   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()&&typeof window.saveTakiyaGameScore==='function'){
     resultMessage=bn()?'স্কোর সংরক্ষণ হচ্ছে...':'Saving score...';feedback.textContent=score+' / '+bank.length+(bn()?' টি সঠিক উত্তর':' correct answers')+' · '+resultMessage;
-    window.saveTakiyaGameScore(score,'general_knowledge_quiz').then(saved=>{
+    Promise.resolve().then(()=>window.saveTakiyaGameScore(score,'general_knowledge_quiz')).then(saved=>{
      if(runId!==submittedRunId||!finished)return;
      resultMessage=saved?(bn()?'অ্যাকাউন্টে স্কোর সংরক্ষিত হয়েছে।':'Score saved to your account.'):(bn()?'স্কোর সংরক্ষণ করা যায়নি।':'Score could not be saved.');
      showResults();
+    }).catch(error=>{
+     if(runId!==submittedRunId||!finished)return;
+     console.error('General Knowledge Quiz score save error:',error);
+     resultMessage=bn()?'স্কোর সংরক্ষণ করা যায়নি।':'Score could not be saved.';showResults();
     });
    }else resultMessage=bn()?'স্কোর সংরক্ষণ করতে লগইন করুন।':'Log in to save your score.';
   }
