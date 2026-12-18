@@ -7,9 +7,11 @@ const HTML_FILE = path.join(__dirname, "index.html");
 const { createBusinessPaymentRecordHandler } = require("./business-payment-api");
 const { createBusinessPaymentWebhookHandler } = require("./business-payment-webhooks");
 const { createLiveSportsHandler } = require("./live-sports-api");
+const { createTournamentFeedHandler } = require("./tournament-feed-api");
 const handleBusinessPaymentRecord = createBusinessPaymentRecordHandler();
 const handleBusinessPaymentWebhook = createBusinessPaymentWebhookHandler();
 const handleLiveSports = createLiveSportsHandler();
+const handleTournamentFeed = createTournamentFeedHandler();
 
 const server = http.createServer((req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -24,6 +26,10 @@ const server = http.createServer((req, res) => {
   } catch {
     res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
     return res.end(req.method === "HEAD" ? undefined : "Bad Request");
+  }
+
+  if (pathname === "/api/tournaments") {
+    return handleTournamentFeed(req, res);
   }
 
   if (pathname === "/api/live-sports") {
