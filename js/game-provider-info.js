@@ -26,7 +26,10 @@
   button.type='button';button.setAttribute('data-game-info-toggle','');
   button.textContent=isBn()?'গেমের তথ্য':'Game Info';
   const panel=document.createElement('p');
+  const panelId='game-info-'+id;
+  panel.id=panelId;
   panel.className='small hidden';panel.setAttribute('data-game-info-panel','');
+  button.setAttribute('aria-controls',panelId);
   panel.textContent=info?(isBn()?info.bn:info.en):(isBn()?'এই গেমটি Takiya Win-এর নিজস্ব দক্ষতাভিত্তিক গেম।':'This is a Takiya Win original skill-based game.');
   button.setAttribute('aria-expanded','false');
   button.addEventListener('click',()=>{const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);button.setAttribute('aria-expanded',String(opening));button.textContent=opening?(isBn()?'তথ্য লুকান':'Hide Info'):(isBn()?'গেমের তথ্য':'Game Info');});
