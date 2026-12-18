@@ -1,9 +1,10 @@
 (function(){
+ const carousel=document.querySelector('.home-carousel');
  const slides=[...document.querySelectorAll('[data-home-slide]')];
  const dots=[...document.querySelectorAll('[data-home-dot]')];
  const prev=document.getElementById('homeSlidePrev');
  const next=document.getElementById('homeSlideNext');
- if(!slides.length||!prev||!next||dots.length!==slides.length)return;
+ if(!carousel||!slides.length||!prev||!next||dots.length!==slides.length)return;
 
  let active=0;
  slides.forEach((slide,index)=>{
@@ -34,9 +35,10 @@
  prev.addEventListener('click',()=>show(active-1));
  next.addEventListener('click',()=>show(active+1));
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
- document.addEventListener('keydown',event=>{
-  if(event.key==='ArrowLeft'&&document.activeElement===prev)show(active-1);
-  if(event.key==='ArrowRight'&&document.activeElement===next)show(active+1);
+ carousel.addEventListener('keydown',event=>{
+  if(event.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName))return;
+  if(event.key==='ArrowLeft'){event.preventDefault();show(active-1);}
+  if(event.key==='ArrowRight'){event.preventDefault();show(active+1);}
  });
  show(0);
 })();
