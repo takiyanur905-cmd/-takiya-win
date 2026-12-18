@@ -81,6 +81,8 @@ test("blocked local storage degrades safely and explains the limitation", () => 
   const app = setup({ storageFails: true });
   assert.match(app.status.textContent, /cannot save progress/i);
   claim(app);
+  assert.match(app.status.textContent, /session only/i);
+  assert.match(app.status.textContent, /could not be saved/i);
   assert.match(app.status.textContent, /no money or points/i);
   assert.equal(app.grid.children.length, 7);
 });
