@@ -72,9 +72,9 @@ function createBusinessPaymentWebhookHandler({ env = process.env, fetchImpl = fe
     if (!event || event.verified !== true) {
       return sendJson(res, 401, { error: "Provider webhook signature verification failed" });
     }
-    if (typeof event.eventId !== "string" || event.eventId.length < 1 ||
+    if (typeof event.eventId !== "string" || event.eventId.trim().length < 1 ||
         event.eventId.length > 200 || typeof event.eventType !== "string" ||
-        event.eventType.length < 1 || event.eventType.length > 120) {
+        event.eventType.trim().length < 1 || event.eventType.length > 120) {
       return sendJson(res, 400, { error: "Verified webhook event metadata is invalid" });
     }
 
