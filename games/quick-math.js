@@ -1,5 +1,8 @@
 // MATH GAME
 
+const $ = id => document.getElementById(id);
+let a, b, score = 0, active = false;
+
 function newQuestion() {
   a = Math.floor(Math.random()*20)+1;
   b = Math.floor(Math.random()*20)+1;
@@ -38,7 +41,7 @@ $('answerBtn').addEventListener('click',async () => {
 
     $('result').textContent = window.localizeTakiya('অভিনন্দন! সঠিক উত্তর।');
 
-    if (currentUser && supabase) {
+    if (window.isTakiyaUserLoggedIn()) {
 
       const saved = await window.saveTakiyaGameScore(score);
       if (saved) {
