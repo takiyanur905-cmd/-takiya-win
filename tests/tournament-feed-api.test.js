@@ -66,7 +66,7 @@ test("rejects unsupported methods and non-JSON provider responses", async () => 
 
 test("sanitizes tournament text and limits provider results", async () => {
   const rows = Array.from({ length: 105 }, (_, index) => ({
-    id: String(index), title: index === 0 ? "Cup\\u0000 Final" : "Cup " + index,
+    id: String(index), title: index === 0 ? "Cup\u0000 Final" : "Cup " + index,
     game: "Quick Math", status: "upcoming", result: "must not be exposed"
   }));
   rows.push({ id: "bad", title: "Unknown", game: "Game", status: "cancelled" });
