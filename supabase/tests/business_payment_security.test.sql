@@ -1,9 +1,9 @@
--- pgTAP checks for the business-payment browser security boundary.
+-- pgTAP checks for business-payment security and status behavior.
 -- Migrations are applied to the local test database before these assertions.
 -- Run with: supabase test db
 begin;
 
-select plan(19);
+select plan(27);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -15,7 +15,7 @@ select has_trigger('public', 'business_payment_transactions',
   'transaction updates refresh updated_at');
 select has_trigger('public', 'business_payment_transactions',
   'business_payment_transactions_guard_status',
-  'transaction status changes use the transition guard');
+  'transaction updates use the status and verification guard');
 
 select ok(
   (select relrowsecurity from pg_class
@@ -42,8 +42,6 @@ select ok(
   'authenticated transaction reads are constrained by auth.uid()'
 );
 
--- Authenticated users may read their own transaction history, but browser
--- roles must never create or mutate payment state.
 select ok(has_table_privilege('authenticated',
   'public.business_payment_transactions', 'SELECT'),
   'authenticated role can select transaction history');
@@ -70,7 +68,6 @@ select ok(not has_table_privilege('anon',
   'public.business_payment_transactions', 'DELETE'),
   'anonymous role cannot delete transactions');
 
--- Provider event receipts are server-only; neither browser role gets access.
 select ok(not has_table_privilege('authenticated',
   'public.business_payment_provider_events', 'SELECT'),
   'authenticated role cannot read provider event receipts');
@@ -83,6 +80,101 @@ select ok(not has_table_privilege('anon',
 select ok(not has_table_privilege('anon',
   'public.business_payment_provider_events', 'INSERT'),
   'anonymous role cannot insert provider event receipts');
+
+-- Isolated fixtures exercise the database triggers, not only their existence.
+create temporary table payment_test_users (
+  scenario text primary key,
+  user_id uuid not null default gen_random_uuid(),
+  transaction_id uuid
+) on commit drop;
+
+insert into payment_test_users (scenario) values
+  ('created_to_pending'),
+  ('created_to_succeeded'),
+  ('pending_without_verified_at'),
+  ('pending_to_succeeded'),
+  ('succeeded_to_refunded'),
+  ('failed_to_pending'),
+  ('verified_at_immutable');
+
+insert into auth.users (id, aud, role, email)
+select user_id, 'authenticated', 'authenticated',
+       scenario || '-' || user_id::text || '@example.invalid'
+from payment_test_users;
+
+insert into public.business_payment_transactions
+  (user_id, provider, action, amount, idempotency_key, status, verified_at)
+select user_id, 'bkash', 'payment', 10.00,
+       'test-key-' || user_id::text,
+       case when scenario in ('pending_without_verified_at', 'pending_to_succeeded') then 'pending'
+            when scenario = 'failed_to_pending' then 'failed'
+            when scenario in ('succeeded_to_refunded', 'verified_at_immutable') then 'succeeded'
+            else 'created' end,
+       case when scenario in ('succeeded_to_refunded', 'verified_at_immutable') then now()
+            else null end
+from payment_test_users;
+
+update payment_test_users p
+set transaction_id = t.id
+from public.business_payment_transactions t
+where t.user_id = p.user_id;
+
+select lives_ok(
+  format('update public.business_payment_transactions set status = ''pending'', updated_at = ''2000-01-01'' where id = %L',
+    (select transaction_id from payment_test_users where scenario = 'created_to_pending')),
+  'created can move to pending and refresh updated_at'
+);
+
+select throws_ok(
+  format('update public.business_payment_transactions set status = ''succeeded'' where id = %L',
+    (select transaction_id from payment_test_users where scenario = 'created_to_succeeded')),
+  '23514',
+  'Invalid business payment status transition: created -> succeeded',
+  'created cannot skip directly to succeeded'
+);
+
+select throws_ok(
+  format('update public.business_payment_transactions set status = ''succeeded'' where id = %L',
+    (select transaction_id from payment_test_users where scenario = 'pending_without_verified_at')),
+  '23514',
+  'Verified timestamp is required for successful or refunded transactions',
+  'pending cannot succeed without verified_at'
+);
+
+select lives_ok(
+  format('update public.business_payment_transactions set status = ''succeeded'', verified_at = now() where id = %L',
+    (select transaction_id from payment_test_users where scenario = 'pending_to_succeeded')),
+  'pending can move to succeeded when verified_at is set'
+);
+
+select lives_ok(
+  format('update public.business_payment_transactions set status = ''refunded'' where id = %L',
+    (select transaction_id from payment_test_users where scenario = 'succeeded_to_refunded')),
+  'succeeded can move to refunded while retaining verification'
+);
+
+select throws_ok(
+  format('update public.business_payment_transactions set status = ''pending'' where id = %L',
+    (select transaction_id from payment_test_users where scenario = 'failed_to_pending')),
+  '23514',
+  'Invalid business payment status transition: failed -> pending',
+  'failed is terminal and cannot return to pending'
+);
+
+select ok(
+  (select updated_at > '2000-01-01'::timestamptz
+   from public.business_payment_transactions
+   where id = (select transaction_id from payment_test_users where scenario = 'created_to_pending')),
+  'updated_at is refreshed by the database trigger'
+);
+
+select throws_ok(
+  format('update public.business_payment_transactions set verified_at = null where id = %L',
+    (select transaction_id from payment_test_users where scenario = 'verified_at_immutable')),
+  '23514',
+  'Verified timestamp is required for successful or refunded transactions',
+  'settled transactions cannot have verified_at cleared'
+);
 
 select * from finish();
 rollback;
