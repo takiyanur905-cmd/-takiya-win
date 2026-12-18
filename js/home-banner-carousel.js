@@ -4,9 +4,39 @@
  const prev=document.getElementById('homeSlidePrev');
  const next=document.getElementById('homeSlideNext');
  if(!slides.length||!prev||!next||dots.length!==slides.length)return;
+
  let active=0;
- function show(index){active=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{const selected=i===active;slide.hidden=!selected;slide.classList.toggle('is-active',selected);slide.setAttribute('aria-hidden',String(!selected));});dots.forEach((dot,i)=>{const selected=i===active;dot.classList.toggle('is-active',selected);dot.setAttribute('aria-current',String(selected));});}
- prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
- document.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'&&document.activeElement===prev)show(active-1);if(event.key==='ArrowRight'&&document.activeElement===next)show(active+1);});
+ slides.forEach((slide,index)=>{
+  slide.setAttribute('role','group');
+  slide.setAttribute('aria-roledescription','slide');
+  slide.setAttribute('aria-label',`${index+1} of ${slides.length}`);
+ });
+ dots.forEach((dot,index)=>{
+  dot.setAttribute('aria-label',`Show slide ${index+1} of ${slides.length}`);
+ });
+
+ function show(index){
+  active=(index+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{
+   const selected=i===active;
+   slide.hidden=!selected;
+   slide.classList.toggle('is-active',selected);
+   slide.setAttribute('aria-hidden',String(!selected));
+  });
+  dots.forEach((dot,i)=>{
+   const selected=i===active;
+   dot.classList.toggle('is-active',selected);
+   if(selected)dot.setAttribute('aria-current','true');
+   else dot.removeAttribute('aria-current');
+  });
+ }
+
+ prev.addEventListener('click',()=>show(active-1));
+ next.addEventListener('click',()=>show(active+1));
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
+ document.addEventListener('keydown',event=>{
+  if(event.key==='ArrowLeft'&&document.activeElement===prev)show(active-1);
+  if(event.key==='ArrowRight'&&document.activeElement===next)show(active+1);
+ });
  show(0);
 })();
