@@ -646,8 +646,6 @@ document.addEventListener('keydown', event => {
 
 // STARTUP
 
-newQuestion();
-
 async function startApp() {
 
   message('Supabase সংযোগ হচ্ছে...');
