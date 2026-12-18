@@ -61,7 +61,7 @@
     resultNode.textContent = localize('স্কোর সংরক্ষণ হচ্ছে...', 'Saving score...');
     if (saved) return;
     saved = true;
-    if (window.isTakiyaUserLoggedIn?.() && window.saveTakiyaGameScore) {
+    if (typeof window.isTakiyaUserLoggedIn === 'function' && window.isTakiyaUserLoggedIn() && typeof window.saveTakiyaGameScore === 'function') {
       Promise.resolve()
         .then(() => window.saveTakiyaGameScore(score, 'quick_challenge'))
         .then(ok => {
