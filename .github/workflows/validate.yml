@@ -239,11 +239,11 @@ jobs:
           }
 
           const requiredCommunitySections = ['promotion', 'referral', 'dailyRewards', 'vip', 'tournament'];
+          const sectionIds = [...html.matchAll(/<section\\b[^>]*\\bid=["']([^"']+)["']/gi)]
+            .map(match => match[1]);
           for (const sectionId of requiredCommunitySections) {
-            const sectionPattern = new RegExp(`<section\\\\b[^>]*\\\\bid=["']${sectionId}["']`, 'i');
-            const navPattern = new RegExp(`href=["']#${sectionId}["']`, 'i');
-            const sectionCount = [...html.matchAll(new RegExp(`<section\\\\b[^>]*\\\\bid=["']${sectionId}["']`, 'gi'))].length;
-            if (!navPattern.test(html) || sectionCount !== 1) {
+            const sectionCount = sectionIds.filter(id => id === sectionId).length;
+            if (!html.includes(`href="#${sectionId}"`) || sectionCount !== 1) {
               throw new Error(`Community section ${sectionId} must have one section and a matching navigation link.`);
             }
           }
