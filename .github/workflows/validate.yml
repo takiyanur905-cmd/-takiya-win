@@ -448,7 +448,7 @@ jobs:
           if (!/select plan\(19\);/i.test(test)) {
             throw new Error('Business payment pgTAP test plan must declare 19 assertions.');
           }
-          const assertions = (test.match(/^select (?:has_table|ok)\(/gim) || []).length;
+          const assertions = (test.match(/^select (?:has_table|has_trigger|ok)\(/gim) || []).length;
           if (assertions !== 19) {
             throw new Error('Expected 19 pgTAP assertions, found ' + assertions + '.');
           }
