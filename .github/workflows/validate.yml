@@ -23,6 +23,12 @@ jobs:
           node --check server.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Test authenticated business payment record API
+        run: |
+          node --check business-payment-api.js
+          node --check tests/business-payment-api.test.js
+          node --test tests/business-payment-api.test.js
+
       - name: Validate Supabase SQL and frontend RPC contracts
         run: |
           node <<'NODE'
