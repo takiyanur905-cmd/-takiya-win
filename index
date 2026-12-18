@@ -110,7 +110,7 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
 .recent-scores li:last-child{border-bottom:0}
 .recent-scores time{color:#9caec5;font-size:12px}
 
-.word-game{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}.word-letters{font-size:clamp(25px,5vw,36px);font-weight:800;letter-spacing:.18em;color:#20d9a0;margin:16px 0;overflow-wrap:anywhere}.word-game .word-hint{color:#b8c6d9;line-height:1.5}.word-game input{max-width:420px;display:block;margin:12px auto}.word-game #wordFeedback{min-height:24px;color:#20d9a0;font-weight:700}.word-game .word-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#b8c6d9}
+.quick-challenge{max-width:620px;margin:18px auto;padding:20px;background:#17243a;border:1px solid #20d9a0;border-radius:12px}.quick-challenge .challenge-stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;color:#b8c6d9;margin:14px 0}.quick-challenge .challenge-question{font-size:clamp(24px,5vw,34px);font-weight:800;color:#20d9a0;margin:18px 0}.quick-challenge input{max-width:300px;display:block;margin:12px auto}.quick-challenge #challengeFeedback{min-height:24px;color:#20d9a0;font-weight:700}\n.word-game{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}.word-letters{font-size:clamp(25px,5vw,36px);font-weight:800;letter-spacing:.18em;color:#20d9a0;margin:16px 0;overflow-wrap:anywhere}.word-game .word-hint{color:#b8c6d9;line-height:1.5}.word-game input{max-width:420px;display:block;margin:12px auto}.word-game #wordFeedback{min-height:24px;color:#20d9a0;font-weight:700}.word-game .word-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#b8c6d9}
 .game-search{max-width:620px;margin:18px auto 8px}.game-search input{width:100%;background:#fff;color:#17243a;border:1px solid #20d9a0}.game-search-actions{display:flex;justify-content:flex-end}.game-search-actions button{padding:9px 14px;font-size:13px;margin:4px 0}.game-search-status{max-width:620px;margin:8px auto;color:#b8c6d9;text-align:left}
 .game-catalog-controls{max-width:760px;margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.game-catalog-controls select{width:100%;padding:12px;border-radius:8px;border:1px solid #20d9a0;background:#17243a;color:#fff;font-size:15px}.game-catalog-controls label{display:block;text-align:left;color:#b8c6d9;font-size:13px;margin-bottom:5px}@media(max-width:600px){.game-catalog-controls{grid-template-columns:1fr}}
 
@@ -279,6 +279,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 
 <p><span data-en="Your score:" data-bn="আপনার স্কোর:">Your score:</span> <span id="score">0</span></p>
 
+</div>
+<div class="quick-challenge game-entry" id="quickChallenge" data-game-search="quick challenge timed math 30 seconds" data-game-category="math" data-game-provider="takiya" data-game-name="quick challenge">
+ <h3 id="challengeTitle">⚡ Quick Challenge</h3>
+ <p id="challengeDescription" class="small">Solve as many math questions as you can in 30 seconds.</p>
+ <div class="challenge-stats"><span><span id="challengeTimeLabel">Time</span>: <strong id="challengeTime">30</strong>s</span><span><span id="challengeScoreLabel">Score</span>: <strong id="challengeScore">0</strong></span></div>
+ <div id="challengeQuestion" class="challenge-question" aria-live="polite">Ready?</div>
+ <input id="challengeAnswer" type="number" inputmode="numeric" aria-label="Quick Challenge answer" placeholder="Your answer" disabled>
+ <button id="challengeStart" type="button">Start Challenge</button>
+ <button id="challengeSubmit" type="button" disabled>Submit</button>
+ <p id="challengeFeedback" aria-live="polite"></p>
 </div>
 <div class="word-game game-entry" id="wordGame" data-game-search="word scramble word games vocabulary" data-game-category="word" data-game-provider="takiya" data-game-name="word scramble">
  <h3 data-en="🔤 Word Scramble" data-bn="🔤 শব্দ সাজান">🔤 Word Scramble</h3>
