@@ -13,8 +13,12 @@ function element(tag='div'){
   getAttribute(name){return attrs[name]??null;},
   addEventListener(name,fn){listeners[name]=fn;},
   insertAdjacentElement(_position,node){this.children.push(node);node.parent=this;},
-  querySelector(selector){return selector==='h3'?this.heading:selector==='[data-game-info-toggle]'?this.children.find(n=>n.attrs['data-game-info-toggle']!==undefined):selector==='[data-game-info-panel]'?this.children.find(n=>n.attrs['data-game-info-panel']!==undefined):null;},
-  querySelectorAll(selector){return selector==='span.small'?this.children.filter(n=>n.tagName==='SPAN'):[];}
+  querySelector(selector){
+   if(selector==='h3')return this.heading;
+   const all=[...this.children,...(this.heading?.children||[])];
+   return selector==='[data-game-info-toggle]'?all.find(n=>n.attrs['data-game-info-toggle']!==undefined):selector==='[data-game-info-panel]'?all.find(n=>n.attrs['data-game-info-panel']!==undefined):null;
+  },
+  querySelectorAll(selector){return selector==='span.small'?[...this.children,...(this.heading?.children||[])].filter(n=>n.tagName==='SPAN'):[];}
  };
 }
 function boot(language='en'){
