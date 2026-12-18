@@ -1,34 +1,34 @@
 // MATH GAME
 
-const $ = id => document.getElementById(id);
+const $math = id => document.getElementById(id);
 let a, b, score = 0, active = false;
 
 function newQuestion() {
   a = Math.floor(Math.random()*20)+1;
   b = Math.floor(Math.random()*20)+1;
 
-  $('question').textContent = a+' + '+b+' = ?';
-  $('answer').value = '';
-  $('result').textContent = '';
+  $math('question').textContent = a+' + '+b+' = ?';
+  $math('answer').value = '';
+  $math('result').textContent = '';
 
   active = true;
 }
 
-$('newBtn').addEventListener('click',newQuestion);
+$math('newBtn').addEventListener('click',newQuestion);
 
-$('answer').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();$('answerBtn').click();}});
+$math('answer').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();$math('answerBtn').click();}});
 
-$('answerBtn').addEventListener('click',async () => {
+$math('answerBtn').addEventListener('click',async () => {
 
   if (!active) {
-    $('result').textContent = window.localizeTakiya('আগে নতুন প্রশ্ন নিন।');
+    $math('result').textContent = window.localizeTakiya('আগে নতুন প্রশ্ন নিন।');
     return;
   }
 
-  const answer = $('answer').value;
+  const answer = $math('answer').value;
 
   if (answer === '') {
-    $('result').textContent = window.localizeTakiya('উত্তর লিখুন।');
+    $math('result').textContent = window.localizeTakiya('উত্তর লিখুন।');
     return;
   }
 
@@ -39,26 +39,30 @@ $('answerBtn').addEventListener('click',async () => {
 
     score++;
 
-    $('result').textContent = window.localizeTakiya('অভিনন্দন! সঠিক উত্তর।');
+    $math('result').textContent = window.localizeTakiya('অভিনন্দন! সঠিক উত্তর।');
 
     if (window.isTakiyaUserLoggedIn()) {
 
       const saved = await window.saveTakiyaGameScore(score);
       if (saved) {
-        $('result').textContent = window.localizeTakiya('সঠিক উত্তর! স্কোর জমা হয়েছে।');
+        $math('result').textContent = window.localizeTakiya('সঠিক উত্তর! স্কোর জমা হয়েছে।');
       } else {
-        $('result').textContent = window.localizeTakiya('স্কোর জমা হয়নি: আবার চেষ্টা করুন।');
+        $math('result').textContent = window.localizeTakiya('স্কোর জমা হয়নি: আবার চেষ্টা করুন।');
       }
 
     } else {
-      $('result').textContent = window.localizeTakiya('সঠিক উত্তর! স্কোর জমাতে লগইন করুন।');
+      $math('result').textContent = window.localizeTakiya('সঠিক উত্তর! স্কোর জমাতে লগইন করুন।');
     }
 
   } else {
-    $('result').textContent = window.localizeTakiya('ভুল হয়েছে। আবার চেষ্টা করুন।');
+    $math('result').textContent = window.localizeTakiya('ভুল হয়েছে। আবার চেষ্টা করুন।');
   }
 
-  $('score').textContent = score;
+  $math('score').textContent = score;
   active = false;
 
 });
+
+
+// Initialise the first question after the game script has loaded.
+newQuestion();
