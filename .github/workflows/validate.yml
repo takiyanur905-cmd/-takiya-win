@@ -41,6 +41,12 @@ jobs:
           node --check tests/game-library-filters.test.js
           node --test tests/game-library-filters.test.js
 
+      - name: Test accessible game information disclosures
+        run: |
+          node --check js/game-provider-info.js
+          node --check tests/game-provider-info.test.js
+          node --test tests/game-provider-info.test.js
+
       - name: Test game launch filter reset and focus behavior
         run: |
           node --check js/game-launch-controls.js
