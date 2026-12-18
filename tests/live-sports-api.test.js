@@ -102,3 +102,45 @@ test("fails closed on provider network errors", async () => {
   assert.equal(res.status, 502);
   assert.equal(JSON.parse(res.body).status, "unavailable");
 });
+
+test("HEAD returns headers without a response body", async () => {
+  let requested = false;
+  const res = response();
+  await createLiveSportsHandler({
+    env: { LIVE_SPORTS_FEED_URL: "https://sports.example/feed", LIVE_SPORTS_FEED_TOKEN: "secret" },
+    fetchImpl: async () => {
+      requested = true;
+      return { ok: true, headers: { get: () => "application/json" }, json: async () => ({ events: [] }) };
+    }
+  })(request("HEAD"), res);
+  assert.equal(requested, true);
+  assert.equal(res.status, 200);
+  assert.equal(res.body, "");
+  assert.match(res.headers["Content-Type"], /application\/json/);
+});
+
+test("rejects malformed JSON and upstream server errors without exposing provider details", async () => {
+  const env = { LIVE_SPORTS_FEED_URL: "https://sports.example/feed", LIVE_SPORTS_FEED_TOKEN: "secret" };
+  for (const fetchImpl of [
+    async () => ({ ok: false, headers: { get: () => "application/json" } }),
+    async () => ({ ok: true, headers: { get: () => "application/json" }, json: async () => { throw new Error("private upstream detail"); } }),
+    async () => ({ ok: true, headers: { get: () => "application/json" }, json: async () => ({ unexpected: [] }) })
+  ]) {
+    const res = response();
+    await createLiveSportsHandler({ env, fetchImpl })(request(), res);
+    assert.equal(res.status, 502);
+    assert.equal(JSON.parse(res.body).status, "unavailable");
+    assert.equal(res.body.includes("private upstream detail"), false);
+  }
+});
+
+test("truncates provider fields and discards invalid timestamps", () => {
+  const event = normalizeEvent({
+    id: "event", sport: "S".repeat(200), competition: "League",
+    home: "Home", away: "Away", status: "Live",
+    score: "1".repeat(200), startTime: "not-a-date"
+  });
+  assert.equal(event.sport.length, 120);
+  assert.equal(event.score.length, 120);
+  assert.equal(event.startTime, null);
+});
