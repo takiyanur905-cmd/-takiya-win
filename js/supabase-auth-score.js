@@ -117,7 +117,9 @@ window.saveTakiyaGameScore = async function(gameScore) {
       .from('game_scores')
       .insert({user_id:scoreOwner.id,score:gameScore});
     if (error) throw error;
-    if (currentUser?.id === scoreOwner.id) await loadRecentActivity(scoreOwner);
+    // A completed request must not report success to a different account after an account switch.
+    if (currentUser?.id !== scoreOwner.id) return false;
+    await loadRecentActivity(scoreOwner);
     return true;
   } catch (error) {
     console.error('Game score save error:',error);
