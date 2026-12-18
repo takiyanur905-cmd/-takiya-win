@@ -261,3 +261,20 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .tournament-empty-state h3{margin:4px 0 8px;font-size:1.08rem}
 .tournament-empty-state p{max-width:520px;margin:0;color:#b9c8d9;line-height:1.6}
 @media(max-width:420px){.tournament-status-tabs{gap:5px}.tournament-status-tabs button{padding:10px 3px}}
+
+
+/* Promotion announcements */
+.promotion-feed{margin:18px 0;padding:16px;border:1px solid #344761;border-radius:14px;background:#121e31}
+.promotion-feed-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.promotion-feed-heading h3{margin:0;font-size:1.05rem}
+.promotion-feed-label{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #3c6b66;border-radius:999px;color:#9ce6d4;font-size:.75rem;white-space:nowrap}
+.promotion-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;padding:22px 16px;border:1px dashed #52647a;border-radius:11px;text-align:center}
+.promotion-empty-state>span{font-size:34px;margin-bottom:8px}
+.promotion-empty-state h3{margin:4px 0 7px;font-size:1rem}
+.promotion-empty-state p{max-width:520px;margin:0;color:#b9c8d9;line-height:1.6}
+.promotion-library-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border:1px solid #344761;border-radius:12px;background:#17243a}
+.promotion-library-link h3{margin:0 0 6px;font-size:1rem}
+.promotion-library-link p{margin:0;color:#b9c8d9;font-size:.9rem;line-height:1.5}
+.promotion-view-games{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:10px 14px;border-radius:8px;background:#20b98b;color:#06251f;text-decoration:none;font-weight:700}
+.promotion-view-games:hover{background:#39d6a5}
+@media(max-width:480px){.promotion-library-link{align-items:stretch;flex-direction:column}.promotion-view-games{width:100%;box-sizing:border-box}.promotion-feed{padding:12px}}
