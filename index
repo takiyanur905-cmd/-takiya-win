@@ -366,6 +366,7 @@
 <script src="/games/word-scramble.js"></script>
 
 <script type="module" src="/js/script-07.js"></script>
+<script type="module" src="/games/quick-math.js"></script>
 
 
 <script src="/js/script-08.js"></script>
