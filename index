@@ -254,6 +254,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 </div>
 </section>
 
+<section class="panel" id="hotGames">
+ <div class="section-heading"><h2 data-en="🔥 Hot Games" data-bn="🔥 জনপ্রিয় গেম">🔥 Hot Games</h2><span class="small" data-en="Featured games from the Takiya Win library" data-bn="Takiya Win গেম লাইব্রেরির নির্বাচিত গেম">Featured games from the Takiya Win library</span></div>
+ <div class="catalog-grid">
+  <article class="catalog-card"><h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3><p data-en="Solve quick arithmetic questions and build your mental-math skills." data-bn="দ্রুত অঙ্কের উত্তর দিয়ে মানসিক গণনার দক্ষতা বাড়ান।">Solve quick arithmetic questions and build your mental-math skills.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="quickMathGame" data-en="Play Game" data-bn="গেম খেলুন">Play Game</button></article>
+  <article class="catalog-card"><h3 data-en="🧩 Number Pattern" data-bn="🧩 সংখ্যার ধাঁধা">🧩 Number Pattern</h3><p data-en="Find the missing number and solve the sequence." data-bn="অনুপস্থিত সংখ্যা খুঁজে ধারাটি সমাধান করুন।">Find the missing number and solve the sequence.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="numberPatternGame" data-en="Play Game" data-bn="গেম খেলুন">Play Game</button></article>
+  <article class="catalog-card"><h3 data-en="📚 General Knowledge Quiz" data-bn="📚 সাধারণ জ্ঞান কুইজ">📚 General Knowledge Quiz</h3><p data-en="Test your knowledge with short learning questions." data-bn="ছোট ছোট শিক্ষামূলক প্রশ্নে নিজের জ্ঞান যাচাই করুন।">Test your knowledge with short learning questions.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="knowledgeQuiz" data-en="Play Game" data-bn="গেম খেলুন">Play Game</button></article>
+  <article class="catalog-card"><h3 data-en="🔤 Word Scramble" data-bn="🔤 শব্দ সাজান">🔤 Word Scramble</h3><p data-en="Unscramble letters and grow your vocabulary." data-bn="এলোমেলো অক্ষর সাজিয়ে শব্দভান্ডার বাড়ান।">Unscramble letters and grow your vocabulary.</p><span class="status" data-en="Available now" data-bn="এখন চালু">Available now</span><button type="button" data-open-game="wordGame" data-en="Play Game" data-bn="গেম খেলুন">Play Game</button></article>
+ </div>
+</section>
+
 <section class="panel" id="promotion">
   <h2 data-en="🎉 Promotion &amp; Updates" data-bn="🎉 প্রচার ও আপডেট">🎉 Promotion &amp; Updates</h2>
   <p data-en="Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided." data-bn="এখানে নতুন দক্ষতাভিত্তিক গেম ও প্ল্যাটফর্মের আপডেট দেখুন। কোনো নগদ বোনাস, বাজির অফার বা অর্থের বিনিময়ে প্রচার নেই।">Discover new skill-based games and platform updates here. No cash bonuses, wagering offers or paid promotions are provided.</p>
@@ -387,7 +397,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 <div id="providerOverview" class="small" aria-live="polite"><strong data-en="Game Provider:" data-bn="গেম প্রোভাইডার:">Game Provider:</strong> <span data-en="Takiya Win Originals" data-bn="Takiya Win-এর নিজস্ব গেম">Takiya Win Originals</span> · <span id="providerGameCount">4</span> <span data-en="available games" data-bn="টি চালু গেম">available games</span></div>
 <p id="gameResultCount" class="small" aria-live="polite" data-en="Showing all available games" data-bn="সব চালু গেম দেখানো হচ্ছে">Showing all available games</p>
 <p id="gameSearchStatus" class="game-search-status hidden" aria-live="polite" data-en="No games match your search." data-bn="আপনার খোঁজার সঙ্গে মেলে এমন গেম নেই।">No games match your search.</p>
-<div class="game-board game-entry" data-game-search="quick math math logic" data-game-category="math" data-game-provider="takiya" data-game-name="quick math">
+<div class="game-board game-entry" id="quickMathGame" data-game-search="quick math math logic" data-game-category="math" data-game-provider="takiya" data-game-name="quick math">
 
 <h3 data-en="🧠 Quick Math" data-bn="🧠 দ্রুত গণিত">🧠 Quick Math</h3>
 
@@ -1693,6 +1703,24 @@ startApp();
  prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
  document.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'&&document.activeElement===prev)show(active-1);if(event.key==='ArrowRight'&&document.activeElement===next)show(active+1);});
  show(0);
+})();
+</script>
+
+<script>
+(function(){
+ document.querySelectorAll('[data-open-game]').forEach(button=>button.addEventListener('click',()=>{
+  const game=document.getElementById(button.dataset.openGame);
+  if(!game)return;
+  const category=game.dataset.gameCategory;
+  const filter=document.getElementById('gameCategory');
+  const search=document.getElementById('gameSearch');
+  if(filter)filter.value=category||'all';
+  if(search)search.value='';
+  const reset=document.getElementById('gameSort');if(reset)reset.value='default';
+  game.classList.remove('hidden');
+  document.getElementById('games')?.scrollIntoView({behavior:'smooth'});
+  game.setAttribute('tabindex','-1');game.focus({preventScroll:true});
+ }));
 })();
 </script>
 </body>
