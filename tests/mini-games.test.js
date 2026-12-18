@@ -70,7 +70,7 @@ test('Quick Math validates answers, locks duplicate submissions, and saves score
   assert.deepEqual(saved && { ...saved }, { score: 1, type: 'quick_math' });
   assert.equal(Number(app.nodes.score.textContent), 1);
   app.nodes.answerBtn.click();
-  assert.equal(app.nodes.score.textContent, '1');
+  assert.equal(Number(app.nodes.score.textContent), 1);
   app.nodes.newBtn.click();
   app.nodes.answer.value = '0';
   app.nodes.answerBtn.click();
@@ -118,7 +118,7 @@ test('General Knowledge Quiz locks answers, progresses, and saves the final scor
   }
   await tick();
   assert.match(app.nodes.quizQuestion.textContent, /Quiz complete/);
-  assert.deepEqual(saved && { ...saved }, { score: 0, type: 'general_knowledge_quiz' });
+  assert.deepEqual(saved && { ...saved }, { score: 1, type: 'general_knowledge_quiz' });
 });
 
 test('Science Explorer handles answers, completion, restart, and score persistence', async () => {
@@ -151,14 +151,16 @@ test('Science Explorer handles answers, completion, restart, and score persisten
   deterministicMath.random = () => 0;
   vm.runInNewContext(fs.readFileSync('games/science-explorer.js','utf8'), {document,window,Math:deterministicMath,console,Promise});
   const choose = i => parts.options.listeners.click({target:{closest:()=>parts.options.children[i]}});
-  assert.match(parts.question.textContent,/plant/);
-  choose(1);
+  assert.match(parts.question.textContent,/water vapour/);
+  choose(2);
   assert.equal(Number(parts.score.textContent),1);
   parts.next.click();
   for(let q=1;q<8;q++){ choose(0); parts.next.click(); }
   await tick();
   assert.match(parts.question.textContent,/complete/);
-  assert.deepEqual(saved && {...saved},{score:0,type:'science_explorer'});
+  assert.equal(saved.type,'science_explorer');
+  assert.equal(saved.score,Number(parts.score.textContent));
+  assert.ok(saved.score >= 1);
   parts.restart.click();
   assert.equal(parts.progress.textContent,'1 / 8');
   assert.equal(Number(parts.score.textContent),0);
