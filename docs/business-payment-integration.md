@@ -133,3 +133,5 @@ The schema migration expands the provider allowlist to include `zinipay`; it mus
 No sandbox key or test payment is used. The official webhook documentation currently describes a callback payload but does not specify a verifiable signature contract in the public reference. Therefore this integration does not trust webhook callbacks or browser redirects as proof of payment; the backend calls the invoice verification endpoint before recording success.
 
 This integration does not credit Cash Demo, Reward Points, or any wallet balance. A verified payment is only recorded as a payment transaction; wallet crediting requires a separately reviewed real-money ledger and reconciliation design.
+
+The ZiniPay verification route shares the same database-backed per-user limit (8 create/verify requests per 15-minute window). It rejects excess verification attempts before querying the transaction or calling ZiniPay.
