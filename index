@@ -110,7 +110,8 @@ footer{border-top:1px solid #263b54;margin-top:24px;line-height:1.8}.footer-link
 .recent-scores li:last-child{border-bottom:0}
 .recent-scores time{color:#9caec5;font-size:12px}
 
-.quick-challenge{max-width:620px;margin:18px auto;padding:20px;background:#17243a;border:1px solid #20d9a0;border-radius:12px}.quick-challenge .challenge-stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;color:#b8c6d9;margin:14px 0}.quick-challenge .challenge-question{font-size:clamp(24px,5vw,34px);font-weight:800;color:#20d9a0;margin:18px 0}.quick-challenge input{max-width:300px;display:block;margin:12px auto}.quick-challenge #challengeFeedback{min-height:24px;color:#20d9a0;font-weight:700}\n.word-game{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}.word-letters{font-size:clamp(25px,5vw,36px);font-weight:800;letter-spacing:.18em;color:#20d9a0;margin:16px 0;overflow-wrap:anywhere}.word-game .word-hint{color:#b8c6d9;line-height:1.5}.word-game input{max-width:420px;display:block;margin:12px auto}.word-game #wordFeedback{min-height:24px;color:#20d9a0;font-weight:700}.word-game .word-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#b8c6d9}
+.quick-challenge{max-width:620px;margin:18px auto;padding:20px;background:#17243a;border:1px solid #20d9a0;border-radius:12px}.quick-challenge .challenge-stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;color:#b8c6d9;margin:14px 0}.quick-challenge .challenge-question{font-size:clamp(24px,5vw,34px);font-weight:800;color:#20d9a0;margin:18px 0}.quick-challenge input{max-width:300px;display:block;margin:12px auto}.quick-challenge #challengeFeedback{min-height:24px;color:#20d9a0;font-weight:700}
+.word-game{max-width:620px;margin:18px auto 0;padding:20px;background:#17243a;border:1px solid #344761;border-radius:12px}.word-letters{font-size:clamp(25px,5vw,36px);font-weight:800;letter-spacing:.18em;color:#20d9a0;margin:16px 0;overflow-wrap:anywhere}.word-game .word-hint{color:#b8c6d9;line-height:1.5}.word-game input{max-width:420px;display:block;margin:12px auto}.word-game #wordFeedback{min-height:24px;color:#20d9a0;font-weight:700}.word-game .word-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;color:#b8c6d9}
 .game-search{max-width:620px;margin:18px auto 8px}.game-search input{width:100%;background:#fff;color:#17243a;border:1px solid #20d9a0}.game-search-actions{display:flex;justify-content:flex-end}.game-search-actions button{padding:9px 14px;font-size:13px;margin:4px 0}.game-search-status{max-width:620px;margin:8px auto;color:#b8c6d9;text-align:left}
 .game-catalog-controls{max-width:760px;margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.game-catalog-controls select{width:100%;padding:12px;border-radius:8px;border:1px solid #20d9a0;background:#17243a;color:#fff;font-size:15px}.game-catalog-controls label{display:block;text-align:left;color:#b8c6d9;font-size:13px;margin-bottom:5px}@media(max-width:600px){.game-catalog-controls{grid-template-columns:1fr}}
 
@@ -1047,6 +1048,102 @@ $('answerBtn').addEventListener('click',async () => {
   active = false;
 
 });
+
+// QUICK CHALLENGE — timed, skill-based play; no wagers or cash rewards.
+const challengeCopy = {
+ en:{title:'⚡ Quick Challenge',description:'Solve as many math questions as you can in 30 seconds.',time:'Time',score:'Score',ready:'Ready?',start:'Start Challenge',again:'Play Again',submit:'Submit',answer:'Your answer',go:'Go!',correct:'Correct!',wrong:'Not quite. Try again.',finished:'Time is up! Final score: ',saved:'Score saved to your game activity.',login:'Log in to save this score.',saveError:'Could not save score: ',empty:'Enter an answer first.'},
+ bn:{title:'⚡ কুইক চ্যালেঞ্জ',description:'৩০ সেকেন্ডে যত বেশি সম্ভব গণিতের প্রশ্ন সমাধান করুন।',time:'সময়',score:'স্কোর',ready:'প্রস্তুত?',start:'চ্যালেঞ্জ শুরু',again:'আবার খেলুন',submit:'জমা দিন',answer:'উত্তর লিখুন',go:'শুরু!',correct:'সঠিক!',wrong:'সঠিক হয়নি। আবার চেষ্টা করুন।',finished:'সময় শেষ! মোট স্কোর: ',saved:'স্কোর গেম অ্যাক্টিভিটিতে সংরক্ষিত হয়েছে।',login:'স্কোর সংরক্ষণ করতে লগইন করুন।',saveError:'স্কোর সংরক্ষণ হয়নি: ',empty:'আগে উত্তর লিখুন।'},
+ hi:{title:'⚡ क्विक चैलेंज',description:'30 सेकंड में जितने हो सकें गणित के सवाल हल करें।',time:'समय',score:'स्कोर',ready:'तैयार?',start:'चैलेंज शुरू करें',again:'फिर खेलें',submit:'जमा करें',answer:'उत्तर लिखें',go:'शुरू!',correct:'सही!',wrong:'अभी सही नहीं। फिर कोशिश करें।',finished:'समय समाप्त! अंतिम स्कोर: ',saved:'स्कोर गेम गतिविधि में सहेजा गया।',login:'स्कोर सहेजने के लिए लॉग इन करें।',saveError:'स्कोर सहेजा नहीं जा सका: ',empty:'पहले उत्तर लिखें।'},
+ ur:{title:'⚡ کوئک چیلنج',description:'30 سیکنڈ میں زیادہ سے زیادہ ریاضی کے سوال حل کریں۔',time:'وقت',score:'اسکور',ready:'تیار؟',start:'چیلنج شروع کریں',again:'دوبارہ کھیلیں',submit:'جمع کریں',answer:'جواب لکھیں',go:'شروع!',correct:'درست!',wrong:'ابھی درست نہیں۔ دوبارہ کوشش کریں۔',finished:'وقت ختم! آخری اسکور: ',saved:'اسکور گیم سرگرمی میں محفوظ ہوگیا۔',login:'اسکور محفوظ کرنے کے لیے لاگ اِن کریں۔',saveError:'اسکور محفوظ نہیں ہوا: ',empty:'پہلے جواب لکھیں۔'},
+ ne:{title:'⚡ क्विक च्यालेन्ज',description:'३० सेकेन्डमा सकेसम्म धेरै गणितका प्रश्न हल गर्नुहोस्।',time:'समय',score:'स्कोर',ready:'तयार?',start:'च्यालेन्ज सुरु गर्नुहोस्',again:'फेरि खेल्नुहोस्',submit:'पेश गर्नुहोस्',answer:'उत्तर लेख्नुहोस्',go:'सुरु!',correct:'सही!',wrong:'अहिले सही भएन। फेरि प्रयास गर्नुहोस्।',finished:'समय सकियो! अन्तिम स्कोर: ',saved:'स्कोर खेल गतिविधिमा सुरक्षित भयो।',login:'स्कोर सुरक्षित गर्न लगइन गर्नुहोस्।',saveError:'स्कोर सुरक्षित भएन: ',empty:'पहिले उत्तर लेख्नुहोस्।'},
+ si:{title:'⚡ ඉක්මන් අභියෝගය',description:'තත්පර 30කින් හැකි තරම් ගණිත ප්‍රශ්න විසඳන්න.',time:'කාලය',score:'ලකුණු',ready:'සූදානම්ද?',start:'අභියෝගය අරඹන්න',again:'නැවත ක්‍රීඩා කරන්න',submit:'යවන්න',answer:'පිළිතුර ඇතුළත් කරන්න',go:'ආරම්භයි!',correct:'නිවැරදියි!',wrong:'තවම නිවැරදි නැහැ. නැවත උත්සාහ කරන්න.',finished:'කාලය අවසන්! අවසන් ලකුණු: ',saved:'ලකුණු ක්‍රීඩා ක්‍රියාකාරකම්වල සුරැකිණි.',login:'ලකුණු සුරැකීමට පිවිසෙන්න.',saveError:'ලකුණු සුරැකිය නොහැකි විය: ',empty:'පළමුව පිළිතුරක් ඇතුළත් කරන්න.'},
+ ar:{title:'⚡ التحدي السريع',description:'حل أكبر عدد ممكن من مسائل الرياضيات خلال 30 ثانية.',time:'الوقت',score:'النتيجة',ready:'مستعد؟',start:'ابدأ التحدي',again:'العب مجددًا',submit:'إرسال',answer:'أدخل إجابتك',go:'انطلق!',correct:'صحيح!',wrong:'ليس تمامًا. حاول مرة أخرى.',finished:'انتهى الوقت! النتيجة النهائية: ',saved:'تم حفظ النتيجة في نشاطك.',login:'سجّل الدخول لحفظ النتيجة.',saveError:'تعذر حفظ النتيجة: ',empty:'أدخل إجابة أولاً.'},
+ fr:{title:'⚡ Défi rapide',description:'Résolvez autant de calculs que possible en 30 secondes.',time:'Temps',score:'Score',ready:'Prêt ?',start:'Commencer le défi',again:'Rejouer',submit:'Valider',answer:'Votre réponse',go:'Partez !',correct:'Correct !',wrong:'Pas tout à fait. Réessayez.',finished:'Temps écoulé ! Score final : ',saved:'Score enregistré dans votre activité.',login:'Connectez-vous pour enregistrer ce score.',saveError:'Impossible d’enregistrer le score : ',empty:'Saisissez d’abord une réponse.'},
+ es:{title:'⚡ Desafío rápido',description:'Resuelve tantas operaciones como puedas en 30 segundos.',time:'Tiempo',score:'Puntuación',ready:'¿Listo?',start:'Iniciar desafío',again:'Jugar otra vez',submit:'Enviar',answer:'Tu respuesta',go:'¡Ya!',correct:'¡Correcto!',wrong:'No es correcto. Inténtalo de nuevo.',finished:'¡Se acabó el tiempo! Puntuación final: ',saved:'Puntuación guardada en tu actividad.',login:'Inicia sesión para guardar esta puntuación.',saveError:'No se pudo guardar la puntuación: ',empty:'Escribe una respuesta primero.'},
+ pt:{title:'⚡ Desafio rápido',description:'Resolva o máximo de contas possível em 30 segundos.',time:'Tempo',score:'Pontuação',ready:'Pronto?',start:'Iniciar desafio',again:'Jogar novamente',submit:'Enviar',answer:'Sua resposta',go:'Valendo!',correct:'Correto!',wrong:'Ainda não. Tente novamente.',finished:'O tempo acabou! Pontuação final: ',saved:'Pontuação salva na sua atividade.',login:'Entre para salvar esta pontuação.',saveError:'Não foi possível salvar a pontuação: ',empty:'Digite uma resposta primeiro.'},
+ ru:{title:'⚡ Быстрый вызов',description:'Решите как можно больше примеров за 30 секунд.',time:'Время',score:'Счёт',ready:'Готовы?',start:'Начать испытание',again:'Играть снова',submit:'Ответить',answer:'Ваш ответ',go:'Начали!',correct:'Верно!',wrong:'Пока неверно. Попробуйте ещё раз.',finished:'Время вышло! Итоговый счёт: ',saved:'Счёт сохранён в вашей активности.',login:'Войдите, чтобы сохранить результат.',saveError:'Не удалось сохранить счёт: ',empty:'Сначала введите ответ.'},
+ ms:{title:'⚡ Cabaran Pantas',description:'Selesaikan sebanyak mungkin soalan matematik dalam 30 saat.',time:'Masa',score:'Skor',ready:'Bersedia?',start:'Mulakan Cabaran',again:'Main Lagi',submit:'Hantar',answer:'Jawapan anda',go:'Mula!',correct:'Betul!',wrong:'Belum tepat. Cuba lagi.',finished:'Masa tamat! Skor akhir: ',saved:'Skor disimpan dalam aktiviti permainan anda.',login:'Log masuk untuk menyimpan skor ini.',saveError:'Skor tidak dapat disimpan: ',empty:'Masukkan jawapan dahulu.'},
+ id:{title:'⚡ Tantangan Cepat',description:'Selesaikan soal matematika sebanyak mungkin dalam 30 detik.',time:'Waktu',score:'Skor',ready:'Siap?',start:'Mulai Tantangan',again:'Main Lagi',submit:'Kirim',answer:'Jawaban Anda',go:'Mulai!',correct:'Benar!',wrong:'Belum tepat. Coba lagi.',finished:'Waktu habis! Skor akhir: ',saved:'Skor disimpan di aktivitas game Anda.',login:'Masuk untuk menyimpan skor ini.',saveError:'Skor tidak dapat disimpan: ',empty:'Masukkan jawaban terlebih dahulu.'},
+ th:{title:'⚡ ความท้าทายด่วน',description:'แก้โจทย์คณิตศาสตร์ให้ได้มากที่สุดภายใน 30 วินาที',time:'เวลา',score:'คะแนน',ready:'พร้อมหรือยัง?',start:'เริ่มความท้าทาย',again:'เล่นอีกครั้ง',submit:'ส่งคำตอบ',answer:'คำตอบของคุณ',go:'เริ่ม!',correct:'ถูกต้อง!',wrong:'ยังไม่ถูก ลองอีกครั้ง',finished:'หมดเวลา! คะแนนสุดท้าย: ',saved:'บันทึกคะแนนในกิจกรรมเกมแล้ว',login:'เข้าสู่ระบบเพื่อบันทึกคะแนนนี้',saveError:'บันทึกคะแนนไม่ได้: ',empty:'กรุณากรอกคำตอบก่อน'},
+ fil:{title:'⚡ Mabilis na Hamon',description:'Sagutin ang pinakamaraming math question sa loob ng 30 segundo.',time:'Oras',score:'Puntos',ready:'Handa na?',start:'Simulan ang Hamon',again:'Maglaro Muli',submit:'Ipasa',answer:'Iyong sagot',go:'Simula!',correct:'Tama!',wrong:'Hindi pa tama. Subukan muli.',finished:'Tapos na ang oras! Huling puntos: ',saved:'Na-save ang puntos sa iyong game activity.',login:'Mag-log in para mai-save ang puntos.',saveError:'Hindi na-save ang puntos: ',empty:'Maglagay muna ng sagot.'},
+ zh:{title:'⚡ 快速挑战',description:'在30秒内尽可能多地解答数学题。',time:'时间',score:'得分',ready:'准备好了吗？',start:'开始挑战',again:'再玩一次',submit:'提交',answer:'输入答案',go:'开始！',correct:'正确！',wrong:'还不正确，请再试一次。',finished:'时间到！最终得分：',saved:'得分已保存到游戏记录。',login:'登录后即可保存此得分。',saveError:'无法保存得分：',empty:'请先输入答案。'}
+};
+let challengeTimer=null,challengeRemaining=30,challengeScore=0,challengeRunning=false,challengeA=0,challengeB=0,challengeSaving=false;
+function challengeLabel(key){return challengeCopy[window.takiyaLang]?.[key]||challengeCopy.en[key];}
+function updateChallengeLabels(){
+ $('challengeTitle').textContent=challengeLabel('title');
+ $('challengeDescription').textContent=challengeLabel('description');
+ $('challengeTimeLabel').textContent=challengeLabel('time');
+ $('challengeScoreLabel').textContent=challengeLabel('score');
+ $('challengeStart').textContent=challengeLabel(challengeRemaining===30&&!challengeRunning?'start':'again');
+ $('challengeSubmit').textContent=challengeLabel('submit');
+ $('challengeAnswer').placeholder=challengeLabel('answer');
+ if(!challengeRunning&&challengeRemaining===30)$('challengeQuestion').textContent=challengeLabel('ready');
+}
+function nextChallengeQuestion(){
+ challengeA=Math.floor(Math.random()*20)+1;
+ challengeB=Math.floor(Math.random()*20)+1;
+ $('challengeQuestion').textContent=challengeA+' + '+challengeB+' = ?';
+ $('challengeAnswer').value='';
+ $('challengeAnswer').focus();
+}
+async function finishQuickChallenge(){
+ if(!challengeRunning)return;
+ challengeRunning=false;
+ clearInterval(challengeTimer);
+ $('challengeAnswer').disabled=true;
+ $('challengeSubmit').disabled=true;
+ $('challengeStart').disabled=false;
+ $('challengeStart').textContent=challengeLabel('again');
+ $('challengeQuestion').textContent=challengeLabel('finished')+challengeScore;
+ if(challengeScore>0&&currentUser&&supabase&&!challengeSaving){
+  challengeSaving=true;
+  try{
+   const {error}=await supabase.from('game_scores').insert({user_id:currentUser.id,score:challengeScore});
+   if(error)throw error;
+   $('challengeFeedback').textContent=challengeLabel('saved');
+   await loadRecentActivity(currentUser);
+  }catch(error){$('challengeFeedback').textContent=challengeLabel('saveError')+error.message;}
+  finally{challengeSaving=false;}
+ }else if(challengeScore>0){
+  $('challengeFeedback').textContent=challengeLabel('login');
+ }else{
+  $('challengeFeedback').textContent='';
+ }
+}
+function startQuickChallenge(){
+ clearInterval(challengeTimer);
+ challengeRemaining=30;challengeScore=0;challengeRunning=true;
+ $('challengeTime').textContent=challengeRemaining;
+ $('challengeScore').textContent=challengeScore;
+ $('challengeFeedback').textContent=challengeLabel('go');
+ $('challengeAnswer').disabled=false;$('challengeSubmit').disabled=false;
+ $('challengeStart').disabled=true;
+ nextChallengeQuestion();
+ challengeTimer=setInterval(()=>{
+  challengeRemaining--;
+  $('challengeTime').textContent=challengeRemaining;
+  if(challengeRemaining<=0)finishQuickChallenge();
+ },1000);
+}
+$('challengeStart').addEventListener('click',startQuickChallenge);
+$('challengeSubmit').addEventListener('click',()=>{
+ if(!challengeRunning)return;
+ const raw=$('challengeAnswer').value.trim();
+ if(raw===''){$('challengeFeedback').textContent=challengeLabel('empty');return;}
+ if(Number(raw)===challengeA+challengeB){
+  challengeScore++;
+  $('challengeScore').textContent=challengeScore;
+  $('challengeFeedback').textContent=challengeLabel('correct');
+  nextChallengeQuestion();
+ }else{
+  $('challengeFeedback').textContent=challengeLabel('wrong');
+  $('challengeAnswer').select();
+ }
+});
+$('challengeAnswer').addEventListener('keydown',event=>{if(event.key==='Enter')$('challengeSubmit').click();});
+document.addEventListener('takiya-language-changed',updateChallengeLabels);
+updateChallengeLabels();
 
 // STARTUP
 
