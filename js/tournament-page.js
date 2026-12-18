@@ -1,62 +1,133 @@
 document.addEventListener('DOMContentLoaded', () => {
   const section = document.getElementById('tournament');
   if (!section) return;
-
   const filters = [...section.querySelectorAll('[data-tournament-filter]')];
+  const empty = section.querySelector('[data-tournament-empty]');
   const title = section.querySelector('[data-tournament-empty-title]');
   const copy = section.querySelector('[data-tournament-empty-copy]');
-  const validFilters = new Set(['all', 'ongoing', 'upcoming', 'completed']);
-  if (!filters.length) return;
+  const status = section.querySelector('#tournamentFeedStatus');
+  const list = section.querySelector('#tournamentEvents');
+  const refresh = section.querySelector('#refreshTournaments');
+  if (!filters.length || !empty || !title || !copy || !status || !list || !refresh) return;
 
   const messages = {
-    all: {
-      en: ['No tournaments available', 'There are no published tournament records yet. Check again later for verified updates.'],
-      bn: ['কোনো টুর্নামেন্ট পাওয়া যায়নি', 'এখনো কোনো প্রকাশিত টুর্নামেন্টের তথ্য নেই। যাচাইকৃত আপডেটের জন্য পরে আবার দেখুন।']
+    en: {
+      loading: 'Loading verified tournaments…',
+      unconfigured: 'Tournament provider is not connected yet.',
+      unavailable: 'Tournament information is temporarily unavailable.',
+      failed: 'Could not load tournaments. Please try again.',
+      none: 'No tournaments available',
+      all: 'There are no published tournament records yet.',
+      ongoing: 'No verified ongoing tournaments.',
+      upcoming: 'No verified upcoming tournaments.',
+      completed: 'No verified completed tournaments.',
+      refresh: 'Refresh tournaments'
     },
-    ongoing: {
-      en: ['No ongoing tournaments', 'There are no verified ongoing tournament records at the moment.'],
-      bn: ['এখন কোনো টুর্নামেন্ট চলছে না', 'এই মুহূর্তে চলমান কোনো যাচাইকৃত টুর্নামেন্টের তথ্য নেই।']
-    },
-    upcoming: {
-      en: ['No upcoming tournaments', 'No upcoming tournament has been published yet. Check back for confirmed schedules.'],
-      bn: ['কোনো আসন্ন টুর্নামেন্ট নেই', 'এখনো কোনো আসন্ন টুর্নামেন্ট প্রকাশ করা হয়নি। নিশ্চিত সময়সূচির জন্য পরে দেখুন।']
-    },
-    completed: {
-      en: ['No completed tournaments', 'There are no completed tournament records to show yet.'],
-      bn: ['সম্পন্ন টুর্নামেন্ট নেই', 'দেখানোর মতো কোনো সম্পন্ন টুর্নামেন্টের তথ্য এখনো নেই।']
+    bn: {
+      loading: 'যাচাইকৃত টুর্নামেন্ট লোড হচ্ছে…',
+      unconfigured: 'এখনো টুর্নামেন্ট প্রোভাইডার সংযুক্ত হয়নি।',
+      unavailable: 'এই মুহূর্তে টুর্নামেন্টের তথ্য পাওয়া যাচ্ছে না।',
+      failed: 'টুর্নামেন্ট লোড করা যায়নি। আবার চেষ্টা করুন।',
+      none: 'কোনো টুর্নামেন্ট পাওয়া যায়নি',
+      all: 'এখনো কোনো প্রকাশিত টুর্নামেন্টের তথ্য নেই।',
+      ongoing: 'কোনো যাচাইকৃত চলমান টুর্নামেন্ট নেই।',
+      upcoming: 'কোনো যাচাইকৃত আসন্ন টুর্নামেন্ট নেই।',
+      completed: 'কোনো যাচাইকৃত সম্পন্ন টুর্নামেন্ট নেই।',
+      refresh: 'টুর্নামেন্ট রিফ্রেশ'
     }
   };
+  let events = [];
+  let active = 'all';
+  let loading = false;
+  const language = () => document.documentElement.lang === 'bn' ? 'bn' : 'en';
 
-  function selectFilter(filter) {
-    if (!validFilters.has(filter)) filter = 'all';
-    const language = document.documentElement.lang === 'bn' ? 'bn' : 'en';
-    const message = messages[filter];
-    if (title) {
-      title.dataset.en = message.en[0];
-      title.dataset.bn = message.bn[0];
-      title.textContent = message[language][0];
-    }
-    if (copy) {
-      copy.dataset.en = message.en[1];
-      copy.dataset.bn = message.bn[1];
-      copy.textContent = message[language][1];
-    }
+  function setEmpty(messageKey) {
+    const words = messages[language()];
+    title.textContent = words.none;
+    copy.textContent = words[messageKey] || words.all;
+    empty.hidden = false;
+    list.replaceChildren();
+  }
 
+  function render() {
+    const visible = events.filter(event => active === 'all' || event.status === active);
+    const fragment = document.createDocumentFragment();
+    visible.forEach(event => {
+      const card = document.createElement('article');
+      card.className = 'tournament-event-card';
+      const heading = document.createElement('strong');
+      heading.textContent = event.title;
+      const game = document.createElement('p');
+      game.textContent = event.game;
+      const meta = document.createElement('small');
+      const date = event.startTime ? new Date(event.startTime).toLocaleString(language() === 'bn' ? 'bn-BD' : 'en-GB') : '';
+      meta.textContent = [event.status, date].filter(Boolean).join(' · ');
+      card.append(heading, game, meta);
+      if (event.description) {
+        const description = document.createElement('p');
+        description.textContent = event.description;
+        card.append(description);
+      }
+      if (event.result && event.status === 'completed') {
+        const result = document.createElement('p');
+        result.className = 'tournament-event-result';
+        result.textContent = event.result;
+        card.append(result);
+      }
+      fragment.append(card);
+    });
+    list.replaceChildren(fragment);
+    empty.hidden = visible.length > 0;
+    if (!visible.length) setEmpty(events.length ? active : 'all');
+    status.textContent = '';
     filters.forEach(button => {
-      const active = button.dataset.tournamentFilter === filter;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', String(active));
+      const selected = button.dataset.tournamentFilter === active;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
     });
   }
 
-  filters.forEach(button => {
-    button.addEventListener('click', () => selectFilter(button.dataset.tournamentFilter));
-  });
+  async function load() {
+    if (loading) return;
+    loading = true;
+    refresh.disabled = true;
+    status.textContent = messages[language()].loading;
+    try {
+      const response = await fetch('/api/tournaments', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      const payload = await response.json();
+      if (payload.status === 'connected' && Array.isArray(payload.events)) {
+        events = payload.events;
+        render();
+      } else {
+        events = [];
+        list.replaceChildren();
+        empty.hidden = false;
+        setEmpty('all');
+        status.textContent = messages[language()][payload.status === 'unconfigured' ? 'unconfigured' : 'unavailable'];
+      }
+    } catch {
+      events = [];
+      list.replaceChildren();
+      empty.hidden = false;
+      setEmpty('all');
+      status.textContent = messages[language()].failed;
+    } finally {
+      loading = false;
+      refresh.disabled = false;
+    }
+  }
 
-  const languageObserver = typeof MutationObserver === 'function' ? new MutationObserver(() => {
-    const active = filters.find(button => button.getAttribute('aria-pressed') === 'true');
-    selectFilter(active ? active.dataset.tournamentFilter : 'all');
-  }) : null;
-  if (languageObserver) languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  selectFilter('all');
+  filters.forEach(button => button.addEventListener('click', () => {
+    active = button.dataset.tournamentFilter;
+    render();
+  }));
+  refresh.addEventListener('click', load);
+  document.addEventListener('takiya-page-shown', event => {
+    if (event.detail && event.detail.page === 'tournament') load();
+  });
+  document.addEventListener('takiya-language-changed', () => {
+    if (events.length) render();
+    else if (status.textContent) load();
+  });
+  load();
 });
