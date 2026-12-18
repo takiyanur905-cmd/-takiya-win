@@ -148,9 +148,12 @@
 </section>
 
 <section class="panel" id="liveSports">
-  <div class="section-heading"><h2 data-en="⚽ Live Sports" data-bn="⚽ লাইভ স্পোর্টস">⚽ Live Sports</h2><span class="small" data-en="Sports information" data-bn="খেলাধুলার তথ্য">Sports information</span></div>
-  <p data-en="This area is reserved for live sports information from an authorized data source. No live feed is connected yet." data-bn="অনুমোদিত ডেটা সোর্স থেকে লাইভ খেলার তথ্য এখানে দেখানো হবে। এখনো কোনো লাইভ ফিড সংযুক্ত করা হয়নি।">This area is reserved for live sports information from an authorized data source. No live feed is connected yet.</p>
-  <p class="payment-note" data-en="Information display only. No betting, odds, wagers or cash-out features." data-bn="শুধু তথ্য প্রদর্শনের জন্য। কোনো বাজি, অডস, অর্থের ঝুঁকি বা ক্যাশ-আউট ফিচার নেই।">Information display only. No betting, odds, wagers or cash-out features.</p>
+  <div class="section-heading"><h2 data-en="⚽ Live Sports" data-bn="⚽ লাইভ স্পোর্টস">⚽ Live Sports</h2><span class="small" data-en="Verified sports information" data-bn="যাচাইকৃত খেলার তথ্য">Verified sports information</span></div>
+  <p data-en="Scores and schedules are shown only when an authorized provider is connected. No betting, odds, wagers or cash-out features are available." data-bn="অনুমোদিত প্রোভাইডার সংযুক্ত থাকলেই স্কোর ও সময়সূচি দেখানো হবে। কোনো বাজি, অডস, অর্থের ঝুঁকি বা ক্যাশ-আউট ফিচার নেই।">Scores and schedules are shown only when an authorized provider is connected. No betting, odds, wagers or cash-out features are available.</p>
+  <div id="liveSportsStatus" class="payment-note" role="status" aria-live="polite" data-en="Checking sports data connection…" data-bn="খেলার তথ্যের সংযোগ যাচাই হচ্ছে…">Checking sports data connection…</div>
+  <div id="liveSportsEvents" class="live-sports-grid" aria-live="polite"></div>
+  <button type="button" id="refreshLiveSports" data-en="Refresh" data-bn="রিফ্রেশ">Refresh</button>
+  <p class="small" data-en="Provider setup: configure LIVE_SPORTS_FEED_URL and LIVE_SPORTS_FEED_TOKEN on the server. The feed must return JSON events with id, sport, competition, home, away and status fields." data-bn="প্রোভাইডার সেটআপ: সার্ভারে LIVE_SPORTS_FEED_URL ও LIVE_SPORTS_FEED_TOKEN সেট করুন। ফিডে id, sport, competition, home, away ও status-সহ JSON ইভেন্ট থাকতে হবে।">Provider setup: configure LIVE_SPORTS_FEED_URL and LIVE_SPORTS_FEED_TOKEN on the server. The feed must return JSON events with id, sport, competition, home, away and status fields.</p>
  </section>
 
  <section class="panel" id="promotion">
@@ -724,6 +727,7 @@
 <script src="/js/daily-rewards.js"></script>
 <script src="/js/vip-section.js"></script>
 <script src="/js/tournament-page.js"></script>
+<script src="/js/live-sports.js"></script>
 
 <script src="/games/word-scramble.js"></script>
 
