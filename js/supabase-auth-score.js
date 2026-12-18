@@ -165,7 +165,8 @@ async function saveProfile(user) {
 
   // Register referral attribution from signup metadata; safe to retry on later logins.
   try {
-    await supabase.rpc('register_takiya_referral');
+    const {error:referralError} = await supabase.rpc('register_takiya_referral');
+    if (referralError) throw referralError;
   } catch (referralError) {
     console.error('Referral registration error:',referralError);
   }
@@ -174,6 +175,7 @@ async function saveProfile(user) {
   if (currentUser?.id !== user.id) return;
   await loadRecentActivity(user);
   await loadTakiyaWallet(user);
+  window.loadTakiyaReferralDownline?.();
 }
 
 // DEMO-ONLY WALLET
@@ -698,6 +700,7 @@ $('logoutBtn').addEventListener('click',async () => {
       if(out) out.textContent=bn?'শেয়ার করা যায়নি। পরে আবার চেষ্টা করুন।':'Could not share the link. Please try again.';
     }
   });
+  window.loadTakiyaReferralDownline = loadReferralDownline;
   loadReferralDownline();
   render();
   document.addEventListener('takiya-language-changed',() => { render(); loadReferralDownline(); });
