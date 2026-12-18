@@ -770,7 +770,7 @@ if (recipientSearchButton) recipientSearchButton.addEventListener('click', async
       return;
     }
     selectedWalletRecipient = recipient;
-    $('walletRecipientName').textContent = walletLanguage('Recipient: ', 'প্রাপক: ') + (recipient.username || recipient.email || 'Takiya Win user');
+    $('walletRecipientName').textContent = walletLanguage('Recipient: ', 'প্রাপক: ') + (recipient.username || 'Takiya Win user');
     selected?.classList.remove('hidden');
     if (status) status.textContent = walletLanguage('Check the recipient before transferring.', 'ট্রান্সফারের আগে প্রাপক যাচাই করুন।');
   } catch (error) {
