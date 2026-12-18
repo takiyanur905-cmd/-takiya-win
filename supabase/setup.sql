@@ -14,7 +14,7 @@ alter table public.game_scores
   add column if not exists game_type text not null default 'legacy';
 
 -- Keep stored game identifiers aligned with the five supported games and legacy rows.
-do $
+do $$
 begin
   if not exists (
     select 1
@@ -34,7 +34,7 @@ begin
       ));
   end if;
 end
-$;
+$$;
 
 create index if not exists game_scores_user_created_idx
   on public.game_scores (user_id, created_at desc);
