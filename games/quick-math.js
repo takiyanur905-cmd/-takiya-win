@@ -40,7 +40,7 @@ $math('answerBtn').addEventListener('click',async () => {
     $math('result').textContent = window.localizeTakiya('অভিনন্দন! সঠিক উত্তর।');
 
     if (window.isTakiyaUserLoggedIn()) {
-      const saved = await window.saveTakiyaGameScore(score);
+      const saved = await window.saveTakiyaGameScore(score, 'quick_math');
       // Do not let an older save response overwrite a newer question's state.
       if (questionVersion === submittedVersion) {
         $math('result').textContent = saved
