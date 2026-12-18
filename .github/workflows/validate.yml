@@ -64,6 +64,12 @@ jobs:
           node --check tests/reference-provider-catalog.test.js
           node --test tests/reference-provider-catalog.test.js
 
+      - name: Test mobile navigation focus and accessibility behavior
+        run: |
+          node --check js/mobile-navigation.js
+          node --check tests/mobile-navigation.test.js
+          node --test tests/mobile-navigation.test.js
+
       - name: Test page navigation, deep links, and browser history
         run: |
           node --check js/page-navigation.js
