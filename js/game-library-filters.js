@@ -33,6 +33,20 @@
   resultCount.textContent=locale.startsWith('bn')
    ?(visible+' / '+total+' টি গেম দেখানো হচ্ছে')
    :(visible+' of '+total+' games shown');
+  const categoryLabels={
+   'live-casino':{en:'Live Casino games are listed as a separate category, but no playable titles are connected yet.',bn:'লাইভ ক্যাসিনো আলাদা ক্যাটাগরি হিসেবে রাখা হয়েছে, তবে এখনো কোনো চালু গেম সংযুক্ত নেই।'},
+   'casino-games':{en:'Casino Games are listed separately, but no playable titles are connected yet.',bn:'ক্যাসিনো গেমস আলাদা রাখা হয়েছে, তবে এখনো কোনো চালু গেম সংযুক্ত নেই।'}
+  };
+  const emptyMessage=categoryLabels[selected];
+  if(emptyMessage){
+   empty.dataset.en=emptyMessage.en;
+   empty.dataset.bn=emptyMessage.bn;
+   empty.textContent=locale.startsWith('bn')?emptyMessage.bn:emptyMessage.en;
+  }else{
+   empty.dataset.en='No games match your search.';
+   empty.dataset.bn='আপনার খোঁজার সঙ্গে মেলে এমন গেম নেই।';
+   empty.textContent=locale.startsWith('bn')?'আপনার খোঁজার সঙ্গে মেলে এমন গেম নেই।':'No games match your search.';
+  }
   empty.classList.toggle('hidden',visible!==0);
  }
  document.addEventListener('takiya-language-changed',filterGames);
