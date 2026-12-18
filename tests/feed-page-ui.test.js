@@ -72,3 +72,10 @@ test("both feed pages refresh on navigation and re-localize their displayed data
   assert.match(sports, /takiya-language-changed/);
   assert.match(tournaments, /takiya-language-changed/);
 });
+
+test("empty tournament states re-localize on language change without unnecessary refetch", () => {
+  assert.match(tournaments, /const messageKey = Object\.keys\(messages\.en\)\.find\(key =>/);
+  assert.match(tournaments, /if \(messageKey\) status\.textContent = messages\[language\]\[messageKey\]/);
+  assert.match(tournaments, /setEmpty\(active === 'all' \? 'all' : active\)/);
+  assert.doesNotMatch(tournaments, /else if \(status\.textContent\) load\(\)/);
+});
