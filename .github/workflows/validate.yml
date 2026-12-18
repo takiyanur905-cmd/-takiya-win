@@ -439,3 +439,34 @@ jobs:
 
           console.log('Business payment migration passed ' + required.length + ' structural/security checks.');
           NODE
+
+      - name: Validate business payment pgTAP test coverage
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
+          if (!/select plan\(17\);/i.test(test)) {
+            throw new Error('Business payment pgTAP test plan must declare 17 assertions.');
+          }
+          const assertions = (test.match(/^select (?:has_table|ok)\(/gim) || []).length;
+          if (assertions !== 17) {
+            throw new Error('Expected 17 pgTAP assertions, found ' + assertions + '.');
+          }
+          if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
+            throw new Error('pgTAP test must finish and roll back its test transaction.');
+          }
+          for (const label of [
+            'transaction table has row level security enabled',
+            'provider event table has row level security enabled',
+            'authenticated transaction reads are constrained by auth.uid()',
+            'authenticated role cannot insert transactions',
+            'authenticated role cannot update transactions',
+            'authenticated role cannot delete transactions',
+            'anonymous role cannot read transactions',
+            'authenticated role cannot read provider event receipts',
+            'anonymous role cannot insert provider event receipts'
+          ]) {
+            if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
+          }
+          console.log('Validated 17 business payment pgTAP assertions and rollback structure.');
+          NODE
