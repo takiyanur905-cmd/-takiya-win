@@ -8,9 +8,23 @@
   const pageIds = new Set(pages.map(page => page.id));
   if (!pages.length) return;
 
-  function pageFromLocation() {
+  function vipPageFromLocation() {
     const params = new URLSearchParams(window.location.search);
-    if (params.has('vip') && pageIds.has('vip')) return 'vip';
+    if (params.has('vip')) {
+      const queryPage = params.get('vip');
+      return ['specialist', 'weekly', 'monthly'].includes(queryPage) ? queryPage : 'specialist';
+    }
+    const path = window.location.pathname.replace(/\\/+$/, '') || '/';
+    return ({
+      '/vip': 'specialist',
+      '/vip/specialist': 'specialist',
+      '/vip/weekly-rewards': 'weekly',
+      '/vip/monthly-rewards': 'monthly'
+    })[path] || null;
+  }
+
+  function pageFromLocation() {
+    if (vipPageFromLocation() !== null && pageIds.has('vip')) return 'vip';
     const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
     return pageIds.has(hash) ? hash : 'home';
   }
@@ -33,12 +47,12 @@
 
     if (updateHistory) {
       const nextUrl = target === 'vip'
-        ? '/?vip=' + encodeURIComponent(vipPage || new URLSearchParams(window.location.search).get('vip') || 'specialist')
+        ? '/?vip=' + encodeURIComponent(vipPage || vipPageFromLocation() || 'specialist')
         : (target === 'home' ? '/' : '/#' + target);
       window.history.pushState({ takiyaPage: target }, '', nextUrl);
     }
     if (target === 'vip') {
-      const selectedVipPage = vipPage || new URLSearchParams(window.location.search).get('vip') || 'specialist';
+      const selectedVipPage = vipPage || vipPageFromLocation() || 'specialist';
       document.dispatchEvent(new CustomEvent('takiya-vip-page-change', { detail: { page: selectedVipPage } }));
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -48,11 +62,13 @@
     const link = event.target.closest('a[href]');
     if (link) {
       const url = new URL(link.href, window.location.href);
-      const vipLink = url.origin === window.location.origin && url.searchParams.has('vip');
+      const vipPath = url.pathname.replace(/\\/+$/, '') || '/';
+      const vipPathPage = ({ '/vip': 'specialist', '/vip/specialist': 'specialist', '/vip/weekly-rewards': 'weekly', '/vip/monthly-rewards': 'monthly' })[vipPath];
+      const vipLink = url.origin === window.location.origin && (url.searchParams.has('vip') || Boolean(vipPathPage));
       const hash = url.hash ? decodeURIComponent(url.hash.slice(1)) : '';
       if (vipLink && pageIds.has('vip')) {
         event.preventDefault();
-        showPage('vip', true, url.searchParams.get('vip') || 'specialist');
+        showPage('vip', true, url.searchParams.get('vip') || vipPathPage || 'specialist');
         return;
       }
       if (url.origin === window.location.origin && pageIds.has(hash)) {
