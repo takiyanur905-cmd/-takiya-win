@@ -629,7 +629,7 @@ if (menuToggle) menuToggle.addEventListener('click', () => {
   setSidebarOpen(!siteSidebar.classList.contains('is-open'));
 });
 if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
-if (siteSidebar) siteSidebar.querySelectorAll('a').forEach(link => {
+if (siteSidebar) siteSidebar.querySelectorAll('a, [data-browse-category]').forEach(link => {
   link.addEventListener('click', () => setSidebarOpen(false));
 });
 document.addEventListener('keydown', event => {
