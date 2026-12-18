@@ -460,12 +460,12 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
-          if (!/select plan\(27\);/i.test(test)) {
-            throw new Error('Business payment pgTAP test plan must declare 27 assertions.');
+          if (!/select plan\(30\);/i.test(test)) {
+            throw new Error('Business payment pgTAP test plan must declare 30 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_trigger|ok|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 27) {
-            throw new Error('Expected 27 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 30) {
+            throw new Error('Expected 30 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
@@ -482,6 +482,9 @@ jobs:
             'anonymous role cannot read transactions',
             'authenticated role cannot read provider event receipts',
             'anonymous role cannot insert provider event receipts',
+            'trusted server role can read business payment transactions',
+            'trusted server role can create business payment records',
+            'trusted server role can store provider event receipts',
             'created can move to pending and refresh updated_at',
             'created cannot skip directly to succeeded',
             'pending cannot succeed without verified_at',
@@ -492,5 +495,5 @@ jobs:
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 27 business payment pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 30 business payment pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
