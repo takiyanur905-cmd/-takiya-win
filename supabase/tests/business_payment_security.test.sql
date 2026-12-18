@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(59);
+select plan(60);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -184,6 +184,11 @@ select ok(not exists (select 1 from pg_policies
   where schemaname = 'public' and tablename = 'demo_coin_transactions'
     and policyname = 'read own demo transactions'),
   'duplicate legacy demo coin read policy is removed');
+select ok(not exists (select 1 from pg_policies
+  where schemaname = 'public' and tablename = 'game_scores'
+    and policyname = 'Users can read own demo scores'),
+  'redundant game score read policy is removed while public leaderboard remains');
+
 select ok((select qual ilike '%SELECT auth.uid%'
   from pg_policies where schemaname = 'public'
     and tablename = 'wallet_transactions'
