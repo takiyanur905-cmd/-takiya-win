@@ -1,14 +1,21 @@
 -- pgTAP checks for the business-payment browser security boundary.
--- Prerequisite: apply 20261218_business_payment_foundation.sql to the test DB.
+-- Migrations are applied to the local test database before these assertions.
 -- Run with: supabase test db
 begin;
 
-select plan(17);
+select plan(19);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
 select has_table('public', 'business_payment_provider_events',
   'provider event receipt table exists');
+
+select has_trigger('public', 'business_payment_transactions',
+  'business_payment_transactions_set_updated_at',
+  'transaction updates refresh updated_at');
+select has_trigger('public', 'business_payment_transactions',
+  'business_payment_transactions_guard_status',
+  'transaction status changes use the transition guard');
 
 select ok(
   (select relrowsecurity from pg_class
