@@ -95,3 +95,42 @@ test("fails closed on provider network errors", async () => {
   assert.equal(res.status, 502);
   assert.equal(JSON.parse(res.body).status, "unavailable");
 });
+
+test("HEAD returns headers without a response body", async () => {
+  const res = response();
+  await createTournamentFeedHandler({
+    env: { TOURNAMENT_FEED_URL: "https://events.example/feed", TOURNAMENT_FEED_TOKEN: "secret" },
+    fetchImpl: async () => ({ ok: true, headers: { get: () => "application/json" }, json: async () => ({ events: [] }) })
+  })(request("HEAD"), res);
+  assert.equal(res.status, 200);
+  assert.equal(res.body, "");
+  assert.match(res.headers["Content-Type"], /application\/json/);
+});
+
+test("rejects malformed JSON and upstream server errors without leaking details", async () => {
+  const env = { TOURNAMENT_FEED_URL: "https://events.example/feed", TOURNAMENT_FEED_TOKEN: "secret" };
+  for (const fetchImpl of [
+    async () => ({ ok: false, headers: { get: () => "application/json" } }),
+    async () => ({ ok: true, headers: { get: () => "application/json" }, json: async () => { throw new Error("private provider detail"); } }),
+    async () => ({ ok: true, headers: { get: () => "application/json" }, json: async () => ({ invalid: true }) })
+  ]) {
+    const res = response();
+    await createTournamentFeedHandler({ env, fetchImpl })(request(), res);
+    assert.equal(res.status, 502);
+    assert.equal(JSON.parse(res.body).status, "unavailable");
+    assert.equal(res.body.includes("private provider detail"), false);
+  }
+});
+
+test("truncates tournament fields and discards invalid dates", () => {
+  const event = normalizeTournament({
+    id: "cup", title: "T".repeat(200), game: "Quick Math",
+    status: "UPCOMING", description: "D".repeat(200),
+    startTime: "invalid", endTime: "invalid"
+  });
+  assert.equal(event.title.length, 160);
+  assert.equal(event.description.length, 160);
+  assert.equal(event.status, "upcoming");
+  assert.equal(event.startTime, null);
+  assert.equal(event.endTime, null);
+});
