@@ -6,17 +6,22 @@
  const feedback=document.getElementById('patternFeedback');
  const scoreNode=document.getElementById('patternScore');
  if(!sequence||!answer||!check||!next||!feedback||!scoreNode)return;
- let expected=null,solved=0,locked=false,feedbackKey='';
+ let expected=null,solved=0,locked=false,feedbackKey='',puzzleVersion=0;
  const bn=()=>String(window.takiyaLang||'en').startsWith('bn');
  const messages={
   empty:['Enter a number first.','আগে একটি সংখ্যা লিখুন।'],
   correct:['Correct! Great pattern spotting.','সঠিক! আপনি ধারার নিয়মটি ভালোভাবে ধরেছেন।'],
-  wrong:['Not quite. Try again.','সঠিক হয়নি। আবার চেষ্টা করুন।']
+  wrong:['Not quite. Try again.','সঠিক হয়নি। আবার চেষ্টা করুন.'],
+  saving:['Saving score...','স্কোর সংরক্ষণ হচ্ছে...'],
+  saved:['Score saved to your account.','আপনার অ্যাকাউন্টে স্কোর সংরক্ষিত হয়েছে।'],
+  saveFailed:['Score could not be saved.','স্কোর সংরক্ষণ করা যায়নি।'],
+  login:['Log in to save your score.','স্কোর সংরক্ষণ করতে লগইন করুন।']
  };
  function showFeedback(){
   feedback.textContent=feedbackKey?(bn()?messages[feedbackKey][1]:messages[feedbackKey][0]):'';
  }
  function makePuzzle(){
+  puzzleVersion++;
   const start=Math.floor(Math.random()*9)+2;
   const step=Math.floor(Math.random()*8)+2;
   const values=Array.from({length:5},(_,i)=>start+i*step);
@@ -30,6 +35,16 @@
   if(Number(answer.value)===expected){
    solved++;scoreNode.textContent=String(solved);
    feedbackKey='correct';locked=true;
+   const submittedVersion=puzzleVersion;
+   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()){
+    feedbackKey='saving';showFeedback();
+    window.saveTakiyaGameScore(solved,'number_pattern').then(saved=>{
+     if(puzzleVersion!==submittedVersion||!locked)return;
+     feedbackKey=saved?'saved':'saveFailed';showFeedback();
+    });
+   }else{
+    feedbackKey='login';showFeedback();
+   }
   }else feedbackKey='wrong';
   showFeedback();
  }
