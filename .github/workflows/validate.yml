@@ -64,6 +64,12 @@ jobs:
           node --check tests/reference-provider-catalog.test.js
           node --test tests/reference-provider-catalog.test.js
 
+      - name: Test multilingual labels, persistence, and RTL support
+        run: |
+          node --check js/multilingual-interface.js
+          node --check tests/multilingual-interface.test.js
+          node --test tests/multilingual-interface.test.js
+
       - name: Test mobile navigation focus and accessibility behavior
         run: |
           node --check js/mobile-navigation.js
