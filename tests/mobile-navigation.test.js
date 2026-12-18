@@ -103,3 +103,36 @@ test("switching to desktop closes the mobile drawer and releases scroll lock", (
   assert.equal(app.toggle.getAttribute("aria-expanded"), "false");
   assert.equal(app.document.body.style.overflow, "auto");
 });
+
+
+test("backdrop click closes the drawer and restores focus to the menu toggle",()=>{
+ const app=boot();
+ app.toggle.listeners.click();
+ app.backdrop.listeners.click();
+ assert.equal(app.toggle.getAttribute("aria-expanded"),"false");
+ assert.equal(app.document.body.style.overflow,"auto");
+ assert.equal(app.toggle.focused,1);
+ assert.equal(app.sidebar.getAttribute("aria-hidden"),"true");
+});
+
+test("selecting a sidebar navigation item closes the drawer without stealing focus",()=>{
+ const app=boot();
+ app.toggle.listeners.click();
+ const anchor={};
+ app.sidebar.listeners.click({target:{closest(selector){return selector==='a, [data-browse-category], [data-browse-provider-category]'?anchor:null;}}});
+ assert.equal(app.toggle.getAttribute("aria-expanded"),"false");
+ assert.equal(app.document.body.style.overflow,"auto");
+ assert.equal(app.toggle.focused,0);
+ assert.equal(app.sidebar.getAttribute("aria-hidden"),"true");
+});
+
+test("empty mobile menu focus list keeps keyboard focus inside the drawer",()=>{
+ const app=boot();
+ app.toggle.listeners.click();
+ app.sidebar.querySelectorAll=()=>[];
+ app.document.activeElement=null;
+ let prevented=false;
+ app.documentListeners.keydown({key:"Tab",shiftKey:false,preventDefault(){prevented=true;}});
+ assert.equal(prevented,true);
+ assert.equal(app.sidebar.focused,1);
+});
