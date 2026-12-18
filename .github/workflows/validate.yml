@@ -329,6 +329,15 @@ jobs:
             throw new Error(`Games use categories missing from the library filter: ${missingGameCategories.join(', ')}`);
           }
 
+          const gameFilterScript = fs.readFileSync('js/game-library-filters.js', 'utf8');
+          const gameEntryCount = [...html.matchAll(/class=["'][^"']*\\bgame-entry\\b[^"']*["'][^>]*>/g)].length;
+          if (!html.includes('id="providerGameCount"') ||
+              !gameFilterScript.includes("getElementById('providerGameCount')") ||
+              !gameFilterScript.includes('String(entries.length)') ||
+              gameEntryCount < 1) {
+            throw new Error('Playable game count must be derived from the actual game library entries.');
+          }
+
           const providerScript = fs.readFileSync('js/reference-provider-catalog.js', 'utf8');
           if (!html.includes('id="providerCatalogSearch"') ||
               !providerScript.includes("getElementById('providerCatalogSearch')") ||
