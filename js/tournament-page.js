@@ -130,8 +130,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.detail && event.detail.page === 'tournament') load();
   });
   document.addEventListener('takiya-language-changed', () => {
-    if (events.length) render();
-    else if (status.textContent) load();
+    if (events.length) {
+      render();
+      return;
+    }
+    const currentStatus = status.textContent;
+    const messageKey = Object.keys(messages.en).find(key =>
+      messages.en[key] === currentStatus || messages.bn[key] === currentStatus
+    );
+    if (messageKey) status.textContent = messages[language()][messageKey];
+    setEmpty(active === 'all' ? 'all' : active);
   });
   load();
 });
