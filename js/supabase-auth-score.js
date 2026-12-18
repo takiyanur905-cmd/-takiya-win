@@ -95,6 +95,7 @@ async function loadRecentActivity(user) {
         number_pattern: window.takiyaLang?.startsWith('bn') ? 'সংখ্যার ধারা' : 'Number Pattern',
         general_knowledge_quiz: window.takiyaLang?.startsWith('bn') ? 'সাধারণ জ্ঞান কুইজ' : 'General Knowledge Quiz',
         science_explorer: window.takiyaLang?.startsWith('bn') ? 'বিজ্ঞান অন্বেষণ' : 'Science Explorer',
+        quick_challenge: window.takiyaLang?.startsWith('bn') ? 'কুইক চ্যালেঞ্জ' : 'Quick Challenge',
         legacy: window.takiyaLang?.startsWith('bn') ? 'পুরোনো স্কোর' : 'Legacy score'
       };
       const gameName = gameNames[item.game_type] || gameNames.legacy;
@@ -120,7 +121,7 @@ document.addEventListener('takiya-language-changed', () => {
 // Shared score saver for games running outside this module.
 window.saveTakiyaGameScore = async function(gameScore, gameType = 'legacy') {
   const scoreOwner = currentUser;
-  const allowedGameTypes = ['quick_math','word_scramble','number_pattern','general_knowledge_quiz','science_explorer','legacy'];
+  const allowedGameTypes = ['quick_math','word_scramble','number_pattern','general_knowledge_quiz','science_explorer','quick_challenge','legacy'];
   if (!scoreOwner || !supabase || !Number.isInteger(gameScore) || gameScore < 0 || gameScore > 100000 || !allowedGameTypes.includes(gameType)) return false;
   try {
     const {error} = await supabase
