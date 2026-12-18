@@ -20,7 +20,7 @@ function node(dataset = {}) {
     },
     addEventListener(name, callback) { listeners[name] = callback; },
     setAttribute(name, value) { attributes[name] = String(value); },
-    append(child) { children.push(child); },
+    append(...items) { children.push(...items); },
     replaceChildren(...items) { children.splice(0, children.length, ...items); },
     querySelector(selector) {
       if (selector === "[data-provider-tabs]") return this.tabs;
