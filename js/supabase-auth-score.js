@@ -592,20 +592,37 @@ $('logoutBtn').addEventListener('click',async () => {
     if(status)status.textContent=claimed?(bn?'আজকের 1.0 ডেমো ক্রেডিট সংগ্রহ করা হয়েছে।':'Today’s 1.0 demo credit has been claimed.'):(bn?'আজকের ডেমো ক্রেডিট সংগ্রহ করতে Claim চাপুন।':'Press Claim to collect today’s demo credit.');
   };
   const share = $id('shareInviteBtn');
+  const copyReferral = $id('copyReferralLinkBtn');
+  const inviteUrl = () => {
+    const url = new URL(location.origin + location.pathname);
+    if (currentUser?.id) url.searchParams.set('ref', currentUser.id);
+    return url.toString();
+  };
+  const copyText = async value => {
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(value);
+    const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');
+    field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+    const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy unavailable');
+  };
+  if(copyReferral) copyReferral.addEventListener('click',async()=>{
+    const bn=String(window.takiyaLang||'en').startsWith('bn');const out=$id('inviteStatus');
+    try {
+      if(!currentUser?.id) throw new Error('login required');
+      await copyText(inviteUrl());
+      if(out) out.textContent=bn?'আপনার রেফারেল লিংক কপি হয়েছে। তবে ডাউনলাইন ট্র্যাকিং এখনো চালু নয়।':'Referral link copied. Downline tracking is not active yet.';
+    } catch(error) {
+      if(out) out.textContent=bn?(error.message==='login required'?'রেফারেল লিংক তৈরি করতে আগে লগইন করুন।':'লিংক কপি করা যায়নি।'):(error.message==='login required'?'Log in to create your referral link.':'Could not copy the link.');
+    }
+  });
   if(share) share.addEventListener('click',async()=>{
-    const url = location.origin + location.pathname;
+    const url = inviteUrl();
     const bn = String(window.takiyaLang||'en').startsWith('bn');
     const message = bn ? 'Takiya Win-এ দক্ষতাভিত্তিক গেম খেলতে আসুন!' : 'Join me on Takiya Win for skill-based games!';
     const out = $id('inviteStatus');
     try {
       if(navigator.share) await navigator.share({title:'Takiya Win',text:message,url});
-      else if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(url);
-      else {
-        const field=document.createElement('textarea');field.value=url;field.setAttribute('readonly','');
-        field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
-        const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy unavailable');
-      }
-      if(out) out.textContent=bn?'আমন্ত্রণের লিংক শেয়ার/কপি হয়েছে।':'Invite link shared or copied.';
+      else await copyText(url);
+      if(out) out.textContent=bn?'আমন্ত্রণের লিংক শেয়ার/কপি হয়েছে। ডাউনলাইন ট্র্যাকিং এখনো চালু নয়।':'Invite link shared or copied. Downline tracking is not active yet.';
     } catch(error) {
       if(out) out.textContent=bn?'শেয়ার করা যায়নি। পরে আবার চেষ্টা করুন।':'Could not share the link. Please try again.';
     }
