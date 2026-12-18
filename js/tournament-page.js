@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const filters = [...section.querySelectorAll('[data-tournament-filter]')];
   const title = section.querySelector('[data-tournament-empty-title]');
   const copy = section.querySelector('[data-tournament-empty-copy]');
+  const validFilters = new Set(['all', 'ongoing', 'upcoming', 'completed']);
+  if (!filters.length) return;
 
   const messages = {
     all: {
@@ -26,14 +28,19 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   function selectFilter(filter) {
+    if (!validFilters.has(filter)) filter = 'all';
     const language = document.documentElement.lang === 'bn' ? 'bn' : 'en';
-    const message = messages[filter] || messages.all;
-    title.dataset.en = message.en[0];
-    title.dataset.bn = message.bn[0];
-    copy.dataset.en = message.en[1];
-    copy.dataset.bn = message.bn[1];
-    title.textContent = message[language][0];
-    copy.textContent = message[language][1];
+    const message = messages[filter];
+    if (title) {
+      title.dataset.en = message.en[0];
+      title.dataset.bn = message.bn[0];
+      title.textContent = message[language][0];
+    }
+    if (copy) {
+      copy.dataset.en = message.en[1];
+      copy.dataset.bn = message.bn[1];
+      copy.textContent = message[language][1];
+    }
 
     filters.forEach(button => {
       const active = button.dataset.tournamentFilter === filter;
@@ -46,10 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => selectFilter(button.dataset.tournamentFilter));
   });
 
-  const languageObserver = new MutationObserver(() => {
+  const languageObserver = typeof MutationObserver === 'function' ? new MutationObserver(() => {
     const active = filters.find(button => button.getAttribute('aria-pressed') === 'true');
     selectFilter(active ? active.dataset.tournamentFilter : 'all');
-  });
-  languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }) : null;
+  if (languageObserver) languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   selectFilter('all');
 });
