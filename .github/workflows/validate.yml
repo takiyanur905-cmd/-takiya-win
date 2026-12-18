@@ -64,6 +64,12 @@ jobs:
           node --check tests/reference-provider-catalog.test.js
           node --test tests/reference-provider-catalog.test.js
 
+      - name: Test page navigation, deep links, and browser history
+        run: |
+          node --check js/page-navigation.js
+          node --check tests/page-navigation.test.js
+          node --test tests/page-navigation.test.js
+
       - name: Test VIP page routing and language updates
         run: |
           node --check js/vip-section.js
