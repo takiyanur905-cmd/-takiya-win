@@ -205,3 +205,14 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 #scienceExplorer [data-science-options] button.incorrect{background:#d96b6b;color:#fff}
 #scienceExplorer [data-science-feedback]{min-height:42px;line-height:1.5;color:#20d9a0}
 @media(max-width:600px){#scienceExplorer{padding:16px 12px}#scienceExplorer [data-science-options]{grid-template-columns:1fr}#scienceExplorer>button{width:100%;margin:5px 0}}
+
+
+/* Seven-day daily rewards */
+.daily-rewards-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:16px 0}
+.daily-reward-card{display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 8px;border:1px solid var(--border-color,#334155);border-radius:10px;background:rgba(255,255,255,.025);text-align:center;min-width:0}
+.daily-reward-card>span{font-weight:700;color:#20d9a0;font-size:.9rem}
+.daily-reward-card button{width:100%;margin:0;padding:8px 5px;font-size:.82rem}
+.daily-reward-card.is-claimed{opacity:.65}
+.daily-reward-card button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:700px){.daily-rewards-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){.daily-rewards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
