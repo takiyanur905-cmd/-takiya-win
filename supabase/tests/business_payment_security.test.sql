@@ -3,12 +3,27 @@
 -- Run with: supabase test db
 begin;
 
-select plan(30);
+select plan(37);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
 select has_table('public', 'business_payment_provider_events',
   'provider event receipt table exists');
+
+select has_table('public', 'business_payment_rate_limits',
+  'durable payment rate-limit table exists');
+select has_function('public', 'consume_business_payment_rate_limit',
+  array['uuid', 'integer', 'integer'],
+  'atomic rate-limit RPC exists');
+select ok(has_function_privilege('service_role',
+  'public.consume_business_payment_rate_limit(uuid, integer, integer)', 'EXECUTE'),
+  'trusted server role can consume rate-limit slots');
+select ok(not has_function_privilege('authenticated',
+  'public.consume_business_payment_rate_limit(uuid, integer, integer)', 'EXECUTE'),
+  'authenticated browser role cannot call rate-limit RPC');
+select ok(not has_function_privilege('anon',
+  'public.consume_business_payment_rate_limit(uuid, integer, integer)', 'EXECUTE'),
+  'anonymous browser role cannot call rate-limit RPC');
 
 select has_trigger('public', 'business_payment_transactions',
   'business_payment_transactions_set_updated_at',
@@ -128,6 +143,23 @@ update payment_test_users p
 set transaction_id = t.id
 from public.business_payment_transactions t
 where t.user_id = p.user_id;
+
+select is(
+  (select pg_catalog.bool_and(public.consume_business_payment_rate_limit(
+    (select user_id from payment_test_users where scenario = 'created_to_pending'),
+    8, 900
+  )) from pg_catalog.generate_series(1, 8)),
+  true,
+  'first eight requests in a window are allowed'
+);
+select is(
+  public.consume_business_payment_rate_limit(
+    (select user_id from payment_test_users where scenario = 'created_to_pending'),
+    8, 900
+  ),
+  false,
+  'ninth request in the same window is rejected'
+);
 
 select lives_ok(
   format('update public.business_payment_transactions set status = ''pending'', updated_at = ''2000-01-01'' where id = %L',
