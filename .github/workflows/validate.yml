@@ -23,6 +23,12 @@ jobs:
           node --check server.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Test Quick Challenge gameplay and score handling
+        run: |
+          node --check games/quick-challenge.js
+          node --check tests/quick-challenge.test.js
+          node --test tests/quick-challenge.test.js
+
       - name: Test authenticated business payment record API
         run: |
           node --check business-payment-api.js
