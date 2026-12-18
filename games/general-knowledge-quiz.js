@@ -8,7 +8,7 @@
  {en:'What is the largest ocean on Earth?',bn:'পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?',a:['Atlantic','Indian','Arctic','Pacific'],b:['আটলান্টিক','ভারত','আর্কটিক','প্রশান্ত'],correct:3,why:'The Pacific Ocean is the largest.',whyBn:'প্রশান্ত মহাসাগর পৃথিবীর সবচেয়ে বড় মহাসাগর।'},
  {en:'How many minutes are there in one hour?',bn:'এক ঘণ্টায় কত মিনিট?',a:['30','45','60','90'],b:['৩০','৪৫','৬০','৯০'],correct:2,why:'One hour contains 60 minutes.',whyBn:'এক ঘণ্টায় ৬০ মিনিট থাকে।'}
  ];
- let order=[],index=0,score=0,answered=false,selectedChoice=null,finished=false;
+ let order=[],index=0,score=0,answered=false,selectedChoice=null,finished=false,resultSaveStarted=false,runId=0,resultMessage='';
  const bn=()=>String(window.takiyaLang||'en').startsWith('bn');
  function render(){
   const item=bank[order[index]],key=bn()?'b':'a';
@@ -27,8 +27,19 @@
  }
  function showResults(){
   finished=true;question.textContent=bn()?'কুইজ শেষ! আপনার ফলাফল:':'Quiz complete! Your result:';
-  options.hidden=true;feedback.textContent=score+' / '+bank.length+(bn()?' টি সঠিক উত্তর':' correct answers');
+  options.hidden=true;feedback.textContent=score+' / '+bank.length+(bn()?' টি সঠিক উত্তর':' correct answers')+(resultMessage?' · '+resultMessage:'');
   next.disabled=true;
+  if(!resultSaveStarted){
+   resultSaveStarted=true;const submittedRunId=runId;
+   if(typeof window.isTakiyaUserLoggedIn==='function'&&window.isTakiyaUserLoggedIn()){
+    resultMessage=bn()?'স্কোর সংরক্ষণ হচ্ছে...':'Saving score...';feedback.textContent=score+' / '+bank.length+(bn()?' টি সঠিক উত্তর':' correct answers')+' · '+resultMessage;
+    window.saveTakiyaGameScore(score,'general_knowledge_quiz').then(saved=>{
+     if(runId!==submittedRunId||!finished)return;
+     resultMessage=saved?(bn()?'অ্যাকাউন্টে স্কোর সংরক্ষিত হয়েছে।':'Score saved to your account.'):(bn()?'স্কোর সংরক্ষণ করা যায়নি।':'Score could not be saved.');
+     showResults();
+    });
+   }else resultMessage=bn()?'স্কোর সংরক্ষণ করতে লগইন করুন।':'Log in to save your score.';
+  }
  }
  function choose(button){
   if(answered||finished)return;
@@ -37,6 +48,7 @@
   render();
  }
  function start(){
+  runId++;resultSaveStarted=false;resultMessage='';
   order=[0,1,2,3,4].sort(()=>Math.random()-.5);index=0;score=0;
   answered=false;selectedChoice=null;finished=false;options.hidden=false;render();
  }
