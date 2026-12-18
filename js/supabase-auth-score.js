@@ -713,7 +713,9 @@ $('logoutBtn').addEventListener('click',async () => {
   const copyReferral = $id('copyReferralLinkBtn');
   const downlineStatus = $id('referralDownlineStatus');
   const downlineList = $id('referralDownlineList');
+  let referralRequestId = 0;
   async function loadReferralDownline() {
+    const requestId = ++referralRequestId;
     if (!downlineStatus || !downlineList) return;
     downlineList.replaceChildren();
     if (!currentUser || !supabase) {
@@ -727,7 +729,7 @@ $('logoutBtn').addEventListener('click',async () => {
     try {
       const {data,error} = await supabase.rpc('get_takiya_referrals');
       if (error) throw error;
-      if (currentUser?.id !== ownerId) return;
+      if (requestId !== referralRequestId || currentUser?.id !== ownerId) return;
       const rows = Array.isArray(data) ? data : [];
       const bn = String(window.takiyaLang||'en').startsWith('bn');
       downlineStatus.textContent = bn
@@ -747,7 +749,7 @@ $('logoutBtn').addEventListener('click',async () => {
       if (!rows.length) downlineStatus.textContent = bn
         ? 'এখনো কোনো যাচাইকৃত রেফারেল নিবন্ধন নেই।' : 'No attributed signups yet.';
     } catch (error) {
-      if (currentUser?.id !== ownerId) return;
+      if (requestId !== referralRequestId || currentUser?.id !== ownerId) return;
       downlineStatus.textContent = String(window.takiyaLang||'en').startsWith('bn')
         ? 'রেফারেল তথ্য লোড করা যায়নি। সর্বশেষ Supabase SQL চালানো হয়েছে কি না যাচাই করুন।'
         : 'Could not load referrals. Check that the latest Supabase SQL has been applied.';
