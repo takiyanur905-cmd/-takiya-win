@@ -60,20 +60,45 @@
     }
 
     const bn = isBangla();
-    grid.innerHTML = Array.from({ length: DAYS }, (_, index) => {
+    const fragment = document.createDocumentFragment();
+
+    for (let index = 0; index < DAYS; index += 1) {
       const day = index + 1;
       const claimed = alreadyClaimed ? day <= state.day : day < activeDay;
       const isCurrent = !alreadyClaimed && day === activeDay;
-      const label = bn ? 'দিন ' + day : 'Day ' + day;
-      const reward = bn ? '১.০ ডেমো ক্রেডিট' : '1.0 Demo Credit';
-      const action = isCurrent
-        ? '<button type="button" data-daily-claim>' + (bn ? 'আজকের চেক-ইন নিন' : 'Claim today') + '</button>'
-        : claimed
-          ? '<span class="daily-reward-state">' + (bn ? 'সম্পন্ন' : 'Completed') + '</span>'
-          : '<span class="daily-reward-state">' + (bn ? 'পরবর্তী' : 'Upcoming') + '</span>';
-      return '<article class="daily-reward-card' + (claimed ? ' is-claimed' : '') + (isCurrent ? ' is-current' : '') + '">' +
-        '<strong>' + label + '</strong><span>' + reward + '</span>' + action + '</article>';
-    }).join('');
+
+      const card = document.createElement('article');
+      card.className = 'daily-reward-card';
+      if (claimed) card.classList.add('is-claimed');
+      if (isCurrent) card.classList.add('is-current');
+
+      const title = document.createElement('strong');
+      title.textContent = bn ? 'দিন ' + day : 'Day ' + day;
+
+      const reward = document.createElement('span');
+      reward.textContent = bn ? '১.০ ডেমো ক্রেডিট' : '1.0 Demo Credit';
+
+      card.append(title, reward);
+
+      if (isCurrent) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.dailyClaim = '';
+        button.textContent = bn ? 'আজকের চেক-ইন নিন' : 'Claim today';
+        card.append(button);
+      } else {
+        const stateLabel = document.createElement('span');
+        stateLabel.className = 'daily-reward-state';
+        stateLabel.textContent = claimed
+          ? (bn ? 'সম্পন্ন' : 'Completed')
+          : (bn ? 'পরবর্তী' : 'Upcoming');
+        card.append(stateLabel);
+      }
+
+      fragment.append(card);
+    }
+
+    grid.replaceChildren(fragment);
 
     if (alreadyClaimed) {
       status.textContent = bn
