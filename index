@@ -307,7 +307,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
   const selectedProvider=provider.value;
   const ordered=[...entries].sort((a,b)=>sort.value==='az'?a.dataset.gameName.localeCompare(b.dataset.gameName):entries.indexOf(a)-entries.indexOf(b));
   ordered.forEach(entry=>{
-   const terms=(entry.dataset.gameSearch||entry.querySelector('h3')?.textContent||'').toLocaleLowerCase();
+   const terms=((entry.dataset.gameSearch||'')+' '+(entry.querySelector('h3')?.textContent||'')).toLocaleLowerCase();
    const matchesText=!query||terms.includes(query);
    const matchesCategory=selected==='all'||entry.dataset.gameCategory===selected;
    const matchesProvider=selectedProvider==='all'||entry.dataset.gameProvider===selectedProvider;
@@ -1018,7 +1018,7 @@ function newQuestion() {
   a = Math.floor(Math.random()*20)+1;
   b = Math.floor(Math.random()*20)+1;
 
-  $('question').textContent = a+' + '+b+(window.takiyaLang==='en'?' = ?':' = কত?');
+  $('question').textContent = a+' + '+b+' = ?';
   $('answer').value = '';
   $('result').textContent = '';
 
