@@ -50,23 +50,28 @@ test("every local JS and CSS asset referenced by the homepage is served by the a
 });
 
 
+
 test("business payment methods stay unavailable until real merchant integration is configured", () => {
-  const sectionMatch = html.match(/<div id="businessPaymentMethods">([\\s\\S]*?)<\\/div>\\s*<\\/div>\\s*<\\/section>/);
-  assert.ok(sectionMatch, "expected the business payment methods section");
-  const section = sectionMatch[1];
+  const sectionStart = html.indexOf('<div id="businessPaymentMethods">');
+  const sectionEnd = html.indexOf('<!-- GAMES -->', sectionStart);
+  assert.notEqual(sectionStart, -1, "expected the business payment methods section");
+  assert.notEqual(sectionEnd, -1, "expected the games section after payment methods");
+  const section = html.slice(sectionStart, sectionEnd);
 
   for (const [id, name] of [
     ["bkashPaymentMethod", "bKash"],
     ["nagadPaymentMethod", "Nagad"],
     ["rocketPaymentMethod", "Rocket"]
   ]) {
-    const cardMatch = section.match(new RegExp('<div class="wallet-convert" id="' + id + '">([\\\\s\\\\S]*?)<\\/div>'));
-    assert.ok(cardMatch, "missing payment method card: " + name);
-    const card = cardMatch[1];
+    const cardStart = section.indexOf('id="' + id + '"');
+    assert.notEqual(cardStart, -1, "missing payment method card: " + name);
+    const cardEnd = section.indexOf('</div>', cardStart);
+    assert.notEqual(cardEnd, -1, "payment method card is not closed: " + name);
+    const card = section.slice(cardStart, cardEnd);
     assert.match(card, /Merchant integration pending|মার্চেন্ট সংযোগ অপেক্ষমাণ/);
-    const actions = [...card.matchAll(/<button\\b([^>]*)>([\\s\\S]*?)<\\/button>/g)];
+    const actions = [...card.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
     assert.equal(actions.length, 3, name + " should retain the three reference actions");
-    assert.ok(actions.every(match => /\\bdisabled(?:\\s|=|>)/i.test(match[1])),
+    assert.ok(actions.every(match => /\bdisabled(?:\s|=|>)/i.test(match[1])),
       name + " actions must remain disabled until a real provider integration is configured");
   }
 
