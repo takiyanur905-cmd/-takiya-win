@@ -157,11 +157,12 @@ async function saveProfile(user) {
     .upsert({
       id:user.id,
       username:username,
-      ...(user.user_metadata?.phone ? {phone:user.user_metadata.phone} : {})
-}, {onConflict:'id'});
+      phone:user.user_metadata?.phone || null
+    }, {onConflict:'id'});
 
   if (error) {
     console.error('Profile error:',error);
+    return false;
   }
 
   // Do not let a delayed profile request refresh activity for a previous account.
@@ -169,6 +170,7 @@ async function saveProfile(user) {
   await loadRecentActivity(user);
   await loadTakiyaWallet(user);
   window.loadTakiyaReferralDownline?.();
+  return true;
 }
 
 // DEMO-ONLY WALLET
@@ -616,8 +618,10 @@ if (saveProfileButton) saveProfileButton.addEventListener('click', async () => {
     if (error) throw error;
     if (currentUser?.id !== ownerId) return;
     updateAccount(data.user);
-    await saveProfile(data.user);
-    if (status) status.textContent = bn ? 'প্রোফাইল সংরক্ষণ হয়েছে।' : 'Profile saved.';
+    const profileSaved = await saveProfile(data.user);
+    if (status) status.textContent = profileSaved
+      ? (bn ? 'প্রোফাইল সংরক্ষণ হয়েছে।' : 'Profile saved.')
+      : (bn ? 'অ্যাকাউন্টের তথ্য আপডেট হয়েছে, তবে প্রোফাইল তালিকায় সংরক্ষণ হয়নি।' : 'Account details updated, but the profile record could not be saved.');
   } catch (error) {
     if (currentUser?.id === ownerId && status) status.textContent = bn
       ? 'প্রোফাইল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।'
