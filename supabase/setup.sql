@@ -339,38 +339,38 @@ using (auth.uid() = referrer_id);
 revoke all on public.takiya_referrals from anon, authenticated;
 grant select on public.takiya_referrals to authenticated;
 
--- Read referral ID only from the signed-in user's immutable-at-signup metadata.
-create or replace function public.register_takiya_referral()
-returns boolean
+-- Capture referral attribution once, at auth account creation.
+-- The client cannot insert or later rewrite referral rows.
+create or replace function public.capture_takiya_referral_on_signup()
+returns trigger
 language plpgsql
 security definer
 set search_path = public, auth
 as $$
 declare
-  v_user_id uuid := auth.uid();
   v_referrer_id uuid;
 begin
-  if v_user_id is null then raise exception 'Authentication required'; end if;
-
   begin
-    v_referrer_id := nullif(
-      (select u.raw_user_meta_data ->> 'referrer_id'
-       from auth.users u where u.id = v_user_id), ''
-    )::uuid;
+    v_referrer_id := nullif(new.raw_user_meta_data ->> 'referrer_id', '')::uuid;
   exception when invalid_text_representation then
-    return false;
+    return new;
   end;
 
-  if v_referrer_id is null or v_referrer_id = v_user_id then return false; end if;
-  if not exists (select 1 from auth.users where id = v_referrer_id) then return false; end if;
+  if v_referrer_id is null or v_referrer_id = new.id then return new; end if;
+  if not exists (select 1 from auth.users where id = v_referrer_id) then return new; end if;
 
   insert into public.takiya_referrals (referred_user_id, referrer_id)
-  values (v_user_id, v_referrer_id)
+  values (new.id, v_referrer_id)
   on conflict (referred_user_id) do nothing;
 
-  return found;
+  return new;
 end;
 $$;
+
+drop trigger if exists on_takiya_auth_user_created_referral on auth.users;
+create trigger on_takiya_auth_user_created_referral
+after insert on auth.users
+for each row execute function public.capture_takiya_referral_on_signup();
 
 create or replace function public.get_takiya_referrals()
 returns table(username text, joined_at timestamptz)
@@ -388,7 +388,6 @@ as $$
   limit 100;
 $$;
 
-revoke all on function public.register_takiya_referral() from public, anon;
+revoke all on function public.capture_takiya_referral_on_signup() from public, anon, authenticated;
 revoke all on function public.get_takiya_referrals() from public, anon;
-grant execute on function public.register_takiya_referral() to authenticated;
 grant execute on function public.get_takiya_referrals() to authenticated;
