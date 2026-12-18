@@ -57,7 +57,7 @@ const server = http.createServer((req, res) => {
   }
 
   // Serve only the known static assets used by the modular homepage.
-  if (pathname === "/css/style.css" || ["/js/game-library-filters.js", "/js/game-provider-info.js", "/js/mobile-navigation.js", "/js/multilingual-interface.js", "/js/daily-rewards.js", "/js/supabase-auth-score.js", "/js/home-banner-carousel.js", "/js/game-launch-controls.js", "/js/reference-provider-catalog.js", "/js/vip-section.js", "/games/word-scramble.js", "/games/number-pattern.js", "/games/general-knowledge-quiz.js", "/games/science-explorer.js", "/games/quick-math.js"].includes(pathname)) {
+  if (pathname === "/css/style.css" || ["/js/game-library-filters.js", "/js/game-provider-info.js", "/js/mobile-navigation.js", "/js/multilingual-interface.js", "/js/daily-rewards.js", "/js/supabase-auth-score.js", "/js/home-banner-carousel.js", "/js/game-launch-controls.js", "/js/reference-provider-catalog.js", "/js/vip-section.js", "/games/word-scramble.js", "/games/number-pattern.js", "/games/general-knowledge-quiz.js", "/games/science-explorer.js", "/games/quick-math.js", "/games/quick-challenge.js"].includes(pathname)) {
     const assetPath = path.join(__dirname, pathname.slice(1));
     const contentType = pathname.endsWith(".css")
       ? "text/css; charset=utf-8"
