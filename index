@@ -37,7 +37,7 @@
     <span class="sidebar-heading" data-en="Community" data-bn="কমিউনিটি">Community</span>
     <a class="sidebar-link" href="#promotion" data-en="🎉 Promotion" data-bn="🎉 প্রচার">🎉 Promotion</a>
     <a class="sidebar-link" href="#referral" data-en="🤝 Referral" data-bn="🤝 বন্ধু আমন্ত্রণ">🤝 Referral</a>
-    <a class="sidebar-link" href="#dailyRewards" data-en="📅 Daily Rewards" data-bn="📅 দৈনিক অগ্রগতি">📅 Daily Rewards</a>
+    <a class="sidebar-link" href="#dailyRewards" data-en="📅 Daily Rewards" data-bn="📅 দৈনিক পুরস্কার">📅 Daily Rewards</a>
     <a class="sidebar-link" href="#vip" data-en="⭐ VIP" data-bn="⭐ ভিআইপি">⭐ VIP</a>
     <a class="sidebar-link" href="#tournament" data-en="🏆 Tournament" data-bn="🏆 টুর্নামেন্ট">🏆 Tournament</a>
   </div>
@@ -57,8 +57,9 @@
     <button class="sidebar-category" type="button" data-browse-category="lottery" data-en="🎟 Lottery" data-bn="🎟 লটারি">🎟 Lottery</button>
     <button class="sidebar-category" type="button" data-browse-category="horse" data-en="🐎 Horse" data-bn="🐎 হর্স">🐎 Horse</button>
   <div class="sidebar-group">
-    <span class="sidebar-heading" data-en="More Information" data-bn="আরও তথ্য">More Information</span>
+    <span class="sidebar-heading" data-en="More Info" data-bn="আরও তথ্য">More Info</span>
     <a class="sidebar-link" href="#download" data-en="⬇ Download" data-bn="⬇ ডাউনলোড">⬇ Download</a>
+    <a class="sidebar-link" href="#languageSelect" data-en="🌐 Language" data-bn="🌐 ভাষা">🌐 Language</a>
     <a class="sidebar-link" href="#about" data-en="ⓘ About Takiya Win" data-bn="ⓘ Takiya Win সম্পর্কে">ⓘ About Takiya Win</a>
     <a class="sidebar-link" href="#contact" data-en="✉ Contact Us" data-bn="✉ যোগাযোগ">✉ Contact Us</a>
     <a class="sidebar-link" href="#terms" data-en="Terms & Conditions" data-bn="শর্তাবলি">Terms & Conditions</a>
