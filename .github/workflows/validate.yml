@@ -475,7 +475,7 @@ jobs:
             [/revoke all on public\.business_payment_transactions from public, anon, authenticated/i, 'transaction browser-write revocation'],
             [/grant select on public\.business_payment_transactions to authenticated/i, 'read-only authenticated transaction access'],
             [/revoke all on public\.business_payment_provider_events from public, anon, authenticated/i, 'provider-event browser-access revocation'],
-            [/provider in \\('bkash', 'nagad', 'rocket'\\)/i, 'supported provider allowlist'],
+            [/provider in \('bkash', 'nagad', 'rocket'\)/i, 'supported provider allowlist'],
             [/action in \('send_money', 'cash_out', 'payment'\)/i, 'supported action allowlist'],
             [/status in \('created', 'pending', 'succeeded', 'failed', 'cancelled', 'refunded'\)/i, 'explicit transaction statuses'],
             [/signature_verified boolean not null default false/i, 'signature verification audit field']
