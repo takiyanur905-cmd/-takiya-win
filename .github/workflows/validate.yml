@@ -29,6 +29,12 @@ jobs:
           node --check tests/quick-challenge.test.js
           node --test tests/quick-challenge.test.js
 
+      - name: Test verified tournament feed API
+        run: |
+          node --check tournament-feed-api.js
+          node --check tests/tournament-feed-api.test.js
+          node --test tests/tournament-feed-api.test.js
+
       - name: Test verified live sports feed API
         run: |
           node --check live-sports-api.js
