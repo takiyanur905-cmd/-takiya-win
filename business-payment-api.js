@@ -38,8 +38,9 @@ async function readJsonBody(req) {
 function validAmount(value) {
   const raw = typeof value === "number" ? String(value) : value;
   if (typeof raw !== "string" || !/^(?:0|[1-9]\d{0,15})(?:\.\d{1,2})?$/.test(raw)) return null;
-  const amount = Number(raw);
-  return Number.isFinite(amount) && amount > 0 ? amount.toFixed(2) : null;
+  const [whole, fraction = ""] = raw.split(".");
+  if (/^0+$/.test(whole) && !/[1-9]/.test(fraction)) return null;
+  return `${whole}.${fraction.padEnd(2, "0")}`;
 }
 
 function createBusinessPaymentRecordHandler({
@@ -180,7 +181,7 @@ function createBusinessPaymentRecordHandler({
       const existing = await findExisting();
       if (existing) {
         const sameRequest = existing.provider === provider && existing.action === action &&
-          Number(existing.amount).toFixed(2) === amount && existing.description === description;
+          validAmount(existing.amount) === amount && existing.description === description;
         if (!sameRequest) {
           return sendJson(res, 409, { error: "Idempotency key was already used for a different request" });
         }
@@ -205,7 +206,7 @@ function createBusinessPaymentRecordHandler({
       if (insertResponse.status === 409) {
         const racedExisting = await findExisting();
         if (racedExisting && racedExisting.provider === provider &&
-            racedExisting.action === action && Number(racedExisting.amount).toFixed(2) === amount && racedExisting.description === description) {
+            racedExisting.action === action && validAmount(racedExisting.amount) === amount && racedExisting.description === description) {
           return sendJson(res, 200, { transaction: racedExisting, reused: true });
         }
         return sendJson(res, 409, { error: "Idempotency key conflict" });
