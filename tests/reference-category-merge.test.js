@@ -65,8 +65,8 @@ test("merged reference category labels and filters update to Bengali", () => {
   const app = boot();
   app.window.takiyaLang = "bn";
   app.listeners["takiya-language-changed"]();
-  assert.equal(app.grid.children[0].children[0].textContent, "🎥 লাইভ ক্যাসিনো");
-  assert.equal(app.grid.children[1].children[0].textContent, "🎰 ক্যাসিনো গেমস");
+  assert.equal(app.grid.children[0].children[0].textContent, "লাইভ ক্যাসিনো");
+  assert.equal(app.grid.children[1].children[0].textContent, "ক্যাসিনো গেমস");
   assert.equal(app.select.children.find(option => option.value === "live-casino").textContent, "লাইভ ক্যাসিনো");
   assert.equal(app.select.children.find(option => option.value === "casino-games").textContent, "ক্যাসিনো গেমস");
 });
