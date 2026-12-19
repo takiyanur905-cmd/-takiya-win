@@ -128,6 +128,23 @@ test("malformed hashes and unknown page targets safely fall back to home", () =>
 });
 
 
+
+test("invalid VIP query links fall back to the specialist route", () => {
+  const app = boot();
+  const invalidVipLink = node("invalidVipLink", "https://takiya.test/?vip=unknown");
+  let prevented = false;
+  app.listeners.click({
+    target: clickTarget({ link: invalidVipLink }),
+    preventDefault() { prevented = true; }
+  });
+  assert.equal(prevented, true);
+  assert.equal(app.pages.find(page => page.id === "vip").attributes["aria-hidden"], "false");
+  assert.equal(app.historyCalls.at(-1).next, "/?vip=specialist");
+  assert.ok(app.dispatched.some(event =>
+    event.type === "takiya-vip-page-change" && event.detail.page === "specialist"
+  ));
+});
+
 test("all supported VIP deep links select the VIP panel without rewriting browser history", () => {
   const routes = [
     ["https://takiya.test/vip", "specialist"],
