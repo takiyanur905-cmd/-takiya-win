@@ -513,18 +513,18 @@ grant execute on function public.transfer_takiya_cash_demo(uuid, numeric) to aut
 -- Harden every SECURITY DEFINER function created by this canonical setup.
 -- Keep pg_catalog first and put pg_temp last to prevent temporary-object shadowing.
 ALTER FUNCTION public.ensure_takiya_wallet()
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.convert_takiya_rewards(bigint)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.find_takiya_wallet_recipient(text)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.transfer_takiya_cash_demo(uuid, numeric)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.capture_takiya_referral_on_signup()
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.get_takiya_referrals()
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.convert_takiya_rewards(bigint, uuid)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.transfer_takiya_cash_demo(uuid, numeric, uuid)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
