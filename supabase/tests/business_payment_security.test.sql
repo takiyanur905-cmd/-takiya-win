@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(68);
+select plan(73);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -265,6 +265,34 @@ select ok(
      and p.proname in ('ensure_takiya_wallet', 'convert_takiya_rewards',
        'find_takiya_wallet_recipient', 'transfer_takiya_cash_demo', 'get_takiya_referrals')),
   'every wallet and referral RPC enforces auth.uid() directly or delegates to an auth.uid()-checked idempotent RPC');
+
+select ok(
+  exists (select 1 from information_schema.columns
+    where table_schema='public' and table_name='wallet_transactions' and column_name='request_key'),
+  'wallet transaction ledger stores request keys');
+select ok(
+  exists (select 1 from pg_indexes
+    where schemaname='public' and indexname='wallet_transactions_sender_request_key_uidx'),
+  'wallet request keys have a unique sender-scoped index');
+select ok(
+  has_function_privilege('authenticated', 'public.convert_takiya_rewards(bigint, uuid)', 'EXECUTE')
+  and has_function_privilege('authenticated', 'public.transfer_takiya_cash_demo(uuid, numeric, uuid)', 'EXECUTE'),
+  'authenticated users can call idempotent wallet mutation RPCs');
+select ok(
+  not has_function_privilege('anon', 'public.convert_takiya_rewards(bigint, uuid)', 'EXECUTE')
+  and not has_function_privilege('anon', 'public.transfer_takiya_cash_demo(uuid, numeric, uuid)', 'EXECUTE'),
+  'anonymous users cannot call idempotent wallet mutation RPCs');
+select ok(
+  (select pg_get_functiondef(p.oid) ilike '%pg_advisory_xact_lock%'
+   from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+   where n.nspname='public' and p.proname='convert_takiya_rewards'
+     and pg_get_function_identity_arguments(p.oid)='p_points bigint, p_request_key uuid')
+  and
+  (select pg_get_functiondef(p.oid) ilike '%pg_advisory_xact_lock%'
+   from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+   where n.nspname='public' and p.proname='transfer_takiya_cash_demo'
+     and pg_get_function_identity_arguments(p.oid)='p_recipient_id uuid, p_amount numeric, p_request_key uuid'),
+  'wallet mutation RPCs serialize duplicate request keys');
 
 -- Isolated fixtures exercise the database triggers, not only their existence.
 create temporary table payment_test_users (
