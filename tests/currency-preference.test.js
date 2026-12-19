@@ -26,3 +26,53 @@ test("currency preference is persisted safely and does not alter wallet amounts"
   assert.match(script, /displayOnly: true/);
   assert.doesNotMatch(script, /cashDemoBalance|rewardPointsBalance|wallet_balances|convert_takiya_rewards/);
 });
+
+
+test("currency selector restores a saved choice and emits a display-only preference event", () => {
+  const listeners = {};
+  const events = [];
+  const stored = new Map([["takiyaDisplayCurrency", "INR"]]);
+  const select = { value: "", addEventListener(name, callback) { listeners[name] = callback; } };
+  const status = { textContent: "" };
+  const document = {
+    documentElement: { dataset: {} },
+    getElementById(id) { return id === "displayCurrencySelect" ? select : id === "displayCurrencyStatus" ? status : null; },
+    dispatchEvent(event) { events.push(event); }
+  };
+  const window = {
+    takiyaLang: "bn",
+    localStorage: {
+      getItem(key) { return stored.get(key) || null; },
+      setItem(key, value) { stored.set(key, value); }
+    }
+  };
+  class CustomEvent { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+
+  require("node:vm").runInNewContext(script, { document, window, CustomEvent });
+  assert.equal(select.value, "INR");
+  assert.equal(document.documentElement.dataset.displayCurrency, "INR");
+  assert.equal(events[0].type, "takiya-currency-changed");
+  assert.equal(events[0].detail.displayOnly, true);
+
+  select.value = "PHP";
+  listeners.change();
+  assert.equal(stored.get("takiyaDisplayCurrency"), "PHP");
+  assert.equal(document.documentElement.dataset.displayCurrency, "PHP");
+  assert.match(status.textContent, /শুধু প্রদর্শন পছন্দ/);
+  assert.equal(events[1].detail.currency, "PHP");
+  assert.equal(events[1].detail.displayOnly, true);
+});
+
+test("invalid stored currency safely falls back to USD", () => {
+  const select = { value: "", addEventListener() {} };
+  const document = {
+    documentElement: { dataset: {} },
+    getElementById(id) { return id === "displayCurrencySelect" ? select : null; },
+    dispatchEvent() {}
+  };
+  const window = { localStorage: { getItem() { return "NOT_A_CURRENCY"; } } };
+  class CustomEvent { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+  require("node:vm").runInNewContext(script, { document, window, CustomEvent });
+  assert.equal(select.value, "USD");
+  assert.equal(document.documentElement.dataset.displayCurrency, "USD");
+});
