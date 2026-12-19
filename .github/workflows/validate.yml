@@ -256,12 +256,12 @@ jobs:
           }
 
           const hardenedFunctions = [
-            /alter function public\.ensure_takiya_wallet\(\)[\s\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
-            /alter function public\.convert_takiya_rewards\(bigint\)[\s\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
-            /alter function public\.find_takiya_wallet_recipient\(text\)[\s\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
-            /alter function public\.transfer_takiya_cash_demo\(uuid, numeric\)[\s\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
-            /alter function public\.capture_takiya_referral_on_signup\(\)[\s\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
-            /alter function public\.get_takiya_referrals\(\)[\s\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i
+            /alter function public\.ensure_takiya_wallet\(\)[\s\S]*?set search_path = pg_catalog, public, auth, pg_temp/i,
+            /alter function public\.convert_takiya_rewards\(bigint\)[\s\S]*?set search_path = pg_catalog, public, auth, pg_temp/i,
+            /alter function public\.find_takiya_wallet_recipient\(text\)[\s\S]*?set search_path = pg_catalog, public, auth, pg_temp/i,
+            /alter function public\.transfer_takiya_cash_demo\(uuid, numeric\)[\s\S]*?set search_path = pg_catalog, public, auth, pg_temp/i,
+            /alter function public\.capture_takiya_referral_on_signup\(\)[\s\S]*?set search_path = pg_catalog, public, auth, pg_temp/i,
+            /alter function public\.get_takiya_referrals\(\)[\s\S]*?set search_path = pg_catalog, public, auth, pg_temp/i
           ];
           for (const pattern of hardenedFunctions) {
             if (!pattern.test(sql)) throw new Error('Canonical setup is missing a hardened SECURITY DEFINER search_path.');
