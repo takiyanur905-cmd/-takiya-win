@@ -221,12 +221,17 @@
     <h2 id="announcementDialogTitle" data-en="Latest announcements" data-bn="সর্বশেষ ঘোষণা">Latest announcements</h2>
     <button type="button" id="closeAnnouncementPopup" aria-label="Close announcements" data-en="Close" data-bn="বন্ধ করুন">Close</button>
   </div>
-  <div class="announcement-dialog-empty" role="status">
+  <div class="announcement-dialog-empty" id="announcementDialogEmpty" role="status">
     <span aria-hidden="true">📢</span>
     <h3 data-en="No verified announcements yet" data-bn="এখনো কোনো যাচাইকৃত ঘোষণা নেই">No verified announcements yet</h3>
     <p data-en="There are no verified updates to show right now. New announcements will appear here after they are published in Promotion & Updates." data-bn="এই মুহূর্তে দেখানোর মতো যাচাইকৃত আপডেট নেই। Promotion & Updates-এ প্রকাশিত হলে নতুন ঘোষণা এখানে দেখা যাবে।">There are no verified updates to show right now. New announcements will appear here after they are published in Promotion &amp; Updates.</p>
   </div>
   <a class="announcement-dialog-link" href="#promotion" data-en="View Promotion & Updates" data-bn="প্রমোশন ও আপডেট দেখুন">View Promotion &amp; Updates</a>
+  <div class="announcement-dialog-message" id="announcementDialogContent" hidden>
+    <h3 id="announcementMessageTitle"></h3>
+    <p id="announcementMessageBody"></p>
+  </div>
+  <button type="button" class="announcement-dismiss-button" id="dismissAnnouncementPopup" data-en="Don't Show Again" data-bn="আর দেখাবেন না">Don't Show Again</button>
 </dialog>
 
 

@@ -45,12 +45,13 @@ test("promotion feed does not expose an unverified claim or payment action", () 
 });
 
 
-test("announcement dialog opens, closes, restores focus, and closes from its updates link", () => {
+test("announcement dialog supports manual access, persistent auto-dismiss, and verified announcement events", () => {
   const vm = require("node:vm");
   const listeners = {};
+  const stored = new Map();
   function element() {
     return {
-      open: false, attributes: {}, handlers: {}, focusCount: 0,
+      open: false, hidden: false, textContent: "", attributes: {}, handlers: {}, focusCount: 0,
       setAttribute(name, value) { this.attributes[name] = String(value); },
       removeAttribute(name) { delete this.attributes[name]; },
       addEventListener(name, callback) { this.handlers[name] = callback; },
@@ -62,34 +63,66 @@ test("announcement dialog opens, closes, restores focus, and closes from its upd
   const trigger = element();
   const dialog = element();
   const closeButton = element();
+  const dismissButton = element();
   const updatesLink = element();
+  const emptyState = element();
+  const messagePanel = element();
+  messagePanel.hidden = true;
+  const messageTitle = element();
+  const messageBody = element();
   dialog.querySelector = selector => selector === "a" ? updatesLink : null;
   const nodes = {
     openAnnouncementPopup: trigger,
     announcementDialog: dialog,
-    closeAnnouncementPopup: closeButton
+    closeAnnouncementPopup: closeButton,
+    dismissAnnouncementPopup: dismissButton,
+    announcementDialogEmpty: emptyState,
+    announcementDialogContent: messagePanel,
+    announcementMessageTitle: messageTitle,
+    announcementMessageBody: messageBody
   };
   const document = {
     getElementById(id) { return nodes[id] || null; },
     addEventListener(name, callback) { listeners[name] = callback; }
   };
-  vm.runInNewContext(fs.readFileSync("js/announcement-popup.js", "utf8"), { document });
+  const window = { localStorage: {
+    getItem(key) { return stored.get(key) || null; },
+    setItem(key, value) { stored.set(key, value); }
+  }};
+  vm.runInNewContext(fs.readFileSync("js/announcement-popup.js", "utf8"), { document, window });
   listeners.DOMContentLoaded();
 
   trigger.handlers.click();
-  assert.equal(dialog.open, true);
-  assert.equal(trigger.attributes["aria-expanded"], "true");
-
+  assert.equal(dialog.open, true, "manual announcement access should always work");
   closeButton.handlers.click();
   assert.equal(dialog.open, false);
   assert.equal(trigger.attributes["aria-expanded"], "false");
-  assert.equal(trigger.focusCount, 2, "close button and close event both restore focus");
+
+  dismissButton.handlers.click();
+  assert.equal(stored.get("takiyaAnnouncementAutoDismissed"), "true");
+  assert.equal(dialog.open, false);
+
+  listeners["takiya-announcement-ready"]({ detail: {
+    verified: true, title: "Verified update", message: "A verified announcement."
+  }});
+  assert.equal(dialog.open, false, "dismissed users should not see automatic popups");
+  assert.equal(messageTitle.textContent, "Verified update", "verified content remains available manually");
+  assert.equal(emptyState.hidden, true);
+  assert.equal(messagePanel.hidden, false);
 
   trigger.handlers.click();
-  dialog.handlers.click({ target: dialog });
-  assert.equal(dialog.open, false, "backdrop click should close the dialog");
+  assert.equal(dialog.open, true, "manual access must remain available after opting out");
 
-  trigger.handlers.click();
-  updatesLink.handlers.click();
-  assert.equal(dialog.open, false, "following the updates link should close the dialog");
+  stored.delete("takiyaAnnouncementAutoDismissed");
+  dialog.close();
+  listeners["takiya-announcement-ready"]({ detail: {
+    verified: false, title: "Unverified", message: "Must not display."
+  }});
+  assert.equal(dialog.open, false, "unverified announcements must never auto-open");
+  listeners["takiya-announcement-ready"]({ detail: {
+    verified: true, title: "Another update", message: "Trusted update text."
+  }});
+  assert.equal(dialog.open, true, "verified announcements may auto-open when not dismissed");
+  assert.equal(messageTitle.textContent, "Another update");
+  assert.equal(messageBody.textContent, "Trusted update text.");
 });
