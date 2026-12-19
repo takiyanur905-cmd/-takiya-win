@@ -200,3 +200,29 @@ test("information-page sidebar and footer hash links navigate to their matching 
     assert.equal(link.attributes["aria-current"], "page", target + " active navigation state");
   }
 });
+
+
+test("all remaining product panels navigate through page controls and keep one active panel", () => {
+  const targets = [
+    "categories", "referenceProviderCatalog", "hotGames", "liveSports",
+    "promotion", "referral", "dailyRewards", "tournament",
+    "account", "wallet", "games", "supportChatPanel"
+  ];
+  for (const target of targets) {
+    const app = boot();
+    const trigger = node("open-" + target);
+    trigger.dataset.openPage = target;
+    let prevented = false;
+    app.listeners.click({
+      target: clickTarget({ page: trigger }),
+      preventDefault() { prevented = true; }
+    });
+    assert.equal(prevented, true, target + " click should be handled");
+    assert.equal(app.pages.find(page => page.id === target).attributes["aria-hidden"], "false", target);
+    assert.equal(app.pages.filter(page => page.attributes["aria-hidden"] === "false").length, 1, target);
+    assert.equal(app.historyCalls.at(-1).next, "/#" + target, target + " route");
+    assert.ok(app.dispatched.some(event =>
+      event.type === "takiya-page-shown" && event.detail.page === target
+    ), target + " should emit page-shown event");
+  }
+});
