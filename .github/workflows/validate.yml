@@ -729,7 +729,7 @@ jobs:
             'authenticated users can call the five owner-checked wallet and referral RPCs',
             'anonymous users cannot call wallet or referral RPCs',
             'every wallet and referral RPC derives ownership from auth.uid()',
-            'redundant game score read policy is removed while public leaderboard remains'
+            'authenticated game score history remains owner-only after the policy repair'
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
