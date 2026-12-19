@@ -69,3 +69,23 @@ AND ((SELECT ((auth.jwt() ->> 'is_anonymous')::boolean)) IS FALSE)
 Both auth function calls are inside scalar subqueries, matching the documented initplan pattern and the repository migration's intended expression. However, the latest Supabase Security Advisor response still reports `auth_rls_initplan` for this policy. Treat this as an unresolved advisor/catalog discrepancy (possibly stale lint state), not as a cleared warning. Do not weaken or remove the anonymous-user guard to silence the warning. Recheck after the advisor refreshes and retain the owner-only plus non-anonymous policy semantics.
 
 The same advisor response still reports five authenticated-callable SECURITY DEFINER functions and disabled leaked-password protection. Their function grants and Auth configuration remain separate review items; no changes were made in this batch.
+
+
+## Anonymous table privilege hardening status (2026-12-19)
+
+The repository contains `20261230000000_revoke_anon_public_table_privileges.sql`, which revokes all table privileges from `anon` on existing `public` tables and changes the `postgres` role's default table privileges so future public tables do not inherit grants for `anon`. It deliberately leaves `authenticated` and `service_role` grants unchanged. This migration has passed repository validation and the Supabase database test suite, but it has **not** been applied to the live project.
+
+A fresh read-only catalog query confirms the live project still has excessive table-level privileges for `anon` on these eight tables:
+
+| Live table | Current `anon` table privileges |
+|---|---|
+| `demo_coin_transactions` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+| `demo_wallets` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+| `game_scores` | INSERT, UPDATE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+| `payment_requests` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+| `profiles` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+| `real_money_transactions` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+| `real_wallets` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+| `wallet_profiles` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
+
+RLS does not replace table-level privilege revocation for operations such as TRUNCATE, REFERENCES, TRIGGER, and MAINTAIN. The migration's default-privilege change covers `postgres`; the hosted `supabase_admin` default-privilege entry remains a separate platform-permission limitation and was not changed. Do not report this issue as remediated until the migration is reviewed, safely applied to live, and the resulting ACLs are queried again.
