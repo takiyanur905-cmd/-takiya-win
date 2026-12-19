@@ -117,3 +117,16 @@ test("tournament page reloads when opened and localizes empty and connection sta
   assert.match(tournaments, /setEmpty\(emptyMessageKey\)/);
   assert.match(tournaments, /cache: 'no-store'/);
 });
+
+
+test("tournament page ignores malformed provider records instead of crashing the feed", () => {
+  assert.match(tournaments, /payload\.events\.filter\(event => event &&/);
+  assert.match(tournaments, /typeof event\.title === 'string' && event\.title\.trim\(\)/);
+  assert.match(tournaments, /typeof event\.game === 'string' && event\.game\.trim\(\)/);
+  assert.match(tournaments, /\['ongoing', 'upcoming', 'completed'\]\.includes\(event\.status\)/);
+});
+
+test("tournament page omits invalid provider dates instead of displaying Invalid Date", () => {
+  assert.match(tournaments, /Number\.isFinite\(parsedDate\.getTime\(\)\)/);
+  assert.match(tournaments, /parsedDate\.toLocaleString/);
+});
