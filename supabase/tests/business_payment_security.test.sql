@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(76);
+select plan(77);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -15,6 +15,23 @@ select ok(
     where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity
   ),
   'every public base table enables row level security'
+);
+select ok(
+  (select count(*) = 6 from pg_class c
+   join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relkind = 'r'
+     and c.relname = any(array[
+       'demo_coin_transactions','demo_wallets','payment_requests',
+       'real_money_transactions','real_wallets','wallet_profiles'
+     ]))
+  and (select bool_and(c.relrowsecurity) from pg_class c
+       join pg_namespace n on n.oid = c.relnamespace
+       where n.nspname = 'public' and c.relkind = 'r'
+         and c.relname = any(array[
+           'demo_coin_transactions','demo_wallets','payment_requests',
+           'real_money_transactions','real_wallets','wallet_profiles'
+         ])),
+  'legacy wallet and payment compatibility tables exist with RLS in fresh database baseline'
 );
 
 select diag(

@@ -686,12 +686,12 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
-          if (!/select plan\(76\);/i.test(test)) {
+          if (!/select plan\(77\);/i.test(test)) {
             throw new Error('Security pgTAP test plan must declare 76 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 76) {
-            throw new Error('Expected 76 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 77) {
+            throw new Error('Expected 77 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
@@ -756,6 +756,7 @@ jobs:
             'wallet history reads are restricted to sender or recipient',
             'wallet tables expose read-only owner-scoped access to authenticated users',
             'authenticated users can call owner-scoped wallet APIs and idempotent mutations, but not legacy non-idempotent overloads',
+            'legacy wallet and payment compatibility tables exist with RLS in fresh database baseline',
             'anonymous users cannot call wallet or referral RPCs',
             'every wallet and referral RPC enforces auth.uid() directly or delegates to an auth.uid()-checked idempotent RPC',
             'wallet transaction ledger stores request keys',
@@ -767,5 +768,5 @@ jobs:
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 76 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 77 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
