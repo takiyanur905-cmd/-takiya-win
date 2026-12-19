@@ -134,3 +134,16 @@ test("truncates tournament fields and discards invalid dates", () => {
   assert.equal(event.startTime, null);
   assert.equal(event.endTime, null);
 });
+
+
+test("rejects insecure provider URLs before making an outbound request", async () => {
+  let calls = 0;
+  const res = response();
+  await createTournamentFeedHandler({
+    env: { TOURNAMENT_FEED_URL: "http://events.example/feed", TOURNAMENT_FEED_TOKEN: "secret" },
+    fetchImpl: async () => { calls++; throw new Error("must not be called"); }
+  })(request(), res);
+  assert.equal(res.status, 503);
+  assert.equal(JSON.parse(res.body).status, "unconfigured");
+  assert.equal(calls, 0);
+});
