@@ -755,7 +755,7 @@ jobs:
             'wallet balance reads are restricted to the signed-in owner',
             'wallet history reads are restricted to sender or recipient',
             'wallet tables expose read-only owner-scoped access to authenticated users',
-            'authenticated users can call the five owner-checked wallet and referral RPCs',
+            'authenticated users can call owner-scoped wallet APIs and idempotent mutations, but not legacy non-idempotent overloads',
             'anonymous users cannot call wallet or referral RPCs',
             'every wallet and referral RPC enforces auth.uid() directly or delegates to an auth.uid()-checked idempotent RPC',
             'wallet transaction ledger stores request keys',
