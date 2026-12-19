@@ -416,3 +416,33 @@ The repository migration directory and its Git commit history were rechecked aga
 The current migration directory contains 19 SQL files, and the path-specific Git history contains the migration-related commits visible in this repository. That history provides useful context for several existing migrations (core profile/score foundation, legacy policy removal, RLS optimization, private score-read restoration, and anonymous privilege revocation), but it does not provide a uniquely identifiable, complete original SQL source for each of the four live-only changes above. In particular, a commit message or matching final catalog state is not sufficient evidence to reconstruct an exact applied migration body.
 
 Disposition: **source recovery remains unresolved** for those four items. Do not create synthetic historical migration files, invent timestamps/version identifiers, or replay reconstructed SQL against production. Recovery requires an authoritative original SQL artifact (for example, the original deployment/migration source or a verified backup); only then can its body and catalog effects be compared and recorded. No production changes were made during this source-recovery attempt.
+
+
+## Combined feature and live migration reconciliation pass (2026-12-19, read-only)
+
+### Page-feature test coverage
+
+A new structural regression test was added to `tests/site-structure.test.js`. It extracts top-level panel sections from the homepage's `main` region and verifies that every distinct `data-open-page` navigation target resolves to exactly one top-level panel. This supplements the existing in-page-link, duplicate-ID, asset-allowlist, navigation-flow, VIP, support-widget, account/wallet, tournament-feed, and mobile-navigation tests. The test is included in the existing homepage/site-structure validation workflow.
+
+### Fresh live migration and schema snapshot
+
+A fresh read-only Supabase check on 2026-12-19 confirms:
+
+- Live migration history contains **21 entries**. The four live-only migration records are explicitly named and versioned:
+  - `20261219052211 harden_browser_table_privileges_and_payment_reads`
+  - `20261219052227 normalize_game_score_auth_rls_expression`
+  - `20261219052351 reconcile_core_profile_and_score_constraints`
+  - `20261219053106 restore_authenticated_wallet_read_access`
+- The current repository still has 19 SQL migration files, with four exact version matches. The four live-only records still have no corresponding original SQL files in the repository; their original SQL source text is **not recovered**.
+- All **14** current public base tables have RLS enabled.
+- No direct `anon` table grants were returned by `information_schema.role_table_grants`.
+- `profiles.username` is now NOT NULL and has a unique constraint; `profiles.updated_at` exists and is NOT NULL.
+- `game_scores.user_id` is now NOT NULL. The score range and supported game-type CHECK constraints remain present.
+- The final owner-scoped policies are present for profiles, game scores, demo wallets/coins, wallet balances, wallet ledger, referrals, legacy payment requests, real-wallet records, and business-payment transactions. The game-score SELECT policy requires authenticated, non-anonymous owner identity. Wallet balance and wallet-history reads are owner/sender/recipient scoped. Provider-event and rate-limit tables have no client-facing policies.
+- The business-payment provider-event and rate-limit tables remain RLS-enabled and server-only by policy/grant boundary.
+
+### Reconciliation disposition
+
+The live catalog now confirms the final intended effects of the four live-only migration records listed above, including browser privilege/payment-read hardening, normalized game-score auth policy expression, core profile/score constraint reconciliation, and authenticated wallet read restoration. This is **final-state verification**, not recovery of the original SQL bodies. Preserve the 21-entry live history as-is; do not fabricate migration files, rewrite migration history, replay historical DDL, or mutate production data to force repository/live counts to match.
+
+The existing hosted `supabase_admin` default-ACL caveat and Auth leaked-password protection owner action remain separate follow-ups. No production DDL, grants, policies, migration-history changes, or data mutations were performed during this pass.
