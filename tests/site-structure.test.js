@@ -96,3 +96,58 @@ test("all visible form controls have programmatic labels", () => {
   assert.deepEqual(unlabeled, [], "every visible input, select, and textarea needs a label");
   assert.ok(controls.length > 0, "expected the homepage to contain form controls");
 });
+
+
+function pageSection(id) {
+  const start = html.indexOf('id="' + id + '"');
+  assert.notEqual(start, -1, "missing page section: " + id);
+  const end = html.indexOf('</section>', start);
+  assert.notEqual(end, -1, "page section is not closed: " + id);
+  return html.slice(start, end + '</section>'.length);
+}
+
+test("About and Download pages describe only currently available platform features", () => {
+  const about = pageSection("about");
+  assert.match(about, /Game Library/);
+  assert.match(about, /Learn by Playing/);
+  assert.match(about, /Language Choices/);
+  assert.match(about, /Account &amp; Progress/);
+
+  const download = pageSection("download");
+  assert.match(download, /There is no official Android APK or iOS app download at this time/);
+  assert.match(download, /Add to Home Screen/);
+  assert.match(download, /https:\/\/takiya-win-app-2026\.onrender\.com\//);
+  assert.doesNotMatch(download, /href=["'][^"']+\.apk(?:\?|#|["'])/i);
+});
+
+test("Contact and support pages do not promise unavailable human support", () => {
+  const contact = pageSection("contact");
+  assert.match(contact, /verified support email or contact channel has not been configured yet/i);
+  assert.match(contact, /Frequently asked questions/);
+  assert.match(contact, /<details>/);
+
+  const widget = html.slice(html.indexOf('id="referenceSupportWidget"'), html.indexOf('id="privacy"'));
+  assert.match(widget, /Live chat is not connected yet/);
+  assert.match(widget, /textarea[^>]*disabled/i);
+  assert.match(widget, /support-chat-send[^>]*disabled/i);
+  assert.match(widget, /Human Assist[^<]*<\/button>/);
+});
+
+test("Privacy, Terms, Responsible Gaming and certification disclosures remain accurate", () => {
+  const privacy = pageSection("privacy");
+  assert.match(privacy, /not a complete privacy policy/i);
+  assert.match(privacy, /data retention, deletion requests, service-provider details/i);
+  assert.match(privacy, /Supabase authentication service/i);
+
+  const terms = pageSection("terms");
+  assert.match(terms, /not a complete legal agreement/i);
+  assert.match(terms, /cannot be deposited or withdrawn/i);
+  assert.match(terms, /does not send money/i);
+
+  const responsible = pageSection("responsibleGaming");
+  assert.match(responsible, /Take breaks/);
+  assert.match(responsible, /No betting or wagering activities are offered/i);
+
+  const certified = pageSection("certifiedBy");
+  assert.match(certified, /No certification or approval is currently claimed/i);
+});
