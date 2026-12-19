@@ -203,3 +203,68 @@ test("wallet and referral requests remain scoped to the current account after as
   assert.match(client, /transferRequestId !== walletTransferRequestId \|\| currentUser\?\.id !== transferUserId/);
   assert.match(client, /if \(requestId === recipientSearchRequestId\) recipientSearchButton\.disabled = false/);
 });
+
+
+test("login failure does not replace the active account or claim a successful login", () => {
+  const start = client.indexOf("$('loginBtn').addEventListener");
+  const end = client.indexOf("// GOOGLE LOGIN", start);
+  assert.ok(start >= 0 && end > start, "email login handler must exist");
+  const handler = client.slice(start, end);
+  assert.match(handler, /if \(error\) throw error/);
+  assert.match(handler, /catch\(error\) \{\s*message\('সমস্যা: আবার চেষ্টা করুন।'\)/);
+  assert.doesNotMatch(handler.slice(handler.indexOf("catch(error)")), /updateAccount\(null\)|সফলভাবে লগইন হয়েছে/);
+});
+
+test("logout failure keeps the current account visible instead of clearing it locally", () => {
+  const start = client.indexOf("$('logoutBtn').addEventListener");
+  const end = client.indexOf("// COMMUNITY:", start);
+  assert.ok(start >= 0 && end > start, "logout handler must exist");
+  const handler = client.slice(start, end);
+  assert.match(handler, /const \{error\} = await supabase\.auth\.signOut\(\)/);
+  assert.match(handler, /if \(error\) throw error/);
+  assert.match(handler, /catch\(error\) \{\s*message\('লগআউট হয়নি। আবার চেষ্টা করুন।'\)/);
+  assert.ok(handler.indexOf("if (error) throw error") < handler.indexOf("updateAccount(null)"));
+  assert.doesNotMatch(handler.slice(handler.indexOf("catch(error)")), /updateAccount\(null\)/);
+});
+
+test("profile update ignores late success and failure after the active account changes", () => {
+  const start = client.indexOf("// UPDATE PROFILE");
+  const end = client.indexOf("// LOGOUT", start);
+  assert.ok(start >= 0 && end > start, "profile update handler must exist");
+  const handler = client.slice(start, end);
+  assert.match(handler, /const ownerId = currentUser\.id/);
+  assert.match(handler, /if \(currentUser\?\.id !== ownerId\) return/);
+  assert.match(handler, /if \(currentUser\?\.id === ownerId && status\)/);
+  assert.match(handler, /const profileSaved = await saveProfile\(data\.user\)/);
+});
+
+test("wallet transfer retries reuse the same request key for an identical transfer", () => {
+  assert.match(client, /const transferFingerprint =/);
+  assert.match(client, /pendingWalletTransfer\.fingerprint !== transferFingerprint/);
+  assert.match(client, /pendingWalletTransfer = \{fingerprint:transferFingerprint, requestKey:createWalletRequestKey\(\)\}/);
+  assert.match(client, /p_request_key:requestKey/);
+  assert.match(walletIdempotencySql, /pg_advisory_xact_lock\(hashtextextended\(v_sender::text \|\| ':' \|\| p_request_key::text, 0\)\)/);
+  assert.match(walletIdempotencySql, /where sender_id = v_sender and request_key = p_request_key/);
+  assert.match(walletIdempotencySql, /v_existing\.recipient_id <> p_recipient_id or v_existing\.amount <> p_amount/);
+  assert.match(walletIdempotencySql, /return query select v_sender_balance, v_recipient_name/);
+});
+
+test("referral attribution accepts only a valid invite UUID and records one referrer per new user", () => {
+  assert.match(client, /const referrerId =/);
+  assert.match(client, /data:\{username, phone, \.\.\.\(referrerId \? \{referrer_id:referrerId\} : \{\}\)\}/);
+  assert.match(sql, /after insert on auth\.users/i);
+  assert.match(sql, /values \(new\.id, v_referrer_id\)\s*on conflict \(referred_user_id\) do nothing/i);
+  assert.match(sql, /v_referrer_id = new\.id/i);
+});
+
+test("referral account switch invalidates the previous pending RPC and clears old rows", () => {
+  const start = client.indexOf("async function loadReferralDownline()");
+  const end = client.indexOf("const inviteUrl", start);
+  assert.ok(start >= 0 && end > start, "referral loader must exist");
+  const loader = client.slice(start, end);
+  assert.match(loader, /const requestId = \+\+referralRequestId/);
+  assert.match(loader, /downlineList\.replaceChildren\(\)/);
+  assert.match(loader, /const ownerId = currentUser\.id/);
+  assert.match(loader, /requestId !== referralRequestId \|\| currentUser\?\.id !== ownerId/);
+  assert.match(loader, /if \(!currentUser \|\| !supabase\)/);
+});
