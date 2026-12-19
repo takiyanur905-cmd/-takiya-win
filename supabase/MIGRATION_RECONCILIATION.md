@@ -392,3 +392,14 @@ Live information_schema and pg_catalog ACL inspection confirms the deployed priv
 - Both deployed business_payment_transactions BEFORE UPDATE triggers are present: status-transition guard and updated-at setter.
 
 These live ACLs align with the intended server-only event/rate-limit boundary and the 20261221 service-role grants migration. The authenticated SELECT on the transaction table is additionally constrained by the owner-scoped, non-anonymous RLS policy already recorded above. This is catalog evidence only; no grants, policies, functions, triggers, or production data were changed.
+
+### Public-schema table grants and default-ACL reconciliation (2026-12-19, read-only)
+
+A fresh live catalog check of `information_schema.role_table_grants` and `pg_default_acl` compared the deployed state with `20261230000000_revoke_anon_public_table_privileges.sql`:
+
+- No direct `anon` table grants were returned for current public-schema tables. The current authenticated grants are limited to 2 tables with INSERT, 10 with SELECT, and 2 with UPDATE; the exact table-by-table policies remain the controlling row-level boundary.
+- The `postgres` default table ACL has no `anon` grant, consistent with the repository migration's `ALTER DEFAULT PRIVILEGES FOR ROLE postgres ... REVOKE ALL ... FROM anon`.
+- The hosted `supabase_admin` default table ACL still includes broad privileges for `anon` and `authenticated` (and other managed roles). This is explicitly outside the migration's scope: its SQL comment says hosted `supabase_admin` defaults are managed separately and are not altered by the local migration runner.
+- Therefore the migration's current-table revoke effect and postgres-owned future-table default are evidenced, but it does **not** establish a universal no-anon-default guarantee for objects created under `supabase_admin`. Treat that managed-role default as a documented residual risk/operational follow-up, not as a reason to alter hosted defaults from this reconciliation pass.
+
+Read-only catalog inspection only; no grants, default privileges, policies, migrations, or data were changed.
