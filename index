@@ -711,6 +711,26 @@
  </div>
 </section>
 
+<aside class="reference-support-widget" id="referenceSupportWidget" aria-label="Customer support">
+  <button type="button" class="support-widget-launcher" id="startSupportChat" aria-expanded="false" aria-controls="supportChatPanel" data-en="Customer Support · Start Chat" data-bn="কাস্টমার সাপোর্ট · চ্যাট শুরু করুন">Customer Support · Start Chat</button>
+  <section class="support-chat-panel" id="supportChatPanel" aria-labelledby="supportChatTitle" hidden>
+    <div class="support-chat-header">
+      <div><h2 id="supportChatTitle" data-en="Customer Support" data-bn="কাস্টমার সাপোর্ট">Customer Support</h2><span class="support-chat-status" role="status" data-en="Offline · No agent connected" data-bn="অফলাইন · কোনো প্রতিনিধি সংযুক্ত নেই">Offline · No agent connected</span></div>
+      <button type="button" id="endSupportChat" aria-label="End chat" data-en="End Chat" data-bn="চ্যাট বন্ধ করুন">End Chat</button>
+    </div>
+    <p data-en="Live chat is not connected yet. This panel can guide you to existing help topics, but messages are not sent to an agent." data-bn="লাইভ চ্যাট এখনো সংযুক্ত নয়। এই প্যানেল আপনাকে বিদ্যমান সহায়তার বিষয়ে যেতে সাহায্য করবে, তবে কোনো বার্তা প্রতিনিধির কাছে পাঠানো হবে না।">Live chat is not connected yet. This panel can guide you to existing help topics, but messages are not sent to an agent.</p>
+    <div class="support-chat-actions">
+      <button type="button" data-support-topic="contact" data-en="Customer Support" data-bn="কাস্টমার সাপোর্ট">Customer Support</button>
+      <button type="button" data-support-topic="deposit" data-en="How to Deposit" data-bn="কীভাবে ডিপোজিট করবেন">How to Deposit</button>
+      <button type="button" disabled data-en="Human Assist · Unavailable" data-bn="মানব সহায়তা · চালু নয়">Human Assist · Unavailable</button>
+    </div>
+    <label for="supportChatMessage" data-en="Message" data-bn="বার্তা">Message</label>
+    <textarea id="supportChatMessage" rows="2" disabled placeholder="Live chat is not connected"></textarea>
+    <button type="button" class="support-chat-send" disabled data-en="Send · Unavailable" data-bn="পাঠান · চালু নয়">Send · Unavailable</button>
+    <p class="support-chat-notice" id="supportChatNotice" role="status" aria-live="polite" data-en="No message has been sent. Use the help topics above." data-bn="কোনো বার্তা পাঠানো হয়নি। উপরের সহায়তা বিষয়গুলো ব্যবহার করুন।">No message has been sent. Use the help topics above.</p>
+  </section>
+</aside>
+
 <section class="panel" id="privacy">
 <h2 data-en="Privacy &amp; Data" data-bn="গোপনীয়তা ও তথ্য">Privacy &amp; Data</h2>
 <p data-en="This preliminary notice explains the information used by the current Takiya Win features. It is not a complete privacy policy." data-bn="এই প্রাথমিক নোটিশে Takiya Win-এর বর্তমান ফিচারে ব্যবহৃত তথ্যের কথা বলা হয়েছে। এটি পূর্ণাঙ্গ গোপনীয়তা নীতিমালা নয়।">This preliminary notice explains the information used by the current Takiya Win features. It is not a complete privacy policy.</p>
@@ -781,5 +801,6 @@
 <script src="/js/reference-provider-catalog.js" defer></script>
 <script src="/js/reference-category-merge.js" defer></script>
 <script src="/js/page-navigation.js"></script>
+<script src="/js/support-widget.js" defer></script>
 </body>
 </html>
