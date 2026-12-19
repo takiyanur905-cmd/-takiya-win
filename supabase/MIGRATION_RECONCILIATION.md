@@ -21,7 +21,7 @@ The live project reports eight migration-history entries:
 
 - 11 public base tables were found; all 11 have RLS enabled.
 - `game_scores.game_type` exists and its live CHECK constraint includes `quick_challenge`.
-- `game_scores` has an authenticated owner-scoped SELECT policy and an authenticated owner-scoped INSERT policy. The INSERT policy additionally excludes anonymous Auth users.
+- `game_scores` has authenticated owner-scoped SELECT and INSERT policies. The SELECT and INSERT policies both exclude anonymous Auth users using the JWT `is_anonymous` claim.
 - `wallet_transactions_sender_created_idx` and `wallet_transactions_recipient_created_idx` are present.
 - No `business_payment_*` tables are present. Older payment-related tables such as `payment_requests` and `real_money_transactions` are separate legacy objects and were not modified.
 
