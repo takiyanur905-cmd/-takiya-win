@@ -3,10 +3,28 @@
 -- Run with: supabase test db
 begin;
 
-select plan(73);
+select plan(75);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
+
+select ok(
+  not exists (
+    select 1 from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity
+  ),
+  'every public base table enables row level security'
+);
+select ok(
+  not exists (
+    select 1 from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind = 'r'
+      and has_table_privilege('anon', c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+  ),
+  'anonymous role has no table-level privileges on public tables'
+);
 select has_table('public', 'business_payment_provider_events',
   'provider event receipt table exists');
 
