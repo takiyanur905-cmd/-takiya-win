@@ -43,3 +43,53 @@ test("promotion feed does not expose an unverified claim or payment action", () 
   assert.doesNotMatch(feed, /claim|deposit|withdraw|cash bonus|wager/i);
   assert.doesNotMatch(feed, /<button\b/i);
 });
+
+
+test("announcement dialog opens, closes, restores focus, and closes from its updates link", () => {
+  const vm = require("node:vm");
+  const listeners = {};
+  function element() {
+    return {
+      open: false, attributes: {}, handlers: {}, focusCount: 0,
+      setAttribute(name, value) { this.attributes[name] = String(value); },
+      removeAttribute(name) { delete this.attributes[name]; },
+      addEventListener(name, callback) { this.handlers[name] = callback; },
+      focus() { this.focusCount += 1; },
+      showModal() { this.open = true; },
+      close() { this.open = false; this.handlers.close?.(); }
+    };
+  }
+  const trigger = element();
+  const dialog = element();
+  const closeButton = element();
+  const updatesLink = element();
+  dialog.querySelector = selector => selector === "a" ? updatesLink : null;
+  const nodes = {
+    openAnnouncementPopup: trigger,
+    announcementDialog: dialog,
+    closeAnnouncementPopup: closeButton
+  };
+  const document = {
+    getElementById(id) { return nodes[id] || null; },
+    addEventListener(name, callback) { listeners[name] = callback; }
+  };
+  vm.runInNewContext(fs.readFileSync("js/announcement-popup.js", "utf8"), { document });
+  listeners.DOMContentLoaded();
+
+  trigger.handlers.click();
+  assert.equal(dialog.open, true);
+  assert.equal(trigger.attributes["aria-expanded"], "true");
+
+  closeButton.handlers.click();
+  assert.equal(dialog.open, false);
+  assert.equal(trigger.attributes["aria-expanded"], "false");
+  assert.equal(trigger.focusCount, 2, "close button and close event both restore focus");
+
+  trigger.handlers.click();
+  dialog.handlers.click({ target: dialog });
+  assert.equal(dialog.open, false, "backdrop click should close the dialog");
+
+  trigger.handlers.click();
+  updatesLink.handlers.click();
+  assert.equal(dialog.open, false, "following the updates link should close the dialog");
+});
