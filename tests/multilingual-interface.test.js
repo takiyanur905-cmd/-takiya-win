@@ -86,6 +86,21 @@ test("unsupported saved language falls back to English and localizes known game 
   assert.equal(app.window.localizeTakiya("unmapped text"), "unmapped text");
 });
 
+test("invalid language selection safely falls back to English and synchronizes selector accessibility", () => {
+  const app = boot("bn");
+  app.select.value = "xx";
+  app.listeners.change();
+  assert.equal(app.select.value, "xx");
+  assert.equal(app.document.documentElement.lang, "en");
+  assert.equal(app.document.documentElement.dir, "ltr");
+  assert.equal(app.title.textContent, "Home");
+  assert.equal(app.label.textContent, "Language");
+  assert.equal(app.select.attributes["aria-label"], "Language");
+  assert.equal(app.nav.attributes["aria-label"], "Main navigation");
+  assert.equal(app.store.get("takiya-language"), "en");
+  assert.deepEqual(app.dispatched, ["takiya-language-changed"]);
+});
+
 test("Arabic and Urdu use RTL while other supported languages use LTR", () => {
   const arabic = boot("ur");
   assert.equal(arabic.document.documentElement.dir, "rtl");
