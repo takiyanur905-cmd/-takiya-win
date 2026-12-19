@@ -100,11 +100,36 @@ test("all 16 advertised languages load a localized game message and the correct 
     assert.equal(app.select.value, language, "language should be accepted: " + language);
     assert.equal(app.document.documentElement.lang, language);
     assert.equal(app.document.documentElement.dir, ["ar", "ur"].includes(language) ? "rtl" : "ltr");
+    assert.equal(typeof app.title.textContent, "string");
+    assert.ok(app.title.textContent.length > 0, "homepage title should be available: " + language);
+    if (language !== "en") {
+      assert.notEqual(app.title.textContent, "Home", "homepage title should be translated: " + language);
+    }
     const message = app.window.localizeTakiya("Congratulations! Correct answer.");
     assert.equal(typeof message, "string");
     assert.ok(message.length > 0, "game message should be available: " + language);
     if (language !== "en") {
       assert.notEqual(message, "Congratulations! Correct answer.", "game message should be translated: " + language);
+    }
+  }
+});
+
+
+test("all homepage text, placeholder, and accessible-label entries include Bengali translations", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const checks = [
+    { name: "visible text", pattern: /<[^>]*\\bdata-en="([^"]*)"[^>]*>/g, bengali: /\\bdata-bn="([^"]+)"/ },
+    { name: "input placeholders", pattern: /<[^>]*\\bdata-en-placeholder="([^"]*)"[^>]*>/g, bengali: /\\bdata-bn-placeholder="([^"]+)"/ },
+    { name: "accessible labels", pattern: /<[^>]*\\bdata-en-aria-label="([^"]*)"[^>]*>/g, bengali: /\\bdata-bn-aria-label="([^"]+)"/ }
+  ];
+
+  for (const check of checks) {
+    const entries = [...html.matchAll(check.pattern)];
+    assert.ok(entries.length > 0, "homepage should include " + check.name);
+    for (const entry of entries) {
+      assert.ok(entry[1].trim(), check.name + " English value should not be empty");
+      const translated = entry[0].match(check.bengali);
+      assert.ok(translated && translated[1].trim(), check.name + " should include a Bengali translation for: " + entry[1]);
     }
   }
 });
