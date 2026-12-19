@@ -93,3 +93,26 @@ test("changing the language rerenders the daily check-in labels", () => {
   assert.match(app.grid.children[0].children[0].textContent, /দিন 1/);
   assert.match(app.grid.children[0].children[2].textContent, /আজকের চেক-ইন নিন/);
 });
+
+
+test("a stale claim click cannot claim twice on the same day", () => {
+  const app = setup();
+  const staleButton = app.grid.children.flatMap(card => card.children)
+    .find(child => child.dataset?.dailyClaim !== undefined);
+  assert.ok(staleButton);
+  app.grid.listeners.click({ target: { closest: selector => selector === "[data-daily-claim]" ? staleButton : null } });
+  const firstSave = app.storage.get("takiyaDailyDemoRewards");
+  app.grid.listeners.click({ target: { closest: selector => selector === "[data-daily-claim]" ? staleButton : null } });
+  assert.equal(app.storage.get("takiyaDailyDemoRewards"), firstSave);
+  assert.deepEqual(JSON.parse(firstSave), { lastClaim: "2026-12-19", day: 1 });
+  assert.equal(app.grid.children.flatMap(card => card.children)
+    .some(child => child.dataset?.dailyClaim !== undefined), false);
+});
+
+test("malformed persisted streak data is ignored instead of trusted", () => {
+  const app = setup({ saved: { lastClaim: "2026-12-18", day: 999 } });
+  assert.match(app.grid.children[0].children[0].textContent, /Day 1/);
+  assert.match(app.grid.children[0].children[2].textContent, /Claim today/);
+  claim(app);
+  assert.deepEqual(JSON.parse(app.storage.get("takiyaDailyDemoRewards")), { lastClaim: "2026-12-19", day: 1 });
+});
