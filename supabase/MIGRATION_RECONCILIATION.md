@@ -403,3 +403,16 @@ A fresh live catalog check of `information_schema.role_table_grants` and `pg_def
 - Therefore the migration's current-table revoke effect and postgres-owned future-table default are evidenced, but it does **not** establish a universal no-anon-default guarantee for objects created under `supabase_admin`. Treat that managed-role default as a documented residual risk/operational follow-up, not as a reason to alter hosted defaults from this reconciliation pass.
 
 Read-only catalog inspection only; no grants, default privileges, policies, migrations, or data were changed.
+
+### Unresolved migration source recovery attempt (2026-12-19)
+
+The repository migration directory and its Git commit history were rechecked against the four previously identified live-only changes:
+
+1. browser table privilege/payment-read hardening;
+2. game-score authenticated RLS expression normalization;
+3. core profile/score constraint reconciliation;
+4. authenticated wallet read restoration.
+
+The current migration directory contains 19 SQL files, and the path-specific Git history contains the migration-related commits visible in this repository. That history provides useful context for several existing migrations (core profile/score foundation, legacy policy removal, RLS optimization, private score-read restoration, and anonymous privilege revocation), but it does not provide a uniquely identifiable, complete original SQL source for each of the four live-only changes above. In particular, a commit message or matching final catalog state is not sufficient evidence to reconstruct an exact applied migration body.
+
+Disposition: **source recovery remains unresolved** for those four items. Do not create synthetic historical migration files, invent timestamps/version identifiers, or replay reconstructed SQL against production. Recovery requires an authoritative original SQL artifact (for example, the original deployment/migration source or a verified backup); only then can its body and catalog effects be compared and recorded. No production changes were made during this source-recovery attempt.
