@@ -39,6 +39,7 @@ test("support widget opens, closes, and routes deposit help without sending mess
   }
   const launcher = element();
   const panel = element();
+  panel.hidden = true;
   const close = element();
   const notice = element();
   const wallet = element();
