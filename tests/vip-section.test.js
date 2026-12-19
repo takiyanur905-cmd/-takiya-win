@@ -157,13 +157,39 @@ test("VIP specialist, weekly, and monthly tables contain all 30 ordered levels",
   }
 });
 
-test("weekly VIP levels 16–30 remain explicitly marked as awaiting reference verification", () => {
+test("all three VIP reference tables are complete and accurately documented", () => {
   const html = fs.readFileSync("index.html", "utf8");
+  const levelsStart = html.indexOf('data-vip-panel="levels"');
   const weeklyStart = html.indexOf('data-vip-panel="weekly"');
-  const monthlyStart = html.indexOf('data-vip-panel="monthly"', weeklyStart);
+  const monthlyStart = html.indexOf('data-vip-panel="monthly"');
+  const levelsPanel = html.slice(levelsStart, weeklyStart);
   const weeklyPanel = html.slice(weeklyStart, monthlyStart);
-  assert.ok(weeklyPanel.includes("Levels 1–15 are transcribed from the supplied screenshot. Levels 16–30 are awaiting the lower part of the reference table."));
-  assert.ok(weeklyPanel.includes("Level 1–15"));
+  const monthlyPanel = html.slice(monthlyStart, html.indexOf("</section>", monthlyStart));
+  assert.ok(levelsPanel.includes("All VIP Level 1–30 thresholds, upgrade rewards and rebate rates are transcribed from the supplied reference screenshots."));
+  assert.ok(weeklyPanel.includes("All Weekly Rewards levels 1–30 and their cumulative amounts and rewards are transcribed from the supplied reference screenshots."));
+  assert.ok(monthlyPanel.includes("All Monthly Rewards levels 1–30 and their cumulative amounts and rewards are transcribed from the supplied reference screenshots."));
+  assert.doesNotMatch(html, /Levels 16–30 are awaiting|awaiting the lower part of the reference table/i);
+});
+
+test("VIP reference journey preserves login, deposit/play, higher rank, and rewards sequence", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const journeyStart = html.indexOf('class="vip-journey-panel"');
+  const rankStart = html.indexOf('id="rankNotifications"');
+  const benefitsStart = html.indexOf('class="vip-benefits-heading"');
+  const rewardsStart = html.indexOf('id="vipRewards"');
+  assert.ok(journeyStart >= 0 && rankStart > journeyStart && benefitsStart > rankStart && rewardsStart > benefitsStart,
+    "VIP journey, notifications, benefits, and rewards must appear in reference order");
+  const journey = html.slice(journeyStart, rankStart);
+  const login = journey.indexOf("Login");
+  const deposit = journey.indexOf("Deposit &amp; Play");
+  const higher = journey.indexOf("Higher Rank");
+  const view = journey.indexOf('href="#vipRewards"');
+  assert.ok(login >= 0 && deposit > login && higher > deposit && view > higher,
+    "VIP journey must show Login → Deposit & Play → Higher Rank → View Rewards");
+  assert.match(journey, /data-open-page="account"/);
+  assert.match(journey, /data-open-page="wallet"/);
+  assert.match(journey, /deposits and paid play are currently unavailable/i);
+  assert.match(journey, /no deposits, bets, paid entry, or cash rewards are activated/i);
 });
 
 test("VIP page shows honest rank-up and rank-lowered empty states", () => {
