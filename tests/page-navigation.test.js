@@ -261,3 +261,53 @@ test("all remaining product panels navigate through page controls and keep one a
     ), target + " should emit page-shown event");
   }
 });
+
+
+test("navigation initializes safely when main content is missing or has no page panels", () => {
+  for (const main of [null, { querySelectorAll: () => [] }]) {
+    const listeners = {};
+    const document = {
+      querySelector: selector => selector === "main" ? main : null,
+      querySelectorAll: () => [],
+      addEventListener(name, callback) { listeners[name] = callback; }
+    };
+    const window = {
+      location: new URL("https://takiya.test/"),
+      history: { pushState() { throw new Error("history must not be touched"); } },
+      addEventListener() {},
+      scrollTo() { throw new Error("page must not scroll without panels"); }
+    };
+    assert.doesNotThrow(() => vm.runInNewContext(
+      fs.readFileSync("js/page-navigation.js", "utf8"),
+      { document, window, URL, URLSearchParams, CustomEvent: class {} }
+    ));
+    assert.deepEqual(Object.keys(listeners), [], "no navigation listeners should be installed");
+  }
+});
+
+test("percent-encoded Unicode hashes resolve to the matching page ID", () => {
+  const app = boot("https://takiya.test/#%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE");
+  const unicodePage = node("খেলা");
+  app.pages.push(unicodePage);
+  // Reboot with the Unicode panel present before navigation initializes.
+  const pages = [unicodePage, ...app.pages.filter(page => page.id !== "খেলা")];
+  const main = { querySelectorAll: selector => selector === ":scope > .panel[id]" ? pages : [] };
+  const listeners = {};
+  const document = {
+    querySelector: selector => selector === "main" ? main : null,
+    querySelectorAll: () => [],
+    addEventListener(name, callback) { listeners[name] = callback; },
+    dispatchEvent() {}
+  };
+  const window = {
+    location: new URL("https://takiya.test/#%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE"),
+    history: { pushState() {} },
+    addEventListener(name, callback) { listeners["window:" + name] = callback; },
+    scrollTo() {}
+  };
+  vm.runInNewContext(fs.readFileSync("js/page-navigation.js", "utf8"), {
+    document, window, URL, URLSearchParams, CustomEvent: class {}
+  });
+  assert.equal(unicodePage.attributes["aria-hidden"], "false");
+  assert.equal(pages.filter(page => page.attributes["aria-hidden"] === "false").length, 1);
+});
