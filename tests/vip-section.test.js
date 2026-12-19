@@ -180,9 +180,9 @@ test("VIP reference journey preserves login, deposit/play, higher rank, and rewa
   assert.ok(journeyStart >= 0 && rankStart > journeyStart && benefitsStart > rankStart && rewardsStart > benefitsStart,
     "VIP journey, notifications, benefits, and rewards must appear in reference order");
   const journey = html.slice(journeyStart, rankStart);
-  const login = journey.indexOf("Login");
-  const deposit = journey.indexOf("Deposit &amp; Play");
-  const higher = journey.indexOf("Higher Rank");
+  const login = journey.indexOf('data-en="Login"');
+  const deposit = journey.indexOf('data-en="Deposit & Play"');
+  const higher = journey.indexOf('data-en="Higher Rank"');
   const view = journey.indexOf('href="#vipRewards"');
   assert.ok(login >= 0 && deposit > login && higher > deposit && view > higher,
     "VIP journey must show Login → Deposit & Play → Higher Rank → View Rewards");
