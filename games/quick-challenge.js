@@ -38,6 +38,7 @@
   let selectedChoice = null;
   let saved = false;
   let finishedByTimeout = false;
+  let runId = 0;
 
   const isBangla = () => (window.takiyaLang || 'en').startsWith('bn');
   const localize = (bn, en) => window.localizeTakiya ? window.localizeTakiya(bn) : (isBangla() ? bn : en);
@@ -64,15 +65,18 @@
     resultNode.textContent = localize('স্কোর সংরক্ষণ হচ্ছে...', 'Saving score...');
     if (saved) return;
     saved = true;
+    const submittedRunId = runId;
     if (typeof window.isTakiyaUserLoggedIn === 'function' && window.isTakiyaUserLoggedIn() && typeof window.saveTakiyaGameScore === 'function') {
       Promise.resolve()
         .then(() => window.saveTakiyaGameScore(score, 'quick_challenge'))
         .then(ok => {
+          if (runId !== submittedRunId) return;
           resultNode.textContent = ok
             ? localize('আপনার স্কোর অ্যাকাউন্টে সংরক্ষিত হয়েছে।', 'Your score has been saved to your account.')
             : localize('স্কোর সংরক্ষণ হয়নি। পরে আবার চেষ্টা করুন।', 'Score was not saved. Please try again later.');
         })
         .catch(() => {
+          if (runId !== submittedRunId) return;
           resultNode.textContent = localize('স্কোর সংরক্ষণে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।', 'There was a problem saving your score. Please try again later.');
         });
     } else {
@@ -132,6 +136,7 @@
   }
 
   function start() {
+    runId += 1;
     stopTimer();
     const shuffled = [...questions];
     // Fisher–Yates gives each question an equal chance of appearing in the round.
