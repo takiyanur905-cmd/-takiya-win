@@ -114,6 +114,8 @@ create table if not exists public.payment_requests (
     check (status in ('pending', 'verified', 'rejected')),
   created_at timestamptz not null default now()
 );
+create index if not exists payment_requests_user_created_idx
+  on public.payment_requests(user_id, created_at desc);
 alter table public.payment_requests enable row level security;
 drop policy if exists "Users can submit own payments" on public.payment_requests;
 create policy "Users can submit own payments"
