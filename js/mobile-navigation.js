@@ -22,7 +22,8 @@
       if (open && !wasOpen) {
         previousBodyOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
-        const firstItem = sidebar.querySelector(focusableSelector);
+        const firstItem = Array.from(sidebar.querySelectorAll(focusableSelector))
+          .find(item => item.getClientRects().length > 0);
         if (firstItem) firstItem.focus();
       }
     }
