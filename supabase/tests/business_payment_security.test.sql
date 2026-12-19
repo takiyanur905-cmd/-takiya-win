@@ -3,7 +3,7 @@
 -- Run with: supabase test db
 begin;
 
-select plan(75);
+select plan(76);
 
 select has_table('public', 'business_payment_transactions',
   'business payment transaction table exists');
@@ -15,6 +15,26 @@ select ok(
     where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity
   ),
   'every public base table enables row level security'
+);
+
+select ok(
+  (select pg_catalog.bool_and(
+    p.proconfig @> array['search_path=pg_catalog, public, auth, pg_temp']
+  )
+   from pg_proc p
+   join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public'
+     and p.prosecdef
+     and p.proname in (
+       'ensure_takiya_wallet',
+       'convert_takiya_rewards',
+       'find_takiya_wallet_recipient',
+       'transfer_takiya_cash_demo',
+       'capture_takiya_referral_on_signup',
+       'get_takiya_referrals'
+     )
+  ),
+  'wallet and referral SECURITY DEFINER functions pin a hardened search_path'
 );
 select ok(
   not exists (
