@@ -25,7 +25,9 @@ function boot(url = "https://takiya.test/") {
     node("homeLink", "https://takiya.test/"),
     node("gamesLink", "https://takiya.test/#games"),
     node("vipLink", "https://takiya.test/vip/weekly-rewards"),
-    node("externalLink", "https://example.com/")
+    node("externalLink", "https://example.com/"),
+    ...["about", "download", "contact", "privacy", "terms", "responsibleGaming", "certifiedBy"]
+      .map(id => node(id + "Link", "https://takiya.test/#" + id))
   ];
   const main = { querySelectorAll: selector => selector === ":scope > .panel[id]" ? pages : [] };
   const listeners = {};
@@ -177,5 +179,24 @@ test("remaining information pages navigate to the correct panel and update page 
     assert.equal(app.pages.filter(page => page.attributes["aria-hidden"] === "false").length, 1, target);
     assert.equal(app.historyCalls.at(-1).next, "/#" + target, target + " URL");
     assert.ok(app.dispatched.some(event => event.type === "takiya-page-shown" && event.detail.page === target), target + " page event");
+  }
+});
+
+
+test("information-page sidebar and footer hash links navigate to their matching panels", () => {
+  const targets = ["about", "download", "contact", "privacy", "terms", "responsibleGaming", "certifiedBy"];
+  for (const target of targets) {
+    const app = boot();
+    const link = app.links.find(item => item.href.endsWith("#" + target));
+    assert.ok(link, "expected a test link for " + target);
+    let prevented = false;
+    app.listeners.click({
+      target: clickTarget({ link }),
+      preventDefault() { prevented = true; }
+    });
+    assert.equal(prevented, true, target + " hash link should be handled");
+    assert.equal(app.pages.find(page => page.id === target).attributes["aria-hidden"], "false", target);
+    assert.equal(app.historyCalls.at(-1).next, "/#" + target, target + " route");
+    assert.equal(link.attributes["aria-current"], "page", target + " active navigation state");
   }
 });
