@@ -20,7 +20,7 @@ function node(id, href = "") {
 }
 
 function boot(url = "https://takiya.test/") {
-  const pages = ["home", "games", "vip", "referenceProviderCatalog"].map(id => node(id));
+  const pages = ["home", "categories", "referenceProviderCatalog", "hotGames", "liveSports", "promotion", "referral", "dailyRewards", "vip", "tournament", "account", "wallet", "games", "about", "download", "contact", "supportChatPanel", "privacy", "terms", "responsibleGaming", "certifiedBy"].map(id => node(id));
   const links = [
     node("homeLink", "https://takiya.test/"),
     node("gamesLink", "https://takiya.test/#games"),
@@ -159,4 +159,23 @@ test("VIP path links update the selected VIP subpage and preserve the matching U
   assert.ok(app.dispatched.some(event =>
     event.type === "takiya-vip-page-change" && event.detail.page === "weekly"
   ));
+});
+
+test("remaining information pages navigate to the correct panel and update page state", () => {
+  const targets = ["about", "download", "contact", "privacy", "terms", "responsibleGaming", "certifiedBy"];
+  for (const target of targets) {
+    const app = boot();
+    const pageButton = node("open-" + target);
+    pageButton.dataset.openPage = target;
+    let prevented = false;
+    app.listeners.click({
+      target: clickTarget({ page: pageButton }),
+      preventDefault() { prevented = true; }
+    });
+    assert.equal(prevented, true, target + " navigation should be handled");
+    assert.equal(app.pages.find(page => page.id === target).attributes["aria-hidden"], "false", target);
+    assert.equal(app.pages.filter(page => page.attributes["aria-hidden"] === "false").length, 1, target);
+    assert.equal(app.historyCalls.at(-1).next, "/#" + target, target + " URL");
+    assert.ok(app.dispatched.some(event => event.type === "takiya-page-shown" && event.detail.page === target), target + " page event");
+  }
 });
