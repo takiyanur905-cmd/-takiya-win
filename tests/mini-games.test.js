@@ -33,8 +33,15 @@ function makeNode() {
   };
 }
 
-function boot(file, ids, { loggedIn = false, save = async () => true, random = 0 } = {}) {
+function boot(file, ids, { loggedIn = false, save = async () => true, random = 0, prepopulateQuizOptions = false } = {}) {
   const nodes = Object.fromEntries(ids.map(id => [id, makeNode()]));
+  if (prepopulateQuizOptions && nodes.quizOptions) {
+    nodes.quizOptions.children = Array.from({ length: 4 }, (_, i) => {
+      const button = makeNode();
+      button.dataset.quizOption = String(i);
+      return button;
+    });
+  }
   const documentListeners = {};
   const document = {
     getElementById(id) { return nodes[id] || null; },
@@ -164,4 +171,20 @@ test('Science Explorer handles answers, completion, restart, and score persisten
   parts.restart.click();
   assert.equal(parts.progress.textContent,'1 / 8');
   assert.equal(Number(parts.score.textContent),0);
+});
+
+test('General Knowledge Quiz gives every dynamic answer button an accessible name and updates it after language changes', () => {
+  const app = boot('games/general-knowledge-quiz.js',
+    ['quizQuestion','quizOptions','quizFeedback','quizScore','quizTotal','nextQuizQuestion','restartQuiz'],
+    { random: 0.5, prepopulateQuizOptions: true });
+  const buttons = app.nodes.quizOptions.children;
+  assert.equal(buttons.length, 4);
+  assert.ok(buttons.every(button => button.textContent.trim().length > 0), 'every answer button must have visible accessible text');
+  assert.ok(buttons.every(button => !button.disabled), 'answer buttons should be available before an answer is selected');
+
+  app.window.takiyaLang = 'bn';
+  app.documentListeners['takiya-language-changed']();
+  assert.equal(buttons[0].textContent, 'শুক্র');
+  assert.equal(buttons[1].textContent, 'মঙ্গল');
+  assert.ok(buttons.every(button => button.textContent.trim().length > 0));
 });
