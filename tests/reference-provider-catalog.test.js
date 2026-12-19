@@ -32,7 +32,10 @@ function node(dataset = {}) {
       if (selector === "button") return children.filter(child => child.tagName === "BUTTON");
       return [];
     },
-    scrollIntoView() { this.scrolled = true; }
+    scrollIntoView() { this.scrolled = true; },
+    closest() { return null; },
+    showModal() { this.open = true; },
+    close() { this.open = false; }
   };
 }
 
@@ -43,15 +46,23 @@ function boot() {
   const count = node();
   root.tabs = tabs; root.list = list; root.count = count;
   const search = node();
+  const promotionDialog = node();
+  const promotionOpen = node();
   const documentListeners = {};
   const document = {
-    getElementById(id) { return id === "referenceProviderCatalog" ? root : id === "providerCatalogSearch" ? search : null; },
+    getElementById(id) {
+      if (id === "referenceProviderCatalog") return root;
+      if (id === "providerCatalogSearch") return search;
+      if (id === "providerPromotionDialog") return promotionDialog;
+      if (id === "openProviderPromotionGames") return promotionOpen;
+      return null;
+    },
     createElement(tag) { const element = node(); element.tagName = tag.toUpperCase(); return element; },
     addEventListener(name, callback) { documentListeners[name] = callback; }
   };
   const window = { takiyaLang: "en" };
   vm.runInNewContext(fs.readFileSync("js/reference-provider-catalog.js", "utf8"), { document, window });
-  return { root, tabs, list, count, search, documentListeners, window };
+  return { root, tabs, list, count, search, documentListeners, window, promotionDialog, promotionOpen };
 }
 
 test("reference provider catalog retains the reference categories and filters JILI", () => {
@@ -145,4 +156,25 @@ test("reference maintenance markers are preserved in their exact categories", ()
         category + " must retain the reference maintenance marker for " + provider);
     }
   }
+});
+
+
+test("provider promotion panel opens, closes, and routes category choices into the directory", () => {
+  const app = boot();
+  app.promotionOpen.listeners.click();
+  assert.equal(app.promotionDialog.open, true, "promotion panel should open from its trigger");
+
+  app.promotionDialog.listeners.click({ target: app.promotionDialog });
+  assert.equal(app.promotionDialog.open, false, "backdrop click should close the promotion panel");
+
+  const categoryButton = { dataset: { browseProviderCategory: "Cricket" } };
+  app.documentListeners.click({ target: { closest: selector =>
+    selector === "[data-browse-provider-category]" ? categoryButton : null
+  } });
+  assert.equal(
+    app.tabs.children.find(button => button.attributes["aria-pressed"] === "true")?.dataset.providerCategory,
+    "Cricket",
+    "promotion category selection should activate the matching provider directory"
+  );
+  assert.ok(app.list.children.some(card => card.children[1].textContent === "Cricket · BTI"));
 });
