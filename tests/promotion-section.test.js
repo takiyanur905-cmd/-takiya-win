@@ -37,7 +37,7 @@ test("provider promotion dialog exposes reference categories without inventing g
 
 test("promotion feed does not expose an unverified claim or payment action", () => {
   const feedStart = section.indexOf('class="promotion-feed"');
-  const feedEnd = section.indexOf('<div class="promotion-library-link">');
+  const feedEnd = section.indexOf('<div class="promotion-game-entry">');
   const feed = section.slice(feedStart, feedEnd);
   assert.doesNotMatch(feed, /claim|deposit|withdraw|cash bonus|wager/i);
   assert.doesNotMatch(feed, /<button\b/i);
