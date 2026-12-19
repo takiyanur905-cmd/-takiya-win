@@ -82,3 +82,15 @@ test("provider catalog labels and maintenance state update with language", () =>
   assert.ok(maintenance, "maintenance provider remains listed");
   assert.equal(maintenance.children[2].textContent, "মেইনটেন্যান্স");
 });
+
+test("All view preserves providers that belong to more than one reference category", () => {
+  const app = boot();
+  const jiliCards = app.list.children.filter(card =>
+    card.children.some(child => child.textContent === "JILI GAMING")
+  );
+  assert.equal(jiliCards.length, 2, "JILI should remain listed in both Slot and Fishing");
+  const categories = jiliCards.map(card => card.children[1].textContent);
+  assert.ok(categories.includes("Slot · JILI"));
+  assert.ok(categories.includes("Fishing · JILI"));
+  assert.equal(Number.parseInt(app.count.textContent, 10), 123, "All view should count category placements, not unique provider codes");
+});
