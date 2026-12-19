@@ -379,3 +379,16 @@ A follow-up live catalog inspection compared the deployed PL/pgSQL bodies and tr
 - Live wallet history, wallet request-idempotency, and payment transaction indexes match the intended definitions in their corresponding repository migrations. The live payment transaction SELECT policy is authenticated-owner scoped and rejects anonymous Auth users; the wallet ledger SELECT policy is sender/recipient scoped and rejects anonymous Auth users. Provider-event and rate-limit tables have no client-facing policies.
 
 This advances these three function/trigger sources from name-level candidates to body-level matches after normalizing PostgreSQL deparser formatting. It does not establish that every live-only history row has been recovered, nor does it prove all grants/default privileges for every historical change. No production DDL, migration replay, history-table edit, or data mutation was performed.
+
+
+### Business-payment grants and trigger audit (2026-12-19, read-only)
+
+Live information_schema and pg_catalog ACL inspection confirms the deployed privilege boundary for the business-payment tables:
+
+- business_payment_transactions: authenticated has SELECT only; service_role has SELECT, INSERT, UPDATE; anon has no table grants.
+- business_payment_provider_events: service_role has SELECT, INSERT, UPDATE; anon and authenticated have no table grants.
+- business_payment_rate_limits: no direct service_role, authenticated, or anon table grants were returned; the server workflow accesses rate limiting through the SECURITY DEFINER consume_business_payment_rate_limit function.
+- consume_business_payment_rate_limit EXECUTE is granted to service_role and postgres only; guard_business_payment_status_transition and set_business_payment_updated_at are executable by postgres only in the inspected ACL. No PUBLIC, anon, or authenticated execute grant was returned for these functions.
+- Both deployed business_payment_transactions BEFORE UPDATE triggers are present: status-transition guard and updated-at setter.
+
+These live ACLs align with the intended server-only event/rate-limit boundary and the 20261221 service-role grants migration. The authenticated SELECT on the transaction table is additionally constrained by the owner-scoped, non-anonymous RLS policy already recorded above. This is catalog evidence only; no grants, policies, functions, triggers, or production data were changed.
