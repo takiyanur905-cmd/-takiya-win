@@ -165,3 +165,40 @@ test("media-query changes close the drawer and restore desktop accessibility sta
  assert.equal(app.sidebar.getAttribute("aria-hidden"),"false");
  assert.equal(app.backdrop.getAttribute("aria-hidden"),"true");
 });
+
+
+test("mobile navigation exits safely when any required drawer element is missing", () => {
+  for (const missingId of ["menuToggle", "siteSidebar", "sidebarBackdrop"]) {
+    const document = {
+      body: { style: { overflow: "auto" } },
+      getElementById(id) { return id === missingId ? null : element(); },
+      addEventListener() { throw new Error("listeners must not be registered for incomplete markup"); }
+    };
+    const window = {
+      matchMedia() { throw new Error("media query must not be read for incomplete markup"); },
+      addEventListener() {}
+    };
+    assert.doesNotThrow(() => vm.runInNewContext(
+      fs.readFileSync("js/mobile-navigation.js", "utf8"), { document, window }
+    ), "missing " + missingId);
+  }
+});
+
+test("opening the drawer and tabbing skips hidden focusable elements", () => {
+  const app = boot();
+  app.first.visible = false;
+  app.toggle.listeners.click();
+  assert.equal(app.first.focused, 0, "hidden first item must not receive initial focus");
+  assert.equal(app.last.focused, 0, "visible item is not focused until needed");
+
+  app.document.activeElement = app.sidebar;
+  let prevented = false;
+  app.documentListeners.keydown({
+    key: "Tab",
+    shiftKey: false,
+    preventDefault() { prevented = true; }
+  });
+  assert.equal(prevented, true);
+  assert.equal(app.first.focused, 0);
+  assert.equal(app.last.focused, 1, "first visible item receives focus");
+});
