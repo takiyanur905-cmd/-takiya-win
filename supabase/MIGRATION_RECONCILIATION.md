@@ -446,3 +446,10 @@ A fresh read-only Supabase check on 2026-12-19 confirms:
 The live catalog now confirms the final intended effects of the four live-only migration records listed above, including browser privilege/payment-read hardening, normalized game-score auth policy expression, core profile/score constraint reconciliation, and authenticated wallet read restoration. This is **final-state verification**, not recovery of the original SQL bodies. Preserve the 21-entry live history as-is; do not fabricate migration files, rewrite migration history, replay historical DDL, or mutate production data to force repository/live counts to match.
 
 The existing hosted `supabase_admin` default-ACL caveat and Auth leaked-password protection owner action remain separate follow-ups. No production DDL, grants, policies, migration-history changes, or data mutations were performed during this pass.
+
+
+### Migration-source provenance check (2026-12-19, Git path history)
+
+A fresh GitHub commit-history query for `supabase/migrations` was compared with the four live-only version identifiers. The live versions are timestamped `20261219052211`, `20261219052227`, `20261219052351`, and `20261219053106`. The repository's migration-path history contains no corresponding source-file commit at those version times; the first migration-path commits visible later that morning concern wallet idempotency (05:32 UTC) and subsequent security hardening. The history includes related later core-schema, policy, RLS, and anonymous-privilege work, but none is an authoritative exact-body source for all four live records.
+
+This narrows provenance: the current repository Git history does not contain a recoverable dedicated migration artifact for those four live versions. It does not rule out an external deployment bundle, an operator's local checkout, CI artifact, database backup, or another repository. Continue recovery from those authoritative sources if available; do not synthesize SQL or edit the production migration ledger.
