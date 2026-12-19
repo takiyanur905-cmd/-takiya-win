@@ -134,3 +134,34 @@ test("VIP script exits cleanly when the VIP section is not present", () => {
   listeners.DOMContentLoaded();
   assert.deepEqual(Object.keys(listeners), ["DOMContentLoaded"]);
 });
+
+
+test("VIP specialist, weekly, and monthly tables contain all 30 ordered levels", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  for (const panelName of ["levels", "weekly", "monthly"]) {
+    const panelStart = html.indexOf('data-vip-panel="' + panelName + '"');
+    assert.ok(panelStart >= 0, "missing VIP panel: " + panelName);
+    const tbodyStart = html.indexOf("<tbody>", panelStart);
+    const tbodyEnd = html.indexOf("</tbody>", tbodyStart);
+    assert.ok(tbodyStart > panelStart && tbodyEnd > tbodyStart, "missing table body: " + panelName);
+    const tbody = html.slice(tbodyStart + 7, tbodyEnd);
+    const rows = [...tbody.matchAll(/<tr>\\s*<td>([\\s\\S]*?)<\\/td>([\\s\\S]*?)<\\/tr>/g)];
+    assert.equal(rows.length, 30, panelName + " must contain 30 levels");
+    rows.forEach((row, index) => {
+      const cells = [row[1], ...[...row[2].matchAll(/<td>([\\s\\S]*?)<\\/td>/g)].map(match => match[1])];
+      assert.equal(cells[0].trim(), String(index + 1), panelName + " level order");
+      assert.ok(cells.length >= 3, panelName + " row must include its reference values");
+      assert.ok(cells.slice(1).every(value => value.replace(/<[^>]*>/g, "").trim().length > 0),
+        panelName + " level " + (index + 1) + " has an empty value");
+    });
+  }
+});
+
+test("weekly VIP levels 16–30 remain explicitly marked as awaiting reference verification", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const weeklyStart = html.indexOf('data-vip-panel="weekly"');
+  const monthlyStart = html.indexOf('data-vip-panel="monthly"', weeklyStart);
+  const weeklyPanel = html.slice(weeklyStart, monthlyStart);
+  assert.match(weeklyPanel, /Levels 1–15 are transcribed from the supplied screenshot\. Levels 16–30 are awaiting the lower part of the reference table\./);
+  assert.match(weeklyPanel, /Level 1–15/);
+});
