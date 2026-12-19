@@ -136,3 +136,15 @@ test("empty mobile menu focus list keeps keyboard focus inside the drawer",()=>{
  assert.equal(prevented,true);
  assert.equal(app.sidebar.focused,1);
 });
+
+
+test("media-query changes close the drawer and restore desktop accessibility state",()=>{
+ const app=boot();
+ app.toggle.listeners.click();
+ app.mobileQuery.matches=false;
+ app.mediaListeners.change();
+ assert.equal(app.toggle.getAttribute("aria-expanded"),"false");
+ assert.equal(app.document.body.style.overflow,"auto");
+ assert.equal(app.sidebar.getAttribute("aria-hidden"),"false");
+ assert.equal(app.backdrop.getAttribute("aria-hidden"),"true");
+});
