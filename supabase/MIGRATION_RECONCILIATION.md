@@ -472,3 +472,19 @@ A fresh direct query of `supabase_migrations.schema_migrations` returned 21 rows
 The same ledger includes the five business-payment migration versions (20261219052126 through 20261219052140), the anonymous table-privilege revocation (20261219052031), and the later security-definer/search-path and wallet-idempotency entries. This confirms the current live ledger count and names, but the ledger stores migration identifiers rather than the original SQL body; it is not a source-recovery artifact.
 
 A further exact-name GitHub code-index search for all four live-only migration names returned no indexed matches. The repository's migration source remains unrecovered. No production DDL, migration-history edits, replay, grants, policies, or data changes were performed.
+
+
+### Original migration SQL recovered from the Supabase ledger (2026-12-19)
+
+The earlier unresolved-source disposition is superseded for the four live-only entries below. A direct read-only query of `supabase_migrations.schema_migrations.statements` returned the stored SQL statement arrays for all four exact version/name pairs. The migration ledger also returned `rollback = NULL` for each row; no rollback body was available.
+
+The exact stored statement bodies were restored as repository files using the original live version identifiers and names:
+
+- `supabase/migrations/20261219052211_harden_browser_table_privileges_and_payment_reads.sql`
+- `supabase/migrations/20261219052227_normalize_game_score_auth_rls_expression.sql`
+- `supabase/migrations/20261219052351_reconcile_core_profile_and_score_constraints.sql`
+- `supabase/migrations/20261219053106_restore_authenticated_wallet_read_access.sql`
+
+These files were copied from the ledger's stored `statements` values, not reconstructed from the current catalog. This is authoritative source recovery from the live migration ledger. The repository inventory is now 23 SQL migration files; the four formerly missing live-only entries now have exact-version source counterparts. Earlier statements that these four SQL bodies remain unrecovered are superseded by this section.
+
+Safety disposition: the four files were restored to Git only. They were **not** executed, replayed, or applied to Supabase; the live migration history and schema were not changed. Because the ledger supplied no rollback arrays, no rollback scripts were invented. Review the restored source and verify repository/CI migration validation before treating the source-recovery task as closed.
