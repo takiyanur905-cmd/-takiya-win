@@ -76,3 +76,48 @@ test("invalid stored currency safely falls back to USD", () => {
   assert.equal(select.value, "USD");
   assert.equal(document.documentElement.dataset.displayCurrency, "USD");
 });
+
+
+test("currency selector remains usable when browser storage is unavailable", () => {
+  const listeners = {};
+  const events = [];
+  const select = {
+    value: "",
+    addEventListener(name, callback) { listeners[name] = callback; }
+  };
+  const status = { textContent: "" };
+  const document = {
+    documentElement: { dataset: {} },
+    getElementById(id) { return id === "displayCurrencySelect" ? select : id === "displayCurrencyStatus" ? status : null; },
+    dispatchEvent(event) { events.push(event); }
+  };
+  const window = {
+    takiyaLang: "en",
+    localStorage: {
+      getItem() { throw new Error("storage denied"); },
+      setItem() { throw new Error("storage denied"); }
+    }
+  };
+  class CustomEvent { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+
+  require("node:vm").runInNewContext(script, { document, window, CustomEvent });
+  assert.equal(select.value, "USD");
+  select.value = "BRL";
+  listeners.change();
+  assert.equal(select.value, "BRL");
+  assert.equal(document.documentElement.dataset.displayCurrency, "BRL");
+  assert.equal(events.at(-1).detail.currency, "BRL");
+  assert.equal(events.at(-1).detail.displayOnly, true);
+  assert.match(status.textContent, /display preference only/i);
+});
+
+test("currency script exits safely when the selector is absent", () => {
+  const document = {
+    documentElement: { dataset: {} },
+    getElementById() { return null; },
+    dispatchEvent() { throw new Error("must not dispatch without selector"); }
+  };
+  const window = { localStorage: { getItem() { throw new Error("must not read storage"); } } };
+  class CustomEvent { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+  assert.doesNotThrow(() => require("node:vm").runInNewContext(script, { document, window, CustomEvent }));
+});
