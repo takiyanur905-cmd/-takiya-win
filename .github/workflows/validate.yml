@@ -687,7 +687,7 @@ jobs:
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
           if (!/select plan\(77\);/i.test(test)) {
-            throw new Error('Security pgTAP test plan must declare 76 assertions.');
+            throw new Error('Security pgTAP test plan must declare 77 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
           if (assertions !== 77) {
