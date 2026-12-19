@@ -73,12 +73,12 @@ test("provider search matches provider codes and category names, and Escape rest
   app.search.listeners.input();
   assert.equal(app.list.children.length, 1);
   assert.equal(app.list.children[0].children[0].textContent, "BTI");
-  app.search.value = "cricket";
-  app.search.listeners.input();
-  assert.equal(app.list.children.length, 0, "category search stays scoped to the selected category");
   app.search.value = "sports";
   app.search.listeners.input();
   assert.ok(app.list.children.length > 0, "category name can be searched within its own category");
+  app.search.value = "cricket";
+  app.search.listeners.input();
+  assert.equal(app.list.children.length, 0, "search stays scoped to the selected category");
   app.search.value = "no-such-provider";
   app.search.listeners.input();
   assert.equal(app.list.children[0].textContent, "No providers found.");
