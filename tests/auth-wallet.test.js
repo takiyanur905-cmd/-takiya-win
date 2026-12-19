@@ -44,7 +44,7 @@ test("recent game activity is scoped to the signed-in user and capped at 20 rows
 });
 
 test("account switching clears previous activity immediately and starts a scoped refresh", () => {
-  assert.match(client, /if \(previousUserId !== \(user\?\.id \|\| null\)\) \{\s*\/\/ Invalidate pending account reads and clear the previous user's activity immediately\.\s*activityRequestId \+= 1;/);
+  assert.match(client, /if \(previousUserId !== \(user\?\.id \|\| null\)\) \{[\s\S]*?profileUpdateRequestId \+= 1;[\s\S]*?activityRequestId \+= 1;/);
   assert.match(client, /if \(activitySummary\) activitySummary\.textContent = ''/);
   assert.match(client, /if \(recentScores\) recentScores\.replaceChildren\(\)/);
   assert.match(client, /if \(user\) loadRecentActivity\(user\)/);
@@ -233,8 +233,9 @@ test("profile update ignores late success and failure after the active account c
   assert.ok(start >= 0 && end > start, "profile update handler must exist");
   const handler = client.slice(start, end);
   assert.match(handler, /const ownerId = currentUser\.id/);
-  assert.match(handler, /if \(currentUser\?\.id !== ownerId\) return/);
-  assert.match(handler, /if \(currentUser\?\.id === ownerId && status\)/);
+  assert.match(handler, /const requestId = \+\+profileUpdateRequestId/);
+  assert.match(handler, /requestId !== profileUpdateRequestId \|\| currentUser\?\.id !== ownerId/);
+  assert.match(handler, /requestId === profileUpdateRequestId && currentUser\?\.id === ownerId && status/);
   assert.match(handler, /const profileSaved = await saveProfile\(data\.user\)/);
 });
 
