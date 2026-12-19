@@ -8,11 +8,14 @@
   const pageIds = new Set(pages.map(page => page.id));
   if (!pages.length) return;
 
+  function normalizeVipPage(page) {
+    return ['specialist', 'weekly', 'monthly'].includes(page) ? page : 'specialist';
+  }
+
   function vipPageFromLocation() {
     const params = new URLSearchParams(window.location.search);
     if (params.has('vip')) {
-      const queryPage = params.get('vip');
-      return ['specialist', 'weekly', 'monthly'].includes(queryPage) ? queryPage : 'specialist';
+      return normalizeVipPage(params.get('vip'));
     }
     const path = window.location.pathname.endsWith('/') ? window.location.pathname.slice(0, -1) || '/' : window.location.pathname;
     return ({
@@ -77,7 +80,7 @@
       const hash = decodeHash(url.hash);
       if (vipLink && pageIds.has('vip')) {
         event.preventDefault();
-        showPage('vip', true, url.searchParams.get('vip') || vipPathPage || 'specialist');
+        showPage('vip', true, normalizeVipPage(url.searchParams.get('vip') || vipPathPage || 'specialist'));
         return;
       }
       if (url.origin === window.location.origin && pageIds.has(hash)) {
