@@ -39,9 +39,22 @@
   let saved = false;
   let finishedByTimeout = false;
   let runId = 0;
+  let resultState = '';
 
   const isBangla = () => (window.takiyaLang || 'en').startsWith('bn');
   const localize = (bn, en) => window.localizeTakiya ? window.localizeTakiya(bn) : (isBangla() ? bn : en);
+
+  function renderResult() {
+    const messages = {
+      saving: ['স্কোর সংরক্ষণ হচ্ছে...', 'Saving score...'],
+      saved: ['আপনার স্কোর অ্যাকাউন্টে সংরক্ষিত হয়েছে।', 'Your score has been saved to your account.'],
+      failed: ['স্কোর সংরক্ষণ হয়নি। পরে আবার চেষ্টা করুন।', 'Score was not saved. Please try again later.'],
+      error: ['স্কোর সংরক্ষণে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।', 'There was a problem saving your score. Please try again later.'],
+      login: ['স্কোর সংরক্ষণ করতে লগইন করুন।', 'Log in to save your score.']
+    };
+    const message = messages[resultState];
+    resultNode.textContent = message ? localize(message[0], message[1]) : '';
+  }
 
   function stopTimer() {
     if (timer !== null) clearInterval(timer);
@@ -62,7 +75,8 @@
       ? localize('সময় শেষ · সম্পন্ন প্রশ্ন: ', 'Time is up · Questions completed: ') + (index + (answered ? 1 : 0)) + '/10'
       : localize('১০টি প্রশ্নের রাউন্ড শেষ', 'All 10 questions completed');
     feedbackNode.textContent = localize('আপনার চূড়ান্ত স্কোর: ', 'Your final score: ') + score + '/10';
-    resultNode.textContent = localize('স্কোর সংরক্ষণ হচ্ছে...', 'Saving score...');
+    resultState = 'saving';
+    renderResult();
     if (saved) return;
     saved = true;
     const submittedRunId = runId;
@@ -71,16 +85,17 @@
         .then(() => window.saveTakiyaGameScore(score, 'quick_challenge'))
         .then(ok => {
           if (runId !== submittedRunId) return;
-          resultNode.textContent = ok
-            ? localize('আপনার স্কোর অ্যাকাউন্টে সংরক্ষিত হয়েছে।', 'Your score has been saved to your account.')
-            : localize('স্কোর সংরক্ষণ হয়নি। পরে আবার চেষ্টা করুন।', 'Score was not saved. Please try again later.');
+          resultState = ok ? 'saved' : 'failed';
+          renderResult();
         })
         .catch(() => {
           if (runId !== submittedRunId) return;
-          resultNode.textContent = localize('স্কোর সংরক্ষণে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।', 'There was a problem saving your score. Please try again later.');
+          resultState = 'error';
+          renderResult();
         });
     } else {
-      resultNode.textContent = localize('স্কোর সংরক্ষণ করতে লগইন করুন।', 'Log in to save your score.');
+      resultState = 'login';
+      renderResult();
     }
   }
 
@@ -150,6 +165,7 @@
     seconds = 60;
     running = true;
     saved = false;
+    resultState = '';
     finishedByTimeout = false;
     answered = false;
     selectedChoice = null;
@@ -187,6 +203,7 @@
         ? localize('সময় শেষ · সম্পন্ন প্রশ্ন: ', 'Time is up · Questions completed: ') + (index + (answered ? 1 : 0)) + '/10'
         : localize('১০টি প্রশ্নের রাউন্ড শেষ', 'All 10 questions completed');
       feedbackNode.textContent = localize('আপনার চূড়ান্ত স্কোর: ', 'Your final score: ') + score + '/10';
+      renderResult();
     }
   });
 })();
