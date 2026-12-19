@@ -89,3 +89,20 @@ A fresh read-only catalog query confirms the live project still has excessive ta
 | `wallet_profiles` | TRUNCATE, REFERENCES, TRIGGER, MAINTAIN |
 
 RLS does not replace table-level privilege revocation for operations such as TRUNCATE, REFERENCES, TRIGGER, and MAINTAIN. The migration's default-privilege change covers `postgres`; the hosted `supabase_admin` default-privilege entry remains a separate platform-permission limitation and was not changed. Do not report this issue as remediated until the migration is reviewed, safely applied to live, and the resulting ACLs are queried again.
+
+
+## SECURITY DEFINER function and Auth configuration review (2026-12-19)
+
+A read-only catalog inspection reviewed the five functions still listed by Security Advisor as callable by `authenticated`:
+
+| Function | Intended operation observed in live definition | Live execution grants |
+|---|---|---|
+| `convert_takiya_rewards(bigint)` | Converts the caller's own Reward Points to Cash Demo at the documented 10:1 rate and writes a wallet ledger row. | `anon`: no; `authenticated`: yes |
+| `ensure_takiya_wallet()` | Creates/returns the caller's own demo wallet row. | `anon`: no; `authenticated`: yes |
+| `find_takiya_wallet_recipient(text)` | Finds a recipient by exact email or sufficiently long phone digits; excludes the caller and limits returned fields to user ID and display name. | `anon`: no; `authenticated`: yes |
+| `get_takiya_referrals()` | Returns the authenticated caller's referral display names and join dates, excluding unverified accounts and limiting results to 100. | `anon`: no; `authenticated`: yes |
+| `transfer_takiya_cash_demo(uuid,numeric)` | Transfers demo-only cash between the caller and another account with input checks, stable row-lock ordering, balance guard, and ledger insert. | `anon`: no; `authenticated`: yes |
+
+All five definitions are `SECURITY DEFINER` and pin `search_path`. Four explicitly reject a null `auth.uid()`; the referral-list SQL function scopes rows directly to `auth.uid()`. These observations support that the functions are intentionally callable by signed-in users, but do not by themselves constitute a full security approval. Keep the five Advisor warnings visible for owner review; do not blanket-revoke authenticated execution because the wallet UI calls these RPCs. Reassess each function's exposure, input validation, data-minimization and product need individually before changing grants.
+
+The same Security Advisor check reports Supabase Auth leaked-password protection as disabled. This is an Auth configuration item, not a SQL migration. It remains unresolved; enable it through the authorized Supabase Auth settings workflow and then re-run the Advisor rather than claiming it is fixed by database SQL.
