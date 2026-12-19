@@ -130,3 +130,15 @@ test("tournament page omits invalid provider dates instead of displaying Invalid
   assert.match(tournaments, /Number\.isFinite\(parsedDate\.getTime\(\)\)/);
   assert.match(tournaments, /parsedDate\.toLocaleString/);
 });
+
+
+test("live sports page ignores malformed provider records instead of crashing", () => {
+  assert.match(sports, /payload\.events\.filter\(event => event &&/);
+  assert.match(sports, /\['competition', 'sport', 'home', 'away', 'status'\]\.every/);
+  assert.match(sports, /typeof event\[key\] === 'string' && event\[key\]\.trim\(\)/);
+});
+
+test("live sports page omits invalid provider dates instead of displaying Invalid Date", () => {
+  assert.match(sports, /Number\.isFinite\(parsedDate\.getTime\(\)\)/);
+  assert.match(sports, /parsedDate\.toLocaleString/);
+});
