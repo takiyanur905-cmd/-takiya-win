@@ -37,7 +37,7 @@ function boot(savedLanguage = "en") {
       if (selector === "[data-en-aria-label]") return [aria];
       return [];
     },
-    querySelector(selector) { return selector === "nav[aria-label]" ? nav : null; },
+    querySelector(selector) { return selector === "aside.site-sidebar[aria-label]" ? nav : null; },
     getElementById(id) { return ({ languageSelect: select, languageLabel: label })[id] || null; },
     addEventListener(name, callback) { listeners["document:" + name] = callback; },
     dispatchEvent(event) { dispatched.push(event.type); }
