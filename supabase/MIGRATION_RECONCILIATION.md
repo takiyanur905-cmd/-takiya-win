@@ -319,3 +319,12 @@ A fresh read-only catalog inspection confirms the final state relevant to the li
 - The game-score SELECT policy requires the JWT `is_anonymous` claim to be exactly false; its INSERT policy rejects an explicit true claim. Profile and wallet policies reject anonymous users and scope rows to `auth.uid()`.
 
 This validates the current browser-role boundary and the final effects expected from the live-only privilege/wallet-read migrations. It still does not recover their exact historical SQL text. Preserve the current grants and policy semantics; do not add broad client policies to clear informational RLS lints.
+
+
+### Leaked-password protection owner action (documentation checked 2026-12-19)
+
+Supabase's current Password Security documentation says leaked-password protection is available on **Pro plan and above** and is configured in the project's Auth settings. The current live Advisor still reports it disabled. The project API response does not expose the billing plan, so plan eligibility has not been verified.
+
+Owner action: check the Supabase project plan, open the project's Auth password-security settings, enable leaked-password protection if eligible, save, then rerun Security Advisor. If the project is below Pro, the feature requires a plan upgrade. This is not a SQL migration and must not be marked fixed until the live Advisor clears the warning.
+
+Reference: https://supabase.com/docs/guides/auth/password-security
