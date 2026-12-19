@@ -36,3 +36,36 @@ Do not add broad client policies to clear informational RLS warnings, do not bla
 ## Status language
 
 “CI passed” means the automated workflow completed successfully. It does not mean the reference host was inspected, every page was manually exercised in a browser, external providers were connected, or all owner-configured security gates were cleared.
+
+
+## Latest superseding verification snapshot (2026-12-19)
+
+This section supersedes earlier counts and pending-test statements above.
+
+### Automated verification
+- Application validation run **#824** on commit `0f370c26305aea4d6dfa361ac8f9d710493655ea`: **success**, all 35 named steps.
+- Supabase database pgTAP run **#98**: **success**, all **77/77 assertions**.
+- Earlier failures were recorded and corrected: the local database baseline was missing legacy compatibility tables and the payment-request owner index; app run #823 found the homepage alias out of sync. Those corrections are now covered by the passing runs above.
+
+### Features and source verification
+- The profile save flow now uses a request-generation guard to prevent stale account responses and duplicate clicks from interfering with a newer save.
+- The uploaded VIP screenshots `32272.webp`–`32279.webp` were recovered from the Library. VIP Specialist, Weekly Rewards, and Monthly Rewards values for levels 1–30 are transcribed; 45 exact checks cover levels 16–30 across the three tables. Weekly values are no longer provisional.
+- Wallet legacy mutation overloads without caller-supplied idempotency keys have had authenticated/anonymous execution revoked in the live project. The request-key versions remain available to the signed-in app.
+
+### Migration and database snapshot
+- Live migration history: **22** entries; repository migration directory: **24** SQL files.
+- Comparison: 9 exact version/name matches, 13 same-name candidates with differing versions, and 2 repository-only baseline/superseded files. Four formerly missing live SQL bodies have been recovered from the migration ledger. Preserve the live history; do not replay DDL to align counts.
+- All 14 live public base tables have RLS enabled.
+- Security Advisor currently reports leaked-password protection disabled, 5 authenticated-callable SECURITY DEFINER signatures, 2 RLS-enabled server-only tables with no client policies, and 9 low-traffic unused-index notices.
+
+### Release gates still open
+1. Real-browser manual click-through of every route and feature edge case.
+2. Full reference-site visual/functional comparison; VIP screenshots are verified, but the reference host URL is not currently available.
+3. Owner must enable leaked-password protection if plan-eligible and rerun Security Advisor.
+4. Obtain official JILI operator integration documentation, authorized credentials, callback/signature contract, and sandbox access. JILI remains a game-provider integration, not a payment gateway.
+5. Obtain approved bKash/Nagad/Rocket merchant API contracts and credentials; payment settlement remains disabled and no demo success/real balance credit is fabricated.
+6. Obtain approved live sports/tournament provider URLs/tokens and rights.
+7. Complete remaining features and regression first; implement Daily Challenge last.
+8. Confirm the intended Render workspace before performing a production deployment-health audit.
+
+**Status remains below 100% until all release gates above have evidence-backed completion.**

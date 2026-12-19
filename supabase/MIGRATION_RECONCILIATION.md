@@ -488,3 +488,35 @@ The exact stored statement bodies were restored as repository files using the or
 These files were copied from the ledger's stored `statements` values, not reconstructed from the current catalog. This is authoritative source recovery from the live migration ledger. The repository inventory is now 23 SQL migration files; the four formerly missing live-only entries now have exact-version source counterparts. Earlier statements that these four SQL bodies remain unrecovered are superseded by this section.
 
 Safety disposition: the four files were restored to Git only. They were **not** executed, replayed, or applied to Supabase; the live migration history and schema were not changed. Because the ledger supplied no rollback arrays, no rollback scripts were invented. Review the restored source and verify repository/CI migration validation before treating the source-recovery task as closed.
+
+
+## Superseding snapshot after wallet RPC hardening and clean-database parity (2026-12-19)
+
+This section supersedes prior migration-count, pgTAP-status, and wallet RPC-grant statements above where they conflict.
+
+### Current inventory
+- Live migration ledger: **22 entries**.
+- Repository migration directory: **24 SQL files**.
+- Comparison: **9 exact version/name matches**, **13 same-name candidates with differing version identifiers**, and **2 repository-only files** (the core local baseline and superseded own-score-read-policy migration). The four formerly missing live-only SQL bodies remain restored from the live ledger's stored `statements` arrays under exact live identifiers. Do not edit live history or replay migrations to align counts.
+
+### Wallet RPC hardening
+The live migration `20261219150909_revoke_legacy_non_idempotent_wallet_rpc` is applied and verified. Execution of the two overloads that generate a new request key per call is revoked from `PUBLIC`, `anon`, and `authenticated`:
+- `public.convert_takiya_rewards(bigint)`
+- `public.transfer_takiya_cash_demo(uuid,numeric)`
+
+The explicit request-key overloads remain executable by `authenticated` and not `anon`. The current Advisor reports five authenticated-callable SECURITY DEFINER signatures, down from seven. Do not blanket-revoke the remaining app RPCs.
+
+### Clean local database baseline and pgTAP
+The repository-only `20261218000000_core_profiles_scores.sql` baseline now creates the six hosted legacy compatibility tables needed by later migrations:
+`demo_coin_transactions`, `demo_wallets`, `payment_requests`, `real_money_transactions`, `real_wallets`, and `wallet_profiles`. It enables owner-scoped RLS policies and creates the existing `payment_requests_user_created_idx`. This is a local/fresh-database baseline repair; it does not add a new live migration-history entry or alter hosted data.
+
+Database workflow run **#98** completed with **success**. All **77/77 pgTAP assertions passed** on the clean local Supabase database. Run #97 exposed the missing owner index after the baseline-table issue was fixed; the index was added before the successful run. The failed run is not counted as a pass.
+
+### Current live catalog and Advisor
+- 14 public base tables; all 14 have RLS enabled.
+- Leaked-password protection remains disabled (owner Auth configuration action).
+- Five authenticated-callable SECURITY DEFINER signatures remain flagged and require individual authorization review.
+- Two RLS-enabled, policy-free payment tables are intentionally server-only/default-deny.
+- Nine unused-index notices remain; retain indexes until representative workload evidence supports removal.
+
+No production schema, data, grants, or migration-history rows were changed except the explicitly described wallet RPC permission migration. The six-table baseline and payment index are repository/local-test baseline changes only.
