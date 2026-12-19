@@ -76,6 +76,12 @@ jobs:
           node --check tests/tournament-feed-api.test.js
           node --test tests/tournament-feed-api.test.js
 
+      - name: Test merged reference category navigation and localization
+        run: |
+          node --check js/reference-category-merge.js
+          node --check tests/reference-category-merge.test.js
+          node --test tests/reference-category-merge.test.js
+
       - name: Test reference provider catalog categories, search, and language
         run: |
           node --check js/reference-provider-catalog.js
