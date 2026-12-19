@@ -102,7 +102,7 @@ test("sidebar provider shortcuts select the requested catalog category and scrol
   app.documentListeners.click({target:{closest(selector){
     return selector==="[data-browse-provider-category]" ? shortcut : null;
   }}});
-  assert.equal(app.tabs.children.find(button=>button.className==="is-active")?.dataset.providerCategory,"Fishing");
+  assert.equal(app.tabs.children.find(button=>button.classList.contains("is-active"))?.dataset.providerCategory,"Fishing");
   assert.ok(app.list.children.some(card=>card.children.some(child=>child.textContent==="JILI GAMING")));
   assert.equal(app.root.scrolled,true);
 });
