@@ -129,3 +129,42 @@ test("wallet history is read-only in the browser and scoped to the current accou
   assert.match(client, /\.limit\(30\)/);
   assert.doesNotMatch(client, /from\(['"]wallet_transactions['"]\)\s*\.(?:insert|update|upsert|delete)/);
 });
+
+
+test("referral invite links are tied to the signed-in user and preserve the current page", () => {
+  assert.match(client, /const inviteUrl = () => {/);
+  assert.match(client, /new URL\(location\.origin \+ location\.pathname\)/);
+  assert.match(client, /url\.searchParams\.set\('ref', currentUser\.id\)/);
+  assert.match(client, /if \(!currentUser\?\.id\) throw new Error\('login required'\)/);
+});
+
+test("signup accepts only a UUID-shaped referral id from the invite URL", () => {
+  assert.match(client, /new URLSearchParams\(location\.search\)\.get\('ref'\)/);
+  assert.match(client, /\^\[0-9a-f\]\{8\}-\[0-9a-f\]\{4\}-\[1-8\]\[0-9a-f\]\{3\}-\[89ab\]\[0-9a-f\]\{3\}-\[0-9a-f\]\{12\}\$/i);
+  assert.match(client, /data:\{username, phone, \..\.\(referrerId \? \{referrer_id:referrerId\} : \{\}\)\}/);
+});
+
+test("referral attribution is captured once by the auth-user trigger and rejects self-referrals", () => {
+  assert.match(sql, /after insert on auth\.users/i);
+  assert.match(sql, /v_referrer_id = new\.id/i);
+  assert.match(sql, /not exists \(select 1 from auth\.users where id = v_referrer_id\)/i);
+  assert.match(sql, /on conflict \(referred_user_id\) do nothing/i);
+  assert.match(sql, /revoke all on public\.takiya_referrals from public, anon, authenticated/i);
+});
+
+test("referral downline RPC is scoped to the authenticated referrer and exposes no contact details", () => {
+  const start = sql.indexOf("create or replace function public.get_takiya_referrals()");
+  const end = sql.indexOf("$$;", start + 10);
+  assert.ok(start >= 0 && end > start, "downline RPC must exist");
+  const fn = sql.slice(start, end);
+  assert.match(fn, /where r\.referrer_id = auth\.uid\(\)/i);
+  assert.match(fn, /returns table\(username text, joined_at timestamptz\)/i);
+  assert.doesNotMatch(fn, /email|phone|user_id/i);
+  assert.match(fn, /limit 100/i);
+});
+
+test("payment actions remain unavailable without a verified provider integration", () => {
+  assert.match(html, /businessPaymentMethods/);
+  assert.match(html, /disabled/);
+  assert.match(client, /DEMO-ONLY WALLET/);
+});
