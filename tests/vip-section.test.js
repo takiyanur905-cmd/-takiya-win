@@ -204,3 +204,16 @@ test("VIP page shows honest rank-up and rank-lowered empty states", () => {
   assert.match(panel, /No verified rank-lowered updates yet/);
   assert.match(panel, /does not change ranks or issue rewards/);
 });
+
+
+test("rank-up and rank-lowered notices both link to the reference VIP rewards panel", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const start = html.indexOf('id="rankNotifications"');
+  const end = html.indexOf('<h3 class="vip-benefits-heading"', start);
+  assert.ok(start >= 0 && end > start, "rank notification panel should exist");
+  const panel = html.slice(start, end);
+  const links = [...panel.matchAll(/<a\b[^>]*href="#vipRewards"[^>]*>View Rewards<\/a>/g)];
+  assert.equal(links.length, 2, "both rank states should expose a View Rewards action");
+  assert.equal((panel.match(/পুরস্কার দেখুন/g) || []).length, 2, "both actions should be localized in Bengali");
+  assert.match(html, /id="vipRewards"/);
+});
