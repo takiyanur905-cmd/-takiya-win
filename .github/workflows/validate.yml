@@ -18,11 +18,6 @@ jobs:
         with:
           node-version: 20
 
-      - name: Test server static assets and VIP deep links
-        run: |
-          node --check tests/server-routes.test.js
-          node --test tests/server-routes.test.js
-
       - name: Check server and browser JavaScript syntax
         run: |
           node --check server.js
@@ -302,6 +297,10 @@ jobs:
               await waitForServer();
               await check('/', 'text/html');
               await check('/health', 'application/json');
+
+              for (const route of ['/vip', '/vip/', '/vip/specialist', '/vip/weekly-rewards', '/vip/monthly-rewards']) {
+                await check(route, 'text/html');
+              }
 
               const htmlResponse = await fetch(base);
               const securityHeaders = {
