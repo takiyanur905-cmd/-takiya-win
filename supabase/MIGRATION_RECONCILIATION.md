@@ -156,3 +156,36 @@ The canonical `supabase/setup.sql` was updated after the original wallet schema 
 ### Remaining security/configuration review
 
 The current Security Advisor still reports authenticated-callable SECURITY DEFINER wallet/referral RPCs and disabled leaked-password protection. The authenticated RPCs are intentional app entry points and must not be blanket-revoked; review their individual authorization, input checks, grants, and data scope. Leaked-password protection is an Auth Dashboard configuration item and remains pending until enabled and rechecked. No real payment provider is connected; do not simulate settlement or credit a real wallet.
+
+## Verification refresh (2026-12-19, after 73-assertion CI completion)
+
+This section supersedes the pending CI statements in the earlier snapshot above.
+
+- Database workflow run `50449876516` (pgTAP) completed with **success**. All 73 planned assertions ran successfully, including the five wallet request-key/idempotency assertions.
+- Application validation workflow run `50449887526` completed with **success** on commit `8fc3501492ee69fb42294bbec7f9770ce308148e`.
+- A separate fresh-setup database workflow run `50449745964` also completed with **success**.
+- The live Supabase migration history was re-read and still contains 21 entries, ending with `20261219053222 wallet_request_idempotency`.
+
+### Current Security Advisor interpretation
+
+The latest warning scan reports seven authenticated-callable SECURITY DEFINER function signatures, rather than the five base functions listed in the earlier review: the two legacy compatibility wrappers (`convert_takiya_rewards(bigint)` and `transfer_takiya_cash_demo(uuid,numeric)`) plus their request-key overloads, and `ensure_takiya_wallet()`, `find_takiya_wallet_recipient(text)`, and `get_takiya_referrals()`.
+
+A fresh definition inspection confirms:
+- Both legacy wrappers delegate to the corresponding request-key overloads with a newly generated UUID.
+- Both request-key overloads reject a null `auth.uid()`, validate inputs, serialize duplicate requests with a transaction-scoped advisory lock, and scope ledger lookup/mutation to the authenticated sender.
+- `ensure_takiya_wallet()` rejects a null `auth.uid()` and returns only that caller's wallet.
+- `find_takiya_wallet_recipient(text)` rejects unauthenticated calls, excludes the caller, and returns only the matching recipient ID and display name.
+- `get_takiya_referrals()` scopes rows to `auth.uid()` and returns a limited, verified referral list.
+- All seven signatures pin `search_path`; anon execution remains revoked while authenticated execution is required by the current application RPC flow.
+
+These seven linter warnings are therefore intentional authenticated RPC exposure requiring ongoing review, not proof that the functions are unauthenticated. Do not revoke authenticated execution without replacing the app's required RPC behavior and re-running the full test suite.
+
+Leaked-password protection remains disabled according to the current Auth Advisor result. It requires an authorized Auth configuration change in the Supabase Dashboard; it is not safely fixable through a database migration. It remains an explicit release blocker until enabled and rechecked.
+
+### Release items still open
+
+- Reconcile live-only migration artifacts with immutable repository migration files. Do not rewrite live migration history or replay equivalent DDL.
+- Complete Reference UI comparison. The reference host was not accessible during this work session, so visual parity is not claimed.
+- Enable leaked-password protection through the Auth settings UI and rerun the Advisor.
+- Review and complete any remaining application-level feature gaps and final regression. Daily Challenge remains scheduled last per product direction.
+- No real payment provider is connected; do not mark payments settled or credit real balances until provider verification is implemented.
