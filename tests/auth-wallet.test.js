@@ -326,4 +326,6 @@ test("profile update generations invalidate stale requests and protect the curre
   assert.match(handler, /if \(requestId === profileUpdateRequestId && currentUser\?\.id === ownerId\) \{/);
   assert.match(handler, /saveProfileButton\.disabled = false/);
   assert.match(handler, /if \(saveProfileButton\.disabled\) return/);
+  assert.ok(handler.indexOf("if (saveProfileButton.disabled) return") < handler.indexOf("const requestId = ++profileUpdateRequestId"),
+    "a duplicate click must not invalidate the request already holding the save lock");
 });
