@@ -4,7 +4,7 @@ Checked against the live Supabase project on 2026-12-19. This document records o
 
 ## Live migration history
 
-The live project reports eight migration-history entries:
+The live project initially reported eight entries; after this batch's verified anonymous-score-read fix, it reports nine migration-history entries:
 
 | Live version | Live name | Repository counterpart / observed outcome |
 |---|---|---|
@@ -16,12 +16,13 @@ The live project reports eight migration-history entries:
 | 20261218183849 | optimize_rls_policy_evaluation | Repository file `20261225000000_optimize_rls_policy_evaluation.sql` has a different version. |
 | 20261218183916 | remove_redundant_game_score_read_policy | Repository file `20261226000000_remove_redundant_game_score_read_policy.sql` has a different version. This cleanup was superseded by the private owner-read policy below. |
 | 20261219034802 | enforce_private_game_score_reads | Repository file `20261228000000_enforce_private_game_score_reads.sql` has a different version. Live score SELECT is owner-scoped to `authenticated`; public/anon SELECT was revoked. |
+| 20261219040041 | exclude_anonymous_game_score_reads | Repository file `20261229000000_exclude_anonymous_game_score_reads.sql`. Added in this batch; live SELECT now also requires the JWT `is_anonymous` claim to be false. |
 
 ## Verified live schema
 
 - 11 public base tables were found; all 11 have RLS enabled.
 - `game_scores.game_type` exists and its live CHECK constraint includes `quick_challenge`.
-- `game_scores` has authenticated owner-scoped SELECT and INSERT policies. The SELECT and INSERT policies both exclude anonymous Auth users using the JWT `is_anonymous` claim.
+- `game_scores` has authenticated owner-scoped SELECT and INSERT policies. Both exclude anonymous Auth users using the JWT `is_anonymous` claim. The SELECT restriction was applied live as migration `20261219040041` and verified in `pg_policies`.
 - `wallet_transactions_sender_created_idx` and `wallet_transactions_recipient_created_idx` are present.
 - No `business_payment_*` tables are present. Older payment-related tables such as `payment_requests` and `real_money_transactions` are separate legacy objects and were not modified.
 
