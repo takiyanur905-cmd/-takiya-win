@@ -17,6 +17,28 @@ select ok(
   'every public base table enables row level security'
 );
 
+select diag(
+  'Wallet/referral function search paths: ' ||
+  coalesce((
+    select string_agg(
+      p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')=' ||
+      coalesce(array_to_string(p.proconfig, ','), 'NULL'),
+      '; ' order by p.proname, pg_get_function_identity_arguments(p.oid)
+    )
+    from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public'
+      and p.prosecdef
+      and p.proname in (
+        'ensure_takiya_wallet',
+        'convert_takiya_rewards',
+        'find_takiya_wallet_recipient',
+        'transfer_takiya_cash_demo',
+        'capture_takiya_referral_on_signup',
+        'get_takiya_referrals'
+      )
+  ), 'no matching functions')
+);
 select ok(
   (select pg_catalog.bool_and(
     p.proconfig @> array['search_path=pg_catalog, public, auth, pg_temp']
