@@ -268,3 +268,41 @@ test("referral account switch invalidates the previous pending RPC and clears ol
   assert.match(loader, /requestId !== referralRequestId \|\| currentUser\?\.id !== ownerId/);
   assert.match(loader, /if \(!currentUser \|\| !supabase\)/);
 });
+
+
+test("profile upsert is keyed to the supplied user and stale completion cannot refresh another account", () => {
+  const start = client.indexOf("async function saveProfile(user)");
+  const end = client.indexOf("// DEMO-ONLY WALLET", start);
+  assert.ok(start >= 0 && end > start, "profile save helper must exist");
+  const helper = client.slice(start, end);
+  assert.match(helper, /id:user\.id/);
+  assert.match(helper, /onConflict:'id'/);
+  assert.ok(helper.indexOf("if (currentUser?.id !== user.id) return") < helper.indexOf("await loadRecentActivity(user)"));
+  assert.ok(helper.indexOf("if (currentUser?.id !== user.id) return") < helper.indexOf("window.loadTakiyaReferralDownline"));
+});
+
+test("ambiguous wallet transfer failure retains its idempotency key until retry or account change", () => {
+  const start = client.indexOf("const transferFingerprint =");
+  const end = client.indexOf("recipientConfirmButton.disabled = true", start);
+  assert.ok(start >= 0 && end > start, "wallet transfer request setup must exist");
+  const setup = client.slice(start, end);
+  assert.match(setup, /if \(!pendingWalletTransfer \|\| pendingWalletTransfer\.fingerprint !== transferFingerprint\)/);
+  assert.match(setup, /const requestKey = pendingWalletTransfer\.requestKey/);
+  const transferStart = client.indexOf("const {data, error} = await supabase.rpc('transfer_takiya_cash_demo'");
+  const transferEnd = client.indexOf("//", transferStart);
+  const handler = client.slice(transferStart, transferEnd > transferStart ? transferEnd : transferStart + 2400);
+  assert.match(handler, /pendingWalletTransfer = null/);
+  assert.ok(handler.indexOf("pendingWalletTransfer = null") < handler.indexOf("} catch (error)"));
+  assert.match(handler, /if \(transferRequestId !== walletTransferRequestId \|\| currentUser\?\.id !== transferUserId\) return/);
+});
+
+test("account switch invalidates pending wallet transfer and conversion request keys", () => {
+  const start = client.indexOf("function updateAccount(user)");
+  const end = client.indexOf("// COMMUNITY:", start);
+  assert.ok(start >= 0 && end > start, "account transition handler must exist");
+  const handler = client.slice(start, end);
+  assert.match(handler, /walletTransferRequestId \+= 1/);
+  assert.match(handler, /pendingWalletTransfer = null/);
+  assert.match(handler, /pendingRewardConversion = null/);
+  assert.match(handler, /recipientSearchRequestId \+= 1/);
+});
