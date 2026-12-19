@@ -7,6 +7,7 @@ const fs = require("node:fs");
 const client = fs.readFileSync("js/supabase-auth-score.js", "utf8");
 const html = fs.readFileSync("index.html", "utf8");
 const sql = fs.readFileSync("supabase/setup.sql", "utf8");
+const walletIdempotencySql = fs.readFileSync("supabase/migrations/20261219053200_wallet_request_idempotency.sql", "utf8");
 
 test("account UI exposes the complete sign-up, login, recovery, and profile controls", () => {
   for (const id of [
@@ -73,6 +74,17 @@ test("wallet transfer validates amount, prevents self-transfer, and protects acc
   assert.match(client, /transferRequestId !== walletTransferRequestId \|\| currentUser\?\.id !== transferUserId/);
   assert.match(sql, /u\.id <> auth\.uid\(\)/i);
   assert.match(sql, /where user_id = v_sender and cash_demo >= p_amount/i);
+});
+
+test("wallet mutations reuse stable idempotency keys across retries", () => {
+  assert.match(client, /pendingRewardConversion/);
+  assert.match(client, /pendingWalletTransfer/);
+  assert.match(client, /crypto\.randomUUID\(\)/);
+  assert.match(client, /p_request_key:requestKey/);
+  assert.match(walletIdempotencySql, /wallet_transactions_sender_request_key_uidx/i);
+  assert.match(walletIdempotencySql, /pg_advisory_xact_lock\(hashtextextended/i);
+  assert.match(walletIdempotencySql, /Request key was already used for a different wallet operation/i);
+  assert.match(walletIdempotencySql, /p_request_key uuid/i);
 });
 
 test("referral list ignores stale requests after account or language changes", () => {
