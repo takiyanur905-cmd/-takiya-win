@@ -18,6 +18,11 @@ jobs:
         with:
           node-version: 20
 
+      - name: Test server static assets and VIP deep links
+        run: |
+          node --check tests/server-routes.test.js
+          node --test tests/server-routes.test.js
+
       - name: Check server and browser JavaScript syntax
         run: |
           node --check server.js
