@@ -56,6 +56,23 @@ function boot() {
   return { toggle, sidebar, backdrop, first, last, document, documentListeners, mediaListeners, mobileQuery, windowListeners };
 }
 
+test("mobile drawer starts closed with synchronized accessibility attributes", () => {
+  const app = boot();
+  assert.equal(app.toggle.getAttribute("aria-expanded"), "false");
+  assert.equal(app.sidebar.getAttribute("aria-hidden"), "true");
+  assert.equal(app.backdrop.getAttribute("aria-hidden"), "true");
+  assert.equal(app.document.body.style.overflow, "auto");
+});
+
+test("opening and closing the drawer restores the pre-existing body overflow value", () => {
+  const app = boot();
+  app.document.body.style.overflow = "clip";
+  app.toggle.listeners.click();
+  assert.equal(app.document.body.style.overflow, "hidden");
+  app.toggle.listeners.click();
+  assert.equal(app.document.body.style.overflow, "clip");
+});
+
 test("mobile menu opens with focus and locks background scrolling", () => {
   const app = boot();
   app.toggle.listeners.click();
