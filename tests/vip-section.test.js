@@ -190,7 +190,7 @@ test("VIP specialist, weekly, and monthly tables contain all 30 ordered levels",
   }
 });
 
-test("VIP tables contain all 30 levels and accurately document source-verification status", () => {
+test("VIP specialist, weekly, and monthly tables match the supplied reference screenshots", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const levelsStart = html.indexOf('data-vip-panel="levels"');
   const weeklyStart = html.indexOf('data-vip-panel="weekly"');
@@ -199,14 +199,64 @@ test("VIP tables contain all 30 levels and accurately document source-verificati
   const weeklyPanel = html.slice(weeklyStart, monthlyStart);
   const monthlyPanel = html.slice(monthlyStart, html.indexOf("</section>", monthlyStart));
   assert.ok(levelsPanel.includes("All VIP Level 1–30 thresholds, upgrade rewards and rebate rates are transcribed from the supplied reference screenshots."));
-  assert.match(weeklyPanel, /data-en="Weekly reward levels 1–15 are transcribed from the supplied screenshot\. Values shown for levels 16–30 are pending source verification\."/);
-  assert.match(weeklyPanel, /Values shown for levels 16–30 are provisional and pending source verification\./);
-  for (const row of [
+  assert.match(weeklyPanel, /data-en="All Weekly Rewards levels 1–30 and their cumulative amounts and rewards are transcribed from the supplied reference screenshots\."/);
+  assert.match(weeklyPanel, /All Weekly Rewards levels 1–30 and their cumulative amounts and rewards are transcribed from the supplied reference screenshots\./);
+  const verifiedVipLevels = [
+    '<tr><td>16</td><td>25,000,000</td><td>5,888</td><td>0.34%</td></tr>',
+    '<tr><td>17</td><td>35,000,000</td><td>6,888</td><td>0.35%</td></tr>',
+    '<tr><td>18</td><td>50,000,000</td><td>8,888</td><td>0.35%</td></tr>',
+    '<tr><td>19</td><td>70,000,000</td><td>10,888</td><td>0.37%</td></tr>',
+    '<tr><td>20</td><td>100,000,000</td><td>12,888</td><td>0.38%</td></tr>',
+    '<tr><td>21</td><td>130,000,000</td><td>14,888</td><td>0.39%</td></tr>',
+    '<tr><td>22</td><td>160,000,000</td><td>16,888</td><td>0.4%</td></tr>',
+    '<tr><td>23</td><td>200,000,000</td><td>18,888</td><td>0.41%</td></tr>',
+    '<tr><td>24</td><td>250,000,000</td><td>22,888</td><td>0.41%</td></tr>',
+    '<tr><td>25</td><td>300,000,000</td><td>26,888</td><td>0.43%</td></tr>',
+    '<tr><td>26</td><td>400,000,000</td><td>32,888</td><td>0.43%</td></tr>',
+    '<tr><td>27</td><td>500,000,000</td><td>38,888</td><td>0.5%</td></tr>',
+    '<tr><td>28</td><td>650,000,000</td><td>48,888</td><td>0.5%</td></tr>',
+    '<tr><td>29</td><td>800,000,000</td><td>68,888</td><td>0.5%</td></tr>',
+    '<tr><td>30</td><td>1,000,000,000</td><td>88,888</td><td>0.5%</td></tr>'
+  ];
+  const verifiedWeeklyRewards = [
+    '<tr><td>16</td><td>12,880</td><td>1,288</td></tr>',
+    '<tr><td>17</td><td>15,880</td><td>1,588</td></tr>',
+    '<tr><td>18</td><td>18,880</td><td>1,888</td></tr>',
+    '<tr><td>19</td><td>23,880</td><td>2,388</td></tr>',
+    '<tr><td>20</td><td>28,880</td><td>2,888</td></tr>',
+    '<tr><td>21</td><td>33,880</td><td>3,388</td></tr>',
+    '<tr><td>22</td><td>38,880</td><td>3,888</td></tr>',
+    '<tr><td>23</td><td>43,880</td><td>4,388</td></tr>',
+    '<tr><td>24</td><td>48,880</td><td>4,888</td></tr>',
     '<tr><td>25</td><td>58,880</td><td>5,888</td></tr>',
+    '<tr><td>26</td><td>68,880</td><td>6,888</td></tr>',
+    '<tr><td>27</td><td>78,880</td><td>7,888</td></tr>',
     '<tr><td>28</td><td>98,880</td><td>9,888</td></tr>',
+    '<tr><td>29</td><td>128,880</td><td>12,888</td></tr>',
     '<tr><td>30</td><td>188,880</td><td>18,888</td></tr>'
-  ]) assert.ok(weeklyPanel.includes(row), "preserved verified reference example: " + row);
+  ];
+  const verifiedMonthlyRewards = [
+    '<tr><td>16</td><td>28,880</td><td>2,888</td></tr>',
+    '<tr><td>17</td><td>38,880</td><td>3,888</td></tr>',
+    '<tr><td>18</td><td>48,880</td><td>4,888</td></tr>',
+    '<tr><td>19</td><td>58,880</td><td>5,888</td></tr>',
+    '<tr><td>20</td><td>68,880</td><td>6,888</td></tr>',
+    '<tr><td>21</td><td>78,880</td><td>7,888</td></tr>',
+    '<tr><td>22</td><td>88,880</td><td>8,888</td></tr>',
+    '<tr><td>23</td><td>98,880</td><td>9,888</td></tr>',
+    '<tr><td>24</td><td>108,880</td><td>10,888</td></tr>',
+    '<tr><td>25</td><td>128,880</td><td>12,888</td></tr>',
+    '<tr><td>26</td><td>148,880</td><td>14,888</td></tr>',
+    '<tr><td>27</td><td>168,880</td><td>16,888</td></tr>',
+    '<tr><td>28</td><td>208,880</td><td>20,888</td></tr>',
+    '<tr><td>29</td><td>288,880</td><td>28,888</td></tr>',
+    '<tr><td>30</td><td>488,880</td><td>48,888</td></tr>'
+  ];
+  for (const row of verifiedVipLevels) assert.ok(levelsPanel.includes(row), "VIP specialist reference row: " + row);
+  for (const row of verifiedWeeklyRewards) assert.ok(weeklyPanel.includes(row), "weekly reward reference row: " + row);
+  for (const row of verifiedMonthlyRewards) assert.ok(monthlyPanel.includes(row), "monthly reward reference row: " + row);
   assert.ok(monthlyPanel.includes("All Monthly Rewards levels 1–30 and their cumulative amounts and rewards are transcribed from the supplied reference screenshots."));
+  assert.doesNotMatch(weeklyPanel, /provisional|pending source verification/i);
   assert.doesNotMatch(html, /Levels 16–30 are awaiting|awaiting the lower part of the reference table/i);
 });
 
