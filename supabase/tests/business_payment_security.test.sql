@@ -187,10 +187,18 @@ select ok(not exists (select 1 from pg_policies
   where schemaname = 'public' and tablename = 'demo_coin_transactions'
     and policyname = 'read own demo transactions'),
   'duplicate legacy demo coin read policy is removed');
-select ok(not exists (select 1 from pg_policies
-  where schemaname = 'public' and tablename = 'game_scores'
-    and policyname = 'Users can read own demo scores'),
-  'redundant game score read policy is removed while public leaderboard remains');
+select ok(
+  exists (select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'game_scores'
+      and policyname = 'Users can read own demo scores'
+      and cmd = 'SELECT'
+      and 'authenticated' = any(roles)
+      and qual ilike '%auth.uid()%'
+      and qual ilike '%user_id%')
+  and not exists (select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'game_scores'
+      and ( 'public' = any(roles) or 'anon' = any(roles))),
+  'authenticated game score history remains owner-only after the policy repair');
 
 select ok((select qual ilike '%SELECT auth.uid%'
   from pg_policies where schemaname = 'public'
