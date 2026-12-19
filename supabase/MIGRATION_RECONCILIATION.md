@@ -1,0 +1,43 @@
+# Supabase live migration reconciliation
+
+Checked against the live Supabase project on 2026-12-19. This document records observed state; it does not apply or rewrite migrations.
+
+## Live migration history
+
+The live project reports eight migration-history entries:
+
+| Live version | Live name | Repository counterpart / observed outcome |
+|---|---|---|
+| 20261218121252 | quick_challenge_game_type | Repository file `20261223_quick_challenge_game_type.sql` has a different version. Live `game_scores.game_type` exists and its check constraint allows `quick_challenge` plus the current supported game types. |
+| 20261218150325 | wallet_referral_demo_foundation | Exact repository filename/version match. Wallet and referral tables/functions are present. |
+| 20261218165018 | restrict_wallet_and_trigger_function_execution | Exact repository filename/version match. |
+| 20261218165317 | remove_legacy_public_profile_and_score_policies | Similar-purpose repository file: `20261218171000_remove_legacy_public_profile_and_score_policies.sql`; version differs. Final score access is governed by the later private-score policy. |
+| 20261218183836 | wallet_query_indexes | Repository file `20261224000000_wallet_query_indexes.sql` has a different version. Both sender/recipient wallet-history indexes are present live. |
+| 20261218183849 | optimize_rls_policy_evaluation | Repository file `20261225000000_optimize_rls_policy_evaluation.sql` has a different version. |
+| 20261218183916 | remove_redundant_game_score_read_policy | Repository file `20261226000000_remove_redundant_game_score_read_policy.sql` has a different version. This cleanup was superseded by the private owner-read policy below. |
+| 20261219034802 | enforce_private_game_score_reads | Repository file `20261228000000_enforce_private_game_score_reads.sql` has a different version. Live score SELECT is owner-scoped to `authenticated`; public/anon SELECT was revoked. |
+
+## Verified live schema
+
+- 11 public base tables were found; all 11 have RLS enabled.
+- `game_scores.game_type` exists and its live CHECK constraint includes `quick_challenge`.
+- `game_scores` has an authenticated owner-scoped SELECT policy and an authenticated owner-scoped INSERT policy. The INSERT policy additionally excludes anonymous Auth users.
+- `wallet_transactions_sender_created_idx` and `wallet_transactions_recipient_created_idx` are present.
+- No `business_payment_*` tables are present. Older payment-related tables such as `payment_requests` and `real_money_transactions` are separate legacy objects and were not modified.
+
+## Not recorded as live migrations
+
+- `20261218000000_core_profiles_scores.sql`: no matching version in live migration history, although `profiles` and `game_scores` already exist. The live tables may predate the current migration chain; do not replay a create-table migration against them without a reviewed baseline.
+- `20261218_business_payment_foundation.sql`
+- `20261219_business_payment_update_guards.sql`
+- `20261220_business_payment_verified_at_guard.sql`
+- `20261221_business_payment_service_role_grants.sql`
+- `20261222_business_payment_rate_limits.sql`
+
+The business-payment migrations remain pending. Their tables are absent, and no merchant/provider API is connected. Do not apply them merely to make the migration counts match.
+
+The repository also contains `20261227000000_restore_own_game_score_read_policy.sql`, whose final intended owner-read state is included by the later live private-score migration. It has no separate matching live history entry.
+
+## Reconciliation decision
+
+The repository has 15 migration files while the live history has 8 entries. Several files have equivalent or superseding outcomes but different version identifiers; this is migration-history drift, not proof that every missing file should be applied. No bulk replay, history-table edits, destructive schema changes, or payment migration was performed. Before future migrations, compare exact SQL effects against the live catalog and create a reviewed baseline/repair plan rather than renaming applied history records.
