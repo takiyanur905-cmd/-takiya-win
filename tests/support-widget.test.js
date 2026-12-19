@@ -45,6 +45,12 @@ test("support widget opens, closes, routes topics, and localizes notices without
   assert.equal(panel.hidden,false);
   assert.equal(launcher.attributes["aria-expanded"],"true");
   assert.equal(close.focusCount,1);
+  documentListeners.keydown({key:"Escape"});
+  assert.equal(panel.hidden,true);
+  assert.equal(launcher.attributes["aria-expanded"],"false");
+  assert.equal(launcher.focusCount,1);
+  launcher.listeners.click();
+  assert.equal(panel.hidden,false);
   close.listeners.click();
   assert.equal(panel.hidden,true);
   assert.equal(launcher.attributes["aria-expanded"],"false");
