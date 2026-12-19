@@ -306,3 +306,24 @@ test("account switch invalidates pending wallet transfer and conversion request 
   assert.match(handler, /pendingRewardConversion = null/);
   assert.match(handler, /recipientSearchRequestId \+= 1/);
 });
+
+
+test("profile update generations invalidate stale requests and protect the current account save lock", () => {
+  assert.match(client, /let profileUpdateRequestId = 0/);
+  const accountStart = client.indexOf("function updateAccount(user)");
+  const accountEnd = client.indexOf("// KEYBOARD SUBMISSION", accountStart);
+  assert.ok(accountStart >= 0 && accountEnd > accountStart, "account transition handler must exist");
+  const accountHandler = client.slice(accountStart, accountEnd);
+  assert.match(accountHandler, /profileUpdateRequestId \+= 1/);
+  assert.match(accountHandler, /if \(profileButton\) profileButton\.disabled = false/);
+
+  const start = client.indexOf("// UPDATE PROFILE");
+  const end = client.indexOf("// LOGOUT", start);
+  assert.ok(start >= 0 && end > start, "profile update handler must exist");
+  const handler = client.slice(start, end);
+  assert.match(handler, /const requestId = \+\+profileUpdateRequestId/);
+  assert.match(handler, /requestId !== profileUpdateRequestId \|\| currentUser\?\.id !== ownerId/g);
+  assert.match(handler, /if \(requestId === profileUpdateRequestId && currentUser\?\.id === ownerId\) \{/);
+  assert.match(handler, /saveProfileButton\.disabled = false/);
+  assert.match(handler, /if \(saveProfileButton\.disabled\) return/);
+});

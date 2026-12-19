@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 
 let supabase = null;
 let currentUser = null;
+let profileUpdateRequestId = 0;
 
 function message(text) {
   const target = $('authMessage');
@@ -323,6 +324,11 @@ function updateAccount(user) {
   if (walletContent) walletContent.classList.toggle('hidden', !user);
   if (walletPrompt) walletPrompt.classList.toggle('hidden', Boolean(user));
   if (previousUserId !== (user?.id || null)) {
+    // Invalidate an older profile save before allowing the new account to edit.
+    profileUpdateRequestId += 1;
+    const profileButton = $('saveProfileBtn');
+    if (profileButton) profileButton.disabled = false;
+
     // Invalidate pending account reads and clear the previous user's activity immediately.
     activityRequestId += 1;
     const activitySummary = $('activitySummary');
@@ -678,27 +684,31 @@ if (saveProfileButton) saveProfileButton.addEventListener('click', async () => {
     return;
   }
   const ownerId = currentUser.id;
+  const requestId = ++profileUpdateRequestId;
+  if (saveProfileButton.disabled) return;
   saveProfileButton.disabled = true;
   if (status) status.textContent = bn ? 'প্রোফাইল সংরক্ষণ হচ্ছে...' : 'Saving profile...';
   try {
     const {data,error} = await supabase.auth.updateUser({
       data:{username, phone}
     });
+    if (requestId !== profileUpdateRequestId || currentUser?.id !== ownerId) return;
     if (error) throw error;
-    if (currentUser?.id !== ownerId) return;
     updateAccount(data.user);
     const profileSaved = await saveProfile(data.user);
-    if (currentUser?.id !== ownerId) return;
+    if (requestId !== profileUpdateRequestId || currentUser?.id !== ownerId) return;
     if (status) status.textContent = profileSaved
       ? (bn ? 'প্রোফাইল সংরক্ষণ হয়েছে।' : 'Profile saved.')
       : (bn ? 'অ্যাকাউন্টের তথ্য আপডেট হয়েছে, তবে প্রোফাইল তালিকায় সংরক্ষণ হয়নি।' : 'Account details updated, but the profile record could not be saved.');
   } catch (error) {
-    if (currentUser?.id === ownerId && status) status.textContent = bn
+    if (requestId === profileUpdateRequestId && currentUser?.id === ownerId && status) status.textContent = bn
       ? 'প্রোফাইল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।'
       : 'Could not save profile. Please try again.';
     console.error('Profile update error:', error);
   } finally {
-    saveProfileButton.disabled = false;
+    if (requestId === profileUpdateRequestId && currentUser?.id === ownerId) {
+      saveProfileButton.disabled = false;
+    }
   }
 });
 
