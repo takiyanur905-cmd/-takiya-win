@@ -322,7 +322,7 @@ test("profile update generations invalidate stale requests and protect the curre
   assert.ok(start >= 0 && end > start, "profile update handler must exist");
   const handler = client.slice(start, end);
   assert.match(handler, /const requestId = \+\+profileUpdateRequestId/);
-  assert.match(handler, /requestId !== profileUpdateRequestId \|\| currentUser\?\.id !== ownerId/g);
+  assert.match(handler, /requestId !== profileUpdateRequestId \|\| currentUser\?\.id !== ownerId/);
   assert.match(handler, /if \(requestId === profileUpdateRequestId && currentUser\?\.id === ownerId\) \{/);
   assert.match(handler, /saveProfileButton\.disabled = false/);
   assert.match(handler, /if \(saveProfileButton\.disabled\) return/);
