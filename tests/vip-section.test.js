@@ -136,6 +136,39 @@ test("VIP script exits cleanly when the VIP section is not present", () => {
 });
 
 
+
+test("unknown VIP paths and query values fall back to the specialist panel", () => {
+  for (const [pathname, search] of [["/vip/not-a-real-page", ""], ["/", "?vip=unknown"]]) {
+    const listeners = {};
+    const panels = ["levels", "weekly", "monthly"].map(name => ({ dataset: { vipPanel: name }, hidden: true }));
+    const links = ["levels", "weekly", "monthly"].map(name => ({
+      dataset: { vipPageLink: name }, attributes: {}, classes: new Set(),
+      classList: { toggle(name, enabled) { if (enabled) this.owner.classes.add(name); else this.owner.classes.delete(name); } },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; }
+    }));
+    links.forEach(link => { link.classList.owner = link; });
+    const title = { textContent: "", dataset: {} };
+    const vip = {
+      querySelectorAll(selector) { return selector === "[data-vip-panel]" ? panels : links; },
+      querySelector() { return title; }
+    };
+    const document = {
+      title: "", documentElement: { lang: "en" },
+      getElementById(id) { return id === "vip" ? vip : null; },
+      addEventListener(name, callback) { listeners[name] = callback; }
+    };
+    vm.runInNewContext(fs.readFileSync(require.resolve("../js/vip-section.js"), "utf8"), {
+      document, window: { location: { pathname, search } }, URLSearchParams
+    });
+    listeners.DOMContentLoaded();
+    assert.equal(panels.filter(panel => !panel.hidden).length, 1, pathname + search);
+    assert.equal(panels[0].hidden, false, pathname + search);
+    assert.equal(links[0].attributes["aria-current"], "page", pathname + search);
+    assert.equal(title.textContent, "VIP Specialist", pathname + search);
+  }
+});
+
 test("VIP specialist, weekly, and monthly tables contain all 30 ordered levels", () => {
   const html = fs.readFileSync("index.html", "utf8");
   for (const panelName of ["levels", "weekly", "monthly"]) {
