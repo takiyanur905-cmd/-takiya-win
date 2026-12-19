@@ -91,3 +91,18 @@ test('Number Pattern supports Enter and refreshes feedback language', () => {
   app.documentListeners['takiya-language-changed']();
   assert.match(app.nodes.patternFeedback.textContent, /স্কোর সংরক্ষণ করতে লগইন করুন/);
 });
+
+test('a previous Number Pattern save response cannot overwrite the next puzzle feedback', async () => {
+  let resolveSave;
+  const app = harness({ loggedIn: true, save: () => new Promise(resolve => { resolveSave = resolve; }) });
+  app.nodes.patternAnswer.value = '6';
+  app.nodes.checkPatternBtn.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(typeof resolveSave, 'function');
+  app.nodes.newPatternBtn.click();
+  assert.equal(app.nodes.patternFeedback.textContent, '');
+  resolveSave(true);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(app.nodes.patternFeedback.textContent, '',
+    'the previous puzzle save must not replace the new puzzle state');
+});
