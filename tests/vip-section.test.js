@@ -165,3 +165,15 @@ test("weekly VIP levels 16–30 remain explicitly marked as awaiting reference v
   assert.ok(weeklyPanel.includes("Levels 1–15 are transcribed from the supplied screenshot. Levels 16–30 are awaiting the lower part of the reference table."));
   assert.ok(weeklyPanel.includes("Level 1–15"));
 });
+
+test("VIP page shows honest rank-up and rank-lowered empty states", () => {
+  const start = html.indexOf('id="rankNotifications"');
+  const end = html.indexOf('<div class="vip-summary-grid">', start);
+  assert.ok(start >= 0 && end > start, "rank notification panel should appear before VIP summary");
+  const panel = html.slice(start, end);
+  assert.match(panel, /Rank Up/);
+  assert.match(panel, /Rank Lowered/);
+  assert.match(panel, /No verified rank-up updates yet/);
+  assert.match(panel, /No verified rank-lowered updates yet/);
+  assert.match(panel, /does not change ranks or issue rewards/);
+});
