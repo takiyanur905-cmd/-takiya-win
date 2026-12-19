@@ -328,3 +328,15 @@ Supabase's current Password Security documentation says leaked-password protecti
 Owner action: check the Supabase project plan, open the project's Auth password-security settings, enable leaked-password protection if eligible, save, then rerun Security Advisor. If the project is below Pro, the feature requires a plan upgrade. This is not a SQL migration and must not be marked fixed until the live Advisor clears the warning.
 
 Reference: https://supabase.com/docs/guides/auth/password-security
+
+
+## Latest regression verification (2026-12-19, commit 8618441f220d671a210a4d5e121ee06bf5645561)
+
+The latest main-branch GitHub Actions runs have now both completed successfully:
+
+- Application validation run `50460249208`: **success**. All 35 named validation steps completed, including JavaScript syntax, currency preference, local-only daily rewards, game flows, provider catalog, VIP routing, offline support state, announcement empty-state behavior, verified feed API contracts, payment security boundaries, SQL/RPC contracts, navigation/assets, and HTTP smoke checks.
+- Supabase database pgTAP run `50460249196`: **success**. The clean local Supabase stack applied the repository migrations and all **76 database assertions passed** (`Files=1, Tests=76, Result: PASS`).
+
+These are automated repository/clean-database checks. They do not establish production deployment health, external provider connectivity, visual parity with the unavailable reference host, or completion of the remaining owner-configured Auth security setting. The current Security Advisor warning scan still reports leaked-password protection disabled and seven authenticated-callable SECURITY DEFINER RPC signatures; preserve the intentional authenticated wallet/referral RPC contract pending individual review.
+
+The Render production health/deployment check remains pending workspace confirmation. No production deploy was initiated by this verification.
