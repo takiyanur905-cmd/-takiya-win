@@ -1,3 +1,7 @@
+-- LEGACY / MINIMAL SCRIPT: this file does not create the current wallet, referral, or payment schema.
+-- For the current full setup, review supabase/setup.sql and apply reviewed migrations in order.
+-- Do not treat this file alone as a complete production database setup.
+
 -- Takiya Win demo leaderboard setup.
 -- Run this in Supabase Dashboard > SQL Editor.
 -- This is a demo leaderboard. Browser-submitted scores are NOT cheat-proof.
