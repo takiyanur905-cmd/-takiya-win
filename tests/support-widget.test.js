@@ -22,56 +22,45 @@ test("reference support widget is visible but does not pretend live chat is conn
   assert.ok(server.includes('"/js/support-widget.js"'));
 });
 
-test("support widget opens, closes, and routes deposit help without sending messages", () => {
+test("support widget opens, closes, routes topics, and localizes notices without sending messages", () => {
   function element() {
     return {
-      hidden: false,
-      textContent: "",
-      attributes: {},
-      listeners: {},
-      focusCount: 0,
-      scrollCount: 0,
+      hidden: false, textContent: "", attributes: {}, listeners: {},
+      focusCount: 0, scrollCount: 0,
       addEventListener(name, callback) { this.listeners[name] = callback; },
       setAttribute(name, value) { this.attributes[name] = value; },
       focus() { this.focusCount++; },
       scrollIntoView() { this.scrollCount++; }
     };
   }
-  const launcher = element();
-  const panel = element();
-  panel.hidden = true;
-  const close = element();
-  const notice = element();
-  const wallet = element();
-  const contact = element();
-  const documentListeners = {};
-  const nodes = {
-    startSupportChat: launcher,
-    supportChatPanel: panel,
-    endSupportChat: close,
-    supportChatNotice: notice,
-    wallet,
-    contact
-  };
-  const fakeDocument = {
-    getElementById(id) { return nodes[id] || null; },
-    addEventListener(name, callback) { documentListeners[name] = callback; }
-  };
-  vm.runInNewContext(script, { document: fakeDocument, window: { takiyaLang: "en" } });
+  const launcher=element(), panel=element(), close=element(), notice=element();
+  panel.hidden=true;
+  const wallet=element(), contact=element(), documentListeners={};
+  const nodes={startSupportChat:launcher,supportChatPanel:panel,endSupportChat:close,supportChatNotice:notice,wallet,contact};
+  const fakeDocument={getElementById(id){return nodes[id]||null;},addEventListener(name,callback){documentListeners[name]=callback;}};
+  const fakeWindow={takiyaLang:"en"};
+  vm.runInNewContext(script,{document:fakeDocument,window:fakeWindow});
 
   launcher.listeners.click();
-  assert.equal(panel.hidden, false);
-  assert.equal(launcher.attributes["aria-expanded"], "true");
-  assert.equal(close.focusCount, 1);
-
+  assert.equal(panel.hidden,false);
+  assert.equal(launcher.attributes["aria-expanded"],"true");
+  assert.equal(close.focusCount,1);
   close.listeners.click();
-  assert.equal(panel.hidden, true);
-  assert.equal(launcher.attributes["aria-expanded"], "false");
-  assert.equal(launcher.focusCount, 1);
+  assert.equal(panel.hidden,true);
+  assert.equal(launcher.attributes["aria-expanded"],"false");
+  assert.equal(launcher.focusCount,1);
 
-  const topic = { dataset: { supportTopic: "deposit" } };
-  documentListeners.click({ target: { closest: selector => selector === "[data-support-topic]" ? topic : null } });
-  assert.match(notice.textContent, /Payment\/deposit service is not connected/);
-  assert.equal(wallet.scrollCount, 1);
-  assert.equal(contact.scrollCount, 0);
+  const route=topic=>documentListeners.click({target:{closest:selector=>selector==="[data-support-topic]"?{dataset:{supportTopic:topic}}:null}});
+  route("deposit");
+  assert.match(notice.textContent,/Payment\/deposit service is not connected/);
+  assert.equal(wallet.scrollCount,1);
+  fakeWindow.takiyaLang="bn";
+  documentListeners["takiya-language-changed"]();
+  assert.match(notice.textContent,/পেমেন্ট\/ডিপোজিট সেবা/);
+  route("contact");
+  assert.match(notice.textContent,/যাচাইকৃত সাপোর্ট যোগাযোগ/);
+  assert.equal(contact.scrollCount,1);
+  fakeWindow.takiyaLang="en";
+  documentListeners["takiya-language-changed"]();
+  assert.match(notice.textContent,/verified support contact has not been published/);
 });
