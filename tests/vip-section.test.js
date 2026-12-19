@@ -166,7 +166,13 @@ test("all three VIP reference tables are complete and accurately documented", ()
   const weeklyPanel = html.slice(weeklyStart, monthlyStart);
   const monthlyPanel = html.slice(monthlyStart, html.indexOf("</section>", monthlyStart));
   assert.ok(levelsPanel.includes("All VIP Level 1–30 thresholds, upgrade rewards and rebate rates are transcribed from the supplied reference screenshots."));
-  assert.ok(weeklyPanel.includes("All Weekly Rewards levels 1–30 and their cumulative amounts and rewards are transcribed from the supplied reference screenshots."));
+  assert.match(weeklyPanel, /data-en="Weekly reward levels 1–15 are transcribed from the supplied screenshot\. Values shown for levels 16–30 are pending source verification\."/);
+  assert.match(weeklyPanel, /Values shown for levels 16–30 are provisional and pending source verification\./);
+  for (const row of [
+    '<tr><td>25</td><td>58,880</td><td>5,888</td></tr>',
+    '<tr><td>28</td><td>98,880</td><td>9,888</td></tr>',
+    '<tr><td>30</td><td>188,880</td><td>18,888</td></tr>'
+  ]) assert.ok(weeklyPanel.includes(row), "preserved verified reference example: " + row);
   assert.ok(monthlyPanel.includes("All Monthly Rewards levels 1–30 and their cumulative amounts and rewards are transcribed from the supplied reference screenshots."));
   assert.doesNotMatch(html, /Levels 16–30 are awaiting|awaiting the lower part of the reference table/i);
 });
