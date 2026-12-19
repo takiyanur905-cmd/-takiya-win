@@ -14,6 +14,7 @@ const repair = fs.readFileSync(
   "utf8"
 );
 const client = fs.readFileSync("js/supabase-auth-score.js", "utf8");
+const anonymousFix = fs.readFileSync("supabase/migrations/20261229000000_exclude_anonymous_game_score_reads.sql", "utf8");
 const privacyFix = fs.readFileSync(
   "supabase/migrations/20261228000000_enforce_private_game_score_reads.sql",
   "utf8"
@@ -40,4 +41,10 @@ test("production privacy migration removes legacy public score access", () => {
   assert.match(privacyFix, /create policy "Users can read own demo scores"[\s\S]*?to authenticated[\s\S]*?using \(\(select auth\.uid\(\)\) = user_id\)/i);
   assert.match(privacyFix, /revoke select on public\.game_scores from public, anon/i);
   assert.match(privacyFix, /grant select on public\.game_scores to authenticated/i);
+});
+
+test("score history excludes anonymous Supabase Auth users", () => {
+  assert.match(anonymousFix, /auth\.uid\(\)\) = user_id[\s\S]*?auth\.jwt\(\)[\s\S]*?is_anonymous[\s\S]*?is false/i);
+  assert.match(anonymousFix, /to authenticated/i);
+  assert.doesNotMatch(anonymousFix, /to public|to anon[\s,]*authenticated/i);
 });
