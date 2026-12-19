@@ -119,6 +119,11 @@ jobs:
           node --check tests/vip-section.test.js
           node --test tests/vip-section.test.js
 
+      - name: Test promotion announcements and verified empty state
+        run: |
+          node --check tests/promotion-section.test.js
+          node --test tests/promotion-section.test.js
+
       - name: Test verified live sports feed API
         run: |
           node --check live-sports-api.js
