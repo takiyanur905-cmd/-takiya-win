@@ -215,3 +215,19 @@ test("provider promotion panel opens, closes, and routes category choices into t
   );
   assert.ok(app.list.children.some(card => card.children[1].textContent === "Cricket · BTI"));
 });
+
+
+test("provider search trims whitespace, ignores case, and preserves the selected category", () => {
+  const app = boot();
+  app.tabs.children.find(button => button.dataset.providerCategory === "Sports").listeners.click();
+  app.search.value = "  bTi  ";
+  app.search.listeners.input();
+  assert.equal(app.list.children.length, 1);
+  assert.equal(app.list.children[0].children[0].textContent, "BTI");
+  assert.equal(app.count.textContent, "1 providers");
+  assert.equal(app.tabs.children.find(button => button.attributes["aria-pressed"] === "true")?.dataset.providerCategory, "Sports");
+  app.search.value = "  ";
+  app.search.listeners.input();
+  assert.ok(app.list.children.length > 1, "blank trimmed query restores the full selected category");
+  assert.ok(app.list.children.every(card => card.children[1].textContent.startsWith("Sports ·")));
+});
