@@ -98,6 +98,35 @@ test("all visible form controls have programmatic labels", () => {
 });
 
 
+
+test("every page navigation control resolves to exactly one top-level main panel", () => {
+  const mainStart = html.indexOf("<main");
+  const mainEnd = html.indexOf("</main>", mainStart);
+  assert.ok(mainStart >= 0 && mainEnd > mainStart, "homepage must contain a main region");
+  const main = html.slice(mainStart, mainEnd);
+  const panelIds = [];
+  let sectionDepth = 0;
+  for (const match of main.matchAll(/<\\/?section\\b[^>]*>/gi)) {
+    const tag = match[0];
+    if (/^<\\//.test(tag)) {
+      sectionDepth = Math.max(0, sectionDepth - 1);
+      continue;
+    }
+    if (sectionDepth === 0 && /\\bclass=["'][^"']*\\bpanel\\b[^"']*["']/.test(tag)) {
+      const id = (tag.match(/\\bid=["']([^"']+)["']/) || [])[1];
+      if (id) panelIds.push(id);
+    }
+    sectionDepth++;
+  }
+
+  const pageTargets = [...html.matchAll(/data-open-page=["']([^"']+)["']/g)].map(match => match[1]);
+  assert.ok(pageTargets.length > 0, "expected page navigation controls");
+  for (const target of new Set(pageTargets)) {
+    assert.equal(panelIds.filter(id => id === target).length, 1,
+      "page target must resolve to exactly one top-level panel: " + target);
+  }
+});
+
 function pageSection(id) {
   const start = html.indexOf('id="' + id + '"');
   assert.notEqual(start, -1, "missing page section: " + id);
