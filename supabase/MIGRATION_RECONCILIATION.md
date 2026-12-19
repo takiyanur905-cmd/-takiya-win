@@ -41,4 +41,4 @@ The repository also contains `20261227000000_restore_own_game_score_read_policy.
 
 ## Reconciliation decision
 
-The repository has 15 migration files while the live history has 8 entries. Several files have equivalent or superseding outcomes but different version identifiers; this is migration-history drift, not proof that every missing file should be applied. No bulk replay, history-table edits, destructive schema changes, or payment migration was performed. Before future migrations, compare exact SQL effects against the live catalog and create a reviewed baseline/repair plan rather than renaming applied history records.
+The repository now has 16 migration files while the live history has 9 entries. Several files have equivalent or superseding outcomes but different version identifiers; this is migration-history drift, not proof that every missing file should be applied. No bulk replay, history-table edits, destructive schema changes, or payment migration was performed. Before future migrations, compare exact SQL effects against the live catalog and create a reviewed baseline/repair plan rather than renaming applied history records.
