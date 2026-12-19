@@ -23,6 +23,12 @@ jobs:
           node --check server.js
           find js games -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Test reference display currency preference
+        run: |
+          node --check js/currency-preference.js
+          node --check tests/currency-preference.test.js
+          node --test tests/currency-preference.test.js
+
       - name: Test daily rewards streak and local-only claim behavior
         run: |
           node --check js/daily-rewards.js
