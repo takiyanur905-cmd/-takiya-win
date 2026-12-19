@@ -126,3 +126,48 @@ test("announcement dialog supports manual access, persistent auto-dismiss, and v
   assert.equal(messageTitle.textContent, "Another update");
   assert.equal(messageBody.textContent, "Trusted update text.");
 });
+
+
+test("announcement popup remains usable when localStorage reads and writes throw", () => {
+  const vm = require("node:vm");
+  const listeners = {};
+  function element() {
+    return {
+      open: false, hidden: false, textContent: "", attributes: {}, handlers: {},
+      setAttribute(name, value) { this.attributes[name] = String(value); },
+      removeAttribute(name) { delete this.attributes[name]; },
+      addEventListener(name, callback) { this.handlers[name] = callback; },
+      focus() {},
+      showModal() { this.open = true; },
+      close() { this.open = false; this.handlers.close?.(); }
+    };
+  }
+  const trigger = element();
+  const dialog = element();
+  const closeButton = element();
+  const dismissButton = element();
+  dialog.querySelector = () => null;
+  const nodes = {
+    openAnnouncementPopup: trigger,
+    announcementDialog: dialog,
+    closeAnnouncementPopup: closeButton,
+    dismissAnnouncementPopup: dismissButton
+  };
+  const document = {
+    getElementById(id) { return nodes[id] || null; },
+    addEventListener(name, callback) { listeners[name] = callback; }
+  };
+  const window = { localStorage: {
+    getItem() { throw new Error("storage unavailable"); },
+    setItem() { throw new Error("storage unavailable"); }
+  }};
+  vm.runInNewContext(fs.readFileSync("js/announcement-popup.js", "utf8"), { document, window });
+  listeners.DOMContentLoaded();
+
+  trigger.handlers.click();
+  assert.equal(dialog.open, true, "manual opening must work when storage cannot be read");
+  dismissButton.handlers.click();
+  assert.equal(dialog.open, false, "dismiss must close even when storage cannot be written");
+  trigger.handlers.click();
+  assert.equal(dialog.open, true, "manual opening must remain available after failed persistence");
+});
