@@ -38,6 +38,6 @@ test("production privacy migration removes legacy public score access", () => {
   assert.match(privacyFix, /drop policy if exists "Public leaderboard read"/i);
   assert.match(privacyFix, /drop policy if exists "Anyone can read demo leaderboard"/i);
   assert.match(privacyFix, /create policy "Users can read own demo scores"[\s\S]*?to authenticated[\s\S]*?using \(\(select auth\.uid\(\)\) = user_id\)/i);
-  assert.match(privacyFix, /revoke select on public\\.game_scores from public, anon/i);
-  assert.match(privacyFix, /grant select on public\\.game_scores to authenticated/i);
+  assert.match(privacyFix, /revoke select on public\.game_scores from public, anon/i);
+  assert.match(privacyFix, /grant select on public\.game_scores to authenticated/i);
 });
