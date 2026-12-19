@@ -56,3 +56,16 @@ A read-only column-level comparison against the repository's base migration foun
 These are schema drift findings, not a recommendation to replay the base migration. The migration uses CREATE TABLE IF NOT EXISTS, which will not reconcile columns or constraints on pre-existing tables. A dedicated, additive repair migration would need to preserve the NULL username row, define a safe backfill value with product-owner approval, add the missing timestamp column if required by the app, and verify identity/constraint behavior before deployment.
 
 The repository currently contains 17 SQL migration files (including the anonymous table-privilege hardening migration). The prior count of 16 in this document is superseded by this current inventory.
+
+## Security Advisor discrepancy follow-up (2026-12-19)
+
+A fresh read-only query of `pg_policies` shows the live `Users can read own demo scores` SELECT predicate as:
+
+```sql
+((SELECT auth.uid()) = user_id)
+AND ((SELECT ((auth.jwt() ->> 'is_anonymous')::boolean)) IS FALSE)
+```
+
+Both auth function calls are inside scalar subqueries, matching the documented initplan pattern and the repository migration's intended expression. However, the latest Supabase Security Advisor response still reports `auth_rls_initplan` for this policy. Treat this as an unresolved advisor/catalog discrepancy (possibly stale lint state), not as a cleared warning. Do not weaken or remove the anonymous-user guard to silence the warning. Recheck after the advisor refreshes and retain the owner-only plus non-anonymous policy semantics.
+
+The same advisor response still reports five authenticated-callable SECURITY DEFINER functions and disabled leaked-password protection. Their function grants and Auth configuration remain separate review items; no changes were made in this batch.
