@@ -340,3 +340,30 @@ The latest main-branch GitHub Actions runs have now both completed successfully:
 These are automated repository/clean-database checks. They do not establish production deployment health, external provider connectivity, visual parity with the unavailable reference host, or completion of the remaining owner-configured Auth security setting. The current Security Advisor warning scan still reports leaked-password protection disabled and seven authenticated-callable SECURITY DEFINER RPC signatures; preserve the intentional authenticated wallet/referral RPC contract pending individual review.
 
 The Render production health/deployment check remains pending workspace confirmation. No production deploy was initiated by this verification.
+
+
+## Fresh catalog reconciliation pass (2026-12-19, read-only)
+
+A fresh live history read still returns **21 migration entries**. The repository inventory contains **19 SQL migration files**. Exact version comparison yields four exact matches and 17 live history versions without exact-named repository files; 15 repository files do not have an exact live version. This is identifier drift, not evidence that migrations should be replayed.
+
+The following read-only catalog evidence was collected from the live project in this pass:
+
+- Core constraints present: `game_scores_game_type_check` includes `quick_challenge`; score range is 0–100000; `profiles.username` has a unique constraint; wallet ledger amount, asset, and transaction-type checks are present.
+- Wallet request idempotency is present as partial unique index `wallet_transactions_sender_request_key_uidx` on `(sender_id, request_key)`, only where request_key is non-null.
+- Wallet history indexes exist for both sender and recipient ordered by `created_at DESC`.
+- Payment transaction constraints enforce positive amounts, BDT currency, provider allow-list (bKash/Nagad/Rocket), action allow-list, status allow-list, idempotency-key length, unique per-user idempotency, and auth.users ownership.
+- Payment provider reference and provider transaction identifiers each have partial unique indexes; the per-user created-time index is present.
+- Live browser RLS policies remain owner-scoped for profiles, scores, wallet balances, wallet ledger, and business payment transactions. Score SELECT requires authenticated, non-anonymous owner identity. Provider-event and rate-limit tables remain server-only/default-deny with no client policy.
+- Payment transaction status and updated-at triggers are present.
+
+This evidence verifies selected **final-state effects**, but it does not recover the original SQL text for the 17 live-only migration versions. Exact semantic equivalence with each candidate repository file remains unproven unless the migration body and live catalog effect are compared line-by-line. Keep the migration history immutable and do not execute historical DDL to make counts equal.
+
+### Reconciliation disposition
+
+1. Exact-version matches remain the four files listed in the previous section.
+2. Candidate pairs remain name-level candidates only; no pair is promoted to “exact SQL match” based solely on the catalog.
+3. The four live-only changes without dedicated repository migration artifacts still need source recovery or a reviewed reconstruction: browser table privilege/payment-read hardening, game-score auth RLS expression normalization, core profile/score constraint reconciliation, and authenticated wallet read restoration.
+4. Repository-only business-payment files have live final-state counterparts, but compare trigger bodies, function bodies, grants, and default privileges before treating the file as the immutable source of the applied migration.
+5. No production DDL, migration repair, history-table edit, or data mutation was performed in this pass.
+
+The 19-file/21-entry counts and the evidence above supersede older counts in this document. Earlier historical sections are retained for audit context; where their counts differ, use this latest section.
