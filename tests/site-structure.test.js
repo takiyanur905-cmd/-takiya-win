@@ -106,14 +106,14 @@ test("every page navigation control resolves to exactly one top-level main panel
   const main = html.slice(mainStart, mainEnd);
   const panelIds = [];
   let sectionDepth = 0;
-  for (const match of main.matchAll(/<\\/?section\\b[^>]*>/gi)) {
+  for (const match of main.matchAll(/<\/?section\b[^>]*>/gi)) {
     const tag = match[0];
-    if (/^<\\//.test(tag)) {
+    if (/^<\//.test(tag)) {
       sectionDepth = Math.max(0, sectionDepth - 1);
       continue;
     }
-    if (sectionDepth === 0 && /\\bclass=["'][^"']*\\bpanel\\b[^"']*["']/.test(tag)) {
-      const id = (tag.match(/\\bid=["']([^"']+)["']/) || [])[1];
+    if (sectionDepth === 0 && /\bclass=["'][^"']*\bpanel\b[^"']*["']/.test(tag)) {
+      const id = (tag.match(/\bid=["']([^"']+)["']/) || [])[1];
       if (id) panelIds.push(id);
     }
     sectionDepth++;
