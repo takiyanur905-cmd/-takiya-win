@@ -189,9 +189,9 @@ test("opening the drawer and tabbing skips hidden focusable elements", () => {
   app.first.visible = false;
   app.toggle.listeners.click();
   assert.equal(app.first.focused, 0, "hidden first item must not receive initial focus");
-  assert.equal(app.last.focused, 0, "visible item is not focused until needed");
+  assert.equal(app.last.focused, 1, "the first visible item receives initial focus");
 
-  app.document.activeElement = app.sidebar;
+  app.document.activeElement = app.last;
   let prevented = false;
   app.documentListeners.keydown({
     key: "Tab",
@@ -200,5 +200,5 @@ test("opening the drawer and tabbing skips hidden focusable elements", () => {
   });
   assert.equal(prevented, true);
   assert.equal(app.first.focused, 0);
-  assert.equal(app.last.focused, 1, "first visible item receives focus");
+  assert.equal(app.last.focused, 2, "focus remains on the only visible item");
 });
