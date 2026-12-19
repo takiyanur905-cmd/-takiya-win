@@ -298,11 +298,13 @@ select ok(
   'wallet tables expose read-only owner-scoped access to authenticated users');
 select ok(
   has_function_privilege('authenticated', 'public.ensure_takiya_wallet()', 'EXECUTE')
-  and has_function_privilege('authenticated', 'public.convert_takiya_rewards(bigint)', 'EXECUTE')
   and has_function_privilege('authenticated', 'public.find_takiya_wallet_recipient(text)', 'EXECUTE')
-  and has_function_privilege('authenticated', 'public.transfer_takiya_cash_demo(uuid, numeric)', 'EXECUTE')
-  and has_function_privilege('authenticated', 'public.get_takiya_referrals()', 'EXECUTE'),
-  'authenticated users can call the five owner-checked wallet and referral RPCs');
+  and has_function_privilege('authenticated', 'public.get_takiya_referrals()', 'EXECUTE')
+  and has_function_privilege('authenticated', 'public.convert_takiya_rewards(bigint, uuid)', 'EXECUTE')
+  and has_function_privilege('authenticated', 'public.transfer_takiya_cash_demo(uuid, numeric, uuid)', 'EXECUTE')
+  and not has_function_privilege('authenticated', 'public.convert_takiya_rewards(bigint)', 'EXECUTE')
+  and not has_function_privilege('authenticated', 'public.transfer_takiya_cash_demo(uuid, numeric)', 'EXECUTE'),
+  'authenticated users can call owner-scoped wallet APIs and idempotent mutations, but not legacy non-idempotent overloads');
 select ok(
   not has_function_privilege('anon', 'public.ensure_takiya_wallet()', 'EXECUTE')
   and not has_function_privilege('anon', 'public.convert_takiya_rewards(bigint)', 'EXECUTE')
