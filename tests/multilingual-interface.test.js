@@ -92,3 +92,19 @@ test("Arabic and Urdu use RTL while other supported languages use LTR", () => {
   const hindi = boot("hi");
   assert.equal(hindi.document.documentElement.dir, "ltr");
 });
+
+test("all 16 advertised languages load a localized game message and the correct text direction", () => {
+  const languages = ["en", "bn", "hi", "ur", "ne", "si", "ar", "fr", "es", "pt", "ru", "ms", "id", "th", "fil", "zh"];
+  for (const language of languages) {
+    const app = boot(language);
+    assert.equal(app.select.value, language, "language should be accepted: " + language);
+    assert.equal(app.document.documentElement.lang, language);
+    assert.equal(app.document.documentElement.dir, ["ar", "ur"].includes(language) ? "rtl" : "ltr");
+    const message = app.window.localizeTakiya("Congratulations! Correct answer.");
+    assert.equal(typeof message, "string");
+    assert.ok(message.length > 0, "game message should be available: " + language);
+    if (language !== "en") {
+      assert.notEqual(message, "Congratulations! Correct answer.", "game message should be translated: " + language);
+    }
+  }
+});
