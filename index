@@ -295,8 +295,8 @@
   <div class="rank-notification-panel" id="rankNotifications" aria-live="polite">
     <div class="section-heading"><h3 data-en="Rank Notifications" data-bn="র‍্যাঙ্ক নোটিফিকেশন">Rank Notifications</h3><span class="small" data-en="Account updates" data-bn="অ্যাকাউন্ট আপডেট">Account updates</span></div>
     <div class="rank-notification-grid">
-      <article><strong data-en="Rank Up" data-bn="র‍্যাঙ্ক বৃদ্ধি">Rank Up</strong><p data-en="No verified rank-up updates yet." data-bn="এখনো কোনো যাচাইকৃত র‍্যাঙ্ক বৃদ্ধির আপডেট নেই।">No verified rank-up updates yet.</p></article>
-      <article><strong data-en="Rank Lowered" data-bn="র‍্যাঙ্ক হ্রাস">Rank Lowered</strong><p data-en="No verified rank-lowered updates yet." data-bn="এখনো কোনো যাচাইকৃত র‍্যাঙ্ক হ্রাসের আপডেট নেই।">No verified rank-lowered updates yet.</p></article>
+      <article><strong data-en="Rank Up" data-bn="র‍্যাঙ্ক বৃদ্ধি">Rank Up</strong><p data-en="No verified rank-up updates yet." data-bn="এখনো কোনো যাচাইকৃত র‍্যাঙ্ক বৃদ্ধির আপডেট নেই।">No verified rank-up updates yet.</p><a class="vip-journey-link" href="#vipRewards" data-en="View Rewards" data-bn="পুরস্কার দেখুন">View Rewards</a></article>
+      <article><strong data-en="Rank Lowered" data-bn="র‍্যাঙ্ক হ্রাস">Rank Lowered</strong><p data-en="No verified rank-lowered updates yet." data-bn="এখনো কোনো যাচাইকৃত র‍্যাঙ্ক হ্রাসের আপডেট নেই।">No verified rank-lowered updates yet.</p><a class="vip-journey-link" href="#vipRewards" data-en="View Rewards" data-bn="পুরস্কার দেখুন">View Rewards</a></article>
     </div>
     <p class="rank-notification-note" data-en="Notifications will appear only after a verified account-rank event is recorded. This panel does not change ranks or issue rewards." data-bn="যাচাইকৃত অ্যাকাউন্ট র‍্যাঙ্কের ঘটনা রেকর্ড হলেই শুধু নোটিফিকেশন দেখা যাবে। এই প্যানেল র‍্যাঙ্ক পরিবর্তন বা পুরস্কার প্রদান করে না।">Notifications will appear only after a verified account-rank event is recorded. This panel does not change ranks or issue rewards.</p>
   </div>
