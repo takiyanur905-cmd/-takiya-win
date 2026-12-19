@@ -219,6 +219,24 @@ test("information-page sidebar and footer hash links navigate to their matching 
 });
 
 
+test("hashchange navigation restores known pages, clears stale sidebar state, and ignores unknown hashes", () => {
+  const app = boot("https://takiya.test/#about");
+  const aboutLink = app.links.find(link => link.href.endsWith("#about"));
+  assert.equal(aboutLink.attributes["aria-current"], "page");
+
+  app.window.location.hash = "#wallet";
+  app.windowListeners.hashchange();
+  assert.equal(app.pages.find(page => page.id === "wallet").attributes["aria-hidden"], "false");
+  assert.equal(app.pages.filter(page => page.attributes["aria-hidden"] === "false").length, 1);
+  assert.equal(aboutLink.attributes["aria-current"], undefined);
+  assert.ok(app.dispatched.some(event => event.type === "takiya-page-shown" && event.detail.page === "wallet"));
+
+  app.window.location.hash = "#unknown-page";
+  app.windowListeners.hashchange();
+  assert.equal(app.pages.find(page => page.id === "home").attributes["aria-hidden"], "false");
+  assert.equal(app.pages.filter(page => page.attributes["aria-hidden"] === "false").length, 1);
+});
+
 test("all remaining product panels navigate through page controls and keep one active panel", () => {
   const targets = [
     "categories", "referenceProviderCatalog", "hotGames", "liveSports",
