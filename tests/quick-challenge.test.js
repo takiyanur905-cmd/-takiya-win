@@ -134,3 +134,17 @@ test('a previous round score-save response cannot overwrite a restarted round', 
   assert.equal(app.nodes['data-challenge-result'].textContent, '',
     'the old round must not write its result into the new round');
 });
+
+test('completed score-save status follows language changes', async () => {
+  const app = harness({ loggedIn: true, save: async () => true });
+  app.nodes['data-challenge-start'].click();
+  for (let i = 0; i < 10; i++) {
+    app.nodes['data-challenge-options'].children[0].click();
+    app.nodes['data-challenge-next'].click();
+  }
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(app.nodes['data-challenge-result'].textContent, /saved to your account/);
+  app.window.takiyaLang = 'bn';
+  app.documentListeners['takiya-language-changed']();
+  assert.match(app.nodes['data-challenge-result'].textContent, /আপনার স্কোর অ্যাকাউন্টে সংরক্ষিত হয়েছে/);
+});
