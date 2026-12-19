@@ -86,3 +86,17 @@ The adapter currently accepts up to 100 events per response and drops malformed 
 - Live Casino and Casino Games require the provider's approved launch API/SDK, game identifiers, and permitted domains. A provider name in the catalog does not mean its games can launch.
 - Business payments are limited to the requested bKash, Nagad, and Rocket methods. Their Send Money, Cash Out, and Payment actions remain unavailable until the respective official merchant API contracts, approved credentials, callback/signature rules, and a reviewed real-money ledger design are in place. Do not create demo transactions or automatically credit a wallet.
 - JILI is a game-provider catalog entry only at this stage; no JILI operator launch API or wallet deposit/withdrawal integration is configured.
+
+
+## JILI Games provider onboarding
+
+JILI is a **game provider**, not a payment provider. Its public catalog is available at <https://jiligames.com/games>. That catalog is for product discovery only; public "Play Now" links are not operator API documentation and must not be copied as Takiya Win launch URLs.
+
+Before enabling JILI:
+1. Obtain an operator/partner account and written approval for the intended market and distribution model.
+2. Request the current official integration package: API documentation, operator/agent identifier, credentials, game-list endpoint, launch-session endpoint, callback/webhook contract, wallet debit/credit rules, signature verification, IP allowlist, and sandbox access.
+3. Confirm permitted game artwork/title redistribution and the market/licensing requirements for Bangladesh before displaying or launching titles.
+4. Map the provider's wallet and settlement callbacks to a reviewed server-side ledger. Never expose JILI secrets in the browser or accept client-reported balances/wins.
+5. Add a dedicated server-side adapter only after the actual API contract is received; test signature failures, duplicate callbacks, retries, insufficient balance, session expiry, and rollback before production.
+
+A SiGMA Asia 2024 event-guide PDF lists `jili-service@jiligames.com` as a JILI Games contact. Treat this as a lead, not a verified current API onboarding address; confirm the contact through the official JILI domain before sending business or identity documents. No JILI operator account, API credentials, or official API documentation have been supplied to this repository, so the current JILI entry remains catalog-only and non-launchable.
