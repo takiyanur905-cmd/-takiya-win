@@ -106,3 +106,53 @@ A read-only catalog inspection reviewed the five functions still listed by Secur
 All five definitions are `SECURITY DEFINER` and pin `search_path`. Four explicitly reject a null `auth.uid()`; the referral-list SQL function scopes rows directly to `auth.uid()`. These observations support that the functions are intentionally callable by signed-in users, but do not by themselves constitute a full security approval. Keep the five Advisor warnings visible for owner review; do not blanket-revoke authenticated execution because the wallet UI calls these RPCs. Reassess each function's exposure, input validation, data-minimization and product need individually before changing grants.
 
 The same Security Advisor check reports Supabase Auth leaked-password protection as disabled. This is an Auth configuration item, not a SQL migration. It remains unresolved; enable it through the authorized Supabase Auth settings workflow and then re-run the Advisor rather than claiming it is fixed by database SQL.
+
+## Superseding live snapshot (2026-12-19, after Wallet idempotency work)
+
+This section supersedes earlier migration counts and statements above where they conflict with the later live catalog inspection.
+
+### Current live migration history (21 entries)
+
+`20261218121252 quick_challenge_game_type`,
+`20261218150325 wallet_referral_demo_foundation`,
+`20261218165018 restrict_wallet_and_trigger_function_execution`,
+`20261218165317 remove_legacy_public_profile_and_score_policies`,
+`20261218183836 wallet_query_indexes`,
+`20261218183849 optimize_rls_policy_evaluation`,
+`20261218183916 remove_redundant_game_score_read_policy`,
+`20261219034802 enforce_private_game_score_reads`,
+`20261219040041 exclude_anonymous_game_score_reads`,
+`20261219052031 revoke_anon_public_table_privileges`,
+`20261219052126 business_payment_foundation`,
+`20261219052130 business_payment_update_guards`,
+`20261219052133 business_payment_verified_at_guard`,
+`20261219052136 business_payment_service_role_grants`,
+`20261219052140 business_payment_rate_limits`,
+`20261219052211 harden_browser_table_privileges_and_payment_reads`,
+`20261219052227 normalize_game_score_auth_rls_expression`,
+`20261219052351 reconcile_core_profile_and_score_constraints`,
+`20261219052736 harden_security_definer_search_paths`,
+`20261219053106 restore_authenticated_wallet_read_access`,
+`20261219053222 wallet_request_idempotency`.
+
+### Current repository migration inventory
+
+The repository currently has 18 SQL migration files. Several live migrations were applied directly through the Supabase project and do not yet have matching repository migration files or matching version identifiers. The live history and repository folder are therefore not fully reconciled. Do not change the live migration history table or replay already-applied DDL just to make counts match. The missing migration-file reconciliation remains a release task and needs reviewed, immutable migration artifacts for each live-only change.
+
+The old `20261219053200_wallet_request_idempotency.sql` duplicate was removed from the repository. The canonical migration file is now `20261219053222_wallet_request_idempotency.sql`, matching the live migration version.
+
+### Wallet idempotency and setup parity
+
+The live database has `wallet_transactions.request_key`, a partial unique index on `(sender_id, request_key)`, and authenticated RPC overloads for reward conversion and Cash Demo transfer that accept a stable UUID request key. The browser client sends and retains request keys for retries. Repeating the same operation/key is handled idempotently; reusing a key for a different operation payload is rejected.
+
+The canonical `supabase/setup.sql` was updated after the original wallet schema to apply the same idempotency column/index and RPC definitions for fresh/manual setup. The standalone migration remains the deployment artifact. The root `setup.sql` is explicitly legacy/minimal and must not be treated as the production schema.
+
+### Latest automated verification state at this snapshot
+
+- GitHub JavaScript/application validation on commit `39d1e06dc4af1b5ff039c49798b07383a001cbbf` completed successfully.
+- The database pgTAP run on earlier commits failed assertion 58 because the assertion expected compatibility wrappers themselves to contain `auth.uid()`, although they delegate to overloads that enforce `auth.uid()`. The assertion was corrected to verify the wrappers delegate to the authenticated overloads. A new CI run was started for that correction; its final result must be checked before release.
+- A new full application validation run was also started after the test correction and setup parity update; its final result must be checked before release.
+
+### Remaining security/configuration review
+
+The current Security Advisor still reports authenticated-callable SECURITY DEFINER wallet/referral RPCs and disabled leaked-password protection. The authenticated RPCs are intentional app entry points and must not be blanket-revoked; review their individual authorization, input checks, grants, and data scope. Leaked-password protection is an Auth Dashboard configuration item and remains pending until enabled and rechecked. No real payment provider is connected; do not simulate settlement or credit a real wallet.
