@@ -458,3 +458,17 @@ This narrows provenance: the current repository Git history does not contain a r
 ### External public-source search (2026-12-19)
 
 The four exact live version identifiers were also searched as public web/GitHub-indexed strings, alongside the repository name and Supabase migration context. No indexed public source or alternate copy containing those exact migration bodies was located. The repository's branch listing exposed only `main`; no second repository branch containing an alternate migration history was identified in that check. This is a bounded search result, not proof that no external copy exists: private forks, unindexed repositories, local operator workspaces, deployment bundles, CI artifacts, and database backups remain possible authoritative sources. No body was reconstructed from live catalog state.
+
+
+### Direct migration-ledger recheck (2026-12-19, read-only)
+
+A fresh direct query of `supabase_migrations.schema_migrations` returned 21 rows. It independently reconfirmed the four live-only version/name pairs that still lack exact original SQL bodies in the repository:
+
+- `20261219052211` — `harden_browser_table_privileges_and_payment_reads`
+- `20261219052227` — `normalize_game_score_auth_rls_expression`
+- `20261219052351` — `reconcile_core_profile_and_score_constraints`
+- `20261219053106` — `restore_authenticated_wallet_read_access`
+
+The same ledger includes the five business-payment migration versions (20261219052126 through 20261219052140), the anonymous table-privilege revocation (20261219052031), and the later security-definer/search-path and wallet-idempotency entries. This confirms the current live ledger count and names, but the ledger stores migration identifiers rather than the original SQL body; it is not a source-recovery artifact.
+
+A further exact-name GitHub code-index search for all four live-only migration names returned no indexed matches. The repository's migration source remains unrecovered. No production DDL, migration-history edits, replay, grants, policies, or data changes were performed.
