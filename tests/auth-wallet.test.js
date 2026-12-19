@@ -181,3 +181,25 @@ test("payment actions remain unavailable without a verified provider integration
   assert.match(html, /disabled/);
   assert.match(client, /DEMO-ONLY WALLET/);
 });
+
+
+test("wallet balance response rejects negative, fractional reward points and non-finite cash", () => {
+  assert.match(client, /const rewardPoints = Number\(balance\.reward_points \?\? 0\)/);
+  assert.match(client, /Number\.isSafeInteger\(rewardPoints\) \|\| rewardPoints < 0/);
+  assert.match(client, /!Number\.isFinite\(cashDemo\) \|\| cashDemo < 0/);
+  assert.match(client, /throw new Error\('Wallet balance response is invalid'\)/);
+  assert.match(client, /cash\.textContent = cashDemo\.toFixed\(2\)/);
+});
+
+test("referral downline ignores null, array, and primitive rows from a malformed RPC response", () => {
+  assert.match(client, /rows = Array\.isArray\(data\)\s*\? data\.filter\(item => item && typeof item === 'object' && !Array\.isArray\(item\)\)/);
+  assert.match(client, /rows\.forEach\(item => \{/);
+  assert.match(client, /name\.textContent = item\.username \|\|/);
+});
+
+test("wallet and referral requests remain scoped to the current account after asynchronous completion", () => {
+  assert.match(client, /requestId !== walletRequestId \|\| currentUser\?\.id !== user\.id/);
+  assert.match(client, /requestId !== referralRequestId \|\| currentUser\?\.id !== ownerId/);
+  assert.match(client, /transferRequestId !== walletTransferRequestId \|\| currentUser\?\.id !== transferUserId/);
+  assert.match(client, /if \(requestId === recipientSearchRequestId\) recipientSearchButton\.disabled = false/);
+});
