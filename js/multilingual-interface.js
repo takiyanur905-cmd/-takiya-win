@@ -221,7 +221,7 @@
   const label=document.getElementById('languageLabel');if(label)label.textContent=languageLabels[lang]||'Language';
   const languageSelect=document.getElementById('languageSelect');if(languageSelect)languageSelect.setAttribute('aria-label',languageLabels[lang]||'Language');
   const navigationLabels={en:'Main navigation',bn:'প্রধান নেভিগেশন',hi:'मुख्य नेविगेशन',ur:'مرکزی نیویگیشن',ne:'मुख्य नेभिगेसन',si:'ප්‍රධාන සංචාලනය',ar:'التنقل الرئيسي',fr:'Navigation principale',es:'Navegación principal',pt:'Navegação principal',ru:'Главная навигация',ms:'Navigasi utama',id:'Navigasi utama',th:'เมนูนำทางหลัก',fil:'Pangunahing nabigasyon',zh:'主导航'};
-  const navigation=document.querySelector('nav[aria-label]');if(navigation)navigation.setAttribute('aria-label',navigationLabels[lang]||navigationLabels.en);
+  const navigation=document.querySelector('aside.site-sidebar[aria-label]');if(navigation)navigation.setAttribute('aria-label',navigationLabels[lang]||navigationLabels.en);
   try{localStorage.setItem('takiya-language',lang);}catch(e){}
  }
  let saved='en';try{saved=localStorage.getItem('takiya-language')||'en';}catch(e){}
