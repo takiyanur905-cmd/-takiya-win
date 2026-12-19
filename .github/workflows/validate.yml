@@ -95,6 +95,11 @@ jobs:
           node --check tests/feed-page-ui.test.js
           node --test tests/feed-page-ui.test.js
 
+      - name: Test private game score history RLS migration
+        run: |
+          node --check tests/game-score-rls-migration.test.js
+          node --test tests/game-score-rls-migration.test.js
+
       - name: Test account flows and demo wallet safety
         run: |
           node --check js/supabase-auth-score.js
