@@ -83,3 +83,26 @@ test("carousel does not hijack arrow keys in form controls", () => {
   assert.equal(carousel.key("ArrowRight", input), false);
   assert.deepEqual(slides.map(slide => slide.hidden), [false, true, true]);
 });
+
+
+test("carousel slides and dots expose descriptive accessible labels", () => {
+  const { slides, dots } = setup();
+  slides.forEach((slide, index) => {
+    assert.equal(slide.attributes.role, "group");
+    assert.equal(slide.attributes["aria-roledescription"], "slide");
+    assert.equal(slide.attributes["aria-label"], `${index + 1} of ${slides.length}`);
+    assert.equal(dots[index].attributes["aria-label"], `Show slide ${index + 1} of ${slides.length}`);
+  });
+});
+
+test("carousel safely leaves incomplete markup untouched", () => {
+  const document = {
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    getElementById: () => null
+  };
+  assert.doesNotThrow(() => vm.runInNewContext(
+    fs.readFileSync("js/home-banner-carousel.js", "utf8"),
+    { document }
+  ));
+});
