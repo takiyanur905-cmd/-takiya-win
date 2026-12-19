@@ -113,3 +113,24 @@ test('Quick Challenge selects a ten-question round with a Fisher–Yates shuffle
   assert.match(source, /round = shuffled\.slice\(0, 10\)/);
   assert.doesNotMatch(source, /sort\(\(\) => Math\.random\(\) - 0\.5\)/);
 });
+
+test('a previous round score-save response cannot overwrite a restarted round', async () => {
+  let resolveSave;
+  const app = harness({
+    loggedIn: true,
+    save: () => new Promise(resolve => { resolveSave = resolve; })
+  });
+  app.nodes['data-challenge-start'].click();
+  for (let i = 0; i < 10; i++) {
+    app.nodes['data-challenge-options'].children[0].click();
+    app.nodes['data-challenge-next'].click();
+  }
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(typeof resolveSave, 'function', 'the completed round should start its score save');
+  app.nodes['data-challenge-start'].click();
+  assert.equal(app.nodes['data-challenge-result'].textContent, '');
+  resolveSave(true);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(app.nodes['data-challenge-result'].textContent, '',
+    'the old round must not write its result into the new round');
+});
