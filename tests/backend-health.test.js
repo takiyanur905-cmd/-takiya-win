@@ -8,7 +8,7 @@ test("backend health and config-check endpoints respond safely over HTTP", async
   const port = 32000 + (process.pid % 20000);
   const child = spawn(process.execPath, ["server.js"], {
     cwd: process.cwd(),
-    env: { ...process.env, PORT: String(port) },
+    env: { ...process.env, PORT: String(port), SUPABASE_SERVICE_ROLE_KEY: "test-service-secret-never-expose", SUPABASE_ANON_KEY: "test-anon-secret-never-expose", JWT_SECRET: "test-jwt-secret-never-expose" },
     stdio: ["ignore", "ignore", "pipe"]
   });
   let stderr = "";
@@ -48,6 +48,13 @@ test("backend health and config-check endpoints respond safely over HTTP", async
   assert.deepEqual(Object.keys(configBody), ["hasSupabaseUrl"]);
   assert.equal(typeof configBody.hasSupabaseUrl, "boolean");
   assert.equal(JSON.stringify(configBody).includes("service_role"), false);
+  assert.equal(JSON.stringify(configBody).includes("test-service-secret-never-expose"), false);
+  assert.equal(JSON.stringify(configBody).includes("test-anon-secret-never-expose"), false);
+  assert.equal(JSON.stringify(configBody).includes("test-jwt-secret-never-expose"), false);
+
+  const configHead = await fetch(`${base}/config-check`, { method: "HEAD" });
+  assert.equal(configHead.status, 200);
+  assert.equal(await configHead.text(), "");
 
   const unsupported = await fetch(`${base}/health`, { method: "POST" });
   assert.equal(unsupported.status, 405);
