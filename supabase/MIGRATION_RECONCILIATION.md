@@ -367,3 +367,15 @@ This evidence verifies selected **final-state effects**, but it does not recover
 5. No production DDL, migration repair, history-table edit, or data mutation was performed in this pass.
 
 The 19-file/21-entry counts and the evidence above supersede older counts in this document. Earlier historical sections are retained for audit context; where their counts differ, use this latest section.
+
+
+### Function and trigger source comparison (2026-12-19, read-only)
+
+A follow-up live catalog inspection compared the deployed PL/pgSQL bodies and trigger definitions with repository migration sources:
+
+- public.guard_business_payment_status_transition() matches the final replacement body in 20261220_business_payment_verified_at_guard.sql: it enforces the allowed state transitions and checks verified_at on every row update whenever the resulting status is succeeded or refunded. The live trigger is the later BEFORE UPDATE form, not the earlier status-column-only trigger in 20261219_business_payment_update_guards.sql.
+- public.set_business_payment_updated_at() matches the body in 20261219_business_payment_update_guards.sql, including the empty search path; the live updated-at trigger is present.
+- public.consume_business_payment_rate_limit(uuid, integer, integer) matches the function body in 20261222_business_payment_rate_limits.sql, including bounded parameters, atomic upsert/window reset, and the per-window request counter. The live function is SECURITY DEFINER with an empty search path.
+- Live wallet history, wallet request-idempotency, and payment transaction indexes match the intended definitions in their corresponding repository migrations. The live payment transaction SELECT policy is authenticated-owner scoped and rejects anonymous Auth users; the wallet ledger SELECT policy is sender/recipient scoped and rejects anonymous Auth users. Provider-event and rate-limit tables have no client-facing policies.
+
+This advances these three function/trigger sources from name-level candidates to body-level matches after normalizing PostgreSQL deparser formatting. It does not establish that every live-only history row has been recovered, nor does it prove all grants/default privileges for every historical change. No production DDL, migration replay, history-table edit, or data mutation was performed.
