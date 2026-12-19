@@ -46,7 +46,10 @@
       const teams = document.createElement('p');
       teams.textContent = event.home + ' vs ' + event.away;
       const meta = document.createElement('small');
-      const date = event.startTime ? new Date(event.startTime).toLocaleString(language() === 'bn' ? 'bn-BD' : 'en-GB') : '';
+      const parsedDate = event.startTime ? new Date(event.startTime) : null;
+      const date = parsedDate && Number.isFinite(parsedDate.getTime())
+        ? parsedDate.toLocaleString(language() === 'bn' ? 'bn-BD' : 'en-GB')
+        : '';
       meta.textContent = [event.status, event.score, date].filter(Boolean).join(' · ');
       card.append(competition, teams, meta);
       fragment.append(card);
@@ -63,7 +66,14 @@
     try {
       const response = await fetch('/api/live-sports', { headers: { Accept: 'application/json' }, cache: 'no-store' });
       const payload = await response.json();
-      if (response.ok && payload.status === 'connected' && Array.isArray(payload.events)) render(payload.events);
+      if (response.ok && payload.status === 'connected' && Array.isArray(payload.events)) {
+        const validEvents = payload.events.filter(event => event &&
+          ['competition', 'sport', 'home', 'away', 'status'].every(key =>
+            typeof event[key] === 'string' && event[key].trim()
+          )
+        );
+        render(validEvents);
+      }
       else if (payload.status === 'unconfigured') showMessage('unconfigured');
       else showMessage('unavailable');
     } catch {
