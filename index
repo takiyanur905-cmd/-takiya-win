@@ -181,6 +181,32 @@
       <p data-en="There are no verified announcements to show right now. New updates will appear here when they are published." data-bn="এই মুহূর্তে দেখানোর মতো কোনো যাচাইকৃত ঘোষণা নেই। নতুন আপডেট প্রকাশিত হলে এখানে দেখা যাবে।">There are no verified announcements to show right now. New updates will appear here when they are published.</p>
     </div>
   </div>
+  <div class="promotion-game-entry">
+    <h3 data-en="Provider Promotion Games" data-bn="প্রোভাইডার প্রমোশন গেম">Provider Promotion Games</h3>
+    <p data-en="Browse the reference provider categories. Provider game tiles will appear only after a verified game feed is connected." data-bn="রেফারেন্সের প্রোভাইডার ক্যাটাগরি দেখুন। যাচাইকৃত গেম ফিড সংযুক্ত হলেই গেমের তালিকা দেখানো হবে।">Browse the reference provider categories. Provider game tiles will appear only after a verified game feed is connected.</p>
+    <button type="button" id="openProviderPromotionGames" data-en="Browse provider games" data-bn="প্রোভাইডার গেম দেখুন">Browse provider games</button>
+  </div>
+  <dialog id="providerPromotionDialog" class="provider-promotion-dialog" aria-labelledby="providerPromotionTitle">
+    <div class="provider-promotion-dialog-content">
+      <div class="promotion-feed-heading">
+        <h3 id="providerPromotionTitle" data-en="Provider Promotion Games" data-bn="প্রোভাইডার প্রমোশন গেম">Provider Promotion Games</h3>
+        <button type="button" data-close-provider-promotion aria-label="Close provider promotion games">×</button>
+      </div>
+      <p data-en="Choose a provider category to view its directory. No third-party game is launched from this panel because a verified provider game feed is not connected." data-bn="ডিরেক্টরি দেখতে একটি প্রোভাইডার ক্যাটাগরি বাছুন। যাচাইকৃত গেম ফিড সংযুক্ত না থাকায় এই প্যানেল থেকে কোনো তৃতীয় পক্ষের গেম চালু হবে না।">Choose a provider category to view its directory. No third-party game is launched from this panel because a verified provider game feed is not connected.</p>
+      <div class="provider-promotion-categories" aria-label="Provider game categories">
+        <button type="button" data-browse-provider-category="eSport">eSport</button>
+        <button type="button" data-browse-provider-category="Sports">Sports</button>
+        <button type="button" data-browse-provider-category="Cricket">Cricket</button>
+        <button type="button" data-browse-provider-category="Casino">Casino</button>
+        <button type="button" data-browse-provider-category="Slot">Slot</button>
+        <button type="button" data-browse-provider-category="Fishing">Fishing</button>
+        <button type="button" data-browse-provider-category="Lottery">Lottery</button>
+        <button type="button" data-browse-provider-category="Horse">Horse</button>
+        <button type="button" data-browse-provider-category="Crash">Crash</button>
+      </div>
+      <p class="payment-note" data-en="Provider names are directory entries, not confirmation that games are available or playable." data-bn="প্রোভাইডারের নাম শুধু ডিরেক্টরির তথ্য; এগুলো গেম চালু বা খেলার উপযোগী হওয়ার নিশ্চয়তা নয়।">Provider names are directory entries, not confirmation that games are available or playable.</p>
+    </div>
+  </dialog>
   <div class="promotion-library-link">
     <div>
       <h3 data-en="Explore the game library" data-bn="গেম লাইব্রেরি ঘুরে দেখুন">Explore the game library</h3>
