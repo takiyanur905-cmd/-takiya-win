@@ -1,0 +1,30 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+
+const setup = fs.readFileSync("supabase/setup.sql", "utf8");
+const cleanup = fs.readFileSync(
+  "supabase/migrations/20261226000000_remove_redundant_game_score_read_policy.sql",
+  "utf8"
+);
+const repair = fs.readFileSync(
+  "supabase/migrations/20261227000000_restore_own_game_score_read_policy.sql",
+  "utf8"
+);
+const client = fs.readFileSync("js/supabase-auth-score.js", "utf8");
+
+test("recent game activity remains readable only by the authenticated score owner", () => {
+  assert.match(client, /from\(['"]game_scores['"]\)[\s\S]*?\.select\('score,game_type,created_at'\)[\s\S]*?\.eq\('user_id',user\.id\)/);
+  assert.match(setup, /create policy "Users can read own demo scores"[\s\S]*?for select[\s\S]*?to authenticated[\s\S]*?using \(auth\.uid\(\) = user_id\)/i);
+  assert.match(repair, /create policy "Users can read own demo scores"[\s\S]*?for select[\s\S]*?to authenticated[\s\S]*?using \(\(select auth\.uid\(\)\) = user_id\)/i);
+  assert.match(repair, /revoke select on public\.game_scores from anon/i);
+  assert.match(repair, /grant select on public\.game_scores to authenticated/i);
+  assert.doesNotMatch(repair, /to public|to anon[\s,]*authenticated/i);
+});
+
+test("the prior cleanup migration's public-read assumption is not repeated", () => {
+  assert.match(cleanup, /drop policy if exists "Users can read own demo scores"/i);
+  assert.match(repair, /Restore the authenticated user's own score-history read policy/i);
+});
