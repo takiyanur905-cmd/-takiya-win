@@ -70,3 +70,33 @@ test("support widget opens, closes, routes topics, and localizes notices without
   documentListeners["takiya-language-changed"]();
   assert.match(notice.textContent,/verified support contact has not been published/);
 });
+test("support widget exits safely when any required element is missing", () => {
+  const required = ["startSupportChat", "supportChatPanel", "endSupportChat", "supportChatNotice"];
+  for (const missing of required) {
+    const listeners = {};
+    const document = {
+      getElementById(id) { return id === missing ? null : { addEventListener(name, callback) { listeners[id + ":" + name] = callback; } }; },
+      addEventListener(name, callback) { listeners["document:" + name] = callback; }
+    };
+    assert.doesNotThrow(() => vm.runInNewContext(script, { document, window: { takiyaLang: "en" } }), missing);
+    assert.deepEqual(Object.keys(listeners), [], missing + " should stop initialization");
+  }
+});
+
+test("unknown support topics use the safe contact fallback without sending a message", () => {
+  function node() {
+    return { hidden: true, textContent: "", attributes: {}, listeners: {}, scrollCount: 0,
+      addEventListener(name, callback) { this.listeners[name] = callback; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      focus() {}, scrollIntoView() { this.scrollCount++; } };
+  }
+  const launcher=node(), panel=node(), close=node(), notice=node(), wallet=node(), contact=node();
+  const nodes={startSupportChat:launcher,supportChatPanel:panel,endSupportChat:close,supportChatNotice:notice,wallet,contact};
+  const document={getElementById(id){return nodes[id]||null;},addEventListener(name,callback){this[name]=callback;}};
+  const window={takiyaLang:"en"};
+  vm.runInNewContext(script,{document,window});
+  document.click({target:{closest:selector=>selector==="[data-support-topic]"?{dataset:{supportTopic:"unexpected"}}:null}});
+  assert.match(notice.textContent,/verified support contact has not been published/);
+  assert.equal(contact.scrollCount,1);
+  assert.equal(wallet.scrollCount,0);
+});
