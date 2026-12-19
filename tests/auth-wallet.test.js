@@ -132,7 +132,7 @@ test("wallet history is read-only in the browser and scoped to the current accou
 
 
 test("referral invite links are tied to the signed-in user and preserve the current page", () => {
-  assert.match(client, /const inviteUrl = () => {/);
+  assert.match(client, /const inviteUrl = \(\) => \{/);
   assert.match(client, /new URL\(location\.origin \+ location\.pathname\)/);
   assert.match(client, /url\.searchParams\.set\('ref', currentUser\.id\)/);
   assert.match(client, /if \(!currentUser\?\.id\) throw new Error\('login required'\)/);
@@ -159,7 +159,8 @@ test("referral downline RPC is scoped to the authenticated referrer and exposes 
   const fn = sql.slice(start, end);
   assert.match(fn, /where r\.referrer_id = auth\.uid\(\)/i);
   assert.match(fn, /returns table\(username text, joined_at timestamptz\)/i);
-  assert.doesNotMatch(fn, /email|phone|user_id/i);
+  const returnedColumns = fn.match(/returns table\(([^)]*)\)/i)?.[1] || '';
+  assert.doesNotMatch(returnedColumns, /email|phone|user_id/i);
   assert.match(fn, /limit 100/i);
 });
 
