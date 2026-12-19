@@ -63,7 +63,7 @@ test("public schema revokes anonymous table grants and prevents unsafe future de
     "utf8"
   );
   assert.match(anonGrants, /revoke all privileges on all tables in schema public from anon/i);
-  assert.match(anonGrants, /alter default privileges for role postgres in schema public\\s+revoke all on tables from anon/i);
-  assert.match(anonGrants, /alter default privileges for role supabase_admin in schema public\\s+revoke all on tables from anon/i);
+  assert.match(anonGrants, /alter default privileges for role postgres in schema public\s+revoke all on tables from anon/i);
+  assert.match(anonGrants, /alter default privileges for role supabase_admin in schema public\s+revoke all on tables from anon/i);
   assert.doesNotMatch(anonGrants, /from authenticated|from service_role/i);
 });
