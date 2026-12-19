@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
 const html = fs.readFileSync("index.html", "utf8");
+const providerScript = fs.readFileSync("js/reference-provider-catalog.js", "utf8");
 const start = html.indexOf('<section class="panel" id="promotion">');
 const end = html.indexOf('<section class="panel" id="referral">', start);
 assert.ok(start >= 0 && end > start, "promotion section must exist before referral");
@@ -29,8 +30,8 @@ test("provider promotion dialog exposes reference categories without inventing g
     assert.match(section, new RegExp('data-browse-provider-category="' + category + '"'));
   }
   assert.match(section, /verified provider game feed is not connected/i);
-  assert.match(html, /promotionDialog\.showModal\(\)/);
-  assert.match(html, /data-close-provider-promotion/);
+  assert.match(providerScript, /promotionDialog\.showModal\(\)/);
+  assert.match(providerScript, /data-close-provider-promotion/);
   assert.match(html, /provider-promotion-dialog/);
   assert.match(html, /js\/reference-provider-catalog\.js/);
 });
