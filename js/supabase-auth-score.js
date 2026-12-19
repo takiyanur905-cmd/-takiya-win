@@ -176,6 +176,9 @@ async function saveProfile(user) {
 // DEMO-ONLY WALLET
 let walletRequestId = 0;
 const walletLanguage = (en, bn) => String(window.takiyaLang || 'en').startsWith('bn') ? bn : en;
+let pendingRewardConversion = null;
+let pendingWalletTransfer = null;
+const createWalletRequestKey = () => crypto.randomUUID();
 
 function walletTransferErrorMessage(error, operation) {
   const raw = String(error?.message || '').toLowerCase();
@@ -280,12 +283,17 @@ if (convertButton) convertButton.addEventListener('click', async () => {
     return;
   }
   const conversionUserId = currentUser.id;
+  if (!pendingRewardConversion || pendingRewardConversion.userId !== conversionUserId || pendingRewardConversion.points !== points) {
+    pendingRewardConversion = {userId:conversionUserId, points, requestKey:createWalletRequestKey()};
+  }
+  const requestKey = pendingRewardConversion.requestKey;
   convertButton.disabled = true;
   if (status) status.textContent = walletLanguage('Converting...', 'রূপান্তর হচ্ছে...');
   try {
-    const {error} = await supabase.rpc('convert_takiya_rewards', {p_points:points});
+    const {error} = await supabase.rpc('convert_takiya_rewards', {p_points:points, p_request_key:requestKey});
     if (error) throw error;
     if (currentUser?.id !== conversionUserId) return;
+    pendingRewardConversion = null;
     field.value = '';
     await loadTakiyaWallet(currentUser);
     if (currentUser?.id === conversionUserId && status) status.textContent = walletLanguage('Conversion completed.', 'রূপান্তর সম্পন্ন হয়েছে।');
@@ -325,6 +333,8 @@ function updateAccount(user) {
     $('walletTransactions').replaceChildren();
     recipientSearchRequestId += 1;
     walletTransferRequestId += 1;
+    pendingRewardConversion = null;
+    pendingWalletTransfer = null;
     if (recipientConfirmButton) recipientConfirmButton.disabled = false;
     if (recipientQueryField) recipientQueryField.disabled = false;
     selectedWalletRecipient = null;
@@ -985,6 +995,11 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
   const transferUserId = currentUser.id;
   const transferRequestId = ++walletTransferRequestId;
   const transferRecipientId = selectedWalletRecipient.user_id;
+  const transferFingerprint = `${transferUserId}:${transferRecipientId}:${amount.toFixed(2)}`;
+  if (!pendingWalletTransfer || pendingWalletTransfer.fingerprint !== transferFingerprint) {
+    pendingWalletTransfer = {fingerprint:transferFingerprint, requestKey:createWalletRequestKey()};
+  }
+  const requestKey = pendingWalletTransfer.requestKey;
   recipientConfirmButton.disabled = true;
   if (recipientQueryField) recipientQueryField.disabled = true;
   if (recipientSearchButton) recipientSearchButton.disabled = true;
@@ -992,11 +1007,13 @@ if (recipientConfirmButton) recipientConfirmButton.addEventListener('click', asy
   try {
     const {data, error} = await supabase.rpc('transfer_takiya_cash_demo', {
       p_recipient_id:transferRecipientId,
-      p_amount:amount
+      p_amount:amount,
+      p_request_key:requestKey
     });
     if (error) throw error;
     if (transferRequestId !== walletTransferRequestId || currentUser?.id !== transferUserId) return;
     const result = Array.isArray(data) ? data[0] : data;
+    pendingWalletTransfer = null;
     selectedWalletRecipient = null;
     $('walletRecipientSelected')?.classList.add('hidden');
     $('walletRecipientQuery').value = '';
