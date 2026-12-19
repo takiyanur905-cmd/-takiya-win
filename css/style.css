@@ -428,3 +428,15 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .support-chat-send{width:100%;margin:8px 0 0}
 .support-chat-notice{margin:10px 0 0!important;padding:8px 10px;border-radius:8px;background:#17243a;font-size:.78rem!important}
 @media(max-width:480px){.reference-support-widget{right:10px;bottom:10px;width:min(340px,calc(100vw - 20px))}.support-chat-panel{padding:12px}}
+
+
+/* Rank notifications mirror the reference without fabricating account events. */
+.rank-notification-panel{margin:16px 0 20px;padding:16px;border:1px solid #344761;border-radius:14px;background:#121e31}
+.rank-notification-panel .section-heading{margin-bottom:12px}
+.rank-notification-panel .section-heading h3{margin:0;font-size:1.05rem}
+.rank-notification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rank-notification-grid article{min-width:0;padding:13px;border:1px solid #344761;border-radius:10px;background:#17243a}
+.rank-notification-grid article strong{color:#8fe0c9}
+.rank-notification-grid article p{margin:7px 0 0;color:#bdcadd;font-size:.86rem;line-height:1.5}
+.rank-notification-note{margin:12px 0 0;color:#9fb1c7;font-size:.78rem;line-height:1.55}
+@media(max-width:520px){.rank-notification-panel{padding:12px}.rank-notification-grid{grid-template-columns:1fr}}
