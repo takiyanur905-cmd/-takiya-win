@@ -25,6 +25,7 @@
 <h1>TAKIYA WIN</h1>
 <p>Play • Learn • Enjoy</p>
 <div class="online-user-status" role="status" aria-live="polite"><strong data-en="Current Online User:" data-bn="বর্তমানে অনলাইনে:">Current Online User:</strong> <span data-en="Live count unavailable" data-bn="লাইভ সংখ্যা পাওয়া যাচ্ছে না">Live count unavailable</span></div>
+<button class="announcement-popup-trigger" id="openAnnouncementPopup" type="button" aria-haspopup="dialog" aria-controls="announcementDialog" data-en="📢 Announcements" data-bn="📢 ঘোষণা">📢 Announcements</button>
 </header>
 
 
@@ -215,6 +216,19 @@
     <a href="#hotGames" class="promotion-view-games" data-en="View Games" data-bn="গেম দেখুন">View Games</a>
   </div>
 </section>
+<dialog class="announcement-dialog" id="announcementDialog" aria-labelledby="announcementDialogTitle">
+  <div class="announcement-dialog-header">
+    <h2 id="announcementDialogTitle" data-en="Latest announcements" data-bn="সর্বশেষ ঘোষণা">Latest announcements</h2>
+    <button type="button" id="closeAnnouncementPopup" aria-label="Close announcements" data-en="Close" data-bn="বন্ধ করুন">Close</button>
+  </div>
+  <div class="announcement-dialog-empty" role="status">
+    <span aria-hidden="true">📢</span>
+    <h3 data-en="No verified announcements yet" data-bn="এখনো কোনো যাচাইকৃত ঘোষণা নেই">No verified announcements yet</h3>
+    <p data-en="There are no verified updates to show right now. New announcements will appear here after they are published in Promotion & Updates." data-bn="এই মুহূর্তে দেখানোর মতো যাচাইকৃত আপডেট নেই। Promotion & Updates-এ প্রকাশিত হলে নতুন ঘোষণা এখানে দেখা যাবে।">There are no verified updates to show right now. New announcements will appear here after they are published in Promotion &amp; Updates.</p>
+  </div>
+  <a class="announcement-dialog-link" href="#promotion" data-en="View Promotion & Updates" data-bn="প্রমোশন ও আপডেট দেখুন">View Promotion &amp; Updates</a>
+</dialog>
+
 
 <section class="panel" id="referral">
   <h2 data-en="🤝 Invite Friends" data-bn="🤝 বন্ধুদের আমন্ত্রণ জানান">🤝 Invite Friends</h2>
@@ -844,5 +858,6 @@
 <script src="/js/reference-category-merge.js" defer></script>
 <script src="/js/page-navigation.js"></script>
 <script src="/js/support-widget.js" defer></script>
+<script src="/js/announcement-popup.js" defer></script>
 </body>
 </html>
