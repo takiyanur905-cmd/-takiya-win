@@ -258,3 +258,36 @@ The current automated verification remains green on the latest observed main-bra
 3. Have the project owner enable leaked-password protection in Supabase Auth and rerun the Security Advisor.
 4. Finish remaining app feature work; implement Daily Challenge last as directed.
 5. Run the full application and database suites again after the final feature change.
+
+
+### Semantic counterpart triage (names only; SQL equivalence not yet certified)
+
+The following pairs are candidate counterparts based on the migration names and the verified final-state notes above. A name match is not proof that the SQL bodies are identical; do not use this table as permission to replay either side.
+
+| Live migration | Candidate repository file | Disposition |
+|---|---|---|
+| `quick_challenge_game_type` | `20261223_quick_challenge_game_type.sql` | Candidate counterpart; live game_type CHECK already includes quick_challenge. |
+| `remove_legacy_public_profile_and_score_policies` | `20261218171000_remove_legacy_public_profile_and_score_policies.sql` | Candidate counterpart; version differs. |
+| `wallet_query_indexes` | `20261224000000_wallet_query_indexes.sql` | Candidate counterpart; both wallet-history indexes exist live. |
+| `optimize_rls_policy_evaluation` | `20261225000000_optimize_rls_policy_evaluation.sql` | Candidate counterpart; verify exact policy expressions before declaring parity. |
+| `remove_redundant_game_score_read_policy` | `20261226000000_remove_redundant_game_score_read_policy.sql` | Candidate cleanup; later private-score policy supersedes its final state. |
+| `enforce_private_game_score_reads` | `20261228000000_enforce_private_game_score_reads.sql` | Candidate counterpart; owner-only authenticated reads verified live. |
+| `exclude_anonymous_game_score_reads` | `20261229000000_exclude_anonymous_game_score_reads.sql` | Candidate counterpart; anonymous JWT exclusion verified live. |
+| `revoke_anon_public_table_privileges` | `20261230000000_revoke_anon_public_table_privileges.sql` | Candidate counterpart; live ACLs show no anon table privileges, but compare default privileges too. |
+| `business_payment_foundation` | `20261218_business_payment_foundation.sql` | Candidate counterpart; compare all table constraints, grants and policies. |
+| `business_payment_update_guards` | `20261219_business_payment_update_guards.sql` | Candidate counterpart; compare trigger definitions and transition rules. |
+| `business_payment_verified_at_guard` | `20261220_business_payment_verified_at_guard.sql` | Candidate counterpart; compare exact trigger body and grants. |
+| `business_payment_service_role_grants` | `20261221_business_payment_service_role_grants.sql` | Candidate counterpart; compare exact ACLs. |
+| `business_payment_rate_limits` | `20261222_business_payment_rate_limits.sql` | Candidate counterpart; compare function body, grants, table and index. |
+
+Four live entries have no dedicated same-purpose repository migration identified in this name-level pass:
+- `harden_browser_table_privileges_and_payment_reads`
+- `normalize_game_score_auth_rls_expression`
+- `reconcile_core_profile_and_score_constraints`
+- `restore_authenticated_wallet_read_access`
+
+These four need source recovery or a reviewed reconstruction from the live catalog plus application contract tests. In particular, do not change wallet grants or profile constraints based only on the migration name. The repository-only `20261227000000_restore_own_game_score_read_policy.sql` is not a live-history entry; its intended owner-read state is already represented by the later live private-score policy.
+
+The repository-only base migration `20261218000000_core_profiles_scores.sql` also has no exact live-history entry. The live tables predate or were created outside the current recorded chain; do not replay the base CREATE TABLE statements against production.
+
+This triage narrows the investigation but does not close migration reconciliation. The remaining release requirement is source-level verification and a reproducible clean-database migration test, not equal file/history counts.
