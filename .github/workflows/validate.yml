@@ -229,6 +229,24 @@ jobs:
           console.log(`Validated ${rpcCalls.length} frontend RPC calls, ${gameTypes.length} allowed game types, ${referralChecks.length} referral security checks, and ${walletChecks.length} wallet security checks.`);
           NODE
 
+      - name: Guard legacy Supabase setup instructions
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const legacy = fs.readFileSync('setup.sql', 'utf8');
+          const required = [
+            /^-- LEGACY \/ MINIMAL SCRIPT:/,
+            /does not create the current wallet, referral, or payment schema/i,
+            /supabase\/setup\.sql/,
+            /Do not treat this file alone as a complete production database setup/i
+          ];
+          for (const pattern of required) {
+            if (!pattern.test(legacy)) {
+              throw new Error(`Legacy setup warning is missing or incomplete: ${pattern}`);
+            }
+          }
+          NODE
+
       - name: Validate homepage links, navigation targets, and asset parity
         run: |
           node --check tests/site-structure.test.js
