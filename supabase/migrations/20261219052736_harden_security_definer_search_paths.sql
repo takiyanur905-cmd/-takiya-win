@@ -30,11 +30,19 @@ BEGIN
   LOOP
     v_function := pg_catalog.to_regprocedure(v_item.signature);
     IF v_function IS NOT NULL THEN
-      EXECUTE pg_catalog.format(
-        'ALTER FUNCTION %s SET search_path = %L',
-        v_function,
-        v_item.path_value
-      );
+      IF v_item.path_value = '' THEN
+        EXECUTE pg_catalog.format(
+          'ALTER FUNCTION %s SET search_path = %L',
+          v_function,
+          ''
+        );
+      ELSE
+        EXECUTE pg_catalog.format(
+          'ALTER FUNCTION %s SET search_path = %s',
+          v_function,
+          v_item.path_value
+        );
+      END IF;
     END IF;
   END LOOP;
 END
@@ -44,14 +52,14 @@ $migration$;
 -- fresh install. These are intentionally repeated after the guarded legacy
 -- pass so the canonical app RPCs never depend on optional-function detection.
 ALTER FUNCTION public.ensure_takiya_wallet()
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.convert_takiya_rewards(bigint)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.find_takiya_wallet_recipient(text)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.transfer_takiya_cash_demo(uuid, numeric)
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.capture_takiya_referral_on_signup()
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
 ALTER FUNCTION public.get_takiya_referrals()
-  SET search_path = 'pg_catalog, public, auth, pg_temp';
+  SET search_path = pg_catalog, public, auth, pg_temp;
