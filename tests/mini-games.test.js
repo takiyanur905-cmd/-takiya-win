@@ -214,7 +214,7 @@ test('General Knowledge Quiz ignores an old score-save response after restart', 
   const options = app.nodes.quizOptions;
   options.children = Array.from({length:4}, (_,i)=>{const b=makeNode();b.dataset.quizOption=String(i);return b;});
   const clickChoice = i => options.listeners.click({target:{closest:()=>options.children[i]}});
-  for(let q=0;q<5;q++){clickChoice(q===0?1:0);if(q<4)app.nodes.nextQuizQuestion.click();}
+  for(let q=0;q<5;q++){clickChoice(q===0?1:0);app.nodes.nextQuizQuestion.click();}
   await tick();
   assert.equal(typeof resolveSave, 'function');
   app.nodes.restartQuiz.click();
@@ -254,7 +254,7 @@ test('Science Explorer ignores an old score-save response after restart', async 
   deterministicMath.random = () => 0;
   vm.runInNewContext(fs.readFileSync('games/science-explorer.js','utf8'), {document,window,Math:deterministicMath,console,Promise});
   const choose = i => parts.options.listeners.click({target:{closest:()=>parts.options.children[i]}});
-  for(let q=0;q<8;q++){choose(q===0?2:0);if(q<7)parts.next.click();}
+  for(let q=0;q<8;q++){choose(q===0?2:0);parts.next.click();}
   await tick();
   assert.equal(typeof resolveSave, 'function');
   parts.restart.click();
