@@ -136,6 +136,12 @@ jobs:
           node --check tests/vip-section.test.js
           node --test tests/vip-section.test.js
 
+      - name: Test reference customer support widget offline behavior
+        run: |
+          node --check js/support-widget.js
+          node --check tests/support-widget.test.js
+          node --test tests/support-widget.test.js
+
       - name: Test promotion announcements and verified empty state
         run: |
           node --check tests/promotion-section.test.js
