@@ -157,7 +157,7 @@ test("VIP specialist, weekly, and monthly tables contain all 30 ordered levels",
   }
 });
 
-test("all three VIP reference tables are complete and accurately documented", () => {
+test("VIP tables contain all 30 levels and accurately document source-verification status", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const levelsStart = html.indexOf('data-vip-panel="levels"');
   const weeklyStart = html.indexOf('data-vip-panel="weekly"');
