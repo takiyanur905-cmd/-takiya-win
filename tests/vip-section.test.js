@@ -145,10 +145,10 @@ test("VIP specialist, weekly, and monthly tables contain all 30 ordered levels",
     const tbodyEnd = html.indexOf("</tbody>", tbodyStart);
     assert.ok(tbodyStart > panelStart && tbodyEnd > tbodyStart, "missing table body: " + panelName);
     const tbody = html.slice(tbodyStart + 7, tbodyEnd);
-    const rows = [...tbody.matchAll(/<tr>\\s*<td>([\\s\\S]*?)<\\/td>([\\s\\S]*?)<\\/tr>/g)];
+    const rows = [...tbody.matchAll(/<tr>\s*<td>([\s\S]*?)<\/td>([\s\S]*?)<\/tr>/g)];
     assert.equal(rows.length, 30, panelName + " must contain 30 levels");
     rows.forEach((row, index) => {
-      const cells = [row[1], ...[...row[2].matchAll(/<td>([\\s\\S]*?)<\\/td>/g)].map(match => match[1])];
+      const cells = [row[1], ...[...row[2].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(match => match[1])];
       assert.equal(cells[0].trim(), String(index + 1), panelName + " level order");
       assert.ok(cells.length >= 3, panelName + " row must include its reference values");
       assert.ok(cells.slice(1).every(value => value.replace(/<[^>]*>/g, "").trim().length > 0),
