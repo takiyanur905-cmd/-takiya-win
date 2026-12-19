@@ -55,3 +55,15 @@ test("score RLS policies evaluate Supabase auth claims through initplans", () =>
     /\(select auth\.uid\(\)\) = user_id[\s\S]*?\(select \(auth\.jwt\(\) ->> 'is_anonymous'\)::boolean\) is false/i
   );
 });
+
+
+test("public schema revokes anonymous table grants and prevents unsafe future defaults", () => {
+  const anonGrants = fs.readFileSync(
+    "supabase/migrations/20261230000000_revoke_anon_public_table_privileges.sql",
+    "utf8"
+  );
+  assert.match(anonGrants, /revoke all privileges on all tables in schema public from anon/i);
+  assert.match(anonGrants, /alter default privileges for role postgres in schema public\\s+revoke all on tables from anon/i);
+  assert.match(anonGrants, /alter default privileges for role supabase_admin in schema public\\s+revoke all on tables from anon/i);
+  assert.doesNotMatch(anonGrants, /from authenticated|from service_role/i);
+});
