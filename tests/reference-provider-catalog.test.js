@@ -65,6 +65,46 @@ function boot() {
   return { root, tabs, list, count, search, documentListeners, window, promotionDialog, promotionOpen };
 }
 
+
+test("provider search matches provider codes and category names, and Escape restores the active category", () => {
+  const app = boot();
+  app.tabs.children.find(button => button.dataset.providerCategory === "Sports").listeners.click();
+  app.search.value = "bti";
+  app.search.listeners.input();
+  assert.equal(app.list.children.length, 1);
+  assert.equal(app.list.children[0].children[0].textContent, "BTI");
+  app.search.value = "cricket";
+  app.search.listeners.input();
+  assert.equal(app.list.children.length, 0, "category search stays scoped to the selected category");
+  app.search.value = "sports";
+  app.search.listeners.input();
+  assert.ok(app.list.children.length > 0, "category name can be searched within its own category");
+  app.search.value = "no-such-provider";
+  app.search.listeners.input();
+  assert.equal(app.list.children[0].textContent, "No providers found.");
+  app.search.listeners.keydown({ key: "Escape" });
+  assert.equal(app.search.value, "");
+  assert.ok(app.list.children.length > 0, "Escape restores the active category list");
+  assert.ok(app.list.children.every(card => card.children[1].textContent.startsWith("Sports ·")));
+});
+
+test("provider catalog empty state is localized and its live result count resets", () => {
+  const app = boot();
+  app.search.value = "definitely-not-a-provider";
+  app.search.listeners.input();
+  assert.equal(app.count.textContent, "0 providers");
+  assert.equal(app.list.children.length, 1);
+  assert.equal(app.list.children[0].textContent, "No providers found.");
+  assert.equal(app.list.attributes["aria-live"], "polite");
+  app.window.takiyaLang = "bn";
+  app.documentListeners["takiya-language-changed"]();
+  assert.equal(app.count.textContent, "0 টি প্রোভাইডার");
+  assert.equal(app.list.children[0].textContent, "কোনো প্রোভাইডার পাওয়া যায়নি।");
+  app.search.value = "";
+  app.search.listeners.input();
+  assert.equal(Number.parseInt(app.count.textContent, 10), 123);
+});
+
 test("reference provider catalog retains the reference categories and filters JILI", () => {
   const app = boot();
   const tabNames = app.tabs.children.map(button => button.dataset.providerCategory);
