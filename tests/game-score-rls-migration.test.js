@@ -52,6 +52,6 @@ test("score history excludes anonymous Supabase Auth users", () => {
 test("score RLS policies evaluate Supabase auth claims through initplans", () => {
   assert.match(
     anonymousFix,
-    /\(select auth\.uid\(\)\) = user_id[\s\S]*?\(select \(auth\.jwt\(\) ->> 'is_anonymous'::text\)::boolean\) is false/i
+    /\(select auth\.uid\(\)\) = user_id[\s\S]*?\(select \(auth\.jwt\(\) ->> 'is_anonymous'\)::boolean\) is false/i
   );
 });
