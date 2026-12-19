@@ -189,3 +189,16 @@ Leaked-password protection remains disabled according to the current Auth Adviso
 - Enable leaked-password protection through the Auth settings UI and rerun the Advisor.
 - Review and complete any remaining application-level feature gaps and final regression. Daily Challenge remains scheduled last per product direction.
 - No real payment provider is connected; do not mark payments settled or credit real balances until provider verification is implemented.
+
+## Live catalog security snapshot (2026-12-19, latest read-only verification)
+
+A fresh catalog query after the latest CI run reports:
+- 14 public base tables; all 14 have RLS enabled.
+- No anon table-level SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, or MAINTAIN privilege was found on any public base table.
+- All 16 live SECURITY DEFINER functions have a pinned search_path.
+- The wallet request-key column and sender-scoped unique index are present.
+- Authenticated execution is granted for both request-key wallet RPC overloads; anonymous execution is not.
+- The business-payment transaction, provider-event, and rate-limit tables are RLS-enabled. The provider-event and rate-limit tables have no client-facing policies (default deny); the transaction table exposes only its authenticated owner-read policy. All three currently contain zero rows.
+- No real provider integration or payment settlement has been configured. These tables are a guarded foundation only.
+
+This catalog snapshot is read-only and does not clear the separate Auth leaked-password-protection warning. That setting remains a manual Supabase Auth configuration task.
