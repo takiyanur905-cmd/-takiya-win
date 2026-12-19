@@ -254,6 +254,18 @@ jobs:
           for (const [pattern, label] of walletChecks) {
             if (!pattern.test(sql)) throw new Error(`Wallet security check failed: missing ${label}.`);
           }
+
+          const hardenedFunctions = [
+            /alter function public\\.ensure_takiya_wallet\\(\\)[\\s\\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
+            /alter function public\\.convert_takiya_rewards\\(bigint\\)[\\s\\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
+            /alter function public\\.find_takiya_wallet_recipient\\(text\\)[\\s\\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
+            /alter function public\\.transfer_takiya_cash_demo\\(uuid, numeric\\)[\\s\\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
+            /alter function public\\.capture_takiya_referral_on_signup\\(\\)[\\s\\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i,
+            /alter function public\\.get_takiya_referrals\\(\\)[\\s\\S]*?set search_path = 'pg_catalog, public, auth, pg_temp'/i
+          ];
+          for (const pattern of hardenedFunctions) {
+            if (!pattern.test(sql)) throw new Error('Canonical setup is missing a hardened SECURITY DEFINER search_path.');
+          }
           console.log(`Validated ${rpcCalls.length} frontend RPC calls, ${gameTypes.length} allowed game types, ${referralChecks.length} referral security checks, and ${walletChecks.length} wallet security checks.`);
           NODE
 
@@ -672,18 +684,19 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
-          if (!/select plan\(75\);/i.test(test)) {
-            throw new Error('Security pgTAP test plan must declare 75 assertions.');
+          if (!/select plan\(76\);/i.test(test)) {
+            throw new Error('Security pgTAP test plan must declare 76 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 75) {
-            throw new Error('Expected 75 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 76) {
+            throw new Error('Expected 76 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
           }
           for (const label of [
             'every public base table enables row level security',
+            'wallet and referral SECURITY DEFINER functions pin a hardened search_path',
             'anonymous role has no table-level privileges on public tables',
             'transaction updates refresh updated_at',
             'transaction updates use the status and verification guard',
@@ -752,5 +765,5 @@ jobs:
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 75 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 76 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
