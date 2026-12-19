@@ -36,11 +36,11 @@ function makeNode() {
 function boot(file, ids, { loggedIn = false, save = async () => true, random = 0, prepopulateQuizOptions = false } = {}) {
   const nodes = Object.fromEntries(ids.map(id => [id, makeNode()]));
   if (prepopulateQuizOptions && nodes.quizOptions) {
-    nodes.quizOptions.children = Array.from({ length: 4 }, (_, i) => {
+    nodes.quizOptions.replaceChildren(...Array.from({ length: 4 }, (_, i) => {
       const button = makeNode();
       button.dataset.quizOption = String(i);
       return button;
-    });
+    }));
   }
   const documentListeners = {};
   const document = {
