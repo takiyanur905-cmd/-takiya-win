@@ -118,9 +118,9 @@ test("all 16 advertised languages load a localized game message and the correct 
 test("all homepage text, placeholder, and accessible-label entries include Bengali translations", () => {
   const html = fs.readFileSync("index.html", "utf8");
   const checks = [
-    { name: "visible text", pattern: /<[^>]*\\bdata-en="([^"]*)"[^>]*>/g, bengali: /\\bdata-bn="([^"]+)"/ },
-    { name: "input placeholders", pattern: /<[^>]*\\bdata-en-placeholder="([^"]*)"[^>]*>/g, bengali: /\\bdata-bn-placeholder="([^"]+)"/ },
-    { name: "accessible labels", pattern: /<[^>]*\\bdata-en-aria-label="([^"]*)"[^>]*>/g, bengali: /\\bdata-bn-aria-label="([^"]+)"/ }
+    { name: "visible text", pattern: /<[^>]*\bdata-en="([^"]*)"[^>]*>/g, bengali: /\bdata-bn="([^"]+)"/ },
+    { name: "input placeholders", pattern: /<[^>]*\bdata-en-placeholder="([^"]*)"[^>]*>/g, bengali: /\bdata-bn-placeholder="([^"]+)"/ },
+    { name: "accessible labels", pattern: /<[^>]*\bdata-en-aria-label="([^"]*)"[^>]*>/g, bengali: /\bdata-bn-aria-label="([^"]+)"/ }
   ];
 
   for (const check of checks) {
