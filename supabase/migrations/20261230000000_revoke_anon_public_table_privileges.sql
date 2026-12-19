@@ -4,11 +4,9 @@
 
 revoke all privileges on all tables in schema public from anon;
 
--- Supabase creates public tables under both postgres and supabase_admin.
--- Remove unsafe defaults so future tables do not regain TRUNCATE/REFERENCES/
--- TRIGGER/MAINTAIN privileges for the anonymous API role.
+-- Tables created by the migration owner (postgres) must not regain unsafe
+-- anonymous privileges through default ACLs. The hosted supabase_admin role's
+-- defaults are managed separately and cannot be altered by the local migration
+-- runner, so this migration deliberately avoids changing that role's defaults.
 alter default privileges for role postgres in schema public
-  revoke all on tables from anon;
-
-alter default privileges for role supabase_admin in schema public
   revoke all on tables from anon;
