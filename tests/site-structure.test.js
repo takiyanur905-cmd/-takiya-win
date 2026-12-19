@@ -111,7 +111,7 @@ test("About and Download pages describe only currently available platform featur
   assert.match(about, /Game Library/);
   assert.match(about, /Learn by Playing/);
   assert.match(about, /Language Choices/);
-  assert.match(about, /Account &amp; Progress/);
+  assert.match(about, /Account & Progress/);
 
   const download = pageSection("download");
   assert.match(download, /There is no official Android APK or iOS app download at this time/);
