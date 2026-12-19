@@ -408,3 +408,23 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .currency-bar select{width:auto;min-width:92px;padding:9px;border-radius:8px;border:1px solid #20d9a0;background:#101827;color:#fff;font-size:14px}
 .currency-bar small{flex-basis:100%;text-align:right;color:#8fa3bb;font-size:11px;line-height:1.4}
 @media(max-width:520px){.currency-bar{justify-content:center}.currency-bar small{text-align:center}}
+
+
+/* Reference customer-support widget; offline state is explicit until a real agent service is configured. */
+.reference-support-widget{position:fixed;z-index:1200;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));font-size:14px}
+.support-widget-launcher{width:100%;min-height:48px;border:1px solid #4b8d83;border-radius:14px;background:#173b3a;color:#f3f7fb;font-weight:750;box-shadow:0 10px 32px #0007}
+.support-chat-panel{margin-bottom:10px;padding:15px;border:1px solid #40536c;border-radius:16px;background:#101e32;color:#f3f7fb;box-shadow:0 18px 55px #0009}
+.support-chat-panel[hidden]{display:none}
+.support-chat-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.support-chat-header h2{margin:0 0 4px;font-size:1rem}
+.support-chat-header button{flex-shrink:0;margin:0;padding:8px 10px}
+.support-chat-status{color:#f0c77b;font-size:.75rem}
+.support-chat-panel>p{color:#bdcadd;font-size:.86rem;line-height:1.55}
+.support-chat-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.support-chat-actions button{min-width:0;margin:0;padding:9px 8px;font-size:.78rem}
+.support-chat-actions button:disabled,.support-chat-send:disabled{opacity:.55;cursor:not-allowed}
+.support-chat-panel label{display:block;margin:10px 0 5px;color:#bdcadd;font-size:.82rem}
+.support-chat-panel textarea{width:100%;min-height:58px;resize:vertical;border:1px solid #40536c;border-radius:9px;background:#17243a;color:#f3f7fb;padding:9px}
+.support-chat-send{width:100%;margin:8px 0 0}
+.support-chat-notice{margin:10px 0 0!important;padding:8px 10px;border-radius:8px;background:#17243a;font-size:.78rem!important}
+@media(max-width:480px){.reference-support-widget{right:10px;bottom:10px;width:min(340px,calc(100vw - 20px))}.support-chat-panel{padding:12px}}
