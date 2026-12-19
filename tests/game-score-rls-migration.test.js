@@ -14,6 +14,10 @@ const repair = fs.readFileSync(
   "utf8"
 );
 const client = fs.readFileSync("js/supabase-auth-score.js", "utf8");
+const privacyFix = fs.readFileSync(
+  "supabase/migrations/20261228000000_enforce_private_game_score_reads.sql",
+  "utf8"
+);
 
 test("recent game activity remains readable only by the authenticated score owner", () => {
   assert.match(client, /from\(['"]game_scores['"]\)[\s\S]*?\.select\('score,game_type,created_at'\)[\s\S]*?\.eq\('user_id',user\.id\)/);
@@ -27,4 +31,13 @@ test("recent game activity remains readable only by the authenticated score owne
 test("the prior cleanup migration's public-read assumption is not repeated", () => {
   assert.match(cleanup, /drop policy if exists "Users can read own demo scores"/i);
   assert.match(repair, /Restore the authenticated user's own score-history read policy/i);
+});
+
+
+test("production privacy migration removes legacy public score access", () => {
+  assert.match(privacyFix, /drop policy if exists "Public leaderboard read"/i);
+  assert.match(privacyFix, /drop policy if exists "Anyone can read demo leaderboard"/i);
+  assert.match(privacyFix, /create policy "Users can read own demo scores"[\\s\\S]*?to authenticated[\\s\\S]*?using \\(\\(select auth\\.uid\\(\\)\\) = user_id\\)/i);
+  assert.match(privacyFix, /revoke select on public\\.game_scores from public, anon/i);
+  assert.match(privacyFix, /grant select on public\\.game_scores to authenticated/i);
 });
