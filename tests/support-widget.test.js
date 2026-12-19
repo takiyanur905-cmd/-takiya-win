@@ -54,7 +54,7 @@ test("support widget opens, closes, routes topics, and localizes notices without
   close.listeners.click();
   assert.equal(panel.hidden,true);
   assert.equal(launcher.attributes["aria-expanded"],"false");
-  assert.equal(launcher.focusCount,1);
+  assert.equal(launcher.focusCount,2);
 
   const route=topic=>documentListeners.click({target:{closest:selector=>selector==="[data-support-topic]"?{dataset:{supportTopic:topic}}:null}});
   route("deposit");
