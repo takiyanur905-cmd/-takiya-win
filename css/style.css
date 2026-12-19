@@ -386,3 +386,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{bo
 .tournament-event-card small{display:block;color:var(--muted-text,#b9c8d9);line-height:1.5}
 .tournament-event-result{font-weight:700}
 [data-tournament-empty][hidden]{display:none}
+
+/* Reference currency preference; display-only and separate from demo wallet values. */
+.currency-bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:900px;margin:0 auto 8px}
+.currency-bar label{font-size:14px;color:#b8c6d9}
+.currency-bar select{width:auto;min-width:92px;padding:9px;border-radius:8px;border:1px solid #20d9a0;background:#101827;color:#fff;font-size:14px}
+.currency-bar small{flex-basis:100%;text-align:right;color:#8fa3bb;font-size:11px;line-height:1.4}
+@media(max-width:520px){.currency-bar{justify-content:center}.currency-bar small{text-align:center}}
