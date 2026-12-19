@@ -66,7 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const game = document.createElement('p');
       game.textContent = event.game;
       const meta = document.createElement('small');
-      const date = event.startTime ? new Date(event.startTime).toLocaleString(language() === 'bn' ? 'bn-BD' : 'en-GB') : '';
+      const parsedDate = event.startTime ? new Date(event.startTime) : null;
+      const date = parsedDate && Number.isFinite(parsedDate.getTime())
+        ? parsedDate.toLocaleString(language() === 'bn' ? 'bn-BD' : 'en-GB')
+        : '';
       meta.textContent = [statusLabels[language()][event.status] || event.status, date].filter(Boolean).join(' · ');
       card.append(heading, game, meta);
       if (event.description) {
@@ -102,7 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch('/api/tournaments', { headers: { Accept: 'application/json' }, cache: 'no-store' });
       const payload = await response.json();
       if (response.ok && payload.status === 'connected' && Array.isArray(payload.events)) {
-        events = payload.events;
+        events = payload.events.filter(event => event &&
+          typeof event.title === 'string' && event.title.trim() &&
+          typeof event.game === 'string' && event.game.trim() &&
+          ['ongoing', 'upcoming', 'completed'].includes(event.status)
+        );
         render();
       } else {
         events = [];
