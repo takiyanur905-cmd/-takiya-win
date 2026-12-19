@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const client = fs.readFileSync("js/supabase-auth-score.js", "utf8");
 const html = fs.readFileSync("index.html", "utf8");
 const sql = fs.readFileSync("supabase/setup.sql", "utf8");
-const walletIdempotencySql = fs.readFileSync("supabase/migrations/20261219053200_wallet_request_idempotency.sql", "utf8");
+const walletIdempotencySql = fs.readFileSync("supabase/migrations/20261219053222_wallet_request_idempotency.sql", "utf8");
 
 test("account UI exposes the complete sign-up, login, recovery, and profile controls", () => {
   for (const id of [
