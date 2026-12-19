@@ -135,7 +135,7 @@ test("referral invite links are tied to the signed-in user and preserve the curr
   assert.match(client, /const inviteUrl = \(\) => \{/);
   assert.match(client, /new URL\(location\.origin \+ location\.pathname\)/);
   assert.match(client, /url\.searchParams\.set\('ref', currentUser\.id\)/);
-  assert.match(client, /if \(!currentUser\?\.id\) throw new Error\('login required'\)/);
+  assert.match(client, /if\s*\(!currentUser\?\.id\)\s*throw new Error\('login required'\)/);
 });
 
 test("signup accepts only a UUID-shaped referral id from the invite URL", () => {
