@@ -39,3 +39,19 @@ BEGIN
   END LOOP;
 END
 $migration$;
+
+-- Explicit statements for the core wallet/referral functions used by every
+-- fresh install. These are intentionally repeated after the guarded legacy
+-- pass so the canonical app RPCs never depend on optional-function detection.
+ALTER FUNCTION public.ensure_takiya_wallet()
+  SET search_path = 'pg_catalog, public, auth, pg_temp';
+ALTER FUNCTION public.convert_takiya_rewards(bigint)
+  SET search_path = 'pg_catalog, public, auth, pg_temp';
+ALTER FUNCTION public.find_takiya_wallet_recipient(text)
+  SET search_path = 'pg_catalog, public, auth, pg_temp';
+ALTER FUNCTION public.transfer_takiya_cash_demo(uuid, numeric)
+  SET search_path = 'pg_catalog, public, auth, pg_temp';
+ALTER FUNCTION public.capture_takiya_referral_on_signup()
+  SET search_path = 'pg_catalog, public, auth, pg_temp';
+ALTER FUNCTION public.get_takiya_referrals()
+  SET search_path = 'pg_catalog, public, auth, pg_temp';
