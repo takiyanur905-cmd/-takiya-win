@@ -194,7 +194,8 @@ select ok(
       and cmd = 'SELECT'
       and 'authenticated' = any(roles)
       and qual ilike '%auth.uid()%'
-      and qual ilike '%user_id%')
+      and qual ilike '%user_id%'
+      and qual ilike '%is_anonymous%')
   and not exists (select 1 from pg_policies
     where schemaname = 'public' and tablename = 'game_scores'
       and ( 'public' = any(roles) or 'anon' = any(roles))),
