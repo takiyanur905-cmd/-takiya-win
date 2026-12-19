@@ -75,6 +75,32 @@ test("record endpoint rejects invalid amount before calling Supabase", async () 
   assert.equal(calls, 0);
 });
 
+test("payment amounts retain exact decimal precision without floating-point rounding", async () => {
+  const exactAmount = "9999999999999999.99";
+  let insertedAmount = null;
+  const handler = createBusinessPaymentRecordHandler({
+    env: enabledEnv,
+    fetchImpl: async (url, options = {}) => {
+      if (String(url).includes("/auth/v1/user")) {
+        return { ok: true, json: async () => ({ id: "11111111-2222-4333-8444-555555555555" }) };
+      }
+      if (String(url).includes("/rpc/consume_business_payment_rate_limit")) {
+        return { ok: true, json: async () => true };
+      }
+      if (!options.method) return { ok: true, json: async () => [] };
+      insertedAmount = JSON.parse(options.body).amount;
+      return { ok: true, status: 201, json: async () => [{ id: "exact-amount", amount: insertedAmount, status: "created" }] };
+    }
+  });
+  const res = makeResponse();
+  await handler(makeRequest({
+    headers: { authorization: "Bearer verified-user-token" },
+    body: { ...validBody, amount: exactAmount }
+  }), res);
+  assert.equal(res.statusCode, 201);
+  assert.equal(insertedAmount, exactAmount);
+});
+
 test("authenticated record is created in created state, never marked paid", async () => {
   const calls = [];
   const userId = "11111111-2222-4333-8444-555555555555";
