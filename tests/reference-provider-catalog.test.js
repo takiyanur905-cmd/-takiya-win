@@ -104,3 +104,45 @@ test("sidebar provider shortcuts select the requested catalog category and scrol
   assert.ok(app.list.children.some(card=>card.children.some(child=>child.textContent==="JILI GAMING")));
   assert.equal(app.root.scrolled,true);
 });
+
+
+test("reference top-level provider categories remain present without dropping Takiya Win legacy categories", () => {
+  const app = boot();
+  const tabs = app.tabs.children.map(button => button.dataset.providerCategory);
+  for (const category of ["eSport", "Sports", "Cricket", "Casino", "Slot", "Fishing", "Lottery", "Horse"]) {
+    assert.ok(tabs.includes(category), "missing reference provider category: " + category);
+  }
+  // Crash and the derived casino filters are retained as existing Takiya Win navigation,
+  // but they are not substituted for any of the reference's core categories.
+  for (const category of ["Crash", "Live Casino", "Casino Games"]) {
+    assert.ok(tabs.includes(category), "existing Takiya Win category was removed: " + category);
+  }
+  const legacyProviders = [
+    ["Slot", "MASCOT GAMING"],
+    ["Lottery", "C93 CONNECT"]
+  ];
+  for (const [category, provider] of legacyProviders) {
+    app.tabs.children.find(button => button.dataset.providerCategory === category).listeners.click();
+    assert.ok(app.list.children.some(card => card.children[0].textContent === provider),
+      "existing provider should be retained until an approved removal: " + provider);
+  }
+});
+
+test("reference maintenance markers are preserved in their exact categories", () => {
+  const app = boot();
+  const expected = {
+    eSport: ["CMD368"],
+    Sports: ["CMD368", "GABSYS SPORTS"],
+    Casino: ["MICRO GAMING", "CG GAME"],
+    Slot: ["MICRO GAMING", "GGSOFT", "MondoPlay"]
+  };
+  for (const [category, providers] of Object.entries(expected)) {
+    app.tabs.children.find(button => button.dataset.providerCategory === category).listeners.click();
+    for (const provider of providers) {
+      const card = app.list.children.find(item => item.children[0].textContent === provider);
+      assert.ok(card, category + " must include maintenance provider " + provider);
+      assert.equal(card.children[2].className, "provider-maintenance",
+        category + " must retain the reference maintenance marker for " + provider);
+    }
+  }
+});
