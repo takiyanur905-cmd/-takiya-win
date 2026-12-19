@@ -251,12 +251,20 @@ select ok(
   and not has_function_privilege('anon', 'public.get_takiya_referrals()', 'EXECUTE'),
   'anonymous users cannot call wallet or referral RPCs');
 select ok(
-  (select bool_and(pg_get_functiondef(p.oid) ilike '%auth.uid()%')
+  (select bool_and(
+      pg_get_functiondef(p.oid) ilike '%auth.uid()%'
+      or (p.proname = 'convert_takiya_rewards'
+          and pg_get_function_identity_arguments(p.oid) = 'p_points bigint'
+          and pg_get_functiondef(p.oid) ilike '%convert_takiya_rewards(p_points, gen_random_uuid())%')
+      or (p.proname = 'transfer_takiya_cash_demo'
+          and pg_get_function_identity_arguments(p.oid) = 'p_recipient_id uuid, p_amount numeric'
+          and pg_get_functiondef(p.oid) ilike '%transfer_takiya_cash_demo(p_recipient_id, p_amount, gen_random_uuid())%')
+    )
    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public'
      and p.proname in ('ensure_takiya_wallet', 'convert_takiya_rewards',
        'find_takiya_wallet_recipient', 'transfer_takiya_cash_demo', 'get_takiya_referrals')),
-  'every wallet and referral RPC derives ownership from auth.uid()');
+  'every wallet and referral RPC enforces auth.uid() directly or delegates to an auth.uid()-checked idempotent RPC');
 
 -- Isolated fixtures exercise the database triggers, not only their existence.
 create temporary table payment_test_users (
