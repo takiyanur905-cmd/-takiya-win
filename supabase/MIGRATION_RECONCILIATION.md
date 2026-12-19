@@ -304,3 +304,18 @@ A fresh live `information_schema.columns` query and data-count check supersede t
 - Current null counts are zero for `profiles.username`, `game_scores.user_id`, `game_scores.username`, and `game_scores.game_type`.
 
 This confirms the intended final catalog outcome associated with live history entry `20261219052351 reconcile_core_profile_and_score_constraints`; it does **not** recover the exact original migration source. The previous section's statements that these column differences remain present are superseded by this latest live snapshot. Keep source-artifact recovery open, but do not rerun the constraint migration or rewrite existing data: the target constraints and null checks already pass.
+
+
+## Browser-role ACL and RLS policy snapshot (2026-12-19)
+
+A fresh read-only catalog inspection confirms the final state relevant to the live-only browser privilege/payment-read and wallet-read migrations:
+
+- No `anon` table grants are present on public tables in `information_schema.role_table_grants`.
+- `authenticated` has only SELECT on the wallet/demo/legacy real-wallet tables and `business_payment_transactions`; it has no browser write grants on payment transactions or provider event receipts.
+- `authenticated` has SELECT/INSERT/UPDATE table grants on `profiles` and `game_scores`, but row access remains constrained by RLS. `game_scores` exposes only owner-scoped SELECT and INSERT policies; `profiles` exposes owner-scoped SELECT/INSERT/UPDATE policies.
+- `wallet_balances` exposes only owner-scoped SELECT. `wallet_transactions` exposes only sender/recipient-scoped SELECT. Both exclude anonymous Auth users.
+- `business_payment_transactions` exposes only owner-scoped authenticated SELECT, excluding anonymous Auth users. The trusted `service_role` has INSERT/SELECT/UPDATE.
+- `business_payment_provider_events` and `business_payment_rate_limits` have RLS enabled and no client-facing policies; no authenticated or anon table grants are present. Provider event rows are server-only.
+- The game-score SELECT policy requires the JWT `is_anonymous` claim to be exactly false; its INSERT policy rejects an explicit true claim. Profile and wallet policies reject anonymous users and scope rows to `auth.uid()`.
+
+This validates the current browser-role boundary and the final effects expected from the live-only privilege/wallet-read migrations. It still does not recover their exact historical SQL text. Preserve the current grants and policy semantics; do not add broad client policies to clear informational RLS lints.
