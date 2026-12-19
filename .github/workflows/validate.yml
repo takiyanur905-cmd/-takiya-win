@@ -672,17 +672,19 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const test = fs.readFileSync('supabase/tests/business_payment_security.test.sql', 'utf8');
-          if (!/select plan\(73\);/i.test(test)) {
-            throw new Error('Security pgTAP test plan must declare 68 assertions.');
+          if (!/select plan\(75\);/i.test(test)) {
+            throw new Error('Security pgTAP test plan must declare 75 assertions.');
           }
           const assertions = (test.match(/^select (?:has_table|has_function|has_trigger|ok|is|lives_ok|throws_ok)\(/gim) || []).length;
-          if (assertions !== 73) {
-            throw new Error('Expected 73 pgTAP assertions, found ' + assertions + '.');
+          if (assertions !== 75) {
+            throw new Error('Expected 75 pgTAP assertions, found ' + assertions + '.');
           }
           if (!/select \* from finish\(\);/i.test(test) || !/rollback;/i.test(test)) {
             throw new Error('pgTAP test must finish and roll back its test transaction.');
           }
           for (const label of [
+            'every public base table enables row level security',
+            'anonymous role has no table-level privileges on public tables',
             'transaction updates refresh updated_at',
             'transaction updates use the status and verification guard',
             'transaction table has row level security enabled',
@@ -750,5 +752,5 @@ jobs:
           ]) {
             if (!test.includes(label)) throw new Error('Missing pgTAP security assertion: ' + label);
           }
-          console.log('Validated 73 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
+          console.log('Validated 75 payment, referral, and wallet performance pgTAP assertions, including trigger behavior, and rollback structure.');
           NODE
