@@ -202,3 +202,59 @@ A fresh catalog query after the latest CI run reports:
 - No real provider integration or payment settlement has been configured. These tables are a guarded foundation only.
 
 This catalog snapshot is read-only and does not clear the separate Auth leaked-password-protection warning. That setting remains a manual Supabase Auth configuration task.
+
+
+## Fresh audit continuation (2026-12-19, current connected state)
+
+This section supersedes prior repository/live migration counts above.
+
+### Migration inventory and exact-version comparison
+
+A fresh comparison found **19 SQL files** in `supabase/migrations` and **21 entries** in the live Supabase migration history.
+
+Only four repository files have an exact version match in live history:
+- `20261218150325_wallet_referral_demo_foundation.sql`
+- `20261218165018_restrict_wallet_and_trigger_function_execution.sql`
+- `20261219052736_harden_security_definer_search_paths.sql`
+- `20261219053222_wallet_request_idempotency.sql`
+
+The other 15 repository files do not have an exact live version match. The other 17 live history entries do not have an exact-version repository file. This count is an exact identifier comparison only: several entries have a similar-purpose counterpart with a different version, while some live changes were applied directly and have no preserved repository artifact. It is **not** a direction to replay 17 migrations or rename history entries.
+
+The live-only identifiers requiring source/artifact recovery or a documented semantic mapping are:
+- `20261218121252 quick_challenge_game_type`
+- `20261218165317 remove_legacy_public_profile_and_score_policies`
+- `20261218183836 wallet_query_indexes`
+- `20261218183849 optimize_rls_policy_evaluation`
+- `20261218183916 remove_redundant_game_score_read_policy`
+- `20261219034802 enforce_private_game_score_reads`
+- `20261219040041 exclude_anonymous_game_score_reads`
+- `20261219052031 revoke_anon_public_table_privileges`
+- `20261219052126 business_payment_foundation`
+- `20261219052130 business_payment_update_guards`
+- `20261219052133 business_payment_verified_at_guard`
+- `20261219052136 business_payment_service_role_grants`
+- `20261219052140 business_payment_rate_limits`
+- `20261219052211 harden_browser_table_privileges_and_payment_reads`
+- `20261219052227 normalize_game_score_auth_rls_expression`
+- `20261219052351 reconcile_core_profile_and_score_constraints`
+- `20261219053106 restore_authenticated_wallet_read_access`
+
+**Safe disposition:** preserve the live history unchanged; compare each live effect against the current catalog and repository SQL; recover exact applied SQL where possible; add immutable, clearly marked historical artifacts only after source verification. Do not run these historical migrations against production simply to close the filename/version gap.
+
+### Fresh Security Advisor and performance scan
+
+A new Advisor scan returned:
+- Seven authenticated-callable `SECURITY DEFINER` wallet/referral RPC signatures. The current application requires these entry points; previous catalog review found owner checks, pinned `search_path`, and no `anon` execute grants. Do not blanket-revoke authenticated execution. Continue function-by-function review and preserve the wallet RPC regression tests.
+- Leaked-password protection is still disabled. This is an Auth configuration item and remains an owner action in the Supabase Dashboard; it cannot safely be marked fixed by SQL.
+- Two RLS-enabled, policy-free tables: `business_payment_provider_events` and `business_payment_rate_limits`. These are intentionally server-only/default-deny tables; no client policy should be added just to silence the informational lint.
+- Nine indexes are reported unused. Given the low/early traffic profile and their intended query paths, retain them pending workload evidence; do not drop indexes based only on a zero-use advisor snapshot.
+
+The current automated verification remains green on the latest observed main-branch run: GitHub application validation run `50450923706` succeeded, and the database pgTAP run `50450838512` succeeded. The current pgTAP file declares 76 assertions. These results validate the tested commit/workflows, not visual reference parity or the manual Auth setting.
+
+### Next release gates
+
+1. Recover and reconcile live migration artifacts without replaying production DDL.
+2. Complete reference-page visual/functional comparison when the reference host is reachable.
+3. Have the project owner enable leaked-password protection in Supabase Auth and rerun the Security Advisor.
+4. Finish remaining app feature work; implement Daily Challenge last as directed.
+5. Run the full application and database suites again after the final feature change.
