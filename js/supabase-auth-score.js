@@ -684,8 +684,8 @@ if (saveProfileButton) saveProfileButton.addEventListener('click', async () => {
     return;
   }
   const ownerId = currentUser.id;
-  const requestId = ++profileUpdateRequestId;
   if (saveProfileButton.disabled) return;
+  const requestId = ++profileUpdateRequestId;
   saveProfileButton.disabled = true;
   if (status) status.textContent = bn ? 'প্রোফাইল সংরক্ষণ হচ্ছে...' : 'Saving profile...';
   try {
