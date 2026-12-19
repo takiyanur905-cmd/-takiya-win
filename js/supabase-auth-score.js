@@ -215,8 +215,13 @@ async function loadTakiyaWallet(user) {
     if (requestId !== walletRequestId || currentUser?.id !== user.id) return;
     const balance = Array.isArray(data) ? data[0] : data;
     if (!balance) throw new Error('Wallet balance unavailable');
-    reward.textContent = String(balance.reward_points ?? 0);
-    cash.textContent = Number(balance.cash_demo ?? 0).toFixed(2);
+    const rewardPoints = Number(balance.reward_points ?? 0);
+    const cashDemo = Number(balance.cash_demo ?? 0);
+    if (!Number.isSafeInteger(rewardPoints) || rewardPoints < 0 || !Number.isFinite(cashDemo) || cashDemo < 0) {
+      throw new Error('Wallet balance response is invalid');
+    }
+    reward.textContent = String(rewardPoints);
+    cash.textContent = cashDemo.toFixed(2);
     const result = await supabase.from('wallet_transactions')
       .select('sender_id,recipient_id,transaction_type,asset,amount,description,created_at')
       .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
@@ -748,7 +753,9 @@ $('logoutBtn').addEventListener('click',async () => {
       const {data,error} = await supabase.rpc('get_takiya_referrals');
       if (error) throw error;
       if (requestId !== referralRequestId || currentUser?.id !== ownerId) return;
-      const rows = Array.isArray(data) ? data : [];
+      const rows = Array.isArray(data)
+        ? data.filter(item => item && typeof item === 'object' && !Array.isArray(item))
+        : [];
       const bn = String(window.takiyaLang||'en').startsWith('bn');
       downlineStatus.textContent = bn
         ? `নিবন্ধিত রেফারেল: ${rows.length}`
