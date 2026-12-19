@@ -14,6 +14,9 @@ function open(){panel.hidden=false;launcher.setAttribute('aria-expanded','true')
 function end(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.focus();}
 launcher.addEventListener('click',()=>panel.hidden?open():end());
 close.addEventListener('click',end);
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!panel.hidden)end();
+});
 document.addEventListener('click',event=>{
  const topic=event.target.closest('[data-support-topic]');
  if(!topic)return;
