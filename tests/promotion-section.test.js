@@ -22,6 +22,19 @@ test("promotion game-library link resolves to the existing hot-games section", (
   assert.match(html, /<section[^>]*id="hotGames"/);
 });
 
+test("provider promotion dialog exposes reference categories without inventing game tiles", () => {
+  assert.match(section, /id="openProviderPromotionGames"/);
+  assert.match(section, /<dialog id="providerPromotionDialog"/);
+  for (const category of ["eSport", "Sports", "Cricket", "Casino", "Slot", "Fishing", "Lottery", "Horse", "Crash"]) {
+    assert.match(section, new RegExp('data-browse-provider-category="' + category + '"'));
+  }
+  assert.match(section, /verified provider game feed is not connected/i);
+  assert.match(html, /promotionDialog\.showModal\(\)/);
+  assert.match(html, /data-close-provider-promotion/);
+  assert.match(html, /provider-promotion-dialog/);
+  assert.match(html, /js\/reference-provider-catalog\.js/);
+});
+
 test("promotion feed does not expose an unverified claim or payment action", () => {
   const feedStart = section.indexOf('class="promotion-feed"');
   const feedEnd = section.indexOf('<div class="promotion-library-link">');
