@@ -116,3 +116,35 @@ test('Escape with an empty search leaves the event untouched',()=>{
  assert.equal(prevented,false);
  assert.equal(s.total.dataset.visibleCount,'3');
 });
+
+test('sorting back to default restores the original DOM order after repeated sort changes',()=>{
+ const s=setup();
+ s.entries[0].heading.textContent='Zulu';
+ s.entries[1].heading.textContent='Echo';
+ s.entries[2].heading.textContent='Alpha';
+ s.sort.value='az';s.sort.listeners.change();
+ assert.deepEqual(s.parent.children.map(entry=>entry.heading.textContent),['Alpha','Echo','Zulu']);
+ s.sort.value='default';s.sort.listeners.change();
+ assert.deepEqual(s.parent.children,[s.entries[0],s.entries[1],s.entries[2]]);
+ s.sort.value='az';s.sort.listeners.change();
+ assert.deepEqual(s.parent.children.map(entry=>entry.heading.textContent),['Alpha','Echo','Zulu']);
+});
+
+test('whitespace-only search is treated as an empty query and category empty-state copy stays specific',()=>{
+ const s=setup();
+ s.category.value='live-casino';s.field.value='   ';s.field.listeners.input();
+ assert.equal(s.total.dataset.visibleCount,'0');
+ assert.match(s.empty.textContent,/Live Casino/);
+ s.provider.value='unknown-provider';s.provider.listeners.change();
+ assert.equal(s.empty.textContent,'No games match your search.');
+ assert.equal(s.empty.classList.contains('hidden'),false);
+});
+
+test('search includes visible game descriptions as well as the game name',()=>{
+ const s=setup();
+ s.entries[1].textNodes.push({textContent:'Featured tournament prize'});
+ s.field.value='tournament prize';s.field.listeners.input();
+ assert.equal(s.entries[1].classList.contains('hidden'),false);
+ assert.equal(s.entries[0].classList.contains('hidden'),true);
+ assert.equal(s.total.dataset.visibleCount,'1');
+});
